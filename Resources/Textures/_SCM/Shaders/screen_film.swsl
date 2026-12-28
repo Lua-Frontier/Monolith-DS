@@ -4,6 +4,7 @@ blend_mode none;
 uniform sampler2D sceneTexture;
 uniform highp float vignette;
 uniform highp float grain;
+uniform highp float filmTone; // SCM
 uniform highp float aberration;
 uniform highp float aberrationCenter;
 uniform highp float seed;
@@ -29,9 +30,20 @@ void fragment() {
         color = zTextureSpec(sceneTexture, uv).rgb;
     }
 
-    highp vec2 aspect = vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
-    color *= 1.0 - vignette * 0.22 * smoothstep(0.45, 1.05, length(fromCenter * aspect));
-    // -- Зерно умножает цвет, а не прибавляет: чёрное остаётся чёрным
-    color *= 1.0 + (grainHash(floor(FRAGCOORD.xy)) - 0.5) * grain * 0.07;
+    // SCM-start
+    if (filmTone > 0.5) {
+        // One gain for all channels, fading out in deep shadows and on saturated indicators.
+        highp float lum = zGrayscale(color);
+        highp float peak = max(color.r, max(color.g, color.b));
+        highp float gain = (smoothstep(0.018, 0.31, lum) - 0.38) * 0.40;
+        color *= 1.0 + gain * smoothstep(0.004, 0.045, lum) * (1.0 - smoothstep(0.20, 0.82, peak));
+    }
+    if (vignette > 0.0) {
+        highp vec2 aspect = vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
+        color *= 1.0 - vignette * 0.22 * smoothstep(0.45, 1.05, length(fromCenter * aspect));
+    }
+    if (grain > 0.0)
+        color *= 1.0 + (grainHash(floor(FRAGCOORD.xy)) - 0.5) * grain * 0.07;
+    // SCM-end
     COLOR = vec4(color, 1.0);
 }

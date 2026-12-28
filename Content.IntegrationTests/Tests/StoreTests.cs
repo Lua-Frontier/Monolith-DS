@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using Content.Client.Store.Ui; // SCM
 using Content.Server.Store.Systems;
 using Content.Server.Traitor.Uplink;
 using Content.Shared.FixedPoint;
@@ -9,6 +10,11 @@ using Content.Shared.Mind;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
 using Content.Shared.StoreDiscount.Components;
+// SCM-start
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Server.Player;
+// SCM-end
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -32,6 +38,55 @@ public sealed class StoreTests
     - idcard
   - type: Pda
 ";
+
+    // SCM-start
+    [Test]
+    public async Task StoreSearchUsesProductNameAndDescription()
+    {
+        const string product = "Crowbar";
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var user = server.EntMan.SpawnEntity("MobHuman", map.GridCoords);
+            server.PlayerMan.SetAttachedEntity(pair.Player!, user);
+            var pda = server.EntMan.SpawnEntity("InventoryPdaDummy", map.GridCoords);
+            var ui = server.System<SharedUserInterfaceSystem>();
+            Assert.That(ui.TryOpenUi(pda, StoreUiKey.Key, user), Is.True);
+
+            // No listing-specific name or description. Both come from the client prototype.
+            var listing = new ListingDataWithCostModifiers(new ListingData
+            {
+                ProductEntity = product,
+                Categories = ["UplinkAmmo"],
+            });
+            ui.SetUiState(pda, StoreUiKey.Key, new StoreUpdateState([listing], new(), false, false));
+        });
+        await pair.RunTicksSync(8);
+        await pair.Client.WaitAssertion(() =>
+        {
+            var root = pair.Client.ResolveDependency<IUserInterfaceManager>().WindowRoot;
+            var menu = root.Children.OfType<StoreMenu>().Single();
+            var search = menu.FindControl<LineEdit>("SearchBar");
+            var listings = menu.FindControl<BoxContainer>("StoreListingsContainer");
+            var item = pair.Client.ProtoMan.Index<EntityPrototype>(product);
+
+            search.InsertAtCursor($"  {item.Name.ToUpperInvariant()}  ");
+            Assert.That(listings.ChildCount, Is.EqualTo(1));
+            search.SetText("missing-store-product", invokeEvent: true);
+            Assert.That(listings.ChildCount, Is.Zero);
+            search.SetText(item.Description.ToUpperInvariant(), invokeEvent: true);
+            Assert.That(listings.ChildCount, Is.EqualTo(1));
+            search.SetText(string.Empty, invokeEvent: true);
+            Assert.That(listings.ChildCount, Is.EqualTo(1));
+            menu.Close();
+        });
+        await server.WaitPost(() => server.PlayerMan.SetAttachedEntity(pair.Player!, null));
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task StoreDiscountAndRefund()
     {

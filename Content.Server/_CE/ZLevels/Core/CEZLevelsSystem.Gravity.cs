@@ -6,6 +6,7 @@
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Gravity;
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Server._SCM.Planets; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
@@ -383,7 +384,7 @@ public sealed partial class CEZLevelsSystem
         var groundMapBelow = Comp<CEZTransitMapComponent>(convoy[0]).LowerMap ?? lowerMap;
         var topUpperMap = Comp<CEZTransitMapComponent>(convoy[^1]).UpperMap;
 
-        var transitSet = CollectTransitSet(grid);
+        var transitSet = CollectTransitSet(grid, convoy); // SCM
 
         // The whole rigid set hovers only if its generators' pooled capacity holds the
         // set's pooled mass — not if any single member's generator holds only itself.
@@ -403,7 +404,7 @@ public sealed partial class CEZLevelsSystem
         else
         {
             var input = GetConvoyVerticalInput(convoy);
-            var accel = GetVerticalThrustAccel(grid);
+            var accel = GetVerticalThrustAccel(grid, transitSet); // SCM
             var damp = Math.Max(accel, HoverDampAccel);
 
             if (input != 0f && accel > 0f)
@@ -794,6 +795,13 @@ public sealed partial class CEZLevelsSystem
     {
         if (!TryComp<MapGridComponent>(mapUid, out var mapGrid))
             return false;
+
+        // SCM-start
+        // A rectangular deck can cover every surface tile in its bounding box.
+        if (TryComp<SalvageExpeditionComponent>(mapUid, out var expedition)
+            && expedition.Shuttle == grid.Owner && expedition.CoveredGround.Count != 0)
+            return true;
+        // SCM-end
 
         // SCM: a city floor has edges, so it holds a hull only under the hull's own tiles, not its bounding box
         if (HasComp<Content.Shared._WG.PlanetCities.WGPlanetCityGridComponent>(mapUid))

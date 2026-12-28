@@ -205,7 +205,7 @@ binds:
 - function: ToggleAim # SCM
   type: State
   key: CapsLock
-- function: ToggleHardsuitShield # LuaM
+- function: ToggleHardsuitShield # SCM
   type: State
   key: G
   mod1: Control
@@ -675,11 +675,11 @@ binds:
   key: X
   mod1: Shift
 # endregion Frontier
-# Erida-start:
+# SCM-start
 - function: EditorNextObject
   type: State
   key: Num9
 - function: EditorPreviousObject
   type: State
   key: Num3
-# Erifa-end.
+# SCM-end

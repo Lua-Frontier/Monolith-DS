@@ -1,5 +1,6 @@
 using Content.Shared._CE.ZLevels.Core.Components; // SCM
 using Content.Shared._WG.LandingGuide;
+using Content.Shared.GameTicking; // SCM
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map.Components;
 
@@ -16,6 +17,26 @@ public sealed partial class CEZLevelsSystem
 
     private readonly Dictionary<EntityUid, (TimeSpan Until, bool Blocked)> _wgLandingChecks = new();
     private readonly Dictionary<EntityUid, TimeSpan> _wgNextLandingRefusal = new();
+
+    // SCM-start
+    private void InitializeLandingCleanup()
+    {
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
+        {
+            _wgLandingChecks.Clear();
+            _wgNextLandingRefusal.Clear();
+            _wgNextLiftoffInputPopup.Clear();
+        });
+    }
+
+    protected override void OnGridRemoved(GridRemovalEvent args)
+    {
+        base.OnGridRemoved(args);
+        _wgLandingChecks.Remove(args.EntityUid);
+        _wgNextLandingRefusal.Remove(args.EntityUid);
+        _wgNextLiftoffInputPopup.Remove(args.EntityUid);
+    }
+    // SCM-end
 
     /// <summary>
     /// True when a hull setting down gently would come to rest on something solid, such as rock or a building's walls:

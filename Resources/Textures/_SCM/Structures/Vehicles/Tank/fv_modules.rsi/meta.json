@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "taken from CMSS13-PvE https://github.com/cmss13-devs/cmss13-pve/pull/1276 by github CactusMouth Adapted from Wolfgate for Monolith-DS by c_quarian (discord), including placement, palette and mounting hardware.",
+  "size": {
+    "x": 96,
+    "y": 96
+  },
+  "states": [
+    {
+      "name": "heavy_electrolaser_0",
+      "directions": 4
+    },
+    {
+      "name": "mounted_cupola_0",
+      "directions": 4
+    },
+    {
+      "name": "reinforced",
+      "directions": 4
+    },
+    {
+      "name": "smoke",
+      "directions": 4
+    },
+    {
+      "name": "twe-artillery",
+      "directions": 4
+    },
+    {
+      "name": "twe-plow",
+      "directions": 4
+    }
+  ]
+}

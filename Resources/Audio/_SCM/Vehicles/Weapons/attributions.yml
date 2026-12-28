@@ -1,0 +1,21 @@
+- files:
+  - autocannon_fire.ogg
+  - dual_autocannon_fire.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Added to RMC-14 without attribution in PR #8791 (Vehicles) by Vixting. Taken to be cmss13 sounds, as the sibling smokelauncher_fire.ogg (same length, credited to cmss13 in RMC) is. Origin not confirmed; Colonial Marines Universe lists them as MIT, RMC-14 contributors. Via Wolfgate."
+  source: "https://github.com/RMC-14/RMC-14/pull/8791"
+
+- files: ["gun_flamethrower2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from cmss13 via Wolfgate"
+  source: "https://github.com/cmss13-devs/cmss13/blob/master/sound/weapons/gun_flamethrower2.ogg"
+
+- files: ["m5_shoot.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from cmss13 via Wolfgate"
+  source: "https://github.com/cmss13-devs/cmss13/blob/b72dc18a26d2f4b5072d2b65145d6130036e0755/sound/weapons/gun_rocketlauncher.ogg"
+
+- files: ["gun_ml66a_2.ogg"]
+  license: "CC0-1.0"
+  copyright: "Taken and modified from freesound.org via Wolfgate"
+  source: "https://freesound.org/people/SuperPhat/sounds/417686/"

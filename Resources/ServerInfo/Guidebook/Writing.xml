@@ -16,13 +16,13 @@
 - [color=tan]\[head=n\]\[\/head\][/color] — где [italic]n[/italic] — уровень заголовка (1 – 3)
 - [color=tan]\[bullet\/\][/color] — для вставки маркера (полезно для списков)
 - [color=tan][bold]\[bold\]\[\/bold\][/bold][/color], [color=tan][italic]\[italic\]\[\/italic\][/italic][/color] — для выделения
-<!-- DS14-start -->
-- [color=tan]\[shift\]\[\/shift\][/color] — чтобы убрать дополнительный межстрочный интервал внутри блока
-- [color=tan]\[small=n\]\[\/small\][/color] — где [italic]n[/italic] степень уменьшения текста (1 – 6; минимальный размер 6 пикселей)
-- [color=tan]\[conf=n\]\[\/conf\][/color] — где [italic]n[/italic] сила неровного торопливого почерка (1 – 10; рисунок одинаков для всех)
-- [color=tan]\[cut\]\[\/cut\][/color] — чтобы перечеркнуть текст сплошной линией
-- [color=tan]\[uline\]\[\/uline\][/color] — чтобы подчеркнуть текст сплошной линией
-<!-- DS14-end -->
+<!-- SCM-start -->
+- [color=tan]\[shift\]Текст\[\/shift\][/color] сближает строки внутри выделенного фрагмента.
+- [color=tan]\[small=2\]Примечание\[\/small\][/color] уменьшает шрифт с 12 до 10. Число после знака равенства задаёт величину уменьшения от 1 до 6.
+- [color=tan]\[conf=4\]Срочно!\[\/conf\][/color] имитирует торопливый почерк. Силу эффекта можно менять от 1 до 10. Все читатели видят один и тот же почерк.
+- [color=tan]\[cut\]Отменено\[\/cut\][/color] зачёркивает текст.
+- [color=tan]\[uline\]Подпись\[\/uline\][/color] подчёркивает текст.
+<!-- SCM-end -->
 
 Вы можете комбинировать теги [bold][italic]жирного и курсивного[/italic][/bold], или использовать сокращение [color=tan][bolditalic]\[bolditalic\][/bolditalic][/color].
 

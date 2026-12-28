@@ -8,6 +8,17 @@ uniform highp float height;
 uniform highp float prone;
 
 // SCM-start
+uniform highp float surface;
+uniform highp float wavePhase;
+
+// Grid-space wave fronts. All three phases wrap together after five seconds.
+highp vec2 waterWave(highp vec2 position) {
+    highp float bend = sin(dot(position, vec2(3.1, 4.7)) + wavePhase);
+    highp float crest = sin(dot(position, vec2(1.7, 13.0)) + 1.8 * bend - 2.0 * wavePhase);
+    highp float crossWave = sin(dot(position, vec2(7.5, -6.7)) - 1.4 * bend + wavePhase);
+    return vec2(crest, crossWave);
+}
+
 // Clamp each tap inside its own 64x64 atlas cell, even at the edge of a wide sprite.
 highp vec4 bodyColor(highp vec2 point) {
     highp vec2 safePoint = clamp(point, -31.5 / 32.0, 31.5 / 32.0);
@@ -21,27 +32,42 @@ highp vec4 diffuseColumn(highp float x) {
 // SCM-end
 
 void fragment() {
-    // All tiles share the same origin at the mob's feet. Only the liquid mask uses tile UVs.
-    highp vec2 delta = (FRAGCOORD.xy - feet) * metersPerPixel;
-    highp vec2 local = delta - vec2(0.0, footOffset);
-    highp float mask = zTexture(UV).a;
-    if (delta.y < 0.0 || delta.y >= height || abs(local.x) >= 1.0 || abs(local.y) >= 1.0 || mask <= 0.0) {
-        discard;
-    }
     // SCM-start
-    highp float depth = delta.y / height;
-    highp float blend = smoothstep(0.0, 0.95, prone);
-    highp vec4 reflection = vec4(0.0);
-    if (blend < 1.0) {
-        reflection = bodyColor(local) * (0.46 * (1.0 - smoothstep(0.05, 1.0, depth)));
+    highp float mask = zTexture(UV).a;
+    if (mask <= 0.0)
+        discard;
+
+    if (surface > 0.5) {
+        highp vec2 wave = waterWave(UV2);
+        // Shallow troughs attenuate the existing colour of the spill without painting bright crests.
+        highp float trough = smoothstep(-0.55, 1.0, 0.6 * wave.x + 0.4 * wave.y);
+        highp float lit = smoothstep(0.012, 0.35, zGrayscale(lightSample));
+        COLOR = vec4(0.0, 0.0, 0.0, mask * lit * 0.10 * trough);
+    } else {
+        highp vec2 delta = (FRAGCOORD.xy - feet) * metersPerPixel;
+        highp vec2 local = delta - vec2(0.0, footOffset);
+        if (delta.y < 0.0 || delta.y >= height || abs(local.x) >= 1.0 || abs(local.y) >= 1.0)
+            discard;
+
+        highp float depth = delta.y / height;
+        highp float blend = smoothstep(0.0, 0.95, prone);
+        highp vec4 reflection = vec4(0.0);
+        if (blend < 1.0) {
+            highp vec2 point = local;
+            if (wavePhase >= 0.0) {
+                highp vec2 wave = waterWave(UV2);
+                point += vec2(0.022, 0.010) * wave * smoothstep(0.0, 0.55, depth);
+            }
+            reflection = bodyColor(point) * (0.46 * (1.0 - smoothstep(0.05, 1.0, depth)));
+        }
+        if (blend > 0.0) {
+            // A body resting in the water leaves only a soft tint. No vertical copy of the face.
+            highp vec4 tint = diffuseColumn(local.x - 0.14) + 2.0 * diffuseColumn(local.x)
+                + diffuseColumn(local.x + 0.14);
+            highp float falloff = smoothstep(0.0, 0.24, depth) * (1.0 - smoothstep(0.18, 1.0, depth));
+            reflection = mix(reflection, tint * (0.105 / 12.0 * falloff), blend);
+        }
+        COLOR = vec4(reflection.rgb / max(reflection.a, 0.0001), reflection.a * mask);
     }
-    if (blend > 0.0) {
-        // A body resting in the water leaves only a soft tint. No vertical copy of the face.
-        highp vec4 tint = diffuseColumn(local.x - 0.14) + 2.0 * diffuseColumn(local.x)
-            + diffuseColumn(local.x + 0.14);
-        highp float falloff = smoothstep(0.0, 0.24, depth) * (1.0 - smoothstep(0.18, 1.0, depth));
-        reflection = mix(reflection, tint * (0.105 / 12.0 * falloff), blend);
-    }
-    COLOR = vec4(reflection.rgb / max(reflection.a, 0.0001), reflection.a * mask);
     // SCM-end
 }

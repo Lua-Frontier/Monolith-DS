@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis; // SCM
 using System.IO;
 using System.Linq; // SCM
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Timing; // SCM
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Item; // SCM
 using Content.Shared.Labels.Components;
 using Content.Shared.Labels.EntitySystems;
 using Content.Shared.Preferences;
@@ -44,6 +46,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
     [Dependency] private IServerDbManager _dbManager = default!;
     [Dependency] private SafetyDepositRulesSystem _depositRules = default!; // SCM
     [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedContainerSystem _containers = default!; // SCM
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedLabelSystem _label = default!; // Wicce: LabelSystem -> SharedLabelSystem
     [Dependency] private IServerPreferencesManager _prefsManager = default!;
@@ -371,6 +374,66 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         }
     }
 
+    // SCM-start
+    // The map serializer skips unsavable children without failing the parent.
+    private bool CanSaveItem(EntityUid item)
+    {
+        if (TerminatingOrDeleted(item) || Prototype(item)?.MapSavable == false)
+            return false;
+
+        if (!TryComp<ContainerManagerComponent>(item, out var manager))
+            return true;
+
+        foreach (var container in _containers.GetAllContainers(item, manager))
+        {
+            foreach (var child in container.ContainedEntities)
+            {
+                if (HasComp<ItemComponent>(child) && !CanSaveItem(child))
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    internal bool TrySerializeItems(
+        IReadOnlyList<EntityUid> items,
+        [NotNullWhen(true)] out List<string>? data,
+        out EntityUid failedItem)
+    {
+        data = null;
+        var serialized = new List<string>(items.Count);
+        foreach (var item in items)
+        {
+            failedItem = item;
+            try
+            {
+                if (!CanSaveItem(item))
+                    return false;
+
+                using var writer = new StringWriter();
+                if (!_loader.TrySaveEntity(item, writer))
+                    return false;
+
+                var yaml = writer.ToString();
+                if (string.IsNullOrWhiteSpace(yaml))
+                    return false;
+
+                serialized.Add(yaml);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Failed to serialize item {ToPrettyString(item)} in safety deposit box: {ex}");
+                return false;
+            }
+        }
+
+        failedItem = default;
+        data = serialized;
+        return true;
+    }
+    // SCM-end
+
     private async Task DepositBox(
         EntityUid consoleUid,
         SafetyDepositConsoleComponent component,
@@ -379,25 +442,14 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         SafetyDepositBoxComponent boxComp,
         StorageComponent storageComp)
     {
-        var entityDataList = new List<string>();
-
-        Log.Info($"DepositBoxAsync: Box has {storageComp.Container.ContainedEntities.Count} items");
-
-        // Serialize each item in the box - store prototype + component data
-        foreach (var item in storageComp.Container.ContainedEntities)
+        // SCM-start
+        if (!TrySerializeItems(storageComp.Container.ContainedEntities, out var entityDataList, out var failedItem))
         {
-            try
-            {
-                Log.Info($"Serializing item: {ToPrettyString(item)}");
-                using var writer = new StringWriter();
-                _loader.TrySaveEntity(item, writer);
-                entityDataList.Add(writer.ToString());
-            }
-            catch (Exception ex)
-            {
-                Log.Error($"Failed to serialize item {ToPrettyString(item)} in safety deposit box: {ex}");
-            }
+            ConsolePopup(player, Loc.GetString("safety-deposit-popup-save-failed", ("item", failedItem)));
+            PlayDenySound(consoleUid, component);
+            return;
         }
+        // SCM-end
 
         Log.Info($"Saving {entityDataList.Count} items to database for box {boxComp.BoxId}");
 
@@ -652,6 +704,14 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         {
             foreach (var itemData in box.Items)
             {
+                // SCM-start
+                if (string.IsNullOrWhiteSpace(itemData.EntityData))
+                {
+                    Log.Warning($"Skipping empty item record {itemData.Id} in safety deposit box {boxId}");
+                    continue;
+                }
+                // SCM-end
+
                 try
                 {
                     using var reader = new StringReader(itemData.EntityData);

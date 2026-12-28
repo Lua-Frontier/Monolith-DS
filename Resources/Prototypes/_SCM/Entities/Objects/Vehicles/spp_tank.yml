@@ -1,0 +1,175 @@
+- type: entity
+  parent: SCMHoverCombatTank
+  id: SCMVehicleTankSSP2Bastion
+  name: SSP2 "Bastion" P-17702
+  description: A four-seat heavy hover tank with an interchangeable primary weapon and a separate secondary mount.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/spp.rsi
+    layers:
+    - map: [ shadow ]
+      sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
+      state: shadow
+    - map: [ exhaust ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust2 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust3 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust4 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ farDrives ]
+      sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
+      state: far_drives
+    - sprite: _SCM/Structures/Vehicles/Tank/hover.rsi # SCM
+      state: far_drives_trim
+    - map: [ armor ] # SCM
+      state: armor
+    # SCM-start
+    - state: armor_trim
+    - map: [ accent ]
+      state: accent
+    # SCM-end
+    - map: [ base, baked-shadow ] # SCM
+      state: tank_base
+    - map: [ baseTrim ] # SCM
+      state: tank_base_trim
+    # SCM-start
+    - map: [ extraArmor ]
+      sprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+      state: reactive
+      visible: false
+    - map: [ extraArmorTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+      state: reactive_trim
+      visible: false
+    - map: [ extraSupport ]
+      sprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+      state: overdrive
+      visible: false
+    - map: [ extraSupportTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+      state: overdrive_trim
+      visible: false
+    # SCM-end
+    - map: [ damaged ]
+      state: damaged_frame
+      visible: false
+    - map: [ drives ]
+      sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
+      state: drives
+    - sprite: _SCM/Structures/Vehicles/Tank/hover.rsi # SCM
+      state: drives_trim
+    - map: [ indicators ]
+      sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
+      state: indicators
+      shader: unshaded
+      visible: false
+    - map: [ headlights ]
+      state: headlights
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/spp.rsi
+    state: icon
+  - type: Strap
+    size: 500
+  - type: StrapSlots
+    offsets:
+    - 0.53, -0.75
+    - -0.53, -0.75
+    - 0.69, 0.69
+    - -0.69, 0.69
+  - type: VehicleInterior
+    sprite: _SCM/Structures/Vehicles/Tank/spp.rsi
+    state: interior
+    seatOffsets:
+      South: ["17,-23", "-17,-23", "22,23", "-22,23"]
+      North: ["-17,25", "17,25", "-22,-21", "22,-21"]
+      East: ["24,18", "24,-16", "-22,23", "-22,-21"]
+      West: ["-24,-16", "-24,18", "22,-21", "22,23"]
+  - type: VehicleTurret
+    sprite: _SCM/Structures/Vehicles/Tank/spp.rsi
+  - type: HardpointSlots
+    family: SSP2
+    loadout:
+      turret-cannon: SCMSSP2Cannon
+      turret-launcher: SCMSSP2T60P3M
+    slots:
+    - id: turret
+      hardpointType: Turret
+      startingItem: SCMSSP2Turret
+      insertDelay: 3
+    - id: armor
+      hardpointType: Armor
+      visualLayer: extraArmor
+    - id: support
+      hardpointType: Support
+      visualLayer: extraSupport
+
+- type: entity
+  parent: SCMVehicleTankSSP2Bastion
+  id: SCMVehicleTankSSP2BastionOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTankSSP2Bastion
+  id: SCMVehicleTankSSP2BastionRailgun
+  name: SSP2 "Bastion" Railgun
+  components:
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/loadouts.rsi
+    state: spp_railgun
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMSSP2Railgun
+      turret-launcher: SCMSSP2T60P3M
+
+- type: entity
+  parent: SCMVehicleTankSSP2BastionRailgun
+  id: SCMVehicleTankSSP2BastionRailgunOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMLongstreetTurretFrame
+  id: SCMSSP2Turret
+  name: SSP2 turret
+  description: A modular turret for the SSP2 hover tank.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/spp.rsi
+  - type: HardpointItem
+    family: SSP2
+    visualSprite: _SCM/Structures/Vehicles/Tank/spp.rsi
+  - type: HardpointSlots
+    family: SSP2
+    slots:
+    - id: turret-cannon
+      hardpointType: Cannon
+      insertDelay: 3
+    - id: turret-launcher
+      hardpointType: Launcher
+  # SCM-start
+  - type: ContainerContainer
+    containers:
+      turret-cannon: !type:ContainerSlot
+      turret-launcher: !type:ContainerSlot
+  # SCM-end

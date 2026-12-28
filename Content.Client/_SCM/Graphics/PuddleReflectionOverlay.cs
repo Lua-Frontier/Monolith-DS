@@ -14,6 +14,7 @@ using Robust.Shared.Enums;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Client._SCM.Graphics;
 
@@ -34,6 +35,7 @@ public sealed partial class PuddleReflectionOverlay : Overlay
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!; // SCM
 
     private readonly EntityLookupSystem _lookup;
     private readonly SharedTransformSystem _transforms;
@@ -44,6 +46,24 @@ public sealed partial class PuddleReflectionOverlay : Overlay
     private readonly List<Reflection> _reflections = new();
     private readonly List<ShaderInstance> _shaders = new();
     private IRenderTexture? _atlas;
+
+    // SCM-start
+    private ShaderInstance? _surface;
+    private DrawVertexUV2DColor[]? _vertices;
+    private bool _reflect;
+    public bool Ripples;
+    public bool StaticRipples;
+    public bool Reflections
+    {
+        get => _reflect;
+        set
+        {
+            if (_reflect && !value)
+                ReleaseReflections();
+            _reflect = value;
+        }
+    }
+    // SCM-end
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
@@ -69,6 +89,26 @@ public sealed partial class PuddleReflectionOverlay : Overlay
         if (args.Viewport.Eye is not { } eye)
             return;
 
+        // SCM-start
+        var visible = _sources.Puddles(args);
+        var world = args.WorldHandle;
+        var phase = !Ripples || StaticRipples ? 0f : (float) (_timing.RealTime.TotalSeconds % 5.0 * (Math.Tau / 5.0));
+        if (Ripples)
+        {
+            _surface ??= _prototypes.Index(ReflectionShader).InstanceUnique();
+            _surface.SetParameter("atlasTexture", Texture.White);
+            _surface.SetParameter("surface", 1f);
+            _surface.SetParameter("wavePhase", phase);
+            world.UseShader(_surface);
+            world.SetTransform(Matrix3x2.Identity);
+            DrawWater(world, visible);
+            world.UseShader(null);
+        }
+
+        if (!Reflections)
+            return;
+        // SCM-end
+
         var view = args.Viewport.GetWorldToLocalMatrix();
         var right = new Vector2(view.M11, view.M21);
         var up = new Vector2(-view.M12, -view.M22);
@@ -79,7 +119,6 @@ public sealed partial class PuddleReflectionOverlay : Overlay
 
         right /= scaleX;
         up /= scaleY;
-        var visible = _sources.Puddles(args);
         _reflections.Clear();
         _mobs.Clear();
         _lookup.GetEntitiesIntersecting(args.MapId, args.WorldAABB.Enlarged(2f), _mobs, LookupFlags.Uncontained);
@@ -161,7 +200,7 @@ public sealed partial class PuddleReflectionOverlay : Overlay
             }
         }, new Color(0f, 0f, 0f, 0f)); // SCM
 
-        var world = args.WorldHandle;
+        world.SetTransform(Matrix3x2.Identity); // SCM
         for (var i = 0; i < count; i++)
         {
             var item = _reflections[i];
@@ -181,8 +220,17 @@ public sealed partial class PuddleReflectionOverlay : Overlay
             shader.SetParameter("prone", item.Tilt);
             shader.SetParameter("footOffset", item.Offset);
             shader.SetParameter("height", item.Height);
+            // SCM-start
+            shader.SetParameter("surface", 0f);
+            shader.SetParameter("wavePhase", Ripples ? phase : -1f);
             world.UseShader(shader);
-            foreach (var (mask, matrix, tint) in visible)
+            if (Ripples)
+            {
+                DrawWater(world, visible, item.Area);
+                continue;
+            }
+
+            foreach (var (mask, matrix, tint, _) in visible)
             {
                 if (!item.Area.Contains(matrix.Translation))
                     continue;
@@ -190,15 +238,65 @@ public sealed partial class PuddleReflectionOverlay : Overlay
                 world.SetTransform(matrix);
                 world.DrawTextureRect(mask, Tile, tint);
             }
+            // SCM-end
         }
 
         world.SetTransform(Matrix3x2.Identity);
         world.UseShader(null);
     }
 
-    private static bool TouchesSpill(Box2 area, List<(Texture Mask, Matrix3x2 Matrix, Color Tint)> visible)
+    // SCM-start
+    // Batch the RSI masks by atlas. UV2 stays in grid space as the ship and camera turn.
+    private void DrawWater(DrawingHandleWorld world,
+        List<(Texture Mask, Matrix3x2 Matrix, Color Tint, Matrix3x2 GridMatrix)> visible, Box2? area = null)
     {
-        foreach (var (_, matrix, _) in visible)
+        var vertices = _vertices ??= new DrawVertexUV2DColor[6 * 128];
+        Texture? page = null;
+        var count = 0;
+        foreach (var (mask, matrix, tint, gridMatrix) in visible)
+        {
+            if (area is { } bounds && !bounds.Contains(matrix.Translation))
+                continue;
+
+            var texture = mask;
+            var uv = new Box2(0f, 0f, 1f, 1f);
+            if (mask is AtlasTexture atlas)
+            {
+                texture = atlas.SourceTexture;
+                var region = atlas.SubRegion;
+                uv = new Box2(region.Left / texture.Width, 1f - region.Bottom / texture.Height,
+                    region.Right / texture.Width, 1f - region.Top / texture.Height);
+            }
+
+            if (page != null && (page != texture || count == vertices.Length))
+            {
+                world.DrawPrimitives(DrawPrimitiveTopology.TriangleList, page, vertices.AsSpan(0, count));
+                count = 0;
+            }
+
+            page = texture;
+            DrawVertexUV2DColor Vertex(Vector2 corner, Vector2 texel)
+                => new(Vector2.Transform(corner, matrix), texel, tint) { UV2 = Vector2.Transform(corner, gridMatrix) };
+
+            var a = Vertex(Tile.BottomLeft, uv.BottomLeft);
+            var b = Vertex(Tile.BottomRight, uv.BottomRight);
+            var c = Vertex(Tile.TopRight, uv.TopRight);
+            var d = Vertex(Tile.TopLeft, uv.TopLeft);
+            vertices[count++] = a;
+            vertices[count++] = b;
+            vertices[count++] = c;
+            vertices[count++] = a;
+            vertices[count++] = c;
+            vertices[count++] = d;
+        }
+
+        if (page != null)
+            world.DrawPrimitives(DrawPrimitiveTopology.TriangleList, page, vertices.AsSpan(0, count));
+    }
+
+    private static bool TouchesSpill(Box2 area, List<(Texture Mask, Matrix3x2 Matrix, Color Tint, Matrix3x2 GridMatrix)> visible)
+    {
+        foreach (var (_, matrix, _, _) in visible)
         {
             if (area.Contains(matrix.Translation))
                 return true;
@@ -207,13 +305,24 @@ public sealed partial class PuddleReflectionOverlay : Overlay
         return false;
     }
 
-    protected override void DisposeBehavior()
+    private void ReleaseReflections()
     {
         foreach (var shader in _shaders)
             shader.Dispose();
+        _shaders.Clear();
+        _reflections.Clear();
+        _mobs.Clear();
         _atlas?.Dispose();
+        _atlas = null;
+    }
+
+    protected override void DisposeBehavior()
+    {
+        ReleaseReflections();
+        _surface?.Dispose();
         base.DisposeBehavior();
     }
+    // SCM-end
 
     private readonly record struct Reflection(EntityUid Uid, SpriteComponent Sprite, TransformComponent Transform,
         Vector2 Feet, float Offset, float Height, float Compression, float Tilt, Box2 Area, float Distance);

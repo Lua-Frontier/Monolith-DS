@@ -2,7 +2,7 @@
 # Copyright (c) 2025 LuaWorld Contributors
 # See AGPLv3.txt for details.
 
-# Lua: ported from sector-frontier-14-ds, rebuilt on the Monolith ship weapon bases.
+# Lua: ported from sector-frontier-14, rebuilt on the Monolith ship weapon bases.
 # Stats match the Type-35 plasma cannon, with a slightly higher fire rate.
 
 - type: entity

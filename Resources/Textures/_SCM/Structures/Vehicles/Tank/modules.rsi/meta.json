@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehicles/tank.dmi, tank_base, tank_turret_0 and wheels_0/1 by github noctyrnal. aev_base taken from CMSS13-PvE https://github.com/cmss13-devs/cmss13-pve/pull/256 by github AndroBetel. Tank pmc color scheme by lopz_174. Taken from CMSS13 https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehicles/tank.dmi, tank_base, tank_turret_0 and wheels_0/1 by github noctyrnal. aev_base taken from CMSS13-PvE https://github.com/cmss13-devs/cmss13-pve/pull/256 by github AndroBetel Adapted from Wolfgate for Monolith-DS by c_quarian (discord), including placement, palette and mounting hardware.",
+  "size": {
+    "x": 128,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "ace",
+      "directions": 4
+    },
+    {
+      "name": "array",
+      "directions": 4
+    },
+    {
+      "name": "array_trim",
+      "directions": 4
+    },
+    {
+      "name": "artillery",
+      "directions": 4
+    },
+    {
+      "name": "artillery_trim",
+      "directions": 4
+    },
+    {
+      "name": "ballistic",
+      "directions": 4
+    },
+    {
+      "name": "ballistic_trim",
+      "directions": 4
+    },
+    {
+      "name": "caustic",
+      "directions": 4
+    },
+    {
+      "name": "caustic_trim",
+      "directions": 4
+    },
+    {
+      "name": "concussive",
+      "directions": 4
+    },
+    {
+      "name": "concussive_trim",
+      "directions": 4
+    },
+    {
+      "name": "drgn",
+      "directions": 4
+    },
+    {
+      "name": "flag",
+      "directions": 4,
+      "delays": [
+        [
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ],
+        [
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ],
+        [
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ],
+        [
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ]
+      ]
+    },
+    {
+      "name": "flare",
+      "directions": 4
+    },
+    {
+      "name": "minigun",
+      "directions": 4
+    },
+    {
+      "name": "overdrive",
+      "directions": 4
+    },
+    {
+      "name": "overdrive_trim",
+      "directions": 4
+    },
+    {
+      "name": "paladin",
+      "directions": 4
+    },
+    {
+      "name": "paladin_trim",
+      "directions": 4
+    },
+    {
+      "name": "plow",
+      "directions": 4
+    },
+    {
+      "name": "plow_trim",
+      "directions": 4
+    },
+    {
+      "name": "smoke",
+      "directions": 4
+    }
+  ]
+}

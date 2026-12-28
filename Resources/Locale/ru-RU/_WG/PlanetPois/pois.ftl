@@ -1,8 +1,8 @@
 ﻿wg-poi-unknown-signal = Неизвестный сигнал
 wg-poi-signal-identified = Сигнал опознан: { $name }.
-wg-poi-asclepiu-research = Заросшая исследовательская станция
-wg-poi-asclepiu-clinic = Заброшенная клиника
-wg-poi-asclepiu-dorms = Заброшенное общежитие
+wg-poi-verda-research = Заросшая исследовательская станция
+wg-poi-verda-clinic = Заброшенная клиника
+wg-poi-verda-dorms = Заброшенное общежитие
 wg-poi-merak-mineshaft = Засыпанная песком шахта
 wg-poi-merak-outpost = Заброшенный утилизационный аванпост
 wg-poi-fervidus-brig = Обгоревший бриг

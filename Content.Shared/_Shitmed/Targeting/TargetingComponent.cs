@@ -1,6 +1,7 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameObjects;
 using Robust.Shared.GameStates;
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Shared._Shitmed.Targeting;
 
@@ -12,6 +13,8 @@ public sealed partial class TargetingComponent : Component
 {
     [ViewVariables, AutoNetworkedField]
     public TargetBodyPart Target = TargetBodyPart.Torso;
+
+    internal GameTick? LastIntegrityNotification; // SCM
 
     /// <summary>
     /// What odds does the entity have of targeting each body part?

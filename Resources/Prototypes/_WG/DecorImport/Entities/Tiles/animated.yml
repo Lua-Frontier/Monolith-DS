@@ -95,6 +95,7 @@
   parent: DecorAnimatedFloorBase
   id: AuroraFloorWaterShallowMoghesAnimated
   components:
+  - type: SCMShallowPool # SCM
   - type: Sprite
     sprite: _WG/DecorImport/Tiles/aurora/animated.rsi
     state: shallow_moghes

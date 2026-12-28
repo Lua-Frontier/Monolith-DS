@@ -14,11 +14,10 @@
     snapCardinals: true
     layers:
     - state: control
-    - state: control_on
+    - state: control_on # SCM
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
       shader: unshaded
-      color: "#8fcfff"
   - type: FTLDrive
     range: 10000
     cooldown: 90

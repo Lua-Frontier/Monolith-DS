@@ -1,4 +1,12 @@
 using Content.Shared._Mono.ShipRepair.Components;
+// SCM-start
+using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared.ActionBlocker;
+using Content.Shared.Charges.Components;
+using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Interaction.Components;
+using System.Diagnostics.CodeAnalysis;
+// SCM-end
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -10,46 +18,82 @@ namespace Content.Shared._Mono.ShipRepair;
 
 public abstract partial class SharedShipRepairSystem : EntitySystem
 {
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!; // SCM
+
     private List<DoAfterId> _toRemoveIds = new();
 
     private void InitTool()
     {
         SubscribeLocalEvent<ShipRepairToolComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<ShipRepairToolComponent, ShipRepairDoAfterEvent>(OnRepairDoAfter);
+        // SCM-start
+        SubscribeLocalEvent<UnremoveableComponent, BeforeRangedInteractEvent>(OnControlClick,
+            before: [typeof(SharedVirtualItemSystem)]);
+        // SCM-end
+    }
+
+    // SCM-start
+    // У водителя активной рукой может быть и руль, и рукоятка встроенной турели.
+    private void OnControlClick(Entity<UnremoveableComponent> item, ref BeforeRangedInteractEvent args)
+    {
+        if (args.Handled || !TryComp<VirtualItemComponent>(item, out var grip) ||
+            !TryComp<ShipRepairToolComponent>(grip.BlockingEntity, out var tool) ||
+            !CanOperate(grip.BlockingEntity, args.User))
+            return;
+
+        args.Handled = true;
+        RepairAt((grip.BlockingEntity, tool), args.User, args.ClickLocation, mounted: true);
     }
 
     private void OnAfterInteract(Entity<ShipRepairToolComponent> ent, ref AfterInteractEvent args)
     {
-//        if (!args.CanReach) // Commented by SCM
-//            return;
+        if (!HasComp<VehicleTurretComponent>(ent))
+            RepairAt(ent, args.User, args.ClickLocation, mounted: false);
+    }
+
+    private void RepairAt(Entity<ShipRepairToolComponent> ent, EntityUid user, EntityCoordinates clickPos, bool mounted)
+    {
         var ourXform = Transform(ent);
-        var clickPos = args.ClickLocation;
-        var userXform = Transform(args.User); // SCM
-        var clickWorld = _transform.ToWorldPosition(clickPos);
-// SCM-start:
-        var userWorld = _transform.ToWorldPosition(userXform.Coordinates);
-        if ((clickWorld - userWorld).Length() > ent.Comp.MaxRepairDistance)
-            return;
-// SCM-end.
-        var grids = new List<Entity<MapGridComponent>>();
-        _map.FindGridsIntersecting(ourXform.MapID, Box2.CenteredAround(clickWorld, new Vector2(1.5f, 1.5f)), ref grids, false, false);
-        if (grids.Count == 0 && ourXform.GridUid == null)
+        var world = _transform.ToMapCoordinates(clickPos);
+        var clickWorld = world.Position;
+        var origin = _transform.GetWorldPosition(mounted ? ent.Owner : user);
+        if (world.MapId != ourXform.MapID || !(Vector2.Distance(origin, clickWorld) <= ent.Comp.MaxRepairDistance))
             return;
 
-        var targetGrid = ourXform.GridUid == null ? grids[0] : (ourXform.GridUid.Value, Comp<MapGridComponent>(ourXform.GridUid.Value));
-
-        if (TryComp<ShipRepairRestrictComponent>(targetGrid, out var restrict)
-            && _whitelist.IsWhitelistFail(restrict.ToolWhitelist, ent))
+        Entity<MapGridComponent> targetGrid;
+        if (mounted)
         {
-            _popup.PopupClient(Loc.GetString("ship-repair-tool-fail-whitelist"), ent, args.User, PopupType.MediumCaution);
+            if (RepairGrid(clickPos, world) is not { } target)
+            {
+                _popup.PopupClient(Loc.GetString("ship-repair-tool-no-data"), ent, user, PopupType.MediumCaution);
+                return;
+            }
+
+            targetGrid = target;
+        }
+        else if (ourXform.GridUid is { } ownGrid)
+            targetGrid = (ownGrid, Comp<MapGridComponent>(ownGrid));
+        else
+        {
+            var grids = new List<Entity<MapGridComponent>>();
+            _map.FindGridsIntersecting(ourXform.MapID, Box2.CenteredAround(clickWorld, new Vector2(1.5f)), ref grids, false, false);
+            if (grids.Count == 0)
+                return;
+            targetGrid = grids[0];
+        }
+
+        if (!AllowsTool(targetGrid, ent))
+        {
+            _popup.PopupClient(Loc.GetString("ship-repair-tool-fail-whitelist"), ent, user, PopupType.MediumCaution);
             return;
         }
 
         if (!TryComp<ShipRepairDataComponent>(targetGrid, out var repairData))
         {
-            _popup.PopupClient(Loc.GetString("ship-repair-tool-no-data"), ent, args.User, PopupType.MediumCaution);
+            _popup.PopupClient(Loc.GetString("ship-repair-tool-no-data"), ent, user, PopupType.MediumCaution);
             return;
         }
+        // SCM-end
 
         var gridIndices = _map.CoordinatesToTile(targetGrid, targetGrid.Comp, clickPos);
 
@@ -65,9 +109,9 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
             var storedTile = chunk.Tiles[index];
             var currentTile = _map.GetTileRef(targetGrid, targetGrid.Comp, gridIndices).Tile;
 
-            if (storedTile != currentTile.TypeId)
+            if (storedTile != currentTile.TypeId && (!mounted || storedTile != Tile.Empty.TypeId)) // SCM
             {
-                StartRepair(ent, args.User, targetGrid, gridIndices, ent.Comp.TileRepairTime * ent.Comp.RepairTimeMultiplier, ent.Comp.TileRepairCost);
+                StartRepair(ent, user, targetGrid, gridIndices, ent.Comp.TileRepairTime * ent.Comp.RepairTimeMultiplier, ent.Comp.TileRepairCost);
                 return; // do not attempt anything else
             }
         }
@@ -83,12 +127,7 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
         {
             foreach (var (id, spec) in chunk.Entities)
             {
-                // just fail the repair if it doesn't have the comp
-                if (!_proto.TryIndex(repairData.EntityPalette[spec.ProtoIndex], out var entProto)
-                    || !entProto.TryComp<ShipRepairableComponent>(out var repairable, Factory)
-                    || entProto.TryComp<ShipRepairableRestrictComponent>(out var entRestrict, Factory)
-                        && _whitelist.IsWhitelistFail(entRestrict.ToolWhitelist, ent)
-                )
+                if (!TryGetRepairable(ent, repairData, spec, out var repairable)) // SCM
                     continue;
 
                 var delay = repairable.RepairTime * ent.Comp.RepairTimeMultiplier;
@@ -111,23 +150,19 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
 
                     if (!ev.Handled)
                     {
-                        // if it's still on a grid, don't repair, else delete it
+                        // SCM: leave the original intact until the replacement succeeds.
                         var origXform = Transform(origUid.Value);
                         if (origXform.GridUid != null)
                         {
                             alreadyExists = true;
                             continue;
                         }
-                        else if (_net.IsServer)
-                        {
-                            QueueDel(origUid); // Big PVS does not want us to predict this
-                        }
                     }
                     needsRepair = ev.Repairable;
                 }
 
                 // try repair another if we're already trying to repair this entity
-                if (TryComp<DoAfterComponent>(args.User, out var doAfterComp))
+                if (TryComp<DoAfterComponent>(user, out var doAfterComp))
                 {
                     var hasIdentical = false;
                     _toRemoveIds.Clear();
@@ -177,14 +212,14 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
             }
         }
         if (notEnoughCharges)
-            _popup.PopupClient(Loc.GetString("ship-repair-tool-insufficient-ammo", ("cost", mostCharges)), ent, args.User);
+            _popup.PopupClient(Loc.GetString("ship-repair-tool-insufficient-ammo", ("cost", mostCharges)), ent, user);
         else if (alreadyExists && _net.IsServer && ent.Comp.CheckPreExistingEntities) // else we show it once or twice depending on whether it's in PVS
-            _popup.PopupEntity(Loc.GetString("ship-repair-tool-entity-exists"), ent, args.User, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString("ship-repair-tool-entity-exists"), ent, user, PopupType.SmallCaution);
 
         if (repairIds.Count != 0)
         {
             totalDelay /= (float)Math.Pow(repairIds.Count, ent.Comp.MultiRepairPower);
-            StartRepair(ent, args.User, targetGrid, gridIndices, totalDelay, totalCost, repairIds);
+            StartRepair(ent, user, targetGrid, gridIndices, totalDelay, totalCost, repairIds);
         }
     }
 
@@ -224,12 +259,17 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
     private void OnRepairDoAfter(Entity<ShipRepairToolComponent> ent, ref ShipRepairDoAfterEvent args)
     {
         ent.Comp.DoAfters.Remove(args.DoAfter.Id);
-
         if (args.Cancelled || args.Handled)
             return;
 
         if (args.TargetGrid is not { } targetGrid || !TryComp<ShipRepairDataComponent>(targetGrid, out var repairData))
             return;
+
+        // SCM-start
+        var mounted = HasComp<VehicleTurretComponent>(ent);
+        if (mounted && (!CanOperate(ent, args.User) || !AllowsTool(targetGrid, ent)))
+            return;
+        // SCM-end
 
         if (!TryGetChunk(repairData, args.TargetGridIndices, out var chunk))
             return;
@@ -240,45 +280,108 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
             return;
         }
 
+        var cost = args.Cost; // SCM
         if (args.RepairId != null)
         {
+            // SCM-start
+            if (_net.IsClient || !TryComp<MapGridComponent>(targetGrid, out var grid))
+                return;
+            cost = 0;
             foreach (var id in args.RepairId)
             {
-                if (_net.IsClient)
-                    return;
+                if (!chunk.Entities.TryGetValue(id, out var spec) ||
+                    !TryGetRepairable(ent, repairData, spec, out var repairable) ||
+                    repairable.RepairCost > args.Cost - cost)
+                    continue;
 
-                if (!chunk.Entities.TryGetValue(id, out var spec))
-                    continue; // SCM: return > continue, one missing entry should not stop the rest of the batch
-
-                // this is technically copypaste code but it's different each time
                 var origUid = spec.OriginalEntity == null ? (EntityUid?)null : GetEntity(spec.OriginalEntity.Value);
-                if (origUid != null && !TerminatingOrDeleted(origUid.Value) && ent.Comp.CheckPreExistingEntities)
+                EntityUid? replace = null;
+                if (origUid != null && !TerminatingOrDeleted(origUid.Value))
                 {
                     var ev = new ShipRepairReinstateQueryEvent(true);
                     RaiseLocalEvent(origUid.Value, ref ev);
-                    // abort if we can't repair now
-                    if (!ev.Handled || !ev.Repairable)
-                        continue; // SCM: return > continue, skip only this entity, the rest of the batch is paid for
+                    if (!ev.Repairable)
+                        continue;
+                    if (!ev.Handled)
+                    {
+                        if (Transform(origUid.Value).GridUid != null)
+                            continue;
+                        replace = origUid;
+                    }
                 }
 
-                var protoId = repairData.EntityPalette[spec.ProtoIndex];
-                var coords = new EntityCoordinates(targetGrid, spec.LocalPosition);
-
-                var spawned = Spawn(protoId, coords);
-                _transform.SetLocalRotation(spawned, spec.Rotation);
-
-                spec.OriginalEntity = GetNetEntity(spawned);
-
-                var dirtMsg = new RepairEntityMessage(GetNetEntity(targetGrid), args.TargetGridIndices, id, spec);
-                RaiseNetworkEvent(dirtMsg);
+                RestoreEntity((targetGrid, grid), repairData, spec);
+                if (replace != null)
+                    QueueDel(replace);
+                cost += repairable.RepairCost;
+                RaiseNetworkEvent(new RepairEntityMessage(GetNetEntity(targetGrid), args.TargetGridIndices, id, spec));
             }
+            // SCM-end
         }
         else
         {
             TryRepairTileTile((targetGrid, repairData), args.TargetGridIndices);
         }
 
-        _charges.UseCharges(ent, args.Cost);
+        _charges.UseCharges(ent, cost); // SCM
         args.Handled = true;
     }
+
+    // SCM-start
+    private bool TryGetRepairable(EntityUid tool, ShipRepairDataComponent data, ShipRepairEntitySpecifier spec,
+        [NotNullWhen(true)] out ShipRepairableComponent? repairable)
+    {
+        repairable = null;
+        return _proto.TryIndex(data.EntityPalette[spec.ProtoIndex], out var proto)
+               && proto.TryComp(out repairable, Factory)
+               && (!proto.TryComp<ShipRepairableRestrictComponent>(out var restriction, Factory)
+                   || !_whitelist.IsWhitelistFail(restriction.ToolWhitelist, tool));
+    }
+
+    protected void CancelRepairs(Entity<ShipRepairToolComponent> ent)
+    {
+        // Отмена синхронно удаляет действие из списка УРК.
+        foreach (var id in ent.Comp.DoAfters.ToArray())
+            _doAfter.Cancel(id);
+        ent.Comp.DoAfters.Clear();
+    }
+
+    private bool CanOperate(EntityUid tool, EntityUid user)
+        => TryComp<VehicleTurretComponent>(tool, out var turret) && turret.Manned && turret.FixedState != null
+           && TryComp<VehicleSeatsComponent>(tool, out var seats) && seats.Driver == user
+           && TryComp<VehicleOccupantComponent>(user, out var occupant) && occupant.Vehicle == tool
+           && TryComp<VehicleIntegrityComponent>(tool, out var hull) && !hull.Wrecked
+           && HasComp<LimitedChargesComponent>(tool) && _actionBlocker.CanConsciouslyPerformAction(user);
+
+    private bool AllowsTool(EntityUid grid, EntityUid tool)
+        => !TryComp<ShipRepairRestrictComponent>(grid, out var restriction)
+           || !_whitelist.IsWhitelistFail(restriction.ToolWhitelist, tool);
+
+    private int StoredTile(ShipRepairDataComponent data, ShipRepairChunk chunk, Vector2i tile)
+    {
+        var index = GetRelativeIndices(tile, data.ChunkSize);
+        return chunk.Tiles[index.X + index.Y * data.ChunkSize];
+    }
+
+    // Клик по пробоине в космосе приходит в координатах карты. Выбираем грид по его чертежу.
+    private Entity<MapGridComponent>? RepairGrid(EntityCoordinates click, MapCoordinates world)
+    {
+        if (TryComp<MapGridComponent>(click.EntityId, out var direct) && HasComp<ShipRepairDataComponent>(click.EntityId))
+            return (click.EntityId, direct);
+
+        if (_map.TryFindGridAt(world, out var uid, out var grid) && HasComp<ShipRepairDataComponent>(uid))
+            return (uid, grid);
+
+        var nearby = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(world.MapId, Box2.CenteredAround(world.Position, new Vector2(4f)), ref nearby, true, false);
+        foreach (var other in nearby)
+        {
+            var tile = _map.CoordinatesToTile(other, other.Comp, world);
+            if (TryComp<ShipRepairDataComponent>(other, out var data) && TryGetChunk(data, tile, out var chunk)
+                && StoredTile(data, chunk, tile) != Tile.Empty.TypeId)
+                return other;
+        }
+        return null;
+    }
+    // SCM-end
 }

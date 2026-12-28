@@ -2,9 +2,9 @@
 # vein walls inside the rock template.
 
 - type: planet
-  id: WGCavernAsclepiuLevel
-  biome: WGCavernBiomeAsclepiu
-  mapName: wg-cavern-asclepiu-map
+  id: WGCavernVerdaLevel # SCM
+  biome: WGCavernBiomeVerda # SCM
+  mapName: wg-cavern-verda-map # SCM
   mapLight: "#6f8f86"
   atmosphere:
     volume: 2500

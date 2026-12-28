@@ -81,7 +81,7 @@ public sealed partial class VehicleTurretAimSystem : EntitySystem
 
         _nextSend = _timing.RealTime + SendInterval;
         _lastSent = aim;
-        RaiseNetworkEvent(new VehicleTurretAimEvent(GetNetEntity(vehicle), aim));
+        RaiseNetworkEvent(new VehicleTurretAimEvent(GetNetEntity(vehicle), GetNetEntity(Transform(vehicle).ParentUid), aim)); // SCM
     }
 
     // -- Мелкую дрожь курсора башня не отрабатывает, а смену направления поворота выжидает: иначе шум на ходу

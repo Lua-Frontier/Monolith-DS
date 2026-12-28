@@ -69,6 +69,14 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Subs.CVar(_cfg, SCMCVars.GlowEnabled, _ => UpdateOverlays());
         Subs.CVar(_cfg, SCMCVars.GlowIntensity, _ => UpdateOverlays());
         Subs.CVar(_cfg, SCMCVars.GlowStreaks, _ => UpdateOverlays());
+        // SCM-start
+        Subs.CVar(_cfg, SCMCVars.ColorBleed, _ => UpdateOverlays());
+        Subs.CVar(_cfg, SCMCVars.SoftHighlights, _ => UpdateOverlays());
+        Subs.CVar(_cfg, SCMCVars.FilmTone, _ => UpdateOverlays());
+        Subs.CVar(_cfg, SCMCVars.LightScattering, _ => UpdateOverlays());
+        Subs.CVar(_cfg, SCMCVars.MetalFloorSheen, _ => UpdateOverlays());
+        Subs.CVar(_cfg, SCMCVars.PuddleRipples, _ => UpdateOverlays());
+        // SCM-end
         Subs.CVar(_cfg, SCMCVars.HeatHazeEnabled, _ => UpdateOverlays());
         Subs.CVar(_cfg, SCMCVars.Shockwaves, _ => UpdateOverlays());
         Subs.CVar(_cfg, SCMCVars.ProjectileTrails, _ => UpdateOverlays());
@@ -122,14 +130,36 @@ public sealed partial class PostEffectsSystem : EntitySystem
         {
             glow.Intensity = intensity;
             glow.Streaks = _cfg.GetCVar(SCMCVars.GlowStreaks);
+            // SCM-start
+            glow.ColorBleed = _cfg.GetCVar(SCMCVars.ColorBleed);
+            glow.SoftHighlights = _cfg.GetCVar(SCMCVars.SoftHighlights);
+            // SCM-end
         }
 
         Set(ref _haze, motion && _cfg.GetCVar(SCMCVars.HeatHazeEnabled), static () => new HeatHazeOverlay());
         Set(ref _shockwave, motion && _cfg.GetCVar(SCMCVars.Shockwaves), static () => new ShockwaveOverlay());
         Set(ref _trails, _cfg.GetCVar(SCMCVars.ProjectileTrails), static () => new TrailOverlay());
         Set(ref _speedStreaks, motion && _cfg.GetCVar(SCMCVars.SpeedBlur), static () => new SpeedStreaksOverlay());
-        Set(ref _dust, motion && _cfg.GetCVar(SCMCVars.DustMotes), static () => new DustMotesOverlay());
-        Set(ref _reflections, _cfg.GetCVar(SCMCVars.PuddleReflections), static () => new PuddleReflectionOverlay());
+        // SCM-start
+        var motes = motion && _cfg.GetCVar(SCMCVars.DustMotes);
+        var scatter = _cfg.GetCVar(SCMCVars.LightScattering);
+        var metal = _cfg.GetCVar(SCMCVars.MetalFloorSheen);
+        if (Set(ref _dust, motes || scatter || metal, static () => new DustMotesOverlay()) is { } dust)
+        {
+            dust.Motes = motes;
+            dust.Scattering = scatter;
+            dust.MetalSheen = metal;
+        }
+
+        var reflections = _cfg.GetCVar(SCMCVars.PuddleReflections);
+        var ripples = _cfg.GetCVar(SCMCVars.PuddleRipples);
+        if (Set(ref _reflections, reflections || ripples, static () => new PuddleReflectionOverlay()) is { } puddles)
+        {
+            puddles.Reflections = reflections;
+            puddles.Ripples = ripples;
+            puddles.StaticRipples = !motion;
+        }
+        // SCM-end
         Set(ref _shadows, _cfg.GetCVar(SCMCVars.EntityShadows), static () => new EntityShadowOverlay());
         Set(ref _lasers, _cfg.GetCVar(SCMCVars.LaserEffects), static () => new LaserEffectsOverlay());
         Set(ref _plumes, _cfg.GetCVar(SCMCVars.ThrusterEffects), static () => new ThrusterPlumeOverlay());
@@ -156,8 +186,12 @@ public sealed partial class PostEffectsSystem : EntitySystem
 
         var film = _cfg.GetCVar(SCMCVars.FilmGrain);
         var aberration = motion && _cfg.GetCVar(SCMCVars.DamageAberration);
-        if (Set(ref _film, film || aberration, static () => new ScreenFilmOverlay()) is { } screenFilm)
+        // SCM-start
+        var tone = _cfg.GetCVar(SCMCVars.FilmTone);
+        if (Set(ref _film, film || tone || aberration, static () => new ScreenFilmOverlay()) is { } screenFilm)
         {
+            screenFilm.Tone = tone;
+            // SCM-end
             screenFilm.Film = film;
             if (aberration && !screenFilm.Aberration)
                 _damageOwner = null;

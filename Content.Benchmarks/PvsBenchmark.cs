@@ -5,8 +5,12 @@ using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
 using Content.IntegrationTests;
 using Content.IntegrationTests.Pair;
+using Content.IntegrationTests.Tests._NF; // SCM
 using Content.Server.Mind;
-using Content.Server.Warps;
+// SCM-start
+using Content.Shared.Maps;
+using Content.Shared.Pinpointer;
+// SCM-end
 using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.EntitySerialization;
@@ -15,7 +19,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
-using Robust.Shared.Utility;
+using Robust.UnitTesting.Pool; // SCM
 
 namespace Content.Benchmarks;
 
@@ -29,8 +33,6 @@ namespace Content.Benchmarks;
 [Virtual]
 public class PvsBenchmark
 {
-    public const string Map = "Maps/box.yml";
-
     [Params(1, 8, 80)]
     public int PlayerCount { get; set; }
 
@@ -50,7 +52,10 @@ public class PvsBenchmark
 #endif
         PoolManager.Startup();
 
-        _pair = PoolManager.GetServerClient().GetAwaiter().GetResult();
+        // SCM-start
+        var context = new ExternalTestContext(nameof(PvsBenchmark), System.IO.TextWriter.Null);
+        _pair = PoolManager.GetServerClient(testContext: context).GetAwaiter().GetResult();
+        // SCM-end
         _entMan = _pair.Server.ResolveDependency<IEntityManager>();
         _pair.Server.CfgMan.SetCVar(CVars.NetPVS, true);
         _pair.Server.CfgMan.SetCVar(CVars.ThreadParallelCount, 0);
@@ -66,17 +71,26 @@ public class PvsBenchmark
         _pair.Server.ResolveDependency<IRobustRandom>().SetSeed(42);
         await _pair.Server.WaitPost(() =>
         {
-            var path = new ResPath(Map);
-            var opts = DeserializationOptions.Default with {InitializeMaps = true};
-            if (!_entMan.System<MapLoaderSystem>().TryLoadMap(path, out _, out _, opts))
-                throw new Exception("Map load failed");
-        });
+            // SCM-start
+            var path = _pair.Server.ProtoMan.Index<GameMapPrototype>(FrontierConstants.Frontier).MapPath;
+            var opts = DeserializationOptions.Default with { InitializeMaps = true };
+            if (!_entMan.System<MapLoaderSystem>().TryLoadMap(path, out var map, out _, opts))
+                throw new Exception($"Map load failed: {path}");
 
-        // Get list of ghost warp positions
-        _spawns = _entMan.AllComponentsList<WarpPointComponent>()
-            .OrderBy(x => x.Component.Location)
-            .Select(x => _entMan.GetComponent<TransformComponent>(x.Uid).Coordinates)
-            .ToArray();
+            // Frontier has one ghost warp point. Use station beacons to exercise movement between rooms.
+            var mapId = map.Value.Comp.MapId;
+            _spawns = _entMan.AllComponentsList<NavMapBeaconComponent>()
+                .Select(x => _entMan.GetComponent<TransformComponent>(x.Uid))
+                .Where(x => x.MapID == mapId)
+                .Select(x => x.Coordinates)
+                .Distinct()
+                .OrderBy(x => x.Position.X)
+                .ThenBy(x => x.Position.Y)
+                .ToArray();
+            if (_spawns.Length < 2)
+                throw new InvalidOperationException($"PVS benchmark requires at least two beacon locations on {path}.");
+            // SCM-end
+        });
 
         Array.Resize(ref _players, PlayerCount);
 

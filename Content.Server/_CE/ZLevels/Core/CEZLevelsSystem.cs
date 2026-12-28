@@ -39,6 +39,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
         Subs.CVar(_scmCfg, Content.Shared.CCVar.CCVars.CEZLevelsRenderingMaxZLevelsBelowRendering,
             _ => QueueAllViewerUpdates()); // SCM
         InitializeTransit();
+        InitializeLandingCleanup(); // SCM
         InitializeGroundFriction();
         Subs.CVar(_scmCfg, SCMCVars.ZLevelsGridNetworks, value => _scmGridNetworks = value, true); // SCM
 

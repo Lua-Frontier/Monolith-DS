@@ -9,6 +9,10 @@ namespace Content.Client._SCM.Graphics;
 public sealed partial class ScreenFilmOverlay : Overlay
 {
     private const float GrainFps = 24f;
+    // SCM-start
+    private const float FilmVignette = 1.4f;
+    private const float GrainStrength = 1.6f;
+    // SCM-end
     // -- Расхождение каналов на краю экрана и в центре: чисто радиальное в центре равно нулю, а персонаж стоит именно там
     private const float AberrationPixels = 10f;
     private const float AberrationCenterPixels = 3.5f;
@@ -26,6 +30,7 @@ public sealed partial class ScreenFilmOverlay : Overlay
     private bool _aberration;
 
     public bool Film;
+    public bool Tone; // SCM
     public bool StaticGrain;
 
     public bool Aberration
@@ -62,7 +67,7 @@ public sealed partial class ScreenFilmOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        return (Film || _pulse > 0.01f) && args.Viewport.Eye != null && args.Viewport.Eye == _eye.CurrentEye;
+        return (Film || Tone || _pulse > 0.01f) && args.Viewport.Eye != null && args.Viewport.Eye == _eye.CurrentEye; // SCM
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -72,8 +77,11 @@ public sealed partial class ScreenFilmOverlay : Overlay
 
         var frame = StaticGrain ? 0f : MathF.Floor((float) (_timing.RealTime.TotalSeconds * GrainFps) % 997f);
         _shader.SetParameter("sceneTexture", ScreenTexture);
-        _shader.SetParameter("vignette", (Film ? 1f : 0f) + _pulse * PulseVignette);
-        _shader.SetParameter("grain", Film ? 1f : 0f);
+        // SCM-start
+        _shader.SetParameter("vignette", (Film ? FilmVignette : 0f) + _pulse * PulseVignette);
+        _shader.SetParameter("grain", Film ? GrainStrength : 0f);
+        _shader.SetParameter("filmTone", Tone ? 1f : 0f);
+        // SCM-end
         _shader.SetParameter("aberration", _pulse * AberrationPixels);
         _shader.SetParameter("aberrationCenter", _pulse * AberrationCenterPixels);
         _shader.SetParameter("seed", frame * 0.618f);

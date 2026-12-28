@@ -14,7 +14,7 @@ orphans:
 nullspace: []
 tilemap:
   4: Space
-  26: FloorConcreteCrocus
+  26: FloorConcreteVerdansk
   6: FloorHullReinforced
   11: FloorMetalDiamond
   18: FloorMiningDark

@@ -150,6 +150,11 @@ public sealed partial class WGPlanetCommand : LocalizedEntityCommands
     /// <summary>Builds a standalone network from a surface prototype, for dev environments with no sector planets.</summary>
     private void ExecuteSpawn(IConsoleShell shell, string surfaceId)
     {
+        // SCM-start: existing admin scripts use the old surface ID.
+        if (surfaceId == "WGSurfaceAsclepiu")
+            surfaceId = "WGSurfaceVerda";
+        // SCM-end
+
         if (!_proto.TryIndex<WGPlanetSurfacePrototype>(surfaceId, out var surface))
         {
             shell.WriteError(Loc.GetString("cmd-wgplanet-unknown-surface", ("surface", surfaceId)));

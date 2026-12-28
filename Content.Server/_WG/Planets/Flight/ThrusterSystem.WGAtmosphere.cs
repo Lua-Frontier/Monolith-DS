@@ -1,5 +1,6 @@
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Server._CE.ZLevels.Core;
+using Content.Server._WG.Planets.Bounds; // SCM
 using Content.Server._WG.Planets.Flight;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -38,6 +39,7 @@ public sealed partial class ThrusterSystem
     [Dependency] private PowerNetSystem _wgPowerNet = default!;
     [Dependency] private CEZLevelsSystem _wgFlightLevels = default!;
     [Dependency] private WGThrusterIndexSystem _wgThrusterIndex = default!;
+    [Dependency] private WGPlanetBoundsSystem _expeditionBounds = default!; // SCM
 
     private void WgExamineAtmosphere(EntityUid uid, ExaminedEvent args)
     {
@@ -133,14 +135,27 @@ public sealed partial class ThrusterSystem
         WgRefreshAtmosphereThruster(uid, thruster);
     }
 
+    // SCM-start
+    // An omni can support an expedition shuttle. Count the engine once, not its four directional banks.
+    private bool CanProvideLift(EntityUid uid, ThrusterComponent thruster)
+    {
+        return thruster.Type == ThrusterType.Linear ||
+               thruster.Type == ThrusterType.Omnidirectional && Transform(uid).MapUid is { } map &&
+               _expeditionBounds.IsExpeditionLayer(map);
+    }
+    // SCM-end
+
     /// <summary>Prospective atmospheric force, even in orbit; ignores unavailable engines.</summary>
     public float WgAtmosphericForce(EntityUid uid, ThrusterComponent thruster)
     {
-        if (thruster.Type != ThrusterType.Linear || !thruster.Enabled || !thruster.IsOn)
+        if (!thruster.Enabled || !thruster.IsOn || !CanProvideLift(uid, thruster)) // SCM
             return 0f;
         if (TryComp<WGAtmosphereThrusterComponent>(uid, out var state) && state.Cooling)
             return 0f;
-        return WgRatedThrust(uid, thruster) * (HasComp<WGLandingThrusterComponent>(uid) ? 1f : WgAtmosphereThrustMultiplier);
+        // SCM-start: omnis already retain rated thrust in all their directional banks.
+        var fullThrust = thruster.Type == ThrusterType.Omnidirectional || HasComp<WGLandingThrusterComponent>(uid);
+        return WgRatedThrust(uid, thruster) * (fullThrust ? 1f : WgAtmosphereThrustMultiplier);
+        // SCM-end
     }
 
     /// <summary>The engine's rating without the atmosphere penalty.</summary>
@@ -170,7 +185,7 @@ public sealed partial class ThrusterSystem
 
             foreach (var uid in gridThrusters)
             {
-                if (!TryComp<ThrusterComponent>(uid, out var thruster) || thruster.Type != ThrusterType.Linear
+                if (!TryComp<ThrusterComponent>(uid, out var thruster) || !CanProvideLift(uid, thruster) // SCM
                     || !thruster.Enabled || !Transform(uid).Anchored
                     || !TryComp<ApcPowerReceiverComponent>(uid, out var receiver))
                     continue;

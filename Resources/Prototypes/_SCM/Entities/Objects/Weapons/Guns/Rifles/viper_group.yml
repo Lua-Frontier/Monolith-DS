@@ -338,3 +338,35 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+
+# SCM-start
+- type: entity
+  parent: WeaponLauncherTSFAnubis
+  id: WeaponLauncherXM25
+  name: XM-25 (35x53mm grenade)
+  description: A semi-automatic Viper Group grenade launcher. Uses the same 35x53mm magazines as the QLU-907 Anubis.
+  components:
+  - type: Icon
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/xm25.rsi
+    state: icon
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/xm25.rsi
+    layers:
+    - state: base
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+    - state: bolt-closed
+      map: ["bolt-closed"]
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.BoltClosed:
+        bolt-closed:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Item
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/xm25_inhands_32x.rsi
+  - type: Clothing
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/xm25_inhands_32x.rsi
+  - type: ChamberMagazineAmmoProvider
+    autoCycle: true
+# SCM-end

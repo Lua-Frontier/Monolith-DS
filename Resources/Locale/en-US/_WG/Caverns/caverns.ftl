@@ -1,11 +1,11 @@
-wg-cavern-asclepiu-name = the Underkarst
+wg-cavern-verda-name = the Underkarst
 wg-cavern-fervidus-name = the Cinder Vaults
 wg-cavern-merak-name = the Sandstone Galleries
 wg-cavern-aerumna-name = the Umbral Deeps
 wg-cavern-thrascias-name = the Rime Galleries
 wg-cavern-carcinoma-name = the Gut
 
-wg-cavern-asclepiu-map = Verda Underkarst
+wg-cavern-verda-map = Verda Underkarst
 wg-cavern-fervidus-map = Fervidus Cinder Vaults
 wg-cavern-merak-map = Merak Sandstone Galleries
 wg-cavern-aerumna-map = Aerumna Umbral Deeps

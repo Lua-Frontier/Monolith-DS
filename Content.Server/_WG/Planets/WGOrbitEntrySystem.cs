@@ -3,6 +3,7 @@ using Content.Server.Shuttles.Components;
 using Content.Server._WG.Planets.Flight;
 using Content.Server._WG.Planets.Hop;
 using Content.Shared._CE.ZLevels.Core.Components;
+using Content.Shared._SCM.Salvage; // SCM
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.Planets.Flight;
 using Content.Shared._WG.Planets;
@@ -29,6 +30,12 @@ public sealed partial class WGOrbitEntrySystem : EntitySystem
 
     // Sector bodies with a live orbit layer, rebuilt each sweep.
     private readonly List<(EntityUid Body, EntityUid Orbit, float Range)> _bodies = new();
+
+    // SCM-start
+    private readonly record struct FlightReadout(bool Available, bool Active, bool Airborne, float Lift,
+        float Cargo, float Demand, bool Deficit, float Shortfall, int Convert, int Add, string? Hold);
+    private readonly Dictionary<EntityUid, FlightReadout> _flightReadouts = new();
+    // SCM-end
 
     private TimeSpan _nextRefresh;
 
@@ -62,6 +69,7 @@ public sealed partial class WGOrbitEntrySystem : EntitySystem
     private void Refresh()
     {
         _bodies.Clear();
+        _flightReadouts.Clear(); // SCM
 
         if (PlanetCVars.NetworksEnabled(_cfg)) // SCM
         {
@@ -88,6 +96,28 @@ public sealed partial class WGOrbitEntrySystem : EntitySystem
         }
     }
 
+    // SCM-start: consoles on the same ship share the flight calculation for this refresh.
+    private FlightReadout GetFlightReadout(EntityUid grid, EntityUid map, bool inOrbit)
+    {
+        if (_flightReadouts.TryGetValue(grid, out var cached))
+            return cached;
+
+        var available = _zLevels.WgCanOfferLiftoff(grid);
+        var active = HasComp<WGLiftoffComponent>(grid);
+        var airborne = !available && !active && !HasComp<WGOrbitLayerComponent>(map) && _zLevels.WgIsPlanetFlight(grid);
+        if (!inOrbit && !available && !active && !airborne)
+            return _flightReadouts[grid] = default;
+
+        _zLevels.WgTryGetLiftRatio(grid, out var lift);
+        var cargo = _zLevels.WgGetSetLiftLoad(grid);
+        _zLevels.WgGetAtmospherePower(grid, out var demand, out var deficit, out var shortfall);
+        _zLevels.WgGetLiftAdvice(grid, out var convert, out var add);
+        var hold = available && !active ? _zLevels.WgLiftoffHold(grid) : null;
+        return _flightReadouts[grid] = new FlightReadout(available, active, airborne, lift,
+            cargo, demand, deficit, shortfall, convert, add, hold);
+    }
+    // SCM-end
+
     /// <summary>Writes one console's readout, removing the component when there is nothing to offer.</summary>
     private void RefreshConsole(EntityUid console, TransformComponent xform)
     {
@@ -111,8 +141,6 @@ public sealed partial class WGOrbitEntrySystem : EntitySystem
         if (xform.GridUid is { } grid && HasComp<ShuttleComponent>(grid) && Transform(grid).MapUid is { } mapUid)
         {
             busy = _hop.IsBusy(grid);
-            liftoffAvailable = _zLevels.WgCanOfferLiftoff(grid);
-            liftoffActive = HasComp<WGLiftoffComponent>(grid);
 
             if (TryComp<WGOrbitLayerComponent>(mapUid, out var orbit))
             {
@@ -133,27 +161,24 @@ public sealed partial class WGOrbitEntrySystem : EntitySystem
                 planet = GetNetEntity(liftoffPlanet);
                 planetName = Name(liftoffPlanet);
             }
+            // SCM-start: an expedition has a surface name but no orbit to enter.
+            else if (TryComp<ExpeditionHudComponent>(mapUid, out var expedition))
+            {
+                var surface = expedition.Surface ?? mapUid;
+                if (!TerminatingOrDeleted(surface))
+                    planetName = Name(surface);
+            }
+            // SCM-end
             else if (TryGetNearestBody(grid, mapUid, out var nearest))
             {
                 planet = GetNetEntity(nearest.Value);
                 planetName = Name(nearest.Value);
             }
 
-            airborne = !liftoffAvailable
-                       && !liftoffActive
-                       && !HasComp<WGOrbitLayerComponent>(mapUid)
-                       && _zLevels.WgIsPlanetFlight(grid);
-
-            if (inOrbit || liftoffAvailable || liftoffActive || airborne)
-            {
-                _zLevels.WgTryGetLiftRatio(grid, out liftRatio);
-                cargoLoad = _zLevels.WgGetSetLiftLoad(grid);
-                _zLevels.WgGetAtmospherePower(grid, out atmospherePower, out powerDeficit, out powerShortfall);
-                _zLevels.WgGetLiftAdvice(grid, out convertAdvice, out addAdvice);
-            }
-
-            if (liftoffAvailable && !liftoffActive)
-                hold = _zLevels.WgLiftoffHold(grid);
+            // SCM-start
+            (liftoffAvailable, liftoffActive, airborne, liftRatio, cargoLoad, atmospherePower,
+                powerDeficit, powerShortfall, convertAdvice, addAdvice, hold) = GetFlightReadout(grid, mapUid, inOrbit);
+            // SCM-end
         }
 
         var unsanctioned = TryGetEntity(planet, out var planetUid)

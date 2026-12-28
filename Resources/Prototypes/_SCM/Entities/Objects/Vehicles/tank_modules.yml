@@ -1,0 +1,312 @@
+- type: entity
+  abstract: true
+  parent: SCMHumveeHardpointBase
+  id: SCMTankModuleBase
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/module_items.rsi
+  - type: Damageable
+    damageContainer: StructuralInorganic
+
+- type: entity
+  abstract: true
+  parent: SCMTankModuleBase
+  id: SCMTankArmorBase
+  components:
+  - type: HardpointItem
+    hardpointType: Armor
+    family: Longstreet
+    additionalFamilies: [ Platform ]
+    wearFraction: 0.5
+  - type: Damageable
+    healthBarThreshold: 1000
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: SCMTankArmorBase
+  id: SCMTankArmorBallistic
+  name: ballistic armor plating
+  description: Tank armor designed to stop bullets and shrapnel.
+  components:
+  - type: Sprite
+    state: ballistic
+  - type: HardpointItem
+    visualState: ballistic
+    armorModifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.603
+        Piercing: 0.603
+        Structural: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: SCMTankArmorBase
+  id: SCMTankArmorConcussive
+  name: concussive armor plating
+  description: Absorbs heavy impacts and halves blast damage to the hull.
+  components:
+  - type: Sprite
+    state: concussive
+  - type: HardpointItem
+    visualState: concussive
+    explosionCoefficient: 0.5
+    armorModifiers:
+      coefficients:
+        Blunt: 0.603
+        Slash: 0.9
+        Piercing: 0.9
+        Structural: 0.9
+        Heat: 0.9
+
+- type: entity
+  parent: SCMTankArmorBase
+  id: SCMTankArmorCaustic
+  name: caustic armor plating
+  description: A heat-resistant coating protects the hull against burns.
+  components:
+  - type: Sprite
+    state: caustic
+  - type: HardpointItem
+    visualState: caustic
+    armorModifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Structural: 0.9
+        Heat: 0.603
+
+- type: entity
+  parent: SCMTankArmorBase
+  id: SCMTankArmorPaladin
+  name: Paladin armor plating
+  description: Reinforces the hull against structural damage and halves blast damage.
+  components:
+  - type: Sprite
+    state: paladin
+  - type: HardpointItem
+    visualState: paladin
+    explosionCoefficient: 0.5
+    armorModifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Structural: 0.603
+        Heat: 0.9
+
+- type: entity
+  parent: SCMTankModuleBase
+  id: SCMTankPlow
+  name: tank dozer blade
+  description: Mounts in the armor slot. Increases frontal ramming damage to structures by 50%. On the T92BT, pushing against a wall engages the powered blade.
+  components:
+  - type: Sprite
+    state: plow
+  - type: HardpointItem
+    hardpointType: Armor
+    family: Longstreet
+    additionalFamilies: [ Platform ]
+    visualState: plow
+    structureDamageMultiplier: 1.5
+    wearFraction: 0.5
+  - type: Damageable
+    healthBarThreshold: 150
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  abstract: true
+  parent: SCMTankModuleBase
+  id: SCMTankSupportBase
+  components:
+  - type: HardpointItem
+    hardpointType: Support
+    family: Longstreet
+    wearFraction: 0.075
+  - type: Damageable
+    healthBarThreshold: 250
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: SCMTankSupportBase
+  id: SCMTankOverdrive
+  name: tank overdrive enhancer
+  description: Raises the maximum speed of a hover tank by 20% on the ground and in space.
+  components:
+  - type: Sprite
+    state: overdrive
+  - type: HardpointItem
+    additionalFamilies: [ Platform ]
+    visualState: overdrive
+    speedMultiplier: 1.2
+
+- type: entity
+  parent: SCMTankSupportBase
+  id: SCMTankArray
+  name: integrated weapons sensor array
+  description: Increases the rate of fire of mounted weapons by 15%.
+  components:
+  - type: Sprite
+    state: array
+  - type: HardpointItem
+    visualState: array
+    fireRateMultiplier: 1.15
+
+- type: entity
+  parent: SCMTankSupportBase
+  id: SCMTankArtillery
+  name: tank artillery module
+  description: Lets the gunner look up to five tiles ahead of the tank while aiming the turret.
+  components:
+  - type: Sprite
+    state: artillery
+  - type: HardpointItem
+    visualState: artillery
+    gunnerPvsBonus: 0.85
+  - type: EyeCursorOffset
+    maxOffset: 5
+    pvsIncrease: 0.5
+
+- type: entity
+  parent: SCMTankModuleBase
+  id: SCMTankFlag
+  name: mounted UA flag
+  description: A United Americas flag on a turret mount.
+  components:
+  - type: Sprite
+    state: flag
+  - type: HardpointItem
+    hardpointType: Support
+    family: Longstreet
+    visualSprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+    visualState: flag
+  - type: Damageable
+    healthBarThreshold: 350
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 350
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: SCMTankSupportBase
+  id: SCMTankTWEPlow
+  name: FV150 dozer blade
+  description: Mounts in the FV150 support slot. Increases frontal ramming damage to structures by 50% at the cost of 30% top speed.
+  components:
+  - type: Sprite
+    state: twe-plow
+  - type: HardpointItem
+    family: Tank
+    visualState: twe-plow
+    structureDamageMultiplier: 1.5
+    speedMultiplier: 0.7
+    wearFraction: 0.5
+
+- type: entity
+  parent: SCMTankArtillery
+  id: SCMTankTWEArtillery
+  name: FV150 artillery module
+  description: Lets the FV150 gunner look up to 2.8 tiles ahead while aiming the turret.
+  components:
+  - type: Sprite
+    state: twe-artillery
+  - type: HardpointItem
+    family: Tank
+    visualState: twe-artillery
+    gunnerPvsBonus: 1
+  - type: EyeCursorOffset
+    maxOffset: 2.8
+
+- type: entity
+  parent: SCMTankModuleBase
+  id: SCMTankReinforcedTreads
+  name: reinforced FV150 treads
+  description: Heat-resistant treads for the FV150. Their extra weight reduces acceleration by 40%.
+  components:
+  - type: Sprite
+    state: reinforced
+  - type: HardpointItem
+    hardpointType: Wheel
+    family: Tank
+    visualState: reinforced
+    wearFraction: 0.15
+    accelerationMultiplier: 0.6
+    armorModifiers:
+      coefficients:
+        Heat: 0.603
+  - type: Damageable
+    healthBarThreshold: 500
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: SCMTankArmorBallistic
+  id: SCMTankArmorReactive
+  name: SSP2 reactive armor plating
+  description: Ballistic armor for SSP2 tanks. Protects against bullets and shrapnel.
+  components:
+  - type: Sprite
+    state: reactive
+  - type: HardpointItem
+    family: SSP2
+    additionalFamilies: []
+    visualState: reactive
+
+- type: entity
+  parent: SCMTankArray
+  id: SCMTankSSP2Array
+  name: SSP2 weapons sensor array
+  components:
+  - type: Sprite
+    state: spp-array
+  - type: HardpointItem
+    family: SSP2
+
+- type: entity
+  parent: SCMTankOverdrive
+  id: SCMTankSSP2Overdrive
+  name: SSP2 overdrive enhancer
+  description: Increases the top speed of an SSP2 tank by 20%.
+  components:
+  - type: Sprite
+    state: spp-overdrive
+  - type: HardpointItem
+    family: SSP2
+    additionalFamilies: []
+
+- type: entity
+  parent: SCMTankArtillery
+  id: SCMTankSSP2Artillery
+  name: SSP2 artillery module
+  components:
+  - type: Sprite
+    state: spp-artillery
+  - type: HardpointItem
+    family: SSP2

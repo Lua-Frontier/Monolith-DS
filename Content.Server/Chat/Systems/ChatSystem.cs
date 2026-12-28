@@ -236,7 +236,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (player != null)
         {
             // SCM-start
-            /* LuaCorp - IC spam filter - Check player input before radio routing and shorthand emotes.
+            /* SCM - IC spam filter - Check player input before radio routing and shorthand emotes.
             This code is licensed under AGPLv3. See AGPLv3.txt */
             if (BlockRestrictedText(player, message))
                 return;

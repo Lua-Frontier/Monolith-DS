@@ -378,15 +378,19 @@ public partial class SharedBodySystem
                     changed = true;
                 }
 
-                if (changed)
-                    Dirty(partEnt.Comp.Body.Value, targeting);
+                if (!changed)
+                    return;
+
+                var body = partEnt.Comp.Body.Value;
+                Dirty(body, targeting);
+                // The client redraws all parts from the same tick's replicated state.
+                if (_net.IsServer && targeting.LastIntegrityNotification != _timing.CurTick)
+                {
+                    targeting.LastIntegrityNotification = _timing.CurTick;
+                    RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(body)), body);
+                }
             }
             // SCM-end
-
-            // Revival events are handled by the server, so we end up being locked to a network event.
-            // I hope you like the _net.IsServer, Remuchi :)
-            if (_net.IsServer)
-                RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(partEnt.Comp.Body.Value)), partEnt.Comp.Body.Value);
         }
     }
 

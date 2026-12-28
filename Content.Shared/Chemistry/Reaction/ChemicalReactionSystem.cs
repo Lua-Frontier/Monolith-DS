@@ -223,46 +223,28 @@ namespace Content.Shared.Chemistry.Reaction
             _audio.PlayPvs(reaction.Sound, soln);
         }
 
-        /// <summary>
-        ///     Performs all chemical reactions that can be run on a solution.
-        ///     Removes the reactants from the solution, then returns a solution with all products.
-        ///     WARNING: Does not trigger reactions between solution and new products.
-        /// </summary>
-        private bool ProcessReactions(Entity<SolutionComponent> soln, SortedSet<ReactionPrototype> reactions, ReactionMixerComponent? mixerComponent)
+        // SCM-start
+        // Run one reaction and keep the candidates for the next iteration.
+        private ReactionPrototype? ProcessReactions(Entity<SolutionComponent> soln, SortedSet<ReactionPrototype> reactions, ReactionMixerComponent? mixerComponent)
         {
-            HashSet<ReactionPrototype> toRemove = new();
-            List<string>? products = null;
-
-            // attempt to perform any applicable reaction
             foreach (var reaction in reactions)
             {
                 if (!CanReact(soln, reaction, mixerComponent, out var unitReactions))
-                {
-                    toRemove.Add(reaction);
                     continue;
+
+                var products = PerformReaction(soln, reaction, unitReactions);
+                foreach (var product in products)
+                {
+                    if (_reactions.TryGetValue(product, out var reactantReactions))
+                        reactions.UnionWith(reactantReactions);
                 }
 
-                products = PerformReaction(soln, reaction, unitReactions);
-                break;
+                return reaction;
             }
 
-            // did any reaction occur?
-            if (products == null)
-                return false;
-
-            if (products.Count == 0)
-                return true;
-
-            // Add any reactions associated with the new products. This may re-add reactions that were already iterated
-            // over previously. The new product may mean the reactions are applicable again and need to be processed.
-            foreach (var product in products)
-            {
-                if (_reactions.TryGetValue(product, out var reactantReactions))
-                    reactions.UnionWith(reactantReactions);
-            }
-
-            return true;
+            return null;
         }
+        // SCM-end
 
         /// <summary>
         ///     Continually react a solution until no more reactions occur, with a volume constraint.
@@ -279,13 +261,24 @@ namespace Content.Shared.Chemistry.Reaction
 
             // Repeatedly attempt to perform reactions, ending when there are no more applicable reactions, or when we
             // exceed the iteration limit.
+            // SCM-start
+            const int traceLength = 4;
+            List<string>? recent = null;
             for (var i = 0; i < MaxReactionIterations; i++)
             {
-                if (!ProcessReactions(soln, reactions, mixerComponent))
+                if (ProcessReactions(soln, reactions, mixerComponent) is not { } reaction)
                     return;
+
+                if (i >= MaxReactionIterations - traceLength)
+                    (recent ??= new List<string>(traceLength)).Add(reaction.ID);
             }
 
-            Log.Error($"{nameof(Solution)} {ToPrettyString(soln.Owner)} could not finish reacting in under {MaxReactionIterations} loops. Contents: {soln.Comp.Solution}"); // SCM
+            var solution = soln.Comp.Solution;
+            var contents = solution.Contents.Take(16).Select(r => $"{r.Reagent.Prototype}={r.Quantity}");
+            Log.Error($"Solution {ToPrettyString(soln.Owner)} reached {MaxReactionIterations} reaction loops. " +
+                      $"Last reactions: {string.Join(" -> ", recent!)}. Temperature: {solution.Temperature:F2} K. " +
+                      $"Contents ({solution.Contents.Count} total): {string.Join(", ", contents)}");
+            // SCM-end
         }
     }
 

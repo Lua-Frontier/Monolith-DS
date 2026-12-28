@@ -5,6 +5,11 @@
  */
 
 // Adapted from Wolfgate's ocean system.
+// SCM-start
+using System.Numerics;
+using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared.Movement.Pulling.Systems;
+// SCM-end
 using Content.Server._WG.Caverns;
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
@@ -198,6 +203,85 @@ public sealed partial class WGOceanSystem
     private static bool CanOccupyBed(ContentTileDefinition def) =>
         def.ID != "WGIslandBase" && def.WGBedDepth is not (> 0f and < WGSwimming.MinimumDepth);
 
+    // SCM-start
+    [Dependency] private PullingSystem _pulling = default!;
+    private readonly List<(EntityUid Puller, EntityUid Vehicle, EntityUid Map, GameTick Tick)> _vehicleTows = new();
+
+    private bool CanLandVehicle(EntityUid uid, EntityUid to, bool ascending, out bool supported,
+        Vector2? position = null)
+    {
+        supported = false;
+        if (!TryComp<BiomeComponent>(to, out var biome) || !TryComp<MapGridComponent>(to, out var target) ||
+            !_vehicles.TryGetVehicleFootprint(uid, to, _hullTiles, position))
+            return false;
+
+        foreach (var cell in _hullTiles)
+        {
+            _biome.WgLoadSeabedTile((to, biome, target), cell);
+            if (!_map.TryGetTile(target, cell, out var tile) || tile.IsEmpty ||
+                !_map.TryFindGridAt(to, _map.GridTileToWorldPos(to, target, cell), out var grid, out _) || grid != to)
+                return false;
+
+            var terrain = _turf.GetContentTileDefinition(tile);
+            if (ascending)
+            {
+                if (terrain.WGSeabedTile == null || _water.WaterAt(to, cell) is not { Infinite: true, Depth: > 0f } water)
+                    return false;
+                supported |= water.Depth < WGSwimming.MinimumDepth;
+            }
+            else if (!CanOccupyBed(terrain) || !_water.OpenSea(to, cell))
+                return false;
+        }
+
+        return _vehicles.CanLand(uid, to, position);
+    }
+
+    private bool CanTowVehicle(EntityUid puller, EntityUid vehicle, EntityUid from, WGOceanLayerComponent sea,
+        bool standing, out Vector2? landing)
+    {
+        landing = null;
+        if (Transform(vehicle).ParentUid != from || Transform(vehicle).Anchored)
+            return false;
+        if (!sea.Submerged)
+            return CanSinkVehicle(vehicle, from, sea.Other);
+
+        // The swimmer reaches shore before the rear of the tow. Advance only until the first wheel is supported.
+        var start = _transform.GetWorldPosition(vehicle);
+        var end = standing ? _transform.GetWorldPosition(puller) : start;
+        var steps = Math.Max(1, (int) Math.Ceiling(Vector2.Distance(start, end) / 0.25f));
+        for (var i = 0; i <= steps; i++)
+        {
+            var point = Vector2.Lerp(start, end, (float) i / steps);
+            if (!CanLandVehicle(vehicle, sea.Other, true, out var supported, point))
+                return false;
+            if (!supported)
+                continue;
+            landing = point;
+            return true;
+        }
+        return false;
+    }
+
+    private void RestoreVehicleTows()
+    {
+        // The puller's hand is released a tick later. The stair helper would teleport the entire hull onto them.
+        for (var i = _vehicleTows.Count - 1; i >= 0; i--)
+        {
+            var (puller, vehicle, map, tick) = _vehicleTows[i];
+            if (_diveTime.CurTick <= tick)
+                continue;
+            _vehicleTows.RemoveAt(i);
+            if (TerminatingOrDeleted(puller) || TerminatingOrDeleted(vehicle) ||
+                !TryComp<PullerComponent>(puller, out var hand) || hand.Pulling != null ||
+                !TryComp<PullableComponent>(vehicle, out var body) || body.Puller != null ||
+                Transform(puller).ParentUid != map || Transform(vehicle).ParentUid != map ||
+                !_interaction.InRangeUnobstructed(puller, vehicle))
+                continue;
+            _pulling.TryStartPull(puller, vehicle, hand, body);
+        }
+    }
+    // SCM-end
+
     /// <summary>Clear vertical motion on arrival, including for cargo without a player controller.</summary>
     private bool CrossLayer(EntityUid uid, WGOceanLayerComponent layer)
     {
@@ -208,6 +292,14 @@ public sealed partial class WGOceanSystem
             _levels.SetZPosition(uid, 0);
             _levels.SetZVelocity(uid, 0);
         }
+        // SCM-start
+        if (HasComp<GridVehicleMoverComponent>(uid))
+        {
+            _vehicles.StopInWater(uid);
+            _physics.SetLinearVelocity(uid, Vector2.Zero);
+            _physics.SetAngularVelocity(uid, 0f);
+        }
+        // SCM-end
         return true;
     }
 
@@ -233,10 +325,15 @@ public sealed partial class WGOceanSystem
     private bool CrossWithTow(EntityUid uid, EntityUid from, WGOceanLayerComponent layer, bool standing)
     {
         var pulled = CompOrNull<PullerComponent>(uid)?.Pulling;
+        // SCM-start
+        Vector2? landing = null;
         if (pulled is { } passenger && !TerminatingOrDeleted(passenger) &&
             (!layer.Submerged && !TrySwimDepth(passenger, false, out _) ||
-             !CanLand(Transform(passenger), layer.Other, layer.Submerged, singleTile: standing)))
+             !(HasComp<GridVehicleMoverComponent>(passenger)
+                 ? CanTowVehicle(uid, passenger, from, layer, standing, out landing)
+                 : CanLand(Transform(passenger), layer.Other, layer.Submerged, singleTile: standing))))
             return false;
+        // SCM-end
 
         if (!CrossLayer(uid, layer))
             return false;
@@ -245,6 +342,15 @@ public sealed partial class WGOceanSystem
             !Transform(other).Anchored && Transform(other).MapUid == from &&
             CrossLayer(other, layer))
         {
+            // SCM-start
+            if (HasComp<GridVehicleMoverComponent>(other))
+            {
+                if (landing is { } position)
+                    _transform.SetWorldPosition(other, position);
+                _vehicleTows.Add((uid, other, layer.Other, _diveTime.CurTick));
+                return true;
+            }
+            // SCM-end
             // Stand the load beside its rescuer before the next support check can sink it again.
             if (standing)
                 _transform.SetCoordinates(other, Transform(uid).Coordinates);

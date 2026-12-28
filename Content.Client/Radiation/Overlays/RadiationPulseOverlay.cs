@@ -13,7 +13,7 @@ namespace Content.Client.Radiation.Overlays
 {
     public sealed partial class RadiationPulseOverlay : Overlay
     {
-        /* LuaCorp - SCM - Share the EMP wave with radiation pulses.
+        /* SCM - Share the EMP wave with radiation pulses.
         This code is licensed under AGPLv3. See AGPLv3.txt */
         private static readonly ProtoId<ShaderPrototype> EmpShader = "Emp";
         private static readonly Color PulseColor = Color.FromHex("#70FF4D");

@@ -221,9 +221,7 @@ public sealed partial class ShipyardSystem
                 && !TerminatingOrDeleted(orig.Value))
                 QueueDel(orig.Value);
 
-            var spawned = Spawn(data.EntityPalette[spec.ProtoIndex], new EntityCoordinates(gridUid, spec.LocalPosition));
-            _transform.SetLocalRotation(spawned, spec.Rotation);
-            spec.OriginalEntity = GetNetEntity(spawned);
+            _shipRepair.RestoreEntity((gridUid, grid), data, spec); // SCM
         }
 
         Dirty(gridUid, data);

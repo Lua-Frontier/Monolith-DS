@@ -4,7 +4,7 @@
 
 # The Underkarst: a hollow cave bed, water running and splashing somewhere in the dark.
 - type: wgPlanetAmbience
-  id: WGCavernAmbienceAsclepiu
+  id: WGCavernAmbienceVerda # SCM
   loops:
   - path: /Audio/_WG/LivingWorld/ambience/xen_swamp1_mix.ogg # SCM: vanilla cave beds were cut from our build
   oneShots:

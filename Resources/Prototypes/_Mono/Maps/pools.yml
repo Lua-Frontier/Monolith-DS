@@ -3,8 +3,8 @@
   maps:
   - EmptyFrontierBeacon
 
-# Commented by SCM: infantry roles and Crocus mode are disabled
+# Commented by SCM: infantry roles and Verdansk mode are disabled
 #- type: gameMapPool
-#  id: CrocusMapPool
+#  id: VerdanskMapPool
 #  maps:
-#  - CrocusJianghuiIndustrial
+#  - Verdansk

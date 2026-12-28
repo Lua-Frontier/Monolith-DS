@@ -132,8 +132,11 @@ public sealed partial class WGPlanetRegistrySystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (!string.Equals(MetaData(uid).EntityName, name, StringComparison.OrdinalIgnoreCase))
+            // SCM-start: keep the original console name when the sector displays Верда.
+            if (!string.Equals(MetaData(uid).EntityName, name, StringComparison.OrdinalIgnoreCase)
+                && !(comp.Surface?.Id == "WGSurfaceVerda" && name.Equals("Verda", StringComparison.OrdinalIgnoreCase)))
                 continue;
+            // SCM-end
 
             planet = (uid, comp);
             return true;

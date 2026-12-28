@@ -15,6 +15,12 @@ public readonly record struct WGPlanetPreloadStartingEvent(EntityUid Ground, Vec
     public List<Task> Claims { get; init; } = new();
 }
 
+// SCM-start
+/// <summary>Required sites after the boundary, before population and the planet map read them.</summary>
+[ByRefEvent]
+public readonly record struct WGPlanetPreloadSitesEvent(EntityUid Network, EntityUid Ground, List<Task> Work);
+// SCM-end
+
 /// <summary>
 /// Raised broadcast once a ground's whole circle is generated and its boundary ring laid. Work that takes more than the
 /// tick, such as letting the wildlife loose, goes in <see cref="Work"/>: the ground is marked preloaded once it is done.

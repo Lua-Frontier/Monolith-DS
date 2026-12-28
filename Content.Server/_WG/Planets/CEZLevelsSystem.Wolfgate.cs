@@ -1,3 +1,4 @@
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.Planets;
 using Robust.Shared.Map.Components;
@@ -32,8 +33,10 @@ public sealed partial class CEZLevelsSystem
             SetZPosition((grid, zPhys), 0f);
     }
 
-    /// <summary>True for a planet layer below its ground; hulls never enter one.</summary>
-    private bool WgClosedToHulls(Entity<CEZMapComponent> map) => map.Comp.Depth < 0 && HasComp<WGPlanetLayerComponent>(map);
+    // SCM-start
+    private bool WgClosedToHulls(Entity<CEZMapComponent> map) =>
+        map.Comp.Depth < 0 && (HasComp<WGPlanetLayerComponent>(map) || HasComp<SalvageExpeditionBasementComponent>(map));
+    // SCM-end
 
     /// <summary>True on an orbit layer (left through transit) or when the hop would take the hull below ground.</summary>
     private bool WgRefusesLevelHop(EntityUid grid, Entity<CEZMapComponent> target)

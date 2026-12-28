@@ -3,10 +3,10 @@
                xmlns:cc="clr-namespace:Content.Client.Administration.UI.Bwoink" 
                SetSize="1020 520"
                MinSize="860 460"
-               HeaderClass="DS14MenuHeader"
-               TitleClass="DS14MenuTitle"
+               HeaderClass="SCMMenuHeader"
+               TitleClass="SCMMenuTitle"
                Title="{Loc 'bwoink-user-title'}">
-    <!-- SCM-start: Dead Space 14 AHelp visual -->
+    <!-- SCM-start -->
     <cc:BwoinkControl Name="Bwoink"
                       Access="Public" />
     <!-- SCM-end -->

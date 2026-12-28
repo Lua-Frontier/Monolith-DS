@@ -20,11 +20,10 @@
     snapCardinals: true
     layers:
     - state: control
-    - state: control_on
+    - state: control_on # SCM
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
-      color: "#fafdff"
   - type: Destructible
     thresholds:
     - trigger:

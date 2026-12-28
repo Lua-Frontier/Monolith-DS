@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "FV150H compact hover drives and shadow by c_quarian (discord), adapted from the M34A2 engines. Cabin adapted by c_quarian (discord) from Tank/interior.rsi, CMSS13 tank.dmi and general.dmi (https://github.com/cmss13-devs/cmss13/tree/master/icons/obj/vehicles/interiors) via Wolfgate and Humvee/interior.rsi. Hull and mask derived from CMSS13-PvE https://github.com/cmss13-devs/cmss13-pve/pull/1276 by github CactusMouth via RussianCM (CMU14).",
+  "size": {
+    "x": 96,
+    "y": 96
+  },
+  "states": [
+    {
+      "name": "drives",
+      "directions": 4
+    },
+    {
+      "name": "far_drives",
+      "directions": 4
+    },
+    {
+      "name": "indicators",
+      "directions": 4
+    },
+    {
+      "name": "shadow",
+      "directions": 4
+    },
+    {
+      "name": "interior",
+      "directions": 4
+    }
+  ]
+}

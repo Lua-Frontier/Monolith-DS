@@ -140,8 +140,8 @@
 
 # Different tree variant. Because I don't want logs.
 - type: entity
-  id: BaseTreeCrocus
-  name: crocus tree
+  id: BaseTreeVerdansk # SCM
+  name: verdansk tree # SCM
   description: Yep, it's a tree.
   abstract: true
   components:
@@ -165,7 +165,7 @@
   - type: Clickable
   - type: Sprite
     noRot: true
-    sprite: _Mono/Objects/Flora/flora_trees_crocus.rsi
+    sprite: _Mono/Objects/Flora/flora_trees_verdansk.rsi # SCM
     drawdepth: Overdoors
     offset: 0,0.9
   - type: BarricadeBlock
@@ -214,7 +214,7 @@
         acts: [ "Destruction" ]
       - !type:SpawnEntitiesBehavior
         spawn:
-          CrocusStump:
+          VerdanskStump: # SCM
             min: 1
             max: 1
     - trigger:
@@ -225,13 +225,13 @@
         acts: [ "Destruction" ]
       - !type:SpawnEntitiesBehavior
         spawn:
-          CrocusStrippedTree:
+          VerdanskStrippedTree: # SCM
             min: 1
             max: 1
 
 - type: entity
-  id: CrocusStrippedTree
-  name: crocus tree
+  id: VerdanskStrippedTree # SCM
+  name: verdansk tree # SCM
   description: Yep, it's a tree.
   components:
   - type: SpriteFade
@@ -254,7 +254,7 @@
   - type: Clickable
   - type: Sprite
     noRot: true
-    sprite: _Mono/Objects/Flora/flora_trees_crocus.rsi
+    sprite: _Mono/Objects/Flora/flora_trees_verdansk.rsi # SCM
     drawdepth: Overdoors
     offset: 0,0.9
     layers:
@@ -295,13 +295,13 @@
         acts: [ "Destruction" ]
       - !type:SpawnEntitiesBehavior
         spawn:
-          CrocusStump:
+          VerdanskStump: # SCM
             min: 1
             max: 1
 
 - type: entity
-  id: CrocusStump
-  name: crocus stump
+  id: VerdanskStump # SCM
+  name: verdansk stump # SCM
   description: Yep, it's not a tree.
   components:
   - type: VehicleCrushable # SCM
@@ -333,7 +333,7 @@
   - type: Clickable
   - type: Sprite
     noRot: true
-    sprite: _Mono/Objects/Flora/flora_trees_crocus.rsi
+    sprite: _Mono/Objects/Flora/flora_trees_verdansk.rsi # SCM
     drawdepth: Overdoors
     offset: 0,1.48 # SCM: the stump is drawn at the bottom of a 64x128 frame
     layers:
@@ -368,9 +368,9 @@
         acts: [ "Destruction" ]
 
 - type: entity
-  parent: BaseTreeCrocus
-  id: FloraTreeCrocusPine
-  name: crocus pine tree
+  parent: BaseTreeVerdansk # SCM
+  id: FloraTreeVerdanskPine # SCM
+  name: verdansk pine tree # SCM
   components:
   - type: Sprite
     layers:
@@ -383,8 +383,8 @@
         pine_2: ""
 
 - type: entity
-  parent: FloraTreeCrocusPine
-  id: FloraTreeCrocusPineRed
+  parent: FloraTreeVerdanskPine # SCM
+  id: FloraTreeVerdanskPineRed # SCM
   components:
   - type: Sprite
     layers:
@@ -397,9 +397,9 @@
         pine_2_red: ""
 
 - type: entity
-  parent: CrocusStrippedTree
-  id: FloraTreeCrocusDead
-  name: crocus dead tree
+  parent: VerdanskStrippedTree # SCM
+  id: FloraTreeVerdanskDead # SCM
+  name: verdansk dead tree # SCM
   components:
   - type: Sprite
     layers:
@@ -413,12 +413,12 @@
         tree_3: ""
 
 - type: entity
-  name: crocus boulder
+  name: verdansk boulder # SCM
   parent: BaseRock
-  id: FloraBoulderCrocus
+  id: FloraBoulderVerdansk # SCM
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Flora/flora_rocks_crocus.rsi
+    sprite: _Mono/Objects/Flora/flora_rocks_verdansk.rsi # SCM
     layers:
     - state: basalt_5
       map: ["random"]

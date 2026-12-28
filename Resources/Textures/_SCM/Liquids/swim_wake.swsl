@@ -1,0 +1,34 @@
+// SCM-start: UV carries age and the signed brightness of the leading stroke.
+// UV2 is the displacement in tiles along and across the swimmer's course.
+blend_mode mix;
+
+void fragment()
+{
+    highp float age = UV.x;
+    highp float side = step(0.0, UV2.y * UV.y);
+    highp float phase = age * mix(1.38, 1.0, side);
+    highp float glow = clamp(abs(UV.y) - 1.0, 0.0, 1.0);
+    highp float rise = smoothstep(0.0, 0.13, phase);
+    highp float fade = 1.0 - smoothstep(0.28, 1.0, phase);
+
+    // Three short facets on either side of the crest, narrowing towards the tips.
+    highp float span = mix(0.17, 0.215, rise) + 0.015 * age;
+    highp float x = abs(UV2.x) / span;
+    highp float facet = floor(x * 3.0);
+    highp float bend = mix(facet * facet, (facet + 1.0) * (facet + 1.0), fract(x * 3.0));
+    highp float crest = 0.20 + 0.135 * age - 0.01 * bend;
+    highp float thickness = mix(0.006, 0.020, 1.0 - smoothstep(0.05, 0.85, x));
+    highp float gap = abs(abs(UV2.y) - crest);
+    highp float edge = 0.009;
+#ifdef FRAGMENT_SHADER
+#ifdef HAS_DFDX
+    edge = clamp(0.42 * fwidth(UV2.y), 0.005, 0.027);
+#endif
+#endif
+    highp float line = 1.0 - smoothstep(thickness - edge, thickness + edge, gap);
+    highp float alpha = line * (1.0 - smoothstep(0.90, 1.02, x)) * rise * fade * mix(0.42, 0.60, side);
+    highp vec3 tint = mix(vec3(0.56, 0.93, 1.0), vec3(0.04, 1.0, 0.84), glow);
+    lightSample = mix(lightSample, vec3(1.0), glow);
+    COLOR = vec4(tint, alpha);
+}
+// SCM-end

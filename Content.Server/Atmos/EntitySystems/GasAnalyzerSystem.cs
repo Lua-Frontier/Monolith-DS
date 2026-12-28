@@ -143,6 +143,17 @@ public sealed partial class GasAnalyzerSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return false;
 
+        // SCM-start
+        // Both transforms must still exist before the range check.
+        if (TerminatingOrDeleted(component.User) ||
+            component.Target is { } target && TerminatingOrDeleted(target))
+        {
+            component.Target = null;
+            DisableAnalyzer((uid, component), component.User);
+            return false;
+        }
+        // SCM-end
+
         // check if the user has walked away from what they scanned
         if (component.Target.HasValue)
         {
@@ -176,13 +187,6 @@ public sealed partial class GasAnalyzerSystem : EntitySystem
         var deviceFlipped = false;
         if (component.Target != null)
         {
-            if (Deleted(component.Target))
-            {
-                component.Target = null;
-                DisableAnalyzer((uid, component), component.User);
-                return false;
-            }
-
             var validTarget = false;
 
             // gas analyzed was used on an entity, try to request gas data via event for override

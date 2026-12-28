@@ -200,7 +200,7 @@ public sealed partial class ExplosionSystem
     }
 
     // SCM-start
-    /* LuaCorp - Explosion cover - Adapted from Wolfgate #1191.
+    /* SCM - Explosion cover - Adapted from Wolfgate #1191.
     This code is licensed under AGPLv3. See AGPLv3.txt */
     // A normal blast uses its flood. A microblast only has a centre and up to four neighbours.
     internal readonly record struct BlastReach(ExplosionGridTileFlood? Flood, Vector2i Center = default, int Hits = 0)

@@ -30,6 +30,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
     // SCM-start
+    private readonly List<Entity<OccluderComponent, TransformComponent>> _occluders = new();
     private List<Entity<MapGridComponent>> _grids = new();
     private Vector2[] _polygonVertices = Array.Empty<Vector2>();
     [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!;
@@ -46,7 +47,25 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
         ZIndex = AfterLightTargetOverlay.ContentZIndex + 1;
     }
 
+    // SCM-start
     protected override void Draw(in OverlayDrawArgs args)
+    {
+        _occluders.Clear();
+        _grids.Clear();
+        _entManager.System<OccluderSystem>().QueryAabb(_occluders, args.MapId, args.WorldBounds);
+        if (_occluders.Count != 0)
+            DrawOcclusion(args);
+
+        // The stencil must be cleared even when the occlusion mask would be empty.
+        var worldHandle = args.WorldHandle;
+        worldHandle.UseShader(_proto.Index<ShaderPrototype>(StencilClearShader).Instance());
+        worldHandle.DrawRect(args.WorldBounds, Color.White);
+        worldHandle.SetTransform(Matrix3x2.Identity);
+        worldHandle.UseShader(null);
+    }
+    // SCM-end
+
+    private void DrawOcclusion(in OverlayDrawArgs args) // SCM
     {
         /*
          * tl;dr
@@ -70,7 +89,6 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
         var lightScale = target.Size / (Vector2) viewport.Size;
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
         var maps = _entManager.System<SharedMapSystem>();
-        var query = _entManager.System<OccluderSystem>();
         var xformSystem = _entManager.System<SharedTransformSystem>();
         var turfSystem = _entManager.System<TurfSystem>();
         var invMatrix = args.Viewport.GetWorldToLocalMatrix();
@@ -94,16 +112,18 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 worldHandle.UseShader(_proto.Index<ShaderPrototype>(UnshadedShader).Instance());
                 var invMatrix = _aoTarget.GetWorldToLocalMatrix(viewport.Eye!, scale);
 
-                foreach (var entry in query.QueryAabb(mapId, worldBounds))
+                foreach (var (_, occluder, transform) in _occluders) // SCM
                 {
-                    DebugTools.Assert(entry.Component.Enabled);
-                    var matrix = xformSystem.GetWorldMatrix(entry.Transform);
+                    // SCM-start
+                    DebugTools.Assert(occluder.Enabled);
+                    var matrix = xformSystem.GetWorldMatrix(transform);
+                    // SCM-end
                     var localMatrix = Matrix3x2.Multiply(matrix, invMatrix);
 
                     worldHandle.SetTransform(localMatrix);
                     // 4 pixels
                     // SCM start: non-square occluders (diagonal walls) don't shade their empty part
-                    var polygon = entry.Component.Polygon;
+                    var polygon = occluder.Polygon; // SCM
                     if (polygon.Length == 4)
                     {
                         worldHandle.DrawRect(Box2.UnitCentered.Enlarged(distance / EyeManager.PixelsPerMeter), Color.White);
@@ -132,8 +152,11 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 }
             }, Color.Transparent);
 
-        using (_prof.Group("AO blur submission")) // SCM
-            _clyde.BlurRenderTarget(viewport, _aoTarget, _aoTarget, viewport.Eye!, 14f);
+        // SCM-start
+        // The floor mask is cleared below. Reuse its target to avoid sampling the active colour attachment.
+        using (_prof.Group("AO blur submission"))
+            _clyde.BlurRenderTarget(viewport, _aoTarget, _aoStencilTarget, viewport.Eye!, 14f);
+        // SCM-end
 
         // Need to do stencilling after blur as it will nuke it.
         // Draw stencil for the grid so we don't draw in space.
@@ -145,7 +168,6 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
 
                 // SCM-start: TilesEnumerator advances Y first and skips empty tiles.
                 using var mask = _prof.Group("AO floor mask");
-                _grids.Clear();
                 _mapManager.FindGridsIntersecting(mapId, worldBounds, ref _grids);
                 foreach (var grid in _grids)
                 {
@@ -185,11 +207,14 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
         // Draw the Blurred AO texture finally.
         worldHandle.UseShader(_proto.Index<ShaderPrototype>(StencilEqualDrawShader).Instance());
         worldHandle.DrawTextureRect(_aoTarget!.Texture, worldBounds, color);
-
-        worldHandle.UseShader(_proto.Index<ShaderPrototype>(StencilClearShader).Instance());
-        worldHandle.DrawRect(worldBounds, Color.White);
-
-        args.WorldHandle.SetTransform(Matrix3x2.Identity);
-        args.WorldHandle.UseShader(null);
     }
+
+    // SCM-start
+    protected override void DisposeBehavior()
+    {
+        _aoTarget?.Dispose();
+        _aoStencilTarget?.Dispose();
+        base.DisposeBehavior();
+    }
+    // SCM-end
 }

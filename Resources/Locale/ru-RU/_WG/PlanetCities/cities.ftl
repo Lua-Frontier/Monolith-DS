@@ -1,1 +1,1 @@
-﻿wg-city-crocus = Цзянхуэй Индастриал
+﻿wg-city-verdansk = Верданск

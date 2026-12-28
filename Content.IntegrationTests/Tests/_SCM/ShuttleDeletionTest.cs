@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.Numerics;
+using Content.Client.Shuttles.Systems; // SCM
 using Content.Server._SCM.Shuttles;
 using Content.Server.Power.Components;
 using Content.Shared._SCM.Shuttles.Events;
 using Content.Shared.Power;
 using Content.Shared.Power.Components;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.Shuttles.UI.MapObjects; // SCM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -25,6 +27,40 @@ public sealed class ShuttleDeletionTest
             charge: 1
             actionCharge: 0.25
         """;
+
+    // SCM-start
+    [Test]
+    public async Task NavigatorSkipsDeletedGrid()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var client = pair.Client;
+        await client.WaitAssertion(() =>
+        {
+            var maps = client.System<SharedMapSystem>();
+            var shuttles = client.System<ShuttleSystem>();
+            var entities = client.EntMan;
+            var map = maps.CreateMap(out var mapId);
+            var grid = maps.CreateGridEntity(mapId);
+            var contact = new GridMapObject { Entity = grid.Owner, Name = "Contact" };
+            var net = entities.GetNetEntity(grid.Owner);
+            var anchor = new NetCoordinates(net, 5, 7);
+            var beacon = new ShuttleBeaconObject(net, anchor, "Beacon");
+            var exclusion = new ShuttleExclusionObject(anchor, 10);
+
+            Assert.That(shuttles.GetMapCoordinates(contact).MapId, Is.EqualTo(mapId));
+            Assert.That(shuttles.GetMapCoordinates(beacon).Position, Is.EqualTo(new Vector2(5, 7)));
+            Assert.That(shuttles.GetMapCoordinates(exclusion).MapId, Is.EqualTo(mapId));
+
+            entities.DeleteEntity(grid.Owner);
+            Assert.That(shuttles.GetMapCoordinates(contact), Is.EqualTo(MapCoordinates.Nullspace));
+            Assert.That(shuttles.GetMapCoordinates(beacon), Is.EqualTo(MapCoordinates.Nullspace));
+            Assert.That(shuttles.GetMapCoordinates(exclusion), Is.EqualTo(MapCoordinates.Nullspace));
+            Assert.That(shuttles.GetMapCoordinates(new GridMapObject { Entity = map }).MapId, Is.EqualTo(mapId));
+            entities.DeleteEntity(map);
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task EmpSkipsDeletedTargetAndChargesOnce()

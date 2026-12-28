@@ -19,6 +19,7 @@ namespace Content.Client.Viewport
         {
             _cfg.OnValueChanged(SCMCVars.AdaptiveViewport, _ => UpdateCfg()); // SCM
             _cfg.OnValueChanged(CCVars.ViewportStretch, _ => UpdateCfg());
+            _cfg.OnValueChanged(CCVars.ViewportScalingFilterMode, _ => UpdateCfg()); // SCM
             _cfg.OnValueChanged(CCVars.ViewportSnapToleranceClip, _ => UpdateCfg());
             _cfg.OnValueChanged(CCVars.ViewportSnapToleranceMargin, _ => UpdateCfg());
             _cfg.OnValueChanged(CCVars.ViewportScaleRender, _ => UpdateCfg());

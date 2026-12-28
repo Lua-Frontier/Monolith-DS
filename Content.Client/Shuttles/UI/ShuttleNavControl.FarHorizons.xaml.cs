@@ -41,7 +41,7 @@ public partial class ShuttleNavControl
         // SCM-start: the stellar body stays below planets, grids and contacts.
         // Match the bright Proteus band to Vela's visible disk on the mass scanner only.
         // Accounts for the shared 1.65x scale and the faint outer dust beyond the band.
-        if (starSystem.StarSystem.Star.Shader == "ProteusStar" && starSystem.StarSystem.AsteroidBelt != null)
+        if (StarScopeSprite.UsesDiskScale(starSystem.StarSystem))
             starRadius *= 3.2f;
         else if (starSystem.StarSystem.Star.Shader == "SupernovaStar")
             starRadius *= 2f;

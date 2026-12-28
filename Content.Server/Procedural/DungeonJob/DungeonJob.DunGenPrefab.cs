@@ -45,7 +45,7 @@ public sealed partial class DungeonJob
                 string.Compare(x.ID, y.ID, StringComparison.Ordinal));
         }
 
-        var roomProtos = new Dictionary<Vector2i, List<DungeonRoomPrototype>>(_prototype.Count<DungeonRoomPrototype>());
+        var roomProtos = new Dictionary<Vector2i, List<DungeonRoomPrototype>>(); // SCM: one key per distinct room size.
 
         foreach (var proto in _prototype.EnumeratePrototypes<DungeonRoomPrototype>())
         {
@@ -78,16 +78,32 @@ public sealed partial class DungeonJob
         }
 
         var tiles = new List<(Vector2i, Tile)>();
-        var dungeon = new Dungeon();
+        // SCM-start
+        var rooms = new List<DungeonRoom>();
+        var templateEntities = new HashSet<EntityUid>();
+        var packs = gen.RoomPacks;
+        if (_expeditionDepth != null)
+        {
+            // Both floors share the layout and rotation, but roll their own rooms.
+            if (gen.ExpeditionFloorPacks is not { Count: 3 } floorPacks)
+                return Dungeon.Empty;
+
+            packs = floorPacks;
+            if (_expeditionDepth == -1)
+                random = new Random(~_seed);
+        }
+        else if (_expedition && gen.ExpeditionRoomPack is { } extra)
+            packs = [.. packs, extra];
+
         var availablePacks = new List<DungeonRoomPackPrototype>();
-        var chosenPacks = new DungeonRoomPackPrototype?[gen.RoomPacks.Count];
-        var packTransforms = new Matrix3x2[gen.RoomPacks.Count];
-        var packRotations = new Angle[gen.RoomPacks.Count];
+        var chosenPacks = new DungeonRoomPackPrototype?[packs.Count];
+        var packTransforms = new Matrix3x2[packs.Count];
 
         // Actually pick the room packs and rooms
-        for (var i = 0; i < gen.RoomPacks.Count; i++)
+        for (var i = 0; i < packs.Count; i++)
         {
-            var bounds = gen.RoomPacks[i];
+            var bounds = packs[i];
+            // SCM-end
             var dimensions = new Vector2i(bounds.Width, bounds.Height);
 
             // Try every pack rotation
@@ -141,7 +157,6 @@ public sealed partial class DungeonJob
 
                     // Use this pack
                     packTransform = Matrix3Helpers.CreateTransform(bounds.Center, aRotation);
-                    packRotations[i] = aRotation;
                     pack = aPack;
                     break;
                 }
@@ -231,11 +246,14 @@ public sealed partial class DungeonJob
                 var dungeonMatty = Matrix3x2.Multiply(matty, dungeonTransform);
 
                 // The expensive bit yippy.
-                _dungeon.SpawnRoom(_gridUid, _grid, dungeonMatty, room, reservedTiles);
+                // SCM-start
+                await _dungeon.SpawnRoomAsync(_gridUid, _grid, dungeonMatty, room, reservedTiles,
+                    clearExisting: false, job: _expedition ? this : null, templateEntities: templateEntities);
+                // SCM-end
 
                 var roomCenter = (room.Offset + room.Size / 2f) * _grid.TileSize;
                 var roomTiles = new HashSet<Vector2i>(room.Size.X * room.Size.Y);
-                var exterior = new HashSet<Vector2i>(room.Size.X * 2 + room.Size.Y * 2);
+                var exterior = new HashSet<Vector2i>(room.Size.X * 2 + room.Size.Y * 2 + 4); // SCM
                 var tileOffset = -roomCenter + _grid.TileSizeHalfVector;
                 Box2i? mapBounds = null;
 
@@ -275,7 +293,7 @@ public sealed partial class DungeonJob
 
                 center /= roomTiles.Count;
 
-                dungeon.AddRoom(new DungeonRoom(roomTiles, center, mapBounds!.Value, exterior));
+                rooms.Add(new DungeonRoom(roomTiles, center, mapBounds!.Value, exterior)); // SCM
 
                 await SuspendDungeon();
 
@@ -284,16 +302,25 @@ public sealed partial class DungeonJob
             }
         }
 
-        // Calculate center and do entrances
-        var dungeonCenter = Vector2.Zero;
-
-        foreach (var room in dungeon.Rooms)
+        // SCM-start
+        var dungeon = new Dungeon(rooms);
+        if (_expeditionDepth != null)
         {
-            dungeonCenter += room.Center;
-            SetDungeonEntrance(dungeon, room, reservedTiles, random);
+            // The ring chooses entrances after laying out both approaches.
+            foreach (var side in new[] { -RingRadius, RingRadius })
+                dungeon.StairLandings.Add(Vector2.Transform(new Vector2(side, 0) + _grid.TileSizeHalfVector, dungeonTransform).Floored());
+
+            return dungeon;
         }
 
-        dungeon.Rebuild();
+        foreach (var room in rooms)
+        {
+            SetDungeonEntrance(dungeon, room, reservedTiles, random);
+            dungeon.Entrances.UnionWith(room.Entrances);
+        }
+
+        dungeon.RefreshAllTiles();
+        // SCM-end
 
         return dungeon;
     }

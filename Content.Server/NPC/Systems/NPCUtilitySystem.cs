@@ -46,6 +46,8 @@ using Content.Shared.StatusEffect; // Frontier
 using Robust.Shared.Map; //SCM
 using Content.Server._SCM.Turrets; // SCM
 using Content.Shared._SCM.Turrets; // SCM
+using Content.Server._SCM.Vehicles; // SCM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 
 namespace Content.Server.NPC.Systems;
 
@@ -390,7 +392,14 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             }
             case TargetIsAliveCon:
             {
-                return _mobState.IsAlive(targetUid) ? 1f : 0f;
+                // SCM-start
+                if (_mobState.IsAlive(targetUid))
+                    return 1f;
+
+                // У беспилотной машины нет живого экипажа, враждебной целью служит сам корпус.
+                return HasComp<AutonomousTankComponent>(targetUid) &&
+                       TryComp<VehicleIntegrityComponent>(targetUid, out var hull) && !hull.Wrecked ? 1f : 0f;
+                // SCM-end
             }
             case TargetIsCritCon:
             {

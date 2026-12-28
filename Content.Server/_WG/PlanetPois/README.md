@@ -2,7 +2,7 @@
 
 Randomized ground points of interest and connecting routes are generated before a planet preloads.
 `WGPlanetPoiSystem` draws procedural dungeons or single-grid authored maps from `wgPlanetPoiTable`,
-reserves their footprints and connects every non-isolated site before biome terrain loads. Asclepiu
+reserves their footprints and connects every non-isolated site before biome terrain loads. Verda
 and Merak use paved roads; the other worlds use routes suited to their terrain. A site that finds no
 room, or whose entrances can't be reached, is skipped or left off the roads with a warning, and a route
 that can't be laid costs the world its roads, never its sites; roads clear whatever the biome had grown
@@ -46,7 +46,7 @@ laid out by `WGRoadDressingPlanner`): the shoulder becomes kerbed pavement facin
 line runs down the middle of the straight stretches, street lights stand on alternating sides, signals
 on the corners where roads meet, and parked and wrecked vehicles, barriers, bins and litter are
 scattered along it from the Streets and Vehicles props. Blocking pieces keep off the middle of the road
-and apart from one another, so a road is never shut, and nothing is placed inside a site. Asclepiu and
+and apart from one another, so a road is never shut, and nothing is placed inside a site. Verda and
 Merak have one each (`road_dressing.yml`).
 
 A network's `tunnels` (`WGPlanetPoiSystem.Tunnels`) wall one or two straight stretches of road in the world's rock and roof
@@ -90,7 +90,7 @@ Once the ground exists, a table's `vehicles` (`WGPlanetPoiSystem.Vehicles`, `veh
 trucks, vans and the odd humvee by the roads and out in the open, part-fuelled, with the key on the driver's seat; in
 about a third a squatter (`WGStrangerSquatter`) has holed up with the key in his hand, attacks whoever comes in and
 drops it when he dies. A table's `roadPatrols` send an NPC-crewed vehicle up and down a stretch of road, there and back
-along points traced down the centreline: Verda (Asclepiu) and Merak each have a Reaver APC
+along points traced down the centreline: Verda and Merak each have a Reaver APC
 (`WGVehicleCrewReaverRoadPatrol`) that leaves people be unless shot at. They are the only worlds with APCs.
 
 An authored site's `below` is a level under it, such as a basement: it is laid on the world's level under the ground

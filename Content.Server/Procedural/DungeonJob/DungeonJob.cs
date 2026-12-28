@@ -55,6 +55,11 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
     private readonly MapGridComponent _grid;
 
     private readonly EntityCoordinates? _targetCoordinates;
+    // SCM-start
+    private readonly bool _expedition;
+    private readonly int? _expeditionDepth;
+    private bool OpenMinePassages => _expedition && _genId == "NFMineshaft";
+    // SCM-end
 
     private readonly ISawmill _sawmill;
     private readonly string _genId; // Frontier: add ID
@@ -79,8 +84,14 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
         Vector2i position,
         string genID, // Frontier
         EntityCoordinates? targetCoordinates = null,
-        CancellationToken cancellation = default) : base(maxTime, cancellation)
+        // SCM-start
+        CancellationToken cancellation = default,
+        bool expedition = false,
+        int? expeditionDepth = null) : base(maxTime, cancellation)
     {
+        _expedition = expedition;
+        _expeditionDepth = expeditionDepth;
+        // SCM-end
         _sawmill = sawmill;
         _entManager = entManager;
         _prototype = prototype;
@@ -152,14 +163,32 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
     protected override async Task<List<Dungeon>?> Process()
     {
         _sawmill.Info($"Generating dungeon {_genId} with seed {_seed} on {_entManager.ToPrettyString(_gridUid)}"); // Frontier: _gen<_genId
-        _grid.CanSplit = false;
+        // SCM-start
+        if (!ValidateResume())
+            return [];
+        // SCM-end
         var random = new Random(_seed);
         var position = (_position + SeededRandom.NextPolarVector2(random, _gen.MinOffset, _gen.MaxOffset)).Floored(); // SCM
 
         // Tiles we can no longer generate on due to being reserved elsewhere.
         var reservedTiles = new HashSet<Vector2i>();
 
-        var dungeons = await GetDungeons(position, _gen, _gen.Data, _gen.Layers, reservedTiles, _seed, random);
+        // SCM-start
+        List<Dungeon> dungeons;
+        var canSplit = _grid.CanSplit;
+        _grid.CanSplit = false;
+        try
+        {
+            dungeons = await GetDungeons(position, _gen, _gen.Data, _gen.Layers, reservedTiles, _seed, random);
+        }
+        finally
+        {
+            _grid.CanSplit = canSplit;
+        }
+
+        if (!ValidateResume())
+            return [];
+        // SCM-end
         // To make it slightly more deterministic treat this RNG as separate ig.
 
         // Post-processing after finishing loading.
@@ -171,8 +200,13 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
         }
 
         // Defer splitting so they don't get spammed and so we don't have to worry about tracking the grid along the way.
-        _grid.CanSplit = true;
-        _entManager.System<GridFixtureSystem>().CheckSplits(_gridUid);
+        // SCM-start
+        if (_expeditionDepth == null)
+        {
+            _grid.CanSplit = true;
+            _entManager.System<GridFixtureSystem>().CheckSplits(_gridUid);
+        }
+        // SCM-end
         var npcSystem = _entManager.System<NPCSystem>();
         var npcs = new HashSet<Entity<HTNComponent>>();
 
@@ -206,6 +240,16 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
 
         switch (layer)
         {
+            // SCM-start
+            case DungeonEntranceDunGen or ExternalWindowDunGen when _expeditionDepth == -1:
+                break;
+            case DungeonEntranceDunGen or RoomEntranceDunGen when _expeditionDepth != null && OpenMinePassages:
+                // NFBaseWoodWall is a solid support, only suitable for the flanks.
+                break;
+            case CorridorDunGen or WormCorridorDunGen when _expeditionDepth != null:
+                await BuildExpeditionCorridors(data, dungeons[^1], layer is WormCorridorDunGen || OpenMinePassages, random);
+                break;
+            // SCM-end
             case AutoCablingDunGen cabling:
                 await PostGen(cabling, data, dungeons[^1], reservedTiles, random);
                 break;
@@ -320,11 +364,15 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
     /// <summary>
     /// Wrapper around <see cref="Job{T}.SuspendIfOutOfTime"/>
     /// </summary>
-    private async Task SuspendDungeon()
+    internal async Task SuspendDungeon() // SCM
     {
         if (!TimeSlice)
             return;
 
         await SuspendIfOutOfTime();
+        // SCM-start
+        if (_expedition && !ValidateResume())
+            throw new OperationCanceledException();
+        // SCM-end
     }
 }

@@ -23,5 +23,9 @@ namespace Content.Server.Preferences.Managers
         Task RefreshPreferencesAsync(ICommonSession session, CancellationToken cancel);
         Task SetProfile(NetUserId userId, int slot, ICharacterProfile profile,
             bool authoritative = true); // Mono
+        // SCM-start
+        /// <summary>Returns whether the cache was updated. The task completes after persistence.</summary>
+        bool TrySetProfile(NetUserId userId, int slot, ICharacterProfile profile, out Task save, bool authoritative = true);
+        // SCM-end
     }
 }

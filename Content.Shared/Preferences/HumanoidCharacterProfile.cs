@@ -699,15 +699,15 @@ namespace Content.Shared.Preferences
                 name = GetName(Species, gender);
             }
 
-            string flavortext;
-            if (FlavorText.Length > MaxDescLength)
+            // SCM-start
+            // Keep the description as plain text across repeated validation.
+            var flavortext = FlavorText ?? string.Empty;
+            if (flavortext.Length > MaxDescLength)
             {
-                flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText)[..MaxDescLength];
+                var length = char.IsHighSurrogate(flavortext[MaxDescLength - 1]) ? MaxDescLength - 1 : MaxDescLength;
+                flavortext = flavortext[..length];
             }
-            else
-            {
-                flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText);
-            }
+            // SCM-end
 
             // Frontier
             //make sure theres no funny bank stuff going on

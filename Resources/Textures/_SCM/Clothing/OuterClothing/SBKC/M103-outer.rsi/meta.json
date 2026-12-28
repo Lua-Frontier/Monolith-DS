@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "SCM. New pixel art by c_quarian (discord). Previous design by seo_of_cucumber (discord).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-OUTERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "equipped-OUTERCLOTHING-vox",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "equipped-OUTERCLOTHING-avali",
+      "directions": 4
+    },
+    {
+      "name": "equipped-OUTERCLOTHING-chitinid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-OUTERCLOTHING-diona",
+      "directions": 4
+    },
+    {
+      "name": "equipped-OUTERCLOTHING-arachnid",
+      "directions": 4
+    },
+    {
+      "name": "glow-OUTERCLOTHING-arachnid",
+      "directions": 4
+    },
+    {
+      "name": "glow-OUTERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "glow-OUTERCLOTHING-vox",
+      "directions": 4
+    },
+    {
+      "name": "glow-OUTERCLOTHING-avali",
+      "directions": 4
+    },
+    {
+      "name": "glow-OUTERCLOTHING-chitinid",
+      "directions": 4
+    },
+    {
+      "name": "glow-OUTERCLOTHING-diona",
+      "directions": 4
+    }
+  ]
+}

@@ -175,7 +175,7 @@ public sealed partial class DrainSystem : SharedDrainSystem
             if (drain.AutoDrain)
             {
                 // SCM-start
-                /* LuaCorp - Flooded compartments - Adapted from Wolfgate #1207.
+                /* SCM - Flooded compartments - Adapted from Wolfgate #1207.
                 This code is licensed under AGPLv3. See AGPLv3.txt */
                 if (_flood.DrawUnder(uid, FixedPoint2.Min(FixedPoint2.New(amount), drainSolution.AvailableVolume)) is { } sample)
                 {

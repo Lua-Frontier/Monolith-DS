@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-rosa-name
   description: vessel-rosa-desc
-  price: 127000 # SCM: 123000 > 123300 > 127000, blast doors, capital walls, appraised at ~110019
+  price: 155000 # SCM
   purchasable: false
   category: Medium
   group: Sr

@@ -16,6 +16,7 @@
   - StarPulsar # SCM
   - StarPulsarRentgen # SCM
   - StarSupernova # SCM
+  - StarGalaxy # SCM
   planets:
     - planet: PlanetFervidus
       distance: 6200

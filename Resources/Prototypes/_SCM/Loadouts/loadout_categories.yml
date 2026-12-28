@@ -4,7 +4,7 @@
   name: loadout-category-jumpsuit-camo
   order: 10
   slots: [ jumpsuit ]
-  match: [ CombatSuit, Crocus, Desert, Tacticool, Operative, SecurityTrooper, Tac, Infantry ]
+  match: [ CombatSuit, Verdansk, Desert, Tacticool, Operative, SecurityTrooper, Tac, Infantry ] # SCM
 
 - type: loadoutCategory
   id: JumpsuitMilitary
@@ -262,6 +262,15 @@
   order: 120
   slots: [ gloves ]
   match: [ Boxing ]
+
+# SCM-start
+- type: loadoutCategory
+  id: GlovesArmWarmers
+  name: loadout-category-gloves-arm-warmers
+  order: 1010
+  slots: [ gloves ]
+  match: [ SCMArmWarmers ]
+# SCM-end
 
 - type: loadoutCategory
   id: BeltWebbing

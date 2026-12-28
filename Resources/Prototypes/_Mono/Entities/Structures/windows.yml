@@ -149,7 +149,7 @@
 
 # Other Timed Despawn Windows
 
-# This one is just used on crocus so dockworkers have a head start, and for latejoining.
+# This one is just used on verdansk so dockworkers have a head start, and for latejoining.
 - type: entity
   id: WindowTimedSeal10Minutes
   parent: WindowTimedSeal

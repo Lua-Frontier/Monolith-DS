@@ -459,6 +459,6 @@ public sealed partial class SCMCityRoofSystem : EntitySystem
     private bool IsRoofGrid(EntityUid grid, EntityUid map) =>
         IsSurface(map) && grid == map; // SCM: the wreck marker does not make a hull a city floor.
 
-    private bool IsSupport(EntityUid uid) =>
+    internal bool IsSupport(EntityUid uid) => // SCM
         HasComp<DoorComponent>(uid) || _tags.HasTag(uid, WallTag) || _tags.HasTag(uid, WindowTag);
 }

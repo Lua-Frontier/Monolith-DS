@@ -1,4 +1,5 @@
-using System.Linq;
+using Content.Shared._SCM.Performance; // SCM
+using Stopwatch = System.Diagnostics.Stopwatch; // SCM
 using Content.Server._Mono.Worldgen.Components;
 using Content.Server.Power.Components;
 using Content.Server.Worldgen.Components;
@@ -28,7 +29,12 @@ public sealed partial class WorldControllerSystem : EntitySystem
     private const int PlayerLoadRadius = 2;
     private float _updateInterval = 1f;
     private float _updateAccumulator = 0f;
-    private Dictionary<EntityUid, Dictionary<Vector2i, List<EntityUid>>> _chunksToLoad = new();
+    // SCM-start
+    private readonly record struct Demand(List<EntityUid> Loaders, int DistanceSquared);
+    private readonly Dictionary<EntityUid, Dictionary<Vector2i, Demand>> _chunksToLoad = new();
+    private readonly PriorityQueue<(EntityUid Map, Vector2i Coords), (int Distance, int Order)> _pendingLoads = new();
+    internal int PendingLoads => _pendingLoads.Count;
+    // SCM-end
     // </Mono>
 
     private ISawmill _sawmill = default!;
@@ -100,16 +106,20 @@ public sealed partial class WorldControllerSystem : EntitySystem
     {
         _updateAccumulator += frameTime;
         if (_updateAccumulator < _updateInterval)
+        {
+            LoadPendingChunks(); // SCM
             return;
+        }
         _updateAccumulator -= _updateInterval; // Mono - Delay between updates
 
-        //there was a to-do here about every frame alloc but it turns out it's a nothing burger here.
+        // SCM: replace stale requests, including those from loaders that left during FTL.
+        _pendingLoads.Clear();
         _chunksToLoad.Clear();
 
         var controllerEnum = EntityQueryEnumerator<WorldControllerComponent>();
         while (controllerEnum.MoveNext(out var uid, out _))
         {
-            _chunksToLoad[uid] = new Dictionary<Vector2i, List<EntityUid>>();
+            _chunksToLoad[uid] = new Dictionary<Vector2i, Demand>(); // SCM
         }
 
         if (_chunksToLoad.Count == 0 && Count<LoadedChunkComponent>() == 0) // SCM: unload chunks of removed controllers too
@@ -189,37 +199,64 @@ public sealed partial class WorldControllerSystem : EntitySystem
         LogChunkCount(); // SCM
         PruneIdleChunks(); // SCM
 
-        if (_chunksToLoad.All(x => x.Value.Count == 0))
-            return;
-
-        var startTime = _gameTiming.RealTime;
-        var count = 0;
+        // SCM-start: refresh all existing loaders immediately. Budget only new work.
         var loadedQuery = GetEntityQuery<LoadedChunkComponent>();
-        var controllerQuery = GetEntityQuery<WorldControllerComponent>();
+        var budgeted = _perfCfg.GetCVar(PerformanceCVars.ChunkLoadBudgetMs) > 0;
         foreach (var (map, chunks) in _chunksToLoad)
         {
-            var controller = controllerQuery.GetComponent(map);
-            foreach (var (chunk, loaders) in chunks)
+            if (!TryComp<WorldControllerComponent>(map, out var controller))
+                continue;
+
+            foreach (var (chunk, demand) in chunks)
             {
-                var ent = GetOrCreateChunk(chunk, map, controller); // Ensure everything loads.
-                LoadedChunkComponent? c = null;
-                if (ent is not null && !loadedQuery.TryGetComponent(ent.Value, out c))
+                if (TryGetChunk(controller, chunk, out var uid) && loadedQuery.TryComp(uid, out var loaded))
                 {
-                    c = AddComp<LoadedChunkComponent>(ent.Value);
-                    count += 1;
+                    loaded.Loaders = demand.Loaders;
+                    continue;
                 }
 
-                if (c is not null)
-                    c.Loaders = loaders;
+                _pendingLoads.Enqueue((map, chunk), (budgeted ? demand.DistanceSquared : 0, _pendingLoads.Count));
             }
         }
 
-        if (count > 0)
-        {
-            var timeSpan = _gameTiming.RealTime - startTime;
-            _sawmill.Debug($"Loaded {count} chunks in {timeSpan.TotalMilliseconds:N2}ms.");
-        }
+        LoadPendingChunks();
     }
+
+    private void LoadPendingChunks()
+    {
+        if (_pendingLoads.Count == 0)
+            return;
+
+        var budget = _perfCfg.GetCVar(PerformanceCVars.ChunkLoadBudgetMs);
+        var start = Stopwatch.GetTimestamp();
+        var count = 0;
+        while (_pendingLoads.TryDequeue(out var request, out _))
+        {
+            var (map, coords) = request;
+            if (TerminatingOrDeleted(map) || MetaData(map).EntityPaused ||
+                !TryComp<WorldControllerComponent>(map, out var controller))
+                continue;
+
+            var loaders = _chunksToLoad[map][coords].Loaders;
+            for (var i = loaders.Count - 1; i >= 0; i--)
+            {
+                if (!TryComp(loaders[i], out TransformComponent? xform) || xform.MapUid != map)
+                    loaders.RemoveAt(i);
+            }
+
+            if (loaders.Count == 0 || GetOrCreateChunk(coords, map, controller) is not { } uid)
+                continue;
+
+            EnsureComp<LoadedChunkComponent>(uid).Loaders = loaders;
+            count++;
+            if (budget > 0 && Stopwatch.GetElapsedTime(start).TotalMilliseconds >= budget)
+                break;
+        }
+
+        if (count > 0)
+            _sawmill.Debug($"Loaded {count} chunks in {Stopwatch.GetElapsedTime(start).TotalMilliseconds:N2}ms.");
+    }
+    // SCM-end
 
     // SCM-start: locality checks must not spawn a nullspace entity or roll a biome.
     public static bool TryGetChunk(WorldControllerComponent controller, Vector2i coordinates, out EntityUid chunk)
@@ -304,15 +341,21 @@ public sealed partial class WorldControllerSystem : EntitySystem
         // Mono - load ahead a little
         var mapVel = _physics.GetMapLinearVelocity(uid, xform: xform);
         wc += mapVel * _updateInterval;
-        var coords = WorldGen.WorldToChunkCoords(wc);
-        var chunks = new GridPointsNearEnumerator(coords.Floored(), radius);
+        // SCM-start
+        var center = WorldGen.WorldToChunkCoords(wc).Floored();
+        var chunks = new GridPointsNearEnumerator(center, radius);
 
         while (chunks.MoveNext(out var chunk))
         {
-            if (!set.TryGetValue(chunk.Value, out var loaders)) // SCM
-                set[chunk.Value] = loaders = new List<EntityUid>(4); // SCM
-            loaders.Add(uid); // SCM
+            var delta = chunk.Value - center;
+            var distance = delta.X * delta.X + delta.Y * delta.Y;
+            if (!set.TryGetValue(chunk.Value, out var demand))
+                set[chunk.Value] = demand = new Demand(new List<EntityUid>(4), distance);
+            else if (distance < demand.DistanceSquared)
+                set[chunk.Value] = demand with { DistanceSquared = distance };
+            demand.Loaders.Add(uid);
         }
+        // SCM-end
 
         return true;
     }

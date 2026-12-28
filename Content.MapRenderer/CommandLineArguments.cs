@@ -108,7 +108,7 @@ Options:
         Defaults to Resources/MapImages
     -f / --files
         This option tells the map renderer that you supplied a list of map file names instead of their ids.
-        Example: Content.MapRenderer -f box.yml bagel.yml
+        Example: Content.MapRenderer -f colossus_central.yml dev_map.yml
     -h / --help
         Displays this help text");
     }

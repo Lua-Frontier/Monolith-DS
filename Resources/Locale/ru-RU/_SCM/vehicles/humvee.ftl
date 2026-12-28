@@ -5,6 +5,7 @@ scm-vehicle-verb-take-seat = Сесть: { $seat }
 scm-vehicle-verb-switch-seat = Пересесть: { $seat }
 scm-vehicle-examine-integrity = Целостность корпуса: [color=lightgreen]{ $percent }%[/color].
 scm-vehicle-examine-wrecked = Корпус [color=red]разбит[/color] ({ $percent }%), машину нужно отремонтировать сваркой.
+scm-vehicle-examine-wrecked-no-repair = Корпус [color=red]разбит[/color] ({ $percent }%). Ремонт снаружи невозможен.
 scm-vehicle-turret-take = Взять управление турелью
 scm-vehicle-turret-release = Отпустить турель
 scm-vehicle-turret-hands = Для управления турелью освободите обе руки.
@@ -27,7 +28,7 @@ scm-hardpoint-examine-empty = { $slot }: [color=gray]пусто[/color]
 scm-hardpoint-examine-installed = { $slot }: [color=lightblue]{ $item }[/color]{ $ammo }
 scm-hardpoint-examine-ammo = , боезапас { $count }/{ $capacity }
 scm-vehicle-engine-stopping = Двигатель заглох.
-scm-vehicle-cannot-pull-out = Персонаж пристёгнут. Выберите «Отстегнуть» в меню транспорта.
+scm-vehicle-cannot-pull-out = Персонаж пристёгнут. Выберите "Отстегнуть" в меню транспорта.
 scm-vehicle-shell-he = фугасный
 scm-vehicle-shell-flechette = флешетта
 scm-vehicle-shell-heat = кумулятивный
@@ -37,7 +38,7 @@ scm-vehicle-shell-no-choice = В пушке нечего переключать.
 scm-vehicle-shell-examine = { $shell } { $count }/{ $capacity }
 scm-hardpoint-examine-shells = , снаряды: { $shells }
 scm-vehicle-ammo-box-examine = В ящике осталось: [color=yellow]{ $amount }[/color].
-scm-vehicle-fuel-examine = Топливо — { $reagent }, [color={ $color }]{ $amount }/{ $max }[/color] ед.
+scm-vehicle-fuel-examine = Топливо - { $reagent }, [color={ $color }]{ $amount }/{ $max }[/color] ед.
 scm-vehicle-fuel-empty = Бак пуст, двигатель не заводится.
 scm-vehicle-fuel-ran-out = Топливо кончилось, двигатель заглох!
 scm-vehicle-fuel-wrong-reagent = Для заправки требуется { $reagent }.

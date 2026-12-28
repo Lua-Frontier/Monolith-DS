@@ -13,6 +13,38 @@
     {
       "name": "equipped-SOCKS",
       "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-arachnid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-chitinid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-diona",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-ipc",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-moth",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-protogen",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-shark",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-tajaran",
+      "directions": 4
     }
   ]
 }

@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._Crescent.ShipShields;
+using Content.Shared._SCM.Mibosi; // SCM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
 using Content.Shared.Database;
@@ -18,6 +19,7 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ISharedAdminLogManager _log = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MibosiParrySystem _parry = default!; // SCM
 
     public override void Initialize()
     {
@@ -57,6 +59,15 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
 
         if (result?.HitEntity != null) // Mono
         {
+            // SCM-start
+            if (_parry.Covers(result.Value.HitEntity, args.ShotDirection))
+            {
+                RaiseLocalEvent(ent, ref trace);
+                _parry.ParryHitscan(ent.Owner, result.Value.HitEntity, args);
+                return;
+            }
+            // SCM-end
+
             trace.HitEntities.Add(result.Value.HitEntity);
 
             _log.Add(LogType.HitScanHit,

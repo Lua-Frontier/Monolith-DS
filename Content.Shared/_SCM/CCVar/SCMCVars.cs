@@ -101,6 +101,26 @@ public sealed class SCMCVars
     public static readonly CVarDef<bool> GlowStreaks =
         CVarDef.Create("scm.glow_streaks", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    // SCM-start
+    public static readonly CVarDef<bool> ColorBleed =
+        CVarDef.Create("scm.color_bleed", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> SoftHighlights =
+        CVarDef.Create("scm.soft_highlights", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> FilmTone =
+        CVarDef.Create("scm.film_tone", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> LightScattering =
+        CVarDef.Create("scm.light_scattering", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> MetalFloorSheen =
+        CVarDef.Create("scm.metal_floor_sheen", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> PuddleRipples =
+        CVarDef.Create("scm.puddle_ripples", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+    // SCM-end
+
     public static readonly CVarDef<bool> Shockwaves =
         CVarDef.Create("scm.shockwaves", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
@@ -155,7 +175,7 @@ public sealed class SCMCVars
 
     // -- Механики Z-уровней из Monolith#4690 (Wolfgate): трение о землю вместо парковки, столкновения со стенами рельефа,
     // -- полёт на джетпаке между слоями, тени слоёв. Выключено — Z-уровни работают как раньше. Планетам (scm.planet_*) нужно включённым,
-    // -- поэтому включено по умолчанию вместе с scm.planet_verda: сервер без этой строки в конфиге сразу поднимает Verda
+    // -- поэтому включено по умолчанию вместе с scm.planet_verda: сервер без этой строки в конфиге сразу поднимает Верду
     public static readonly CVarDef<bool> ZLevelsGridNetworks =
         CVarDef.Create("scm.zlevels_grid_networks", true, CVar.SERVER | CVar.REPLICATED);
 
@@ -163,7 +183,7 @@ public sealed class SCMCVars
     public static readonly CVarDef<bool> PlanetNetworks =
         CVarDef.Create("scm.planet_networks", false, CVar.SERVER | CVar.REPLICATED);
 
-    // -- Мир Verda с городом Крокус. Включено по умолчанию: сервер без этой строки в конфиге поднимает Verda
+    // -- Планета Верда с городом Верданск. Включено по умолчанию: сервер без этой строки в конфиге поднимает Верду
     public static readonly CVarDef<bool> PlanetVerda =
         CVarDef.Create("scm.planet_verda", true, CVar.SERVER | CVar.REPLICATED);
 

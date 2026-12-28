@@ -4,6 +4,7 @@
   mapPath: /Maps/_SCM/Outpost/colossus_central.yml # SCM /Maps/_Mono/Outpost/caelestinus_central.yml > /Maps/_SCM/Outpost/colossus_central.yml
   minPlayers: 0
   maxPlayers: 100
+  fallback: true # SCM
   randomRotation: false # SCM: true > false, the station always faces the same way
   maxRandomOffset: 0
   stations:

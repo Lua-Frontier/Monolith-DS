@@ -1,5 +1,5 @@
 // SCM-start
-// LuaCorp - AGPLv3, Copyright (c) 2026 LuaCorp Contributors.
+// SCM - AGPLv3, Copyright (c) 2026 SCM Contributors.
 light_mode unshaded;
 blend_mode mix;
 

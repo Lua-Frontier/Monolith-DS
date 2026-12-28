@@ -1,4 +1,5 @@
 using Content.Server.Cargo.Systems;
+using Content.Server._Mono.GridClaimer; // SCM
 using Content.Shared.GameTicking; // SCM
 using Stopwatch = System.Diagnostics.Stopwatch; // SCM
 using Content.Server.Power.Components;
@@ -92,7 +93,8 @@ public sealed partial class GridCleanupSystem : BaseCleanupSystem<MapGridCompone
 
         if (HasComp<MapComponent>(uid) // if we're a planetmap ignore
             || HasComp<MapGridComponent>(xform.ParentUid) // do not delete anything on planetmaps either
-            || _immuneQuery.HasComp(uid))
+            || _immuneQuery.HasComp(uid)
+            || TryComp<ClaimableGridComponent>(uid, out var claimable) && claimable.Claimed) // SCM
             return false;
 
         var tiles = body.FixturesMass / ShuttleSystem.TileDensityMultiplier;

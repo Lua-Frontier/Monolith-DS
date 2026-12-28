@@ -219,10 +219,12 @@ namespace Content.Server.Cargo.Systems
                 PlayDenySound(uid, component);
             }
 
-            var cost = order.Price * order.OrderQuantity;
-
-            // Not enough balance
-            if (!_consoleCash.CanAfford(uid, bankAccount, cost)) // SCM: cost > bankAccount.Balance > the cash in the console counts too
+            // SCM-start
+            var cost = (long) order.Price * order.OrderQuantity;
+            var paidCash = 0;
+            if (cost is < 0 or > int.MaxValue ||
+                cost > 0 && !_consoleCash.TryPay(uid, player, bankAccount, (int) cost, out paidCash))
+            // SCM-end
             {
                 ConsolePopup(args.Actor, Loc.GetString("cargo-console-insufficient-funds", ("cost", cost)));
                 PlayDenySound(uid, component);
@@ -282,9 +284,8 @@ namespace Content.Server.Cargo.Systems
                 var tax = (int)Math.Floor(cost * taxCoeff);
                 _bank.TrySectorDeposit(account, tax, LedgerEntryType.CargoTax);
             }
-            // SCM-start: the cash in the console pays first, the bank account covers the rest
-            // _bank.TryBankWithdraw(player, cost);
-            if (_consoleCash.TryPay(uid, player, bankAccount, cost, out var paidCash) && paidCash > 0)
+            // SCM-start
+            if (paidCash > 0)
                 ConsolePopup(args.Actor, Loc.GetString("console-cash-paid", ("amount", BankSystemExtensions.ToSpesoString(paidCash))));
             // SCM-end
             // End Frontier
@@ -425,10 +426,10 @@ namespace Content.Server.Cargo.Systems
                 var balance = 0;
 
                 if (Transform(user).GridUid is EntityUid stationGrid &&
-                    TryComp<BankAccountComponent>(user, out var playerBank))
+                    HasComp<BankAccountComponent>(user)) // SCM
                 {
                     station = stationGrid;
-                    balance = playerBank.Balance;
+                    _bank.TryGetBalance(user, out balance); // SCM
                 }
                 else if (TryComp<StationBankAccountComponent>(station, out var stationBank))
                 {

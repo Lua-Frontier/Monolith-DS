@@ -50,7 +50,7 @@ planet timepiece. Admins get the Planet Control panel in the Wolfgate admin tab 
 of day, weather and gravity, and `wgplanet` to build a star system's worlds.
 
 Seasons and climate: a world's `wgPlanetWeather` lists `seasons`, looped in order from a random one each round (one
-season is perpetual, none means no seasons). Asclepiu runs spring, summer, autumn and winter, 90 minutes each (a year is
+season is perpetual, none means no seasons). Verda runs spring, summer, autumn and winter, 90 minutes each (a year is
 six local days; winter snows and fogs, summer storms); Merak dry and dust seasons, Aerumna dry and monsoon, Thrascias a
 perpetual deep winter, Fervidus and Carcinoma none. A season weights the world's storms or brings its own, stretches
 clear spells and shifts the temperature. `WGPlanetWeatherSystem` rolls each world's weather three hours ahead
@@ -652,9 +652,9 @@ left dirty, and built again when someone comes near or a path is asked for acros
 - [`Resources/Audio/_WG/Planets/Worlds/aerumna/aerumna_random_sound_3.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/aerumna/aerumna_random_sound_3.ogg)
 - [`Resources/Audio/_WG/Planets/Worlds/aerumna/aerumna_random_sound_4.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/aerumna/aerumna_random_sound_4.ogg)
 - [`Resources/Audio/_WG/Planets/Worlds/aerumna/attributions.yml`](../../../Resources/Audio/_WG/Planets/Worlds/aerumna/attributions.yml)
-- [`Resources/Audio/_WG/Planets/Worlds/asclepiu/asclepiu_ambience_day_loop_1.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/asclepiu/asclepiu_ambience_day_loop_1.ogg)
-- [`Resources/Audio/_WG/Planets/Worlds/asclepiu/asclepiu_ambience_night_loop_1.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/asclepiu/asclepiu_ambience_night_loop_1.ogg)
-- [`Resources/Audio/_WG/Planets/Worlds/asclepiu/attributions.yml`](../../../Resources/Audio/_WG/Planets/Worlds/asclepiu/attributions.yml)
+- [`Resources/Audio/_WG/Planets/Worlds/verda/verda_ambience_day_loop_1.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/verda/verda_ambience_day_loop_1.ogg)
+- [`Resources/Audio/_WG/Planets/Worlds/verda/verda_ambience_night_loop_1.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/verda/verda_ambience_night_loop_1.ogg)
+- [`Resources/Audio/_WG/Planets/Worlds/verda/attributions.yml`](../../../Resources/Audio/_WG/Planets/Worlds/verda/attributions.yml)
 - [`Resources/Audio/_WG/Planets/Worlds/carcinoma/anchoring_tendril_loop.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/carcinoma/anchoring_tendril_loop.ogg)
 - [`Resources/Audio/_WG/Planets/Worlds/carcinoma/attributions.yml`](../../../Resources/Audio/_WG/Planets/Worlds/carcinoma/attributions.yml)
 - [`Resources/Audio/_WG/Planets/Worlds/carcinoma/carcinoma_ambience_day_loop_2.ogg`](../../../Resources/Audio/_WG/Planets/Worlds/carcinoma/carcinoma_ambience_day_loop_2.ogg)

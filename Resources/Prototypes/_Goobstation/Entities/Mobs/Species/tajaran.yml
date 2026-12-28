@@ -12,6 +12,15 @@
     scale: 0.8, 0.8
   - type: HumanoidAppearance
     species: Tajaran
+  # SCM-start
+  - type: Inventory
+    displacements:
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: tajaran-bottom
+  # SCM-end
   - type: Fixtures
     fixtures:
       # SCM-start
@@ -159,3 +168,12 @@
   components:
   - type: HumanoidAppearance
     species: Tajaran
+  # SCM-start
+  - type: Inventory
+    displacements:
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: tajaran-bottom
+  # SCM-end

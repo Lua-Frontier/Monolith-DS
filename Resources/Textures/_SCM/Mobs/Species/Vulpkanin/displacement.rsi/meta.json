@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "jumpsuit maps based on _White/Mobs/Species/displacement.rsi, adjusted for digitigrade vulpkanin; mask and hair made for Monolith-DS. Clothing fit adjustments and marking masks by c_quarian (discord).",
+    "copyright": "jumpsuit maps based on _White/Mobs/Species/displacement.rsi, adjusted for digitigrade vulpkanin; mask and hair made for Monolith-DS. Clothing fit adjustments, marking masks and directional tail masks by c_quarian (discord).",
     "size": {
         "x": 32,
         "y": 32
@@ -30,6 +30,14 @@
         },
         {
             "name": "markings-female",
+            "directions": 4
+        },
+        {
+            "name": "tail-behind",
+            "directions": 4
+        },
+        {
+            "name": "tail-above",
             "directions": 4
         }
     ]

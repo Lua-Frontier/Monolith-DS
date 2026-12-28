@@ -106,7 +106,11 @@ public abstract partial class SharedMaterialStorageSystem : EntitySystem
     {
         if (!Resolve(uid, ref component))
             return 0; //you have nothing
-        return GetStoredMaterials((uid, component), localOnly).GetValueOrDefault(material, 0);
+        // SCM-start
+        if (localOnly)
+            return component.Storage.GetValueOrDefault(material);
+        return GetStoredMaterials((uid, component)).GetValueOrDefault(material, 0);
+        // SCM-end
     }
 
     /// <summary>
@@ -228,15 +232,13 @@ public abstract partial class SharedMaterialStorageSystem : EntitySystem
             return false;
         var changeEv = new ConsumeStoredMaterialsEvent((uid, component), new() {{materialId, volume}}, localOnly);
         RaiseLocalEvent(uid, ref changeEv);
-        var remaining = changeEv.Materials.Values.First();
-
-        var existing = component.Storage.GetOrNew(materialId);
-
-        var localUpperLimit = component.StorageLimit == null ? int.MaxValue : component.StorageLimit.Value - existing;
-        var localLowerLimit = -existing;
-        var localChange = Math.Clamp(remaining, localLowerLimit, localUpperLimit);
-
-        existing += localChange;
+        // SCM-start
+        var remaining = changeEv.Materials[materialId];
+        var existing = component.Storage.GetValueOrDefault(materialId);
+        if (remaining < -existing || remaining > (component.StorageLimit ?? int.MaxValue) - existing)
+            return false;
+        existing += remaining;
+        // SCM-end
 
         if (existing == 0)
             component.Storage.Remove(materialId);
@@ -275,22 +277,25 @@ public abstract partial class SharedMaterialStorageSystem : EntitySystem
 
         foreach (var (material, amount) in materials)
         {
-            if (!CanChangeMaterialAmount(entity, material, amount, entity))
+            if (!CanChangeMaterialAmount(entity, material, amount, entity.Comp, localOnly)) // SCM
                 return false;
         }
 
         var changeEv = new ConsumeStoredMaterialsEvent((entity, entity.Comp), materials, localOnly);
         RaiseLocalEvent(entity, ref changeEv);
 
+        // SCM-start
         foreach (var (material, remaining) in changeEv.Materials)
         {
-            var existing = entity.Comp.Storage.GetOrNew(material);
+            var existing = entity.Comp.Storage.GetValueOrDefault(material);
+            if (remaining < -existing || remaining > (entity.Comp.StorageLimit ?? int.MaxValue) - existing)
+                return false;
+        }
 
-            var localUpperLimit = entity.Comp.StorageLimit == null ? int.MaxValue : entity.Comp.StorageLimit.Value - existing;
-            var localLowerLimit = -existing;
-            var localChange = Math.Clamp(remaining, localLowerLimit, localUpperLimit);
-
-            existing += localChange;
+        foreach (var (material, remaining) in changeEv.Materials)
+        {
+            var existing = entity.Comp.Storage.GetValueOrDefault(material) + remaining;
+            // SCM-end
 
             if (existing == 0)
                 entity.Comp.Storage.Remove(material);

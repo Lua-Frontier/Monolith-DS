@@ -41,7 +41,7 @@ public sealed class OceanVisualsTest
             Assert.That(overlays.HasOverlay<WGOceanOverlay>());
             Assert.That(overlays.HasOverlay<WGWakeOverlay>());
             Assert.That(overlays.HasOverlay<WGSplashOverlay>());
-            foreach (var id in new[] { "SCMOceanWater", "SCMOceanSubmerged" })
+            foreach (var id in new[] { "SCMOceanWater", "SCMOceanSubmerged", "SCMOceanSwimWake" }) // SCM
             {
                 using var shader = prototypes.Index<ShaderPrototype>(id).InstanceUnique();
                 Assert.That(shader, Is.Not.Null);
@@ -89,24 +89,32 @@ public sealed class OceanVisualsTest
         var cell = Vector2i.Zero;
         var water = server.System<WGLiquidSystem>();
         var diver = EntityUid.Invalid;
+        // SCM-start: only the nose of the buggy reaches the flooded cell.
+        var nose = new Vector2i(4, 1);
+        var buggy = EntityUid.Invalid;
+        // SCM-end
         await server.WaitPost(() =>
         {
             var maps = server.System<SharedMapSystem>();
             var plate = new Tile(server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
-            for (var x = -1; x <= 1; x++)
-            for (var y = -1; y <= 1; y++)
+            for (var x = -1; x <= 6; x++) // SCM
+            for (var y = -2; y <= 2; y++) // SCM
                 maps.SetTile(grid, new Vector2i(x, y), plate);
             var gravity = server.EntMan.EnsureComponent<GravityComponent>(grid);
             gravity.Enabled = gravity.Inherent = true;
             server.EntMan.Dirty(grid, gravity);
             diver = server.EntMan.SpawnAttachedTo("MobHuman", maps.GridTileToLocal(grid, grid.Comp, cell));
             water.SetColumn(grid, cell, new WGLiquidColumn(1f, 1f, Color.Blue, false));
+            // SCM-start
+            buggy = server.EntMan.SpawnAttachedTo("SCMVehicleBuggy", new EntityCoordinates(grid, 4.5f, 0.15f));
+            water.SetColumn(grid, nose, new WGLiquidColumn(0.35f, 0.35f, Color.Blue, false));
+            // SCM-end
         });
         await pair.RunTicksSync(3);
         await server.WaitPost(() => server.PlayerMan.SetAttachedEntity(pair.Player!, diver));
         await pair.RunTicksSync(pair.SecondsToTicks(1));
 
-        void Check(bool wet)
+        void Check(bool wet, bool vehicleWet) // SCM
         {
             var viewer = client.EntMan.GetEntity(server.EntMan.GetNetEntity(diver));
             var owner = client.EntMan.GetEntity(server.EntMan.GetNetEntity(grid));
@@ -119,12 +127,45 @@ public sealed class OceanVisualsTest
             client.System<TileEntityShaderSystem>().FrameUpdate(0.016f);
             var sprite = client.EntMan.GetComponent<SpriteComponent>(viewer);
             Assert.That(client.System<SpriteSystem>().HasPostShader(sprite, "TileEntityShader"), Is.EqualTo(wet));
+            // SCM-start
+            var vehicle = client.EntMan.GetEntity(server.EntMan.GetNetEntity(buggy));
+            Assert.That(client.System<WGLiquidSystem>().Contact(vehicle).Depth, Is.Zero, "Dry centre");
+            void CheckLayer(EntityUid uid)
+            {
+                var part = client.EntMan.GetComponent<SpriteComponent>(uid);
+                Assert.That(client.System<SpriteSystem>().HasPostShader(part, "TileEntityShader"), Is.EqualTo(vehicleWet));
+            }
+            CheckLayer(vehicle);
+            var count = 0;
+            using var children = client.EntMan.GetComponent<TransformComponent>(vehicle).ChildEnumerator;
+            while (children.MoveNext(out var child))
+            {
+                if (client.EntMan.GetComponent<MetaDataComponent>(child).EntityPrototype?.ID is not
+                    ("SCMVehicleBuggyOverlayVisual" or "SCMVehicleBuggyInteriorVisual" or "SCMVehicleTurretVisual"))
+                    continue;
+                CheckLayer(child);
+                count++;
+            }
+            Assert.That(count, Is.EqualTo(3));
+            // SCM-end
         }
 
-        await client.WaitAssertion(() => Check(true));
-        await server.WaitPost(() => water.SetColumn(grid, cell, default));
+        // SCM-start
+        await client.WaitAssertion(() => Check(true, true));
+        await server.WaitPost(() => server.System<SharedTransformSystem>().SetLocalRotation(buggy, Angle.FromDegrees(90)));
         await pair.RunTicksSync(pair.SecondsToTicks(1));
-        await client.WaitAssertion(() => Check(false));
+        await client.WaitAssertion(() => Check(true, false));
+        await server.WaitPost(() => server.System<SharedTransformSystem>().SetLocalRotation(buggy, Angle.Zero));
+        await pair.RunTicksSync(pair.SecondsToTicks(1));
+        await client.WaitAssertion(() => Check(true, true));
+        await server.WaitPost(() =>
+        {
+            water.SetColumn(grid, cell, default);
+            water.SetColumn(grid, nose, default);
+        });
+        await pair.RunTicksSync(pair.SecondsToTicks(1));
+        await client.WaitAssertion(() => Check(false, false));
+        // SCM-end
         await server.WaitPost(() => server.PlayerMan.SetAttachedEntity(pair.Player!, null));
         await pair.CleanReturnAsync();
     }

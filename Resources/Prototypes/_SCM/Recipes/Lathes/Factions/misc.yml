@@ -2,6 +2,14 @@
   parent: HyposprayRogue
   id: Hypospray
   result: Hypospray
+
+# SCM-start
+- type: latheRecipe
+  parent: HyposprayRogue
+  id: HyposprayViperGroup
+  result: HyposprayViperGroup
+# SCM-end
+
 # VG Mars voucher, same as the Keelback one
 - type: latheRecipe
   parent: BaseVoucherRecipe

@@ -34,6 +34,10 @@ public sealed partial class DungeonJob
         }
 
         _maps.SetTiles(_gridUid, _grid, setTiles);
+        // SCM-start
+        if (OpenMinePassages)
+            return;
+        // SCM-end
 
         foreach (var room in dungeon.Rooms)
         {

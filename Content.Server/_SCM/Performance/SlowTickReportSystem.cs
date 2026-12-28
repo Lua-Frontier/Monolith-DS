@@ -2,7 +2,18 @@ using Stopwatch = System.Diagnostics.Stopwatch;
 using System.Runtime; // SCM
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Linq; // SCM
 using Content.Shared._SCM.Performance;
+using Content.Shared._SCM.CCVar; // SCM
+// SCM-start
+using Content.Server.Worldgen.Systems;
+using Content.Server.Worldgen.Systems.GC;
+using Content.Shared.CCVar;
+using Content.Shared._WG.CCVar;
+using Content.Shared.GameTicking;
+using Robust.Shared.Replays;
+using Robust.Shared.Threading;
+// SCM-end
 using Robust.Server.Player;
 using Robust.Shared;
 using Robust.Shared.Configuration;
@@ -10,6 +21,7 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Dynamics.Joints;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Profiling;
+using Robust.Shared.Network; // SCM
 using Robust.Shared.Timing;
 
 namespace Content.Server._SCM.Performance;
@@ -26,6 +38,9 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private ProfManager _prof = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private IParallelManager _parallel = default!; // SCM
+    [Dependency] private INetManager _net = default!; // SCM
+    [Dependency] private IReplayRecordingManager _replays = default!; // SCM
 
     private const int MinBufferSize = 65536;
 
@@ -89,6 +104,10 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private int _summaryTicks;
     // SCM-start
     private GcPeak _summaryGcPeak;
+    private TimeSpan _summaryCpuStart;
+    private (long CpuNs, long WaitNs)? _summaryScheduler;
+    private int _summaryThread;
+    private NetworkStats _summaryNetwork;
     private int _summaryGcOverBudget;
     private TimeSpan _summaryJit;
     private TimeSpan _summaryMaxJit;
@@ -124,12 +143,204 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private long _summaryAllocStart;
     private long _missingChunkProbes;
 
+    // SCM-start
+    private string? LastSummary { get; set; }
+    private TimeSpan _summaryEnd;
+    private bool _resumeSummary;
+    private readonly int[] _busyMilliseconds = new int[502]; // Whole-ms upper bounds, final bin is over 500 ms.
+
+    // Keep numbers only for ordinary budget misses. Only the warning path builds full reports.
+    private const int HistoryCapacity = 2048;
+    internal const int WarningCapacity = 8;
+    private readonly Queue<(TimeSpan Time, string Text)> _warnings = new(WarningCapacity);
+    private readonly Queue<TickCost> _recent = new(HistoryCapacity);
+    private TickCost _cost;
+
+    private struct TickCost
+    {
+        public TimeSpan Time;
+        public uint Tick;
+        public double Busy, Input, Engine, Pause, Jit;
+        public bool Profiled, Incomplete;
+        public double Physics, QueueDel, State, PvsSync, Serialize, Peak;
+        public string? PeakName;
+
+        public void Add(string name, double ms, bool value)
+        {
+            switch (name)
+            {
+                case "PhysicsSystem": Physics += ms; break;
+                case "QueueDel": QueueDel += ms; break;
+                case "Server state": State += ms; break;
+                case "PVS sync": PvsSync += ms; break;
+                case "PVS serialize": Serialize += ms; break;
+            }
+
+            // EntitySystemManager writes one Value per Update. Omit enclosing groups such as Systems.
+            if (value && ms > Peak && (name.EndsWith("System", StringComparison.Ordinal) ||
+                                      name.EndsWith("Controller", StringComparison.Ordinal)))
+            {
+                Peak = ms;
+                PeakName = name;
+            }
+        }
+    }
+
+    private void ClearHistory()
+    {
+        LastSummary = null;
+        _recent.Clear();
+        _warnings.Clear();
+    }
+
+    public string ReadWarning(int number)
+    {
+        if (number < 1 || number > _warnings.Count)
+            return $"Доступно подробных отчётов: {_warnings.Count}. Порог {_thresholdSeconds * 1000:F0} мс. Превышения бюджета: scm_slowtick recent";
+
+        var (time, text) = _warnings.ElementAt(_warnings.Count - number);
+        return $"Отчёт {number} из {_warnings.Count}, {(_timing.RealTime - time).TotalSeconds:F1} с назад.\n{text}";
+    }
+
+    public string ReadHistory(bool worst, int count)
+    {
+        if (_thresholdSeconds <= 0)
+            return "Сбор отключён. Проверьте scm.slow_tick.threshold_ms.";
+
+        var now = _timing.RealTime;
+        var cutoff = now - TimeSpan.FromMinutes(1);
+        // Bound temporary storage even if the whole minute was over budget.
+        var top = new PriorityQueue<TickCost, double>(count);
+        foreach (var sample in _recent)
+        {
+            if (sample.Time < cutoff)
+                continue;
+
+            var priority = worst ? sample.Busy : sample.Time.TotalSeconds;
+            if (top.Count < count)
+                top.Enqueue(sample, priority);
+            else
+                top.EnqueueDequeue(sample, priority);
+        }
+
+        if (top.Count == 0)
+            return "За последние 60 с превышений бюджета не записано.";
+
+        var sb = new StringBuilder();
+        sb.Append($"Превышения бюджета за последние 60 с (до {HistoryCapacity} записей). Время в мс. Вложенные фазы не суммировать.");
+        foreach (var (t, _) in top.UnorderedItems.OrderByDescending(item => item.Priority))
+        {
+            sb.Append($"\n#{t.Tick} {(now - t.Time).TotalSeconds:F1} с назад: busy {t.Busy:F1}, input {t.Input:F1}, engine {t.Engine:F1}, after {t.Busy - t.Engine - t.Input:F1}, GC {t.Pause:F1}, JIT {t.Jit:F1}");
+            if (!t.Profiled)
+                continue;
+            if (t.Incomplete)
+                sb.Append(" (неполный профиль)");
+            sb.Append($"\n  Physics {t.Physics:F1}, QueueDel {t.QueueDel:F1}, Server state {t.State:F1}, PVS sync {t.PvsSync:F1}, serialize {t.Serialize:F1}");
+            if (t.PeakName != null)
+                sb.Append($", max {t.PeakName} {t.Peak:F1}");
+        }
+        return sb.ToString();
+    }
+
+    private string BusyPercentile(int percentile)
+    {
+        var target = (int) Math.Ceiling(_summaryTicks * (percentile / 100d));
+        for (var i = 0; i < _busyMilliseconds.Length - 1; i++)
+        {
+            target -= _busyMilliseconds[i];
+            if (target <= 0)
+                return i.ToString();
+        }
+
+        return ">500";
+    }
+
+    internal bool ProductionPresetRead { get; set; }
+
+    // ProcessorCount is fixed at startup. The host can narrow the process mask later.
+    private static string ReadAffinity()
+    {
+        if (!OperatingSystem.IsLinux() && !OperatingSystem.IsWindows())
+            return "n/a";
+
+        try
+        {
+            using var process = System.Diagnostics.Process.GetCurrentProcess();
+            var mask = (nuint) process.ProcessorAffinity;
+            return mask == 0 ? "n/a" : $"{System.Numerics.BitOperations.PopCount(mask)} (0x{mask:X})";
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException)
+        {
+            return "n/a";
+        }
+    }
+
+    public string ReadConfig()
+    {
+        System.Threading.ThreadPool.GetMaxThreads(out var maxWorkers, out _);
+        System.Threading.ThreadPool.GetMinThreads(out var minWorkers, out _);
+        var memory = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
+        var gc = GC.GetConfigurationVariables();
+        gc.TryGetValue("GCDynamicAdaptationMode", out var adaptation);
+        gc.TryGetValue("ConcurrentGC", out var concurrent);
+        return $"config.preset_production={_cfg.GetCVar(CCVars.ConfigPresetProduction)}, production.toml read at startup={ProductionPresetRead}, " +
+                     $"tickrate {_timing.TickRate}, budget {_timing.TickPeriod.TotalMilliseconds:F2} ms, " +
+                     $"game.time_scale={_timing.TimeScale}, adjusted period {_timing.CalcAdjustedTickPeriod().TotalMilliseconds:F2} ms.\n" +
+                     $".NET {Environment.Version}, logical CPUs (.NET) {Environment.ProcessorCount}, process affinity {ReadAffinity()}, " +
+                     $"parallel limit {_parallel.ParallelProcessCount} (thread.parallel_count={_cfg.GetCVar(CVars.ThreadParallelCount)}), workers min/max {minWorkers}/{maxWorkers}.\n" +
+                     $"Server GC {GCSettings.IsServerGC}, latency {GCSettings.LatencyMode}, concurrent {concurrent ?? "?"}, DATAS {adaptation ?? "?"}, GC memory budget {memory / (1024 * 1024)} MiB. " +
+                     $"DB config {_cfg.GetCVar(CCVars.DatabaseEngine)}, sync {_cfg.GetCVar(CCVars.DatabaseSynchronous)}, replay recording {_replays.IsRecording}.\n" +
+                     $"Profiler {_prof.IsEnabled}, warning {_thresholdSeconds * 1000:F0} ms, summary {_summaryPeriod.TotalSeconds:F0} s. " +
+                     $"PVS {_cfg.GetCVar(CVars.NetPVS)}, range {_cfg.GetCVar(CVars.NetMaxUpdateRange)}, priority {_cfg.GetCVar(CVars.NetPvsPriorityRange)}, detail {_cfg.GetCVar(CVars.NetPvsDetailRange)}, " +
+                     $"compression {_cfg.GetCVar(CVars.NetPvsCompressLevel)}, late msg log {_cfg.GetCVar(CVars.NetLogLateMsg)}, " +
+                     $"async {_cfg.GetCVar(CVars.NetPvsAsync)}, full states {_cfg.GetCVar<int>("net.pvs_full_states_per_tick")}/tick.\n" +
+                     $"Physics minimum {_cfg.GetCVar(CVars.TargetMinimumTickrate)} Hz, iterations pos/vel {_cfg.GetCVar(CVars.PositionIterations)}/{_cfg.GetCVar(CVars.VelocityIterations)}, sleep {_cfg.GetCVar(CVars.TimeToSleep)} s, space wind {_cfg.GetCVar(CCVars.SpaceWind)}. " +
+                     $"NPC max updates {_cfg.GetCVar(CCVars.NPCMaxUpdates)}, pause outside range {_cfg.GetCVar(CCVars.NPCPauseWhenNoPlayersInRange)}.\n" +
+                     $"Planet preload {_cfg.GetCVar(PlanetCVars.Preload)}, radius {_cfg.GetCVar(PlanetCVars.Radius)}, range limited {_cfg.GetCVar(PlanetCVars.PvsRangeLimited)}, off-planet dormancy {_cfg.GetCVar(SCMCVars.OffPlanetDormancy)}.\n" +
+                     $"Budgets (ms): chunks {_cfg.GetCVar(PerformanceCVars.ChunkLoadBudgetMs)}, debris {_cfg.GetCVar(PerformanceCVars.DebrisDeleteBudgetMs)}, " +
+                     $"entgc {_cfg.GetCVar(CCVars.GCMaximumTimeMs)}, map init/delete {_cfg.GetCVar(PerformanceCVars.MapInitBudgetMs)}/{_cfg.GetCVar(PerformanceCVars.MapDeletionBudgetMs)}, " +
+                     $"planet preload/generation {_cfg.GetCVar(PlanetCVars.PreloadBudget)}/{_cfg.GetCVar(PlanetCVars.GenerationBudget)}.";
+    }
+
+    public string ReadSummary()
+    {
+        if (_thresholdSeconds <= 0 || _summaryPeriod <= TimeSpan.Zero)
+            return "Сводка отключена. Проверьте scm.slow_tick.threshold_ms и scm.slow_tick.summary_minutes.";
+
+        var status = ReadConfig();
+        if (LastSummary == null)
+            return $"{status}\nИдёт сбор первой сводки за {_summaryPeriod.TotalSeconds:F0} с. Собрано тиков: {_summaryTicks}.";
+
+        return $"{status}\nПоследняя сводка завершена {(_timing.RealTime - _summaryEnd).TotalSeconds:F0} с назад.\n{LastSummary}";
+    }
+    // SCM-end
+
     public override void Initialize()
     {
         base.Initialize();
 
+        // SCM-start
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
+        {
+            ClearHistory();
+            _started = false;
+            _pendingInput = TimeSpan.Zero;
+            _pendingPhases = default;
+            _resumeSummary = true;
+        });
+        // SCM-end
+
         Subs.CVar(_cfg, PerformanceCVars.SlowTickThresholdMs, v =>
         {
+            // SCM-start
+            if ((_thresholdSeconds > 0) != (v > 0))
+            {
+                ClearHistory();
+                _pendingInput = TimeSpan.Zero;
+                _pendingPhases = default;
+                ResetSummary();
+            }
+            // SCM-end
             _thresholdSeconds = v / 1000.0;
             if (_thresholdSeconds <= 0)
                 _started = false; // SCM: a disabled interval must not be reported after re-enabling.
@@ -139,6 +350,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         Subs.CVar(_cfg, PerformanceCVars.SlowTickSummaryMinutes, v =>
         {
             _summaryPeriod = TimeSpan.FromMinutes(Math.Max(0, v));
+            LastSummary = null; // SCM
             ResetSummary();
         }, true);
         Subs.CVar(_cfg, PerformanceCVars.SlowTickProfile, v =>
@@ -169,6 +381,12 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         }
 
         // SCM-start
+        if (_resumeSummary)
+        {
+            ResetSummary();
+            _resumeSummary = false;
+        }
+
         var now = Stopwatch.GetTimestamp();
         // Catch-up ticks can run back-to-back without a FramePreEngine boundary.
         if (_started && _frameStart == 0)
@@ -178,8 +396,27 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         if (_started)
         {
             var busy = _tickInput + Stopwatch.GetElapsedTime(_tickStart, _frameStart > _tickEnd ? _frameStart : now);
+            var overBudget = busy > _timing.TickPeriod;
+            _cost = default;
+            if (overBudget)
+            {
+                _cost.Time = _timing.RealTime;
+                _cost.Tick = _timing.CurTick.Value - 1;
+                _cost.Busy = busy.TotalMilliseconds;
+                _cost.Engine = Stopwatch.GetElapsedTime(_tickStart, _tickEnd).TotalMilliseconds;
+                _cost.Input = _tickInput.TotalMilliseconds;
+                _cost.Pause = _tickPause.TotalMilliseconds;
+                _cost.Jit = _tickJit.TotalMilliseconds;
+                _cost.Profiled = _prof.IsEnabled && _summaryPeriod > TimeSpan.Zero;
+            }
             if (_summaryPeriod > TimeSpan.Zero)
                 AddToSummary(busy);
+            if (overBudget)
+            {
+                if (_recent.Count >= HistoryCapacity)
+                    _recent.Dequeue();
+                _recent.Enqueue(_cost);
+            }
             if (busy.TotalSeconds >= _thresholdSeconds)
                 Report(busy);
         }
@@ -289,6 +526,11 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     {
         if (_timing.Paused || _thresholdSeconds <= 0)
         {
+            if (_timing.Paused && !_resumeSummary)
+            {
+                _resumeSummary = true;
+                ClearHistory();
+            }
             _started = false;
             _pendingInput = TimeSpan.Zero;
             _pendingPhases = default;
@@ -305,6 +547,32 @@ public sealed partial class SlowTickReportSystem : EntitySystem
 
         CaptureInput();
     }
+
+    // Linux records runnable delay separately from sleep and locks. Sample only at interval boundaries.
+    private static (long CpuNs, long WaitNs)? ReadScheduler()
+    {
+        if (!OperatingSystem.IsLinux())
+            return null;
+
+        try
+        {
+            return ParseScheduler(System.IO.File.ReadAllText("/proc/thread-self/schedstat"));
+        }
+        catch (Exception e) when (e is System.IO.IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    internal static (long CpuNs, long WaitNs)? ParseScheduler(string text)
+    {
+        var fields = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (fields.Length != 3 || !long.TryParse(fields[0], out var cpu) || cpu <= 0 ||
+            !long.TryParse(fields[1], out var wait) || wait < 0 || !long.TryParse(fields[2], out var slices) || slices < 0)
+            return null;
+
+        return (cpu, wait);
+    }
     // SCM-end
 
     private void ResetSummary(long? allocationBoundary = null) // SCM
@@ -317,6 +585,11 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _summaryTicks = 0;
         _summaryBusy = 0;
         // SCM-start
+        Array.Clear(_busyMilliseconds);
+        _summaryCpuStart = Environment.CpuUsage.TotalTime;
+        _summaryThread = Environment.CurrentManagedThreadId;
+        _summaryScheduler = ReadScheduler();
+        _summaryNetwork = _net.Statistics;
         _summaryGcPeak = default;
         _summaryGcOverBudget = 0;
         _summaryJit = _summaryMaxJit = TimeSpan.Zero;
@@ -345,6 +618,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _summaryTicks++;
         _summaryBusy += ms;
         // SCM-start
+        _busyMilliseconds[(int) Math.Clamp(Math.Ceiling(ms), 0, _busyMilliseconds.Length - 1)]++;
         if (_tickPause > _summaryGcPeak.Pause)
             _summaryGcPeak = new(_tickPause, _timing.CurTick.Value - 1, ms, _tickGen0, _tickGen1, _tickGen2, _tickPromotedBytes);
         if (_tickPause > _timing.TickPeriod)
@@ -367,22 +641,32 @@ public sealed partial class SlowTickReportSystem : EntitySystem
             // SCM-start
             var start = Math.Max(_logStart, buffer.LogWriteOffset - buffer.LogBuffer.LongLength);
             if (start > _logStart)
+            {
                 _summaryOverflows++;
+                _cost.Incomplete = true;
+            }
             Accumulate(_summaryTotals, start, _logEnd ?? buffer.LogWriteOffset, _summaryPhysics, ref _summaryParse);
             // SCM-end
         }
 
-        if (_timing.RealTime - _summaryStart < _summaryPeriod)
+        var elapsed = _timing.RealTime - _summaryStart; // SCM
+        if (elapsed < _summaryPeriod)
             return;
 
         var ticks = Math.Max(1, _summaryTicks);
         var pause = GC.GetTotalPauseDuration() - _summaryPauseStart;
+        // SCM-start
+        var seconds = elapsed.TotalSeconds;
+        var cpu = Environment.CpuUsage.TotalTime - _summaryCpuStart;
+        var scheduler = _summaryScheduler == null ? null : ReadScheduler();
+        // SCM-end
         _sb.Clear();
-        _sb.Append($"Tick summary {(_timing.RealTime - _summaryStart).TotalMinutes:F0} min: {_summaryTicks} ticks, busy avg {_summaryBusy / ticks:F1} ms, max {_summaryMaxBusy:F0} ms, ");
+        _sb.Append($"Tick summary {elapsed.TotalMinutes:F0} min: {_summaryTicks} ticks, busy avg {_summaryBusy / ticks:F1} ms, max {_summaryMaxBusy:F0} ms, "); // SCM
         _sb.Append($"over the {_timing.TickPeriod.TotalMilliseconds:F0} ms budget {_summaryOverBudget} ({100.0 * _summaryOverBudget / ticks:F0}%), ");
-        _sb.Append($"load {100.0 * _summaryBusy / (_timing.RealTime - _summaryStart).TotalMilliseconds:F0}%");
+        _sb.Append($"load {100.0 * _summaryBusy / elapsed.TotalMilliseconds:F0}%"); // SCM
         _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms gen0/1/2 +{GC.CollectionCount(0) - _summaryGen0}/+{GC.CollectionCount(1) - _summaryGen1}/+{GC.CollectionCount(2) - _summaryGen2}");
         // SCM-start
+        _sb.Append($", GC paused {100 * pause.TotalSeconds / seconds:F2}% of {seconds:F2} s");
         AppendGcPeak();
         AppendJit(_summaryJit, _summaryJitMethods);
         _sb.Append($", JIT max {_summaryMaxJit.TotalMilliseconds:F2} ms/tick");
@@ -393,15 +677,38 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         // Sample once per summary, never per tick. The approximate counter can stay flat across intervals.
         var allocationBoundary = GC.GetTotalAllocatedBytes(precise: true);
         if (allocationBoundary >= _summaryAllocStart)
-            _sb.Append($", process alloc {(allocationBoundary - _summaryAllocStart) / (1024 * 1024)} MiB");
+        {
+            var allocated = (allocationBoundary - _summaryAllocStart) / (1024.0 * 1024);
+            _sb.Append($", process alloc {(long) allocated} MiB ({allocated / seconds:F1} MiB/s)");
+        }
         else
             _sb.Append(", process alloc unavailable (counter decreased)");
         // SCM-end
         if (_missingChunkProbes > 0)
             _sb.Append($", locality misses {_missingChunkProbes}");
         // SCM-start
-        var seconds = (_timing.RealTime - _summaryStart).TotalSeconds;
-        _sb.Append($", {ticks / seconds:F2} TPS");
+        _sb.Append($", {ticks / seconds:F2} TPS, wall {elapsed.TotalMilliseconds / ticks:F2} ms/tick");
+        _sb.Append($", busy p95 {BusyPercentile(95)} ms, p99 {BusyPercentile(99)} ms");
+        var network = _net.Statistics;
+        _sb.Append($"\n  process CPU avg {cpu.TotalSeconds / seconds:F2} logical CPUs, pool now {System.Threading.ThreadPool.ThreadCount} threads, {System.Threading.ThreadPool.PendingWorkItemCount} pending");
+        if (network.SentBytes >= _summaryNetwork.SentBytes && network.ReceivedBytes >= _summaryNetwork.ReceivedBytes)
+        {
+            _sb.Append($", network out/in {(network.SentBytes - _summaryNetwork.SentBytes) / seconds / 131072:F2}/{(network.ReceivedBytes - _summaryNetwork.ReceivedBytes) / seconds / 131072:F2} Mibit/s");
+        }
+        _sb.Append($", pending chunks {EntityManager.System<WorldControllerSystem>().PendingLoads}, entgc {EntityManager.System<GCQueueSystem>().PendingCount}");
+        if (_summaryThread == Environment.CurrentManagedThreadId && _summaryScheduler is { } from &&
+            scheduler is { } to && to.CpuNs >= from.CpuNs && to.WaitNs >= from.WaitNs)
+        {
+            _sb.Append($"\n  tick thread CPU {(to.CpuNs - from.CpuNs) / 1e6 / ticks:F2} ms/tick");
+            // Some kernels return a permanent zero when scheduler delay accounting is disabled.
+            if (to.WaitNs > 0)
+                _sb.Append($", run queue wait {(to.WaitNs - from.WaitNs) / 1e6 / ticks:F2} ms/tick");
+            else
+                _sb.Append(", run queue wait unavailable");
+        }
+        else if (OperatingSystem.IsLinux())
+            _sb.Append("\n  tick thread scheduler stats unavailable");
+
         var afterMs = _summaryBusy - _summaryInputMs - _summaryEngineMs;
         _sb.Append($"\n  busy ms/tick: input {_summaryInputMs / ticks:F2}, engine {_summaryEngineMs / ticks:F2}, after {afterMs / ticks:F2}");
         if (_summaryOverflows > 0)
@@ -427,7 +734,11 @@ public sealed partial class SlowTickReportSystem : EntitySystem
                 _sb.Append($"  alloc {entry.Alloc / (1024 * 1024)} MB");
         }
 
-        Log.Info(_sb.ToString());
+        // SCM-start: Debug admins can read a completed interval without a new world scan.
+        LastSummary = _sb.ToString();
+        _summaryEnd = _timing.RealTime;
+        Log.Info(LastSummary);
+        // SCM-end
         ResetSummary(allocationBoundary); // SCM
     }
 
@@ -454,7 +765,13 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _tickPhases.Append(_sb, 1); // SCM
         AppendPhysics();
         AppendProfile();
-        Log.Warning(_sb.ToString());
+        // SCM-start: reuse the log text. No live subscriptions or extra scans on console reads.
+        var text = _sb.ToString();
+        if (_warnings.Count >= WarningCapacity)
+            _warnings.Dequeue();
+        _warnings.Enqueue((_timing.RealTime, text));
+        Log.Warning(text);
+        // SCM-end
     }
 
     // SCM-start
@@ -705,6 +1022,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
 
     private void Accumulate(Dictionary<int, Entry> totals, long start, long end, Dictionary<int, Samples> physics, ref Samples parse)
     {
+        var capture = _cost.Profiled && ReferenceEquals(totals, _summaryTotals);
         var localityId = ReferenceEquals(totals, _summaryTotals)
             ? _prof.GetStringIdx("Locality missing chunk probes")
             : null;
@@ -743,6 +1061,9 @@ public sealed partial class SlowTickReportSystem : EntitySystem
             // SCM-end
             if (value.Type != ProfValueType.TimeAllocSample)
                 continue;
+
+            if (capture) // SCM
+                _cost.Add(_prof.GetString(id), value.TimeAllocSample.Time * 1000d, log.Type == ProfLogType.Value); // SCM
 
             ref var entry = ref CollectionsMarshal.GetValueRefOrAddDefault(totals, id, out _);
             entry.Time += value.TimeAllocSample.Time;

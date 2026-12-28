@@ -132,6 +132,11 @@
           32:
             sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: diona-bra
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: diona-bottom
     # SCM-end
     #templateId: diona #Monolith Change: Adds Boot Slots so Dionae can wear Modsuits
     femaleDisplacements:
@@ -159,6 +164,11 @@
           32:
             sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: diona-bra
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: diona-bottom
     # SCM-end
     #templateId: diona #Monolith Change: Adds Boot Slots so Dionae can wear Modsuits
     femaleDisplacements:

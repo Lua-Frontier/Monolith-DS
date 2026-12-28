@@ -5,6 +5,7 @@
  */
 using System.Numerics;
 using Content.Shared._Goobstation.Sandevistan;
+using Content.Shared._SCM.Mibosi; // SCM
 using Content.Shared.Stealth.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -46,11 +47,23 @@ public sealed partial class SandevistanTrailOverlay : Overlay
         if (args.Viewport.Eye is not { } eye || eye != _eye.CurrentEye)
             return;
 
+        // SCM-start
+        DrawTrails<SandevistanGlitchComponent>(args, eye, false);
+        DrawTrails<MibosiRageComponent>(args, eye, true);
+    }
+
+    private void DrawTrails<T>(in OverlayDrawArgs args, IEye eye, bool rage) where T : IComponent
+    {
         var now = _timing.RealTime;
         var world = args.WorldHandle;
-        var query = _entities.EntityQueryEnumerator<SandevistanGlitchComponent, SpriteComponent, TransformComponent>();
+        var query = _entities.EntityQueryEnumerator<T, SpriteComponent, TransformComponent>();
+        // SCM-end
         while (query.MoveNext(out var uid, out _, out var sprite, out var xform))
         {
+            // SCM-start
+            if (!rage && _entities.HasComponent<MibosiRageComponent>(uid))
+                continue;
+            // SCM-end
             // SCM-start: cached colour copies bypass sprite post shaders.
             if (Content.Shared.IdentityManagement.Identity.HiddenByFrenzy(uid, _entities, _viewer.LocalEntity))
                 continue;
@@ -60,6 +73,19 @@ public sealed partial class SandevistanTrailOverlay : Overlay
                 continue;
 
             var (position, rotation) = _transform.GetWorldPositionRotation(xform);
+            // SCM-start
+            if (rage && args.WorldAABB.Contains(position))
+            {
+                var time = (float) (now.TotalSeconds % 10);
+                for (var i = 0; i < 10; i++)
+                {
+                    var phase = (time + i * 0.31f) % 1f;
+                    var offset = new Vector2(0.42f * MathF.Sin(i * 5 + phase * 2), phase * 1.15f - 0.45f);
+                    var color = new Color(1f, 0.08f + phase * 0.23f, 0.045f, MathF.Sin(phase * MathF.PI));
+                    world.DrawRect(Box2.CenteredAround(position + offset, new Vector2(0.035f)), color);
+                }
+            }
+            // SCM-end
             if (!_trails.TryGetValue(uid, out var trail))
                 _trails.Add(uid, trail = new Trail());
 
@@ -99,7 +125,11 @@ public sealed partial class SandevistanTrailOverlay : Overlay
                 if (!args.WorldAABB.Contains(point) || Vector2.DistanceSquared(point, position) < 0.01f)
                     continue;
 
-                var tint = Color.FromHsv(new Vector4(0.44f + 0.42f * age, 0.8f, 1f, 0.58f * (1f - age)));
+                // SCM-start
+                var tint = rage
+                    ? new Color(1f, 0.08f, 0.05f, 0.65f * (1f - age))
+                    : Color.FromHsv(new Vector4(0.44f + 0.42f * age, 0.8f, 1f, 0.58f * (1f - age)));
+                // SCM-end
                 world.DrawTexture(frame.Target.Texture, point - HalfSize, -eye.Rotation, tint);
             }
         }

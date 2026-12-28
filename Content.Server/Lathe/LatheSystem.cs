@@ -70,6 +70,7 @@ namespace Content.Server.Lathe
         /// </summary>
         private readonly List<GasMixture> _environments = new();
         private readonly HashSet<ProtoId<LatheRecipePrototype>> _availableRecipes = new();
+        private readonly HashSet<EntityUid> _pendingUiUpdates = new(); // SCM
 
         // Mono - re-check whether we can continue production if current recipe is frozen
         private TimeSpan _checkAccumulator = TimeSpan.FromSeconds(0);
@@ -183,6 +184,15 @@ namespace Content.Server.Lathe
                     _atmosphere.AddHeat(env, heatPerTile);
                 }
             }
+
+            // SCM-start
+            foreach (var uid in _pendingUiUpdates)
+            {
+                if (_uiSys.IsUiOpen(uid, LatheUiKey.Key) && TryComp<LatheComponent>(uid, out var lathe))
+                    UpdateUserInterfaceState(uid, lathe);
+            }
+            _pendingUiUpdates.Clear();
+            // SCM-end
         }
 
         private void OnGetWhitelist(EntityUid uid, LatheComponent component, ref GetMaterialWhitelistEvent args)
@@ -190,7 +200,7 @@ namespace Content.Server.Lathe
             if (args.Storage != uid)
                 return;
             var materialWhitelist = new HashSet<ProtoId<MaterialPrototype>>();
-            var recipes = GetAvailableRecipes(uid, component, true);
+            var recipes = CollectAvailableRecipes(uid, component, true); // SCM
             foreach (var id in recipes)
             {
                 if (!_proto.TryIndex(id, out var proto))
@@ -217,6 +227,11 @@ namespace Content.Server.Lathe
         }
 
         public List<ProtoId<LatheRecipePrototype>> GetAvailableRecipes(EntityUid uid, LatheComponent component, bool getUnavailable = false)
+            => CollectAvailableRecipes(uid, component, getUnavailable).ToList(); // SCM
+
+        // SCM-start
+        // Borrowed until the next query. Only UI snapshots need a separate list.
+        private HashSet<ProtoId<LatheRecipePrototype>> CollectAvailableRecipes(EntityUid uid, LatheComponent component, bool getUnavailable = false)
         {
             _availableRecipes.Clear();
             AddRecipesFromPacks(_availableRecipes, component.StaticPacks);
@@ -225,8 +240,9 @@ namespace Content.Server.Lathe
                 Recipes = _availableRecipes
             };
             RaiseLocalEvent(uid, ev);
-            return ev.Recipes.ToList();
+            return ev.Recipes;
         }
+        // SCM-end
 
         public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null, // Frontier: add quantity
                                    EntityUid? actor = null, bool canDebt = false) // Mono
@@ -245,7 +261,11 @@ namespace Content.Server.Lathe
 
             // Frontier: queue up a batch
             if (component.Queue.Count > 0 && component.Queue[^1].Recipe.ID == recipe.ID)
+            { // SCM-start
+                if (component.Queue[^1].ItemsRequested > int.MaxValue - quantity)
+                    return false;
                 component.Queue[^1].ItemsRequested += quantity;
+            } // SCM-end
             else
                 component.Queue.Add(new LatheRecipeBatch(recipe, 0, quantity,
                 GetNetEntity(actor))); // Mono: Adds actor
@@ -254,6 +274,20 @@ namespace Content.Server.Lathe
 
             return true;
         }
+
+        // SCM-start
+        private bool TryConsumeMaterials(EntityUid uid, LatheRecipePrototype recipe, LatheComponent component)
+        {
+            if (recipe.Materials.Count == 0)
+                return true;
+
+            var cost = new Dictionary<ProtoId<MaterialPrototype>, int>(recipe.Materials.Count);
+            foreach (var (mat, amount) in recipe.Materials)
+                cost.Add(mat, -AdjustMaterial(amount, recipe.MaterialDiscountScale, component.FinalMaterialUseMultiplier));
+
+            return _materialStorage.TryChangeMaterialAmount((uid, null), cost);
+        }
+        // SCM-end
 
         public bool TryStartProducing(EntityUid uid, LatheComponent? component = null)
         {
@@ -272,23 +306,16 @@ namespace Content.Server.Lathe
             var actor = batch.Actor; // Mono: Adds actor
             var recipe = batch.Recipe;
             // <Mono> - resources now consumed as the production goes
-            if (!CanProduce(uid, recipe, 1, component))
+            if (!CanProduce(uid, recipe, 1, component) || !TryConsumeMaterials(uid, recipe, component)) // SCM
             {
                 if (component.SkipBad)
                 {
                     component.Queue.RemoveAt(0);
                     if (component.Loop)
                         component.Queue.Add(batch);
-                    UpdateUserInterfaceState(uid, component);
+                    QueueUiUpdate(uid); // SCM
                 }
                 return false;
-            }
-
-            foreach (var (mat, amount) in recipe.Materials)
-            {
-                var adjustedAmount = -AdjustMaterial(amount, recipe.MaterialDiscountScale, component.FinalMaterialUseMultiplier);
-
-                _materialStorage.TryChangeMaterialAmount(uid, mat, adjustedAmount);
             }
 
             foreach (var (reag, amount) in recipe.Reagents)
@@ -307,7 +334,7 @@ namespace Content.Server.Lathe
             {
                 foreach (var (entity, amount) in recipe.Entities)
                 {
-                    var counter = 0;
+                    var remaining = amount; // SCM
                     foreach (var conEnt in storage.Contents.ContainedEntities)
                     {
                         if (MetaData(conEnt).EntityPrototype?.ID != entity.Id)
@@ -316,14 +343,18 @@ namespace Content.Server.Lathe
                         _stackQuery.TryComp(conEnt, out var stack);
                         var count = stack?.Count ?? 1;
 
-                        if (count > amount)
-                            _stack.SetCount(conEnt, count - amount);
-                        if (count <= amount)
-                            QueueDel(conEnt);
-
-                        counter += count;
-                        if (counter >= amount)
+                        // SCM-start
+                        if (count > remaining)
+                        {
+                            _stack.SetCount(conEnt, count - remaining);
                             break;
+                        }
+
+                        QueueDel(conEnt);
+                        remaining -= count;
+                        if (remaining == 0)
+                            break;
+                        // SCM-end
                     }
                 }
             }
@@ -348,7 +379,7 @@ namespace Content.Server.Lathe
 
             _audio.PlayPvs(component.ProducingSound, uid);
             UpdateRunningAppearance(uid, true);
-            UpdateUserInterfaceState(uid, component);
+            QueueUiUpdate(uid); // SCM
 
             if (time == TimeSpan.Zero)
             {
@@ -385,7 +416,8 @@ namespace Content.Server.Lathe
                 }
 
                 // Mono
-                _materialStorage.TryChangeMaterialAmount(uid, comp.CurrentRecipe.MaterialResult.ToDictionary()); // copy
+                if (comp.CurrentRecipe.MaterialResult.Count > 0) // SCM
+                    _materialStorage.TryChangeMaterialAmount(uid, comp.CurrentRecipe.MaterialResult.ToDictionary()); // copy
 
                 if (comp.CurrentRecipe.ResultReagents is { } resultReagents &&
                     comp.ReagentOutputSlotId is { } slotId)
@@ -422,10 +454,19 @@ namespace Content.Server.Lathe
             if (!TryStartProducing(uid, comp))
             {
                 RemCompDeferred(uid, prodComp);
-                UpdateUserInterfaceState(uid, comp);
+                QueueUiUpdate(uid); // SCM
                 UpdateRunningAppearance(uid, false);
             }
         }
+
+        // SCM-start
+        // Opening and explicit sync still need a snapshot immediately.
+        private void QueueUiUpdate(EntityUid uid)
+        {
+            if (_uiSys.IsUiOpen(uid, LatheUiKey.Key))
+                _pendingUiUpdates.Add(uid);
+        }
+        // SCM-end
 
         public void UpdateUserInterfaceState(EntityUid uid, LatheComponent? component = null)
         {
@@ -478,7 +519,7 @@ namespace Content.Server.Lathe
 
         private void OnMaterialAmountChanged(EntityUid uid, LatheComponent component, ref MaterialAmountChangedEvent args)
         {
-            UpdateUserInterfaceState(uid, component);
+            QueueUiUpdate(uid); // SCM
         }
 
         /// <summary>
@@ -527,17 +568,17 @@ namespace Content.Server.Lathe
 
         private void OnDatabaseModified(EntityUid uid, LatheComponent component, ref TechnologyDatabaseModifiedEvent args)
         {
-            UpdateUserInterfaceState(uid, component);
+            QueueUiUpdate(uid); // SCM
         }
 
         private void OnResearchRegistrationChanged(EntityUid uid, LatheComponent component, ref ResearchRegistrationChangedEvent args)
         {
-            UpdateUserInterfaceState(uid, component);
+            QueueUiUpdate(uid); // SCM
         }
 
         protected override bool HasRecipe(EntityUid uid, LatheRecipePrototype recipe, LatheComponent component)
         {
-            return GetAvailableRecipes(uid, component).Contains(recipe.ID);
+            return CollectAvailableRecipes(uid, component).Contains(recipe.ID); // SCM
         }
 
         #region UI Messages
@@ -556,7 +597,7 @@ namespace Content.Server.Lathe
                 // End Frontier
             }
             TryStartProducing(uid, component);
-            UpdateUserInterfaceState(uid, component);
+            QueueUiUpdate(uid); // SCM
         }
 
         private void OnLatheSyncRequestMessage(EntityUid uid, LatheComponent component, LatheSyncRequestMessage args)
@@ -568,20 +609,20 @@ namespace Content.Server.Lathe
         private void OnLatheSetLoopingMessage(Entity<LatheComponent> ent, ref LatheSetLoopingMessage args)
         {
             ent.Comp.Loop = args.ShouldLoop;
-            UpdateUserInterfaceState(ent, ent.Comp);
+            QueueUiUpdate(ent); // SCM
         }
 
         private void OnLatheSetSkipMessage(Entity<LatheComponent> ent, ref LatheSetSkipMessage args)
         {
             ent.Comp.SkipBad = args.ShouldSkip;
-            UpdateUserInterfaceState(ent, ent.Comp);
+            QueueUiUpdate(ent); // SCM
         }
 
         private void OnLatheRecipeCancelMessage(Entity<LatheComponent> ent, ref LatheRecipeCancelMessage args)
         {
             var id = args.Index;
             if (ent.Comp.Queue.RemoveAll(recipe => recipe.Index == id) != 0)
-                UpdateUserInterfaceState(ent, ent.Comp);
+                QueueUiUpdate(ent); // SCM
         }
         // </Mono>
         #endregion

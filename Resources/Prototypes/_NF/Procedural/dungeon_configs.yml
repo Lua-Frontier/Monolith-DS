@@ -54,6 +54,23 @@
 # Setups
 - type: dungeonConfig
   id: NFExperiment
+  # SCM-start
+  expeditionInterior:
+    accent: "#BF83FF"
+    emblem: CitadelRPDecalCrystalGround
+    sign: SignAnomaly
+    floor: FloorSteelDiagonal
+    furnishings:
+    - feature: CitadelRPDerelictHub
+      beside: CitadelRPDerelictScreenAlt
+      detail: electricdanger
+    - feature: GoonDecalAliencomputerOff
+      seat: ChairOfficeDark
+      detail: VentSmall
+    - feature: CitadelRPDerelictMonitor
+      beside: CitadelRPDerelictHub
+      seat: Stool
+  # SCM-end
   data:
     colors:
       Decals: "#D381C996"
@@ -80,6 +97,22 @@
 
 - type: dungeonConfig
   id: NFHaunted
+  # SCM-start
+  expeditionInterior:
+    accent: "#B086EB"
+    emblem: CitadelRPDecalMadnessRune
+    sign: SignMorgue
+    furnishings:
+    - feature: GoonTombstoneMemorial2
+      beside: CoyoteStatueSandstoneGravestone
+      detail: Basalt5
+    - feature: BayCultStatue
+      beside: CoyoteStatueWoodHeadstonewood
+      detail: DirtLight
+    - feature: PolarisPropStatueStumpPlaque
+      beside: GoonTombstoneMemorial2
+      detail: Basalt3
+  # SCM-end
   data:
     entities:
       Walls: WallRock
@@ -108,6 +141,23 @@
 
 - type: dungeonConfig
   id: NFLavaBrig
+  # SCM-start
+  expeditionInterior:
+    accent: "#FF7259"
+    emblem: StandClearGreyscale
+    sign: SignPrison
+    floor: FloorDarkPavement
+    furnishings:
+    - feature: DarkPackStreetPhone
+      beside: CitadelRPDerelictMonitorBroken
+      detail: WarnLineGreyscaleS
+    - feature: CitadelRPDerelictMonitor
+      seat: Chair
+      detail: firedanger
+    - feature: DarkPackBarrel1
+      beside: DarkPackBarrel1
+      detail: VentSmall
+  # SCM-end
   data:
     colors:
       Decals: "#DE3A3A96"
@@ -134,6 +184,22 @@
 
 - type: dungeonConfig
   id: NFMineshaft
+  # SCM-start
+  expeditionInterior:
+    accent: "#FFB554"
+    emblem: AuroraDecalCrystal1
+    sign: SignNTMine
+    furnishings:
+    - feature: GoonTableAnvil
+      beside: DarkPackBarrel7
+      detail: DirtLight
+    - feature: CoyoteUltraciteVein
+      beside: CoyoteUltraciteVein
+      detail: Basalt5
+    - feature: CoyoteGasPumpSlimFaded
+      beside: DarkPackBarrel7
+      detail: Basalt3
+  # SCM-end
   data:
     entities:
       Walls: WallRock
@@ -158,6 +224,22 @@
 
 - type: dungeonConfig
   id: NFSnowyLabs
+  # SCM-start
+  expeditionInterior:
+    accent: "#85D9FF"
+    emblem: AuroraDecalFloorDecalSnowCorner
+    sign: SignCryo
+    floor: FloorFreezer
+    furnishings:
+    - feature: CitadelRPDerelictCryoFeed
+      beside: CitadelRPDerelictPodBroken
+      detail: VentSmall
+    - feature: DarkPackCityMapSnow
+      seat: Stool
+    - feature: DarkPackRoofVentSnow
+      beside: DarkPackHydrantSnow
+      detail: AuroraDecalFloorDecalSnowCorner
+  # SCM-end
   data:
     colors:
       Decals: "#4cc7aa96"
@@ -225,6 +307,23 @@
 # CaveFactory prototypes
 - type: dungeonConfig
   id: NFCaveFactory
+  # SCM-start
+  expeditionInterior:
+    accent: "#FFB14B"
+    emblem: RMCDecalHybrisaWarningStripesAngled
+    sign: SignEngineering
+    floor: FloorMetalDiamond
+    furnishings:
+    - feature: GoonTableAnvil
+      beside: RackShelfSteel
+      detail: electricdanger
+    - feature: CoyoteGasPumpGreenFaded
+      beside: DarkPackRoofVentChimney
+      detail: VentSmall
+    - feature: RackShelfSteel
+      beside: GoonTableAnvil
+      detail: firedanger
+  # SCM-end
   data:
     colors:
       Decals: "#ab803bff"
@@ -265,6 +364,23 @@
 # MedSci prototypes
 - type: dungeonConfig
   id: NFMedSci
+  # SCM-start
+  expeditionInterior:
+    accent: "#64E8DD"
+    emblem: med
+    sign: SignMedical
+    floor: FloorWhiteMini
+    furnishings:
+    - feature: ParaTableTray
+      beside: CMFilingcabinetChestdrawer
+      seat: Stool
+    - feature: NebulaBookcaseCart
+      seat: ChairOfficeLight
+      detail: VentSmall
+    - feature: GoonTablePodiumWhiteNanotrasen
+      beside: CMFilingcabinetChestdrawer
+      seat: ChairOfficeLight
+  # SCM-end
   data:
     colors:
       Decals: "#D381C996"
@@ -292,6 +408,23 @@
 # FactoryDorms prototypes
 - type: dungeonConfig
   id: NFFactoryDorms
+  # SCM-start
+  expeditionInterior:
+    accent: "#FFCA8B"
+    emblem: DarkPackRugs2
+    sign: SignKitchen
+    floor: FloorLino
+    furnishings:
+    - feature: DarkPackFluffTvAnalog
+      beside: DarkPackDresser
+      seat: ComfyChair
+    - feature: GoonTableHibachi
+      seat: StoolBar
+      detail: VentSmall
+    - feature: DarkPackDresser
+      beside: DarkPackFluffTvAnalog
+      seat: ChairWood
+  # SCM-end
   data:
     colors:
       Decals: "#efb34196"
@@ -319,6 +452,23 @@
 # NFLavaMercenary prototypes
 - type: dungeonConfig
   id: NFLavaMercenary
+  # SCM-start
+  expeditionInterior:
+    accent: "#B8D56A"
+    emblem: RMCDecalHybrisaEngiHullAngled
+    sign: SignArmory
+    floor: FloorTechMaintDark
+    furnishings:
+    - feature: CMHunterArmorProp3
+      beside: PolarisRackGunRackSteel
+      detail: StandClearGreyscale
+    - feature: ShiptestTableEmptycomputer
+      seat: ChairOfficeDark
+      detail: electricdanger
+    - feature: PolarisRackGunRackSteel
+      beside: CMHunterArmorProp3
+      detail: VentSmall
+  # SCM-end
   data:
     colors:
       Decals: "#5E7C16"
@@ -346,6 +496,23 @@
 # VirologyLab prototypes
 - type: dungeonConfig
   id: NFVirologyLab
+  # SCM-start
+  expeditionInterior:
+    accent: "#B6EE63"
+    emblem: biohazard
+    sign: SignVirology
+    floor: FloorWhiteDiagonalMini
+    furnishings:
+    - feature: PolarisAlienTankBroken
+      beside: CitadelRPBlightCocoonDead
+      detail: AuroraDecalFloorDecalFungus
+    - feature: CitadelRPDerelictJarShelf
+      seat: Stool
+      detail: VentSmall
+    - feature: CitadelRPBlightCocoonEmpty
+      beside: CitadelRPDerelictJarShelf
+      detail: AuroraDecalFloorDecalFungus
+  # SCM-end
   data:
     colors:
       Decals: "#467b41"
@@ -373,6 +540,23 @@
 # NFSalvageOutpost prototypes
 - type: dungeonConfig
   id: NFSalvageOutpost
+  # SCM-start
+  expeditionInterior:
+    accent: "#E4A4FE"
+    emblem: LoadingAreaGreyscale
+    sign: SignCargoDock
+    floor: FloorSteelPavementVertical
+    furnishings:
+    - feature: GoonTablePodiumWhite
+      beside: AuroraTableRackRetailShelf
+      seat: ChairOfficeDark
+    - feature: DarkPackCityMap
+      beside: TgChalkSignboard
+      detail: ArrowsGreyscale
+    - feature: AuroraTableRackRetailShelf
+      beside: AuroraTableRackRetailShelf
+      detail: StandClearGreyscale
+  # SCM-end
   data:
     colors:
       Decals: "#9A54BF"

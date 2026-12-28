@@ -1,0 +1,14 @@
+- files: ["kiai-mask.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "/tg/station. Layered, pitch-shifted and filtered from malescream_6.ogg for Mibosi."
+  source: "https://github.com/tgstation/tgstation/commit/3d049e69fe71a0be2133005e65ea469135d648c8"
+
+- files: ["kanabo-1.ogg", "kanabo-2.ogg", "kanabo-3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "CM-SS13 at 84dc482572649ae7c2264c71ea1fe9fd169e4774. Adapted from metal_thud1..3 with additional resonance."
+  source: "https://github.com/cmss13-devs/cmss13"
+
+- files: ["breath.ogg", "last-breath.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Original Mibosi suit breathing and final exhale. Synthesized from filtered noise and harmonics."
+  source: "NA"

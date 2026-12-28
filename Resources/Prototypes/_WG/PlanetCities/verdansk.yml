@@ -1,0 +1,82 @@
+# Verdansk on Verda: a random spot each round, joinable through its own station.
+- type: wgFixedCity
+  id: WGCityVerdansk
+  surface: WGSurfaceVerda
+  gameMap: Verdansk
+  station: Verdansk
+  name: wg-city-verdansk
+  # SCM: the city on Verda uses breakable walls and rock along its perimeter.
+  replace:
+    CEWaterVerdansk: CEWater # SCM: use Verda lake water in the city
+    N14WallRockIndestructible: WallRock
+    WallConcreteIndestructible: WallConcrete
+    N14WallRoughScrapSlantedIndestructible: N14WallRoughScrapSlanted
+    PlastitaniumWindowIndestructible: PlastitaniumWindow
+    BlastDoorIndestructible: BlastDoor
+    N14BlastDoorExteriorIndestructible: BlastDoor
+    # Ghosts start on the round's main map.
+    SpawnPointObserver: null
+    # Admin markers: warp points and Verdansk's region definitions.
+    WarpPoint: null
+    WarpPointAdmin: null
+    BiomeSourceFallbackVerdanskCity: null
+    BiomeSourceFallbackVerdanskIndustrial: null
+    BiomeSourceFallbackVerdanskPort: null
+    # The ground war's time-lock seals and objectives.
+    WindowTimedSeal10Minutes: null
+    PDVThiefBeacon: null
+    TSFNaniteCanisterLarge: null
+    # SCM-start: leave the defence turrets and civilian network in place on Verda.
+    PDVOverwatchComputer: SpawnEventContrabandCrate
+    TSFOverwatchComputer: SpawnEventContrabandCrate
+    TelecomServerFilledFreelance: SpawnEventContrabandCrate
+    TelecomServerFilledNfsd: SpawnEventContrabandCrate
+    MachineCryoSleepPod: SpawnEventContrabandCrate
+    VendingMachinePDVGear: SpawnEventContrabandCrate
+    SmartArmoryStorage: SpawnEventContrabandCrate
+    SpawnPointPDVInfantry: null
+    SpawnPointTsfInfantry: null
+    ClothingHeadHatUtilityTsfmc: null
+    ThiefBeacon: null
+    AirlockNfsdLocked: Airlock
+    AirlockNfsdGlassLocked: AirlockGlass
+    # SCM-end
+    SpawnMobWeaponTurretPDV: WeaponTurretPDV
+    # SCM-start: Verdansk's own red plateau flora gives way to Verda's
+    FloraTreeVerdanskPineRed: CoyoteFloraTreeMedPine
+    FloraTreeVerdanskPine: CoyoteFloraTreeMedPine
+    FloraTreeVerdanskDead: NebulaTreeDeadMaple
+    VerdanskStrippedTree: NebulaTreeDeadYew
+    FloraBoulderVerdansk: GoonStone
+    # SCM-end
+  # Verdansk's streets get the world's road surface.
+  replaceTiles:
+    FloorAsphalt: RMCPlanetHybrisaAsphalt
+    # SCM-start: the plateaus and lawns wear Verda's ground
+    FloorPlanetRedGrassVerdansk: FloorPlanetGrass
+    FloorPlanetGrassVerdansk: FloorPlanetGrass
+    FloorPlanetDirtVerdansk: FloorPlanetDirt
+    FloorPlanetDirtVerdanskNoEdge: FloorPlanetDirt
+    FloorPlanetVerdanskBedrock: FloorPlanetDirt
+    # SCM-end
+  entrances:
+  # North out of the park, west off the main avenue; as wide as a world road with its shoulders.
+  - start: -40,71
+    direction: North
+    width: 7
+    tile: RMCPlanetHybrisaAsphalt
+  - start: -79,39
+    direction: West
+    width: 7
+    tile: RMCPlanetHybrisaAsphalt
+  # Below the street, the world's own rock fills in around the bunker.
+  terrain:
+  - N14WallRockIndestructible
+  # Every level's tiles, Verdansk's own coordinates; the underground rock is left out (terrain below).
+  footprint: -105,-46,176,94
+  # Civilians in its rooms on every level, whatever has become of the city.
+  # What's become of the city this round. Indoor groups settle on roofed floor, upstairs too where upperLevels is set.
+  # SCM: fates with people or creatures wait for the NPC step
+  fates:
+  - name: safe
+    weight: 3

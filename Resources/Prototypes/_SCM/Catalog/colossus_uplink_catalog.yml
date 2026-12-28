@@ -51,20 +51,20 @@
 
 # Armor
 - type: listing
-  id: UplinkColossusM92Helmet
-  productEntity: ClothingHeadHardsuitM92
+  id: UplinkColossusM102Helmet # SCM
+  productEntity: ClothingHeadHardsuitM102 # SCM
   cost: { MonolithicCrystal: 2 }
   categories: [ UplinkColossusArmor ]
 
 - type: listing
-  id: UplinkColossusM92xHelmet
-  productEntity: ClothingHeadHardsuitM92x
+  id: UplinkColossusM102xHelmet # SCM
+  productEntity: ClothingHeadHardsuitM102x # SCM
   cost: { MonolithicCrystal: 3 }
   categories: [ UplinkColossusArmor ]
 
 - type: listing
-  id: UplinkColossusM93Hardsuit
-  productEntity: ClothingOuterHardsuitM93
+  id: UplinkColossusM103Hardsuit # SCM
+  productEntity: ClothingOuterHardsuitM103 # SCM
   cost: { MonolithicCrystal: 4 }
   categories: [ UplinkColossusArmor ]
 

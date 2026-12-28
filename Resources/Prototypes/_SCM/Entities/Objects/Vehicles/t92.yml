@@ -1,0 +1,342 @@
+- type: entity
+  parent: SCMHoverTankBase
+  id: SCMVehicleTankPlatformOneMan # SCM
+  suffix: One-man # SCM
+  name: T92BT "Platform"
+  description: An eight-seat engineering hover vehicle with a plow and a built-in ship repair turret. # SCM
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    layers:
+    - map: [ shadow ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: shadow
+    - map: [ exhaust ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust2 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust3 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust4 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ farDrives ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: far_drives
+    - sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi # SCM
+      state: far_drives_trim
+    - map: [ armor ] # SCM
+      state: armor
+    # SCM-start
+    - state: armor_trim
+    - map: [ accent ]
+      state: accent
+    # SCM-end
+    - map: [ base, baked-shadow ] # SCM
+      state: tank_base
+    - map: [ baseTrim ] # SCM
+      state: tank_base_trim
+    # SCM-start
+    - map: [ extraArmor ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: ballistic
+      visible: false
+    - map: [ extraArmorTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: ballistic_trim
+      visible: false
+    - map: [ extraSupport ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: overdrive
+      visible: false
+    - map: [ extraSupportTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: overdrive_trim
+      visible: false
+    # SCM-end
+    - map: [ damaged ]
+      state: damaged_frame
+      visible: false
+    - map: [ drives ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: drives
+    - sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi # SCM
+      state: drives_trim
+    - map: [ indicators ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: indicators
+      shader: unshaded
+      visible: false
+    - map: [ headlights ]
+      state: headlights
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    state: icon
+  # SCM-start
+  - type: VehicleSeats
+    driverIsGunner: true
+    blockAllHands: false
+    gunnerActions: []
+  - type: VehiclePaint
+    turretTrim: repair_turret_trim
+  - type: VehicleTurret
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    fixedState: repair_turret
+    rotationSpeedDegrees: 420
+    fadedAlpha: 0.12
+    pixelOffsets:
+      South: 0, 15
+      North: 0, 3
+      East: -14, 5
+      West: 14, 5
+  - type: Tag
+    tags: [ DoorBumpOpener, ShipRepairTool ]
+  - type: ShipRepairTool
+    maxRepairDistance: 8
+  - type: LimitedCharges
+    charges: 500
+    maxCharges: 1500
+  # SCM-end
+  - type: Strap
+    size: 960
+  - type: StrapSlots
+    offsets:
+    - 0.53, -0.75
+    - -0.53, -0.75
+    - 0.69, 0.28
+    - 0, 0.28
+    - -0.69, 0.28
+    - 0.69, 1.03
+    - 0, 1.03
+    - -0.69, 1.03
+  - type: VehicleInterior
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    state: interior
+    seatOffsets:
+      South: ["17,-23", "-17,-23", "22,10", "0,10", "-22,10", "22,34", "0,34", "-22,34"]
+      North: ["-17,25", "17,25", "-22,-8", "0,-8", "22,-8", "-22,-32", "0,-32", "22,-32"]
+      East: ["24,18", "24,-16", "-9,23", "-9,1", "-9,-21", "-33,23", "-33,1", "-33,-21"]
+      West: ["-24,-16", "-24,18", "9,-21", "9,1", "9,23", "33,-21", "33,1", "33,23"]
+  - type: HardpointSlots
+    family: Platform
+    plowMultiplier: 4
+    demolitionDps: 2000
+    slots:
+    - id: armor
+      hardpointType: Armor
+      visualLayer: extraArmor
+      startingItem: SCMTankPlow
+    - id: support
+      hardpointType: Support
+      visualLayer: extraSupport
+  # SCM-start
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      armor: !type:ContainerSlot
+      support: !type:ContainerSlot
+  # SCM-end
+
+- type: entity
+  parent: SCMHoverCombatTank
+  id: SCMVehicleTankTyphoon
+  name: T92M "Typhoon" LTB Cannon
+  description: A five-seat combat hover tank with a central turret and an energy shield.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    layers:
+    - map: [ shadow ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: shadow
+    - map: [ exhaust ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust2 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust3 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust4 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ farDrives ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: far_drives
+    - sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi # SCM
+      state: far_drives_trim
+    - map: [ armor ] # SCM
+      state: armor
+    # SCM-start
+    - state: armor_trim
+    - map: [ accent ]
+      state: accent
+    # SCM-end
+    - map: [ base, baked-shadow ] # SCM
+      state: typhoon_base
+    - map: [ baseTrim ] # SCM
+      state: typhoon_base_trim
+    # SCM-start
+    - map: [ extraArmor ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: ballistic
+      visible: false
+    - map: [ extraArmorTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: ballistic_trim
+      visible: false
+    - map: [ extraSupport ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: overdrive
+      visible: false
+    - map: [ extraSupportTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: overdrive_trim
+      visible: false
+    # SCM-end
+    - map: [ damaged ]
+      state: damaged_frame
+      visible: false
+    - map: [ drives ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: drives
+    - sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi # SCM
+      state: drives_trim
+    - map: [ indicators ]
+      sprite: _SCM/Structures/Vehicles/Tank/t92_hover.rsi
+      state: indicators
+      shader: unshaded
+      visible: false
+    - map: [ headlights ]
+      state: headlights
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    state: typhoon_icon
+  - type: VehicleInterior
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    state: typhoon_interior
+  - type: VehicleTurret
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+    pixelOffsets:
+      South: 0, 0
+      North: 0, 0
+      East: 0, 0
+      West: 0, 0
+  - type: HardpointSlots
+    family: Longstreet
+    loadout:
+      turret-cannon: SCMLongstreetCannon
+    slots:
+    - id: turret
+      hardpointType: Turret
+      startingItem: SCMTyphoonTurret
+      insertDelay: 3
+    - id: armor
+      hardpointType: Armor
+      visualLayer: extraArmor
+    - id: support
+      hardpointType: Support
+      visualLayer: extraSupport
+
+- type: entity
+  parent: SCMVehicleTankTyphoon
+  id: SCMVehicleTankTyphoonOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTankTyphoon
+  id: SCMVehicleTankTyphoonMinigun
+  name: T92M "Typhoon" LTAAAP Minigun
+  components:
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/loadouts.rsi
+    state: typhoon_minigun
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetMinigun
+
+- type: entity
+  parent: SCMVehicleTankTyphoonMinigun
+  id: SCMVehicleTankTyphoonMinigunOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTankTyphoon
+  id: SCMVehicleTankTyphoonAce
+  name: T92M "Typhoon" ACE Autocannon
+  components:
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/loadouts.rsi
+    state: typhoon_ace
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetAce
+
+- type: entity
+  parent: SCMVehicleTankTyphoonAce
+  id: SCMVehicleTankTyphoonAceOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTankTyphoon
+  id: SCMVehicleTankTyphoonDrgn
+  name: T92M "Typhoon" DRGN Flamer
+  components:
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/loadouts.rsi
+    state: typhoon_drgn
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetDrgn
+
+- type: entity
+  parent: SCMVehicleTankTyphoonDrgn
+  id: SCMVehicleTankTyphoonDrgnOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMLongstreetTurretFrame
+  id: SCMTyphoonTurret
+  name: T92M turret
+  description: A modular turret for the T92M hover tank.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/platform.rsi
+  - type: HardpointItem
+    visualSprite: _SCM/Structures/Vehicles/Tank/platform.rsi

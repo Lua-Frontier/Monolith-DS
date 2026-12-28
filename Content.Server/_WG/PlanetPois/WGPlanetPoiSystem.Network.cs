@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
+using Content.Server._WG.PlanetMap; // SCM
 using Content.Server._WG.Planets;
 using Content.Shared._WG.PlanetPois;
 using Content.Shared._WG.Planets;
@@ -15,6 +16,7 @@ using Robust.Server.Physics;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics; // SCM
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
@@ -192,23 +194,16 @@ public sealed partial class WGPlanetPoiSystem
                         site.TrailStart = new WGPlanetRoadSocket(origin + entry.Sockets[0].Offset, entry.Sockets[0].Direction);
                         site.Tiles = siteTiles;
                     }
-                    if (table.Roads != null && entry.Connection != WGPlanetPoiConnection.Isolated)
+                    // SCM-start: use the actual road surface through rotated POIs, including bends and junctions.
+                    if (entry.MapPath != null && entry.Connection == WGPlanetPoiConnection.Through && table.Roads is { } paved)
                     {
-                        // A site whose entrances can't be reached on this ground stays, off the roads.
-                        try
-                        {
-                            site.Sockets = ResolveSockets(ground, grid, entry, site, siteTiles, table.Roads, initialPins, centre, radius - 1, table.CentreClear);
-                            if (entry.Connection == WGPlanetPoiConnection.Through)
-                                ValidateThrough(ground, grid, site, siteTiles);
-                        }
-                        catch (InvalidOperationException error)
-                        {
-                            Log.Warning($"{entry.Name} on {ToPrettyString(ground)} stays off the roads: {error.Message}");
-                            site.Sockets = new List<WGPlanetRoadSocket>();
-                            site.AccessPaths.Clear();
-                            site.Connection = WGPlanetPoiConnection.Isolated;
-                        }
+                        var roadId = _tiles[paved.Tile].TileId;
+                        site.StreetBlocks = WGPlanetMapGeometry.StreetBlocks(siteTiles.Where(tile =>
+                            _maps.GetTileRef(ground, grid, tile).Tile.TypeId == roadId));
                     }
+                    // SCM-end
+                    if (table.Roads != null && entry.Connection != WGPlanetPoiConnection.Isolated)
+                        ResolveSiteRoads(ground, grid, entry, site, siteTiles, table.Roads, initialPins, centre, radius - 1, table.CentreClear); // SCM
                     site.Signal = SpawnSignal(ground, orbit, new Vector2i((actual.Left + actual.Right) / 2, (actual.Bottom + actual.Top) / 2), entry, table);
                     record.Sites.Add(site);
                     created.Add(site.Signal);
@@ -433,13 +428,8 @@ public sealed partial class WGPlanetPoiSystem
     private static Box2i BoundsOf(HashSet<Vector2i> tiles) => new(tiles.Min(t => t.X), tiles.Min(t => t.Y), tiles.Max(t => t.X) + 1, tiles.Max(t => t.Y) + 1);
     private static bool Contains(Box2i b, Vector2i t) => t.X >= b.Left && t.X < b.Right && t.Y >= b.Bottom && t.Y < b.Top;
 
-    /// <summary>
-    /// Plans the world's roads. A site whose own entrance can't be joined up, say one set down hard against the rock, is
-    /// left off the roads and the rest planned again, rather than the whole world going without. A priority site, a
-    /// cargo hub or a city, is routed first; when it still fails the plan is tried again with other seeds, then with its
-    /// other entrances first, and only the sites in its way are left off. The water is found first, a slice a tick, and
-    /// the planner, which touches nothing else of the world, runs on the thread pool: on a big world it takes seconds.
-    /// </summary>
+    // SCM-start
+    /// <summary>Retry only the site with the unreachable entrance. Other sites still occupy their reserved ground.</summary>
     private async Task<WGPlanetRoadPlan> PlanRoadsAsync(EntityUid ground, WGPlanetPoiComponent record, Vector2 centre, float radius,
         WGPlanetPoiTablePrototype table, WGPlanetRoadNetwork roads, HashSet<Vector2i> blocked)
     {
@@ -448,7 +438,6 @@ public sealed partial class WGPlanetPoiSystem
         var water = new Func<Vector2i, bool>(waterTiles.Contains);
         var walls = new HashSet<Vector2i>(blocked);
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        var retries = 0;
         while (true)
         {
             var sites = record.Sites.Select(site => new WGPlanetRoadSite(site.Bounds, site.Connection, site.Sockets, site.Priority)).ToList();
@@ -460,74 +449,72 @@ public sealed partial class WGPlanetPoiSystem
                 roads.ShoulderWidth, seed, water, shape, doors));
             if (TerminatingOrDeleted(ground))
                 return plan;
-            if (plan.Success || plan.FailedEntrance is not { } entrance)
+            if (plan.Success)
             {
+                // Roadside uses only its first socket. Do not pave or advertise any unused alternatives.
+                foreach (var site in record.Sites)
+                {
+                    if (site.Connection != WGPlanetPoiConnection.Roadside || site.Sockets.Count <= 1)
+                        continue;
+
+                    foreach (var unused in site.Sockets.Skip(1))
+                        site.AccessPaths.Remove(unused);
+                    site.Sockets.RemoveRange(1, site.Sockets.Count - 1);
+                }
+
                 Log.Info($"Roads on {ToPrettyString(ground)} planned in {watch.ElapsedMilliseconds} ms: {plan.Centreline.Count} tiles of centreline, {plan.Backbone.Count} on gates, exits and links.");
                 return plan;
             }
 
-            var failed = record.Sites.FirstOrDefault(site => site.Connection != WGPlanetPoiConnection.Isolated
-                                                             && site.Sockets.Any(socket => socket.Position == entrance));
+            if (plan.FailedEntrance is not { } entrance)
+                return plan;
+
+            var failed = record.Sites.FirstOrDefault(site => site.Connection switch
+            {
+                WGPlanetPoiConnection.Through => site.Sockets.Any(socket => socket.Position == entrance),
+                WGPlanetPoiConnection.Roadside => site.Sockets.FirstOrDefault()?.Position == entrance,
+                _ => false,
+            });
             if (failed == null)
                 return plan;
 
-            if (failed.Priority)
+            if (TryNextRoadEntrance(failed, entrance))
             {
-                Log.Info($"{Loc.GetString(failed.Name)} on {ToPrettyString(ground)} missed the roads, try {retries + 1}: {plan.Error}");
-                if (NextPriorityTry(record, failed, ref retries, ref seed))
-                    continue;
-
-                Log.Error($"{Loc.GetString(failed.Name)} on {ToPrettyString(ground)} can't reach the roads after {retries} tries; it stays off them.");
+                Log.Info($"{Loc.GetString(failed.Name)} on {ToPrettyString(ground)} will try {failed.Sockets[0].Position}: {plan.Error}");
+                continue;
             }
 
             Log.Warning($"{Loc.GetString(failed.Name)} on {ToPrettyString(ground)} stays off the roads: {plan.Error}");
-            failed.Sockets = new List<WGPlanetRoadSocket>();
-            failed.AccessPaths.Clear();
-            failed.Connection = WGPlanetPoiConnection.Isolated;
         }
     }
 
-    /// <summary>Seeds a priority site's failed plan gets before its other entrances are tried first.</summary>
-    private const int PrioritySeedTries = 4;
-
-    /// <summary>
-    /// Sets up the next try for a priority site that missed the roads: a new seed a few times, then each of its other
-    /// entrances first in turn, then each nearest other site left off the roads. False once nothing is left to try.
-    /// </summary>
-    private bool NextPriorityTry(WGPlanetPoiComponent record, WGPlanetPoiSite failed, ref int retries, ref int seed)
+    /// <summary>Try each entrance individually after a failed through route, starting with the other end.</summary>
+    internal static bool TryNextRoadEntrance(WGPlanetPoiSite site, Vector2i failedEntrance)
     {
-        retries++;
-        if (retries < PrioritySeedTries)
-        {
-            seed = _random.Next();
-            return true;
-        }
-
-        // A roadside site uses only its first entrance; another may face open ground.
-        var turn = retries - PrioritySeedTries + 1;
-        if (turn < failed.Sockets.Count)
-        {
-            failed.Sockets.Add(failed.Sockets[0]);
-            failed.Sockets.RemoveAt(0);
-            seed = _random.Next();
-            return true;
-        }
-
-        // The ordinary site nearest its first entrance may be the one in its way.
-        var at = failed.Sockets[0].Position;
-        var blocker = record.Sites
-            .Where(site => !site.Priority && site.Connection != WGPlanetPoiConnection.Isolated)
-            .OrderBy(site => (new Vector2((site.Bounds.Left + site.Bounds.Right) / 2f, (site.Bounds.Bottom + site.Bounds.Top) / 2f) - new Vector2(at.X, at.Y)).LengthSquared())
-            .FirstOrDefault();
-        if (blocker == null || retries > PrioritySeedTries + failed.Sockets.Count + 4)
+        var index = site.Sockets.FindIndex(socket => socket.Position == failedEntrance);
+        if (index < 0 || site.Connection == WGPlanetPoiConnection.Isolated ||
+            site.Connection == WGPlanetPoiConnection.Roadside && index != 0)
             return false;
 
-        Log.Warning($"{Loc.GetString(blocker.Name)} stays off the roads to make way for {Loc.GetString(failed.Name)}.");
-        blocker.Sockets = new List<WGPlanetRoadSocket>();
-        blocker.AccessPaths.Clear();
-        blocker.Connection = WGPlanetPoiConnection.Isolated;
-        return true;
+        var failed = site.Sockets[index];
+        site.Sockets.RemoveAt(index);
+        if (site.Connection == WGPlanetPoiConnection.Through && site.Sockets.Count > 0)
+        {
+            // This end may still work on its own if the opposite one also fails.
+            site.Connection = WGPlanetPoiConnection.Roadside;
+            site.Sockets.Add(failed);
+        }
+        else
+            site.AccessPaths.Remove(failed);
+
+        if (site.Sockets.Count > 0)
+            return true;
+
+        site.Connection = WGPlanetPoiConnection.Isolated;
+        site.AccessPaths.Clear();
+        return false;
     }
+    // SCM-end
 
     /// <summary>The ground's water tiles within the world's circle, found within the generation budget.</summary>
     private async Task<HashSet<Vector2i>> WaterTilesAsync(EntityUid ground, Vector2 centre, float radius)
@@ -898,6 +885,41 @@ public sealed partial class WGPlanetPoiSystem
         while (children.MoveNext(out var child)) created.Add(child);
     }
 
+    // SCM-start
+    /// <summary>A placed site without a through route can still be reached from one end.</summary>
+    internal void ResolveSiteRoads(EntityUid ground, MapGridComponent grid, WGPlanetPoiEntry entry, WGPlanetPoiSite site,
+        HashSet<Vector2i> tiles, WGPlanetRoadNetwork roads, HashSet<Vector2i> initialPins, Vector2 centre, float radius, float centreClear)
+    {
+        try
+        {
+            site.Sockets = ResolveSockets(ground, grid, entry, site, tiles, roads, initialPins, centre, radius, centreClear);
+            if (site.Connection != WGPlanetPoiConnection.Through)
+                return;
+
+            if (site.Sockets.Select(s => s.Position).Distinct().Count() < 2 ||
+                site.Sockets.Select(s => s.Direction).Distinct().Count() < 2)
+            {
+                site.Connection = WGPlanetPoiConnection.Roadside;
+                return;
+            }
+
+            ValidateThrough(ground, grid, site, tiles);
+        }
+        catch (InvalidOperationException error)
+        {
+            if (site.Sockets.Count > 0)
+                site.Connection = WGPlanetPoiConnection.Roadside;
+            else
+            {
+                site.Connection = WGPlanetPoiConnection.Isolated;
+                site.AccessPaths.Clear();
+            }
+
+            Log.Warning($"{site.Name} on {ToPrettyString(ground)} switched to {site.Connection}: {error.Message}");
+        }
+    }
+    // SCM-end
+
     /// <summary>Resolves usable boundary entrances without demolishing authored entities.</summary>
     private List<WGPlanetRoadSocket> ResolveSockets(EntityUid ground, MapGridComponent grid, WGPlanetPoiEntry entry, WGPlanetPoiSite site, HashSet<Vector2i> tiles, WGPlanetRoadNetwork roads, HashSet<Vector2i> initialPins, Vector2 centre, float radius, float centreClear)
     {
@@ -911,8 +933,19 @@ public sealed partial class WGPlanetPoiSystem
             {
                 var position = site.Origin + socket.Offset;
                 var direction = Direction(socket.Direction);
-                if (!Contains(site.Bounds, position) || Contains(site.Bounds, position+direction) || !tiles.Contains(position) || !Usable(ground, grid, position))
-                    throw new InvalidOperationException($"{entry.Name} has an unusable or inward socket at {socket.Offset}.");
+                // SCM-start
+                if (!Contains(site.Bounds, position) || Contains(site.Bounds, position + direction) ||
+                    !tiles.Contains(position) || !Usable(ground, grid, position) ||
+                    entry.MapPath != null && entry.Connection == WGPlanetPoiConnection.Through &&
+                    !VehicleEntranceFits(ground, grid, tiles, position, socket.Direction))
+                {
+                    if (entry.MapPath == null)
+                        throw new InvalidOperationException($"{entry.Name} has an unusable or inward socket at {socket.Offset}.");
+
+                    Log.Warning($"{entry.Name} skips the unusable entrance at {socket.Offset}.");
+                    continue;
+                }
+                // SCM-end
                 sockets.Add(new WGPlanetRoadSocket(position, socket.Direction));
             }
         }
@@ -986,6 +1019,10 @@ public sealed partial class WGPlanetPoiSystem
             }
         }
         sockets = sockets.Distinct().ToList();
+        // SCM-start: keep alternatives for authored sites until a route succeeds.
+        if (entry.MapPath != null && sockets.Count > 0)
+            return sockets;
+        // SCM-end
         var needed = entry.Connection == WGPlanetPoiConnection.Through ? 2 : 1;
         if (sockets.Select(s => s.Position).Distinct().Count() < needed)
             throw new InvalidOperationException($"{entry.Name} needs {needed} distinct usable boundary exits; no walls will be demolished.");
@@ -1003,25 +1040,86 @@ public sealed partial class WGPlanetPoiSystem
         return sockets;
     }
 
-    /// <summary>Checks authored through entrances share a usable on-site corridor.</summary>
+    // SCM-start
+    // The first complete 3x3 footprint is one tile inside the edge. The planner checks the outer approach.
+    private bool VehicleEntranceFits(EntityUid ground, MapGridComponent grid, HashSet<Vector2i> tiles,
+        Vector2i position, WGPlanetPoiDirection direction)
+    {
+        return VehicleFits(ground, grid, tiles, position - Direction(direction));
+    }
+
+    private bool VehicleFits(EntityUid ground, MapGridComponent grid, HashSet<Vector2i> tiles, Vector2i centre)
+    {
+        for (var x = -1; x <= 1; x++)
+        for (var y = -1; y <= 1; y++)
+        {
+            var tile = centre + new Vector2i(x, y);
+            if (!tiles.Contains(tile) || _maps.GetTileRef(ground, grid, tile).Tile.IsEmpty)
+                return false;
+        }
+
+        // A buggy or Humvee can turn within 2.8 m. Include overhanging fixtures, but ignore movable traffic.
+        var space = Box2.CenteredAround((Vector2) centre + new Vector2(0.5f), new Vector2(2.8f));
+        _overhang.Clear();
+        _lookup.GetLocalEntitiesIntersecting(ground, space, _overhang, LookupFlags.Static);
+        foreach (var uid in _overhang)
+        {
+            if (BlocksVehicle(uid))
+                return false;
+        }
+
+        return true;
+    }
+
+    private bool BlocksVehicle(EntityUid uid)
+    {
+        if (!TryComp<PhysicsComponent>(uid, out var body) || body.BodyType != BodyType.Static || !body.CanCollide ||
+            !TryComp<FixturesComponent>(uid, out var fixtures))
+            return false;
+
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (fixture.Hard && ((fixture.CollisionLayer & (int) CollisionGroup.LargeMobMask) != 0
+                || (fixture.CollisionMask & (int) CollisionGroup.LargeMobLayer) != 0))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Mapped roads need vehicle clearance. Procedural dungeon entrances share a footpath.</summary>
     private void ValidateThrough(EntityUid ground, MapGridComponent grid, WGPlanetPoiSite site, HashSet<Vector2i> tiles)
     {
-        var reachable = new HashSet<Vector2i>();
+        var vehicles = site.City || site.MapPath != null;
+        Vector2i Entrance(WGPlanetRoadSocket socket) => vehicles
+            ? socket.Position - Direction(socket.Direction)
+            : site.AccessPaths.TryGetValue(socket, out var access) ? access[0] : socket.Position;
+
+        var remaining = site.Sockets.Select(Entrance).ToHashSet();
+        var start = Entrance(site.Sockets[0]);
+        var visited = new HashSet<Vector2i> { start };
         var queue = new Queue<Vector2i>();
-        Vector2i Entrance(WGPlanetRoadSocket socket) => site.AccessPaths.TryGetValue(socket, out var access) ? access[0] : socket.Position;
-        queue.Enqueue(Entrance(site.Sockets[0]));
+        var directions = Enum.GetValues<WGPlanetPoiDirection>();
+        queue.Enqueue(start);
         while (queue.TryDequeue(out var current))
         {
-            if (!reachable.Add(current)) continue;
-            foreach (var direction in Enum.GetValues<WGPlanetPoiDirection>())
+            if (vehicles ? !VehicleFits(ground, grid, tiles, current) : !Usable(ground, grid, current))
+                continue;
+
+            if (remaining.Remove(current) && remaining.Count == 0)
+                return;
+
+            foreach (var direction in directions)
             {
                 var next = current + Direction(direction);
-                if (tiles.Contains(next) && !reachable.Contains(next) && Usable(ground, grid, next)) queue.Enqueue(next);
+                if (tiles.Contains(next) && visited.Add(next))
+                    queue.Enqueue(next);
             }
         }
-        if (site.Sockets.Any(socket => !reachable.Contains(Entrance(socket))))
-            throw new InvalidOperationException($"{site.Name} through exits do not share a usable internal corridor.");
+
+        throw new InvalidOperationException($"{site.Name} through exits do not share a usable internal corridor.");
     }
+    // SCM-end
 
     /// <summary>Accepts real floor and operable door tiles while rejecting solid obstacles.</summary>
     private bool Usable(EntityUid ground, MapGridComponent grid, Vector2i tile)

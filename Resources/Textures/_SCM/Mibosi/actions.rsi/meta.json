@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Mibosi actions by c_quarian (discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "rage"
+    },
+    {
+      "name": "dash"
+    },
+    {
+      "name": "sweep"
+    },
+    {
+      "name": "parry"
+    }
+  ]
+}

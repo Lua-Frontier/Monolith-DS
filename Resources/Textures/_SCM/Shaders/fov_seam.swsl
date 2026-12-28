@@ -13,16 +13,25 @@ void fragment()
     if (depth < dist)
         discard;
 
-    // An isolated missing back face leaves one angular sample visible behind the hull.
-    // Require a near face on this ray and matching back faces on both sides.
+    // SCM-start
+    // Only extend the mask inside a wall, never across an open sightline.
     highp float front = zClydeShadowDepthUnpack(texture2D(TEXTURE, vec2(u, 0.25))).x;
     if (front >= dist)
         discard;
 
     highp float left = zClydeShadowDepthUnpack(texture2D(TEXTURE, vec2(u - angularStep, 0.75))).x;
     highp float right = zClydeShadowDepthUnpack(texture2D(TEXTURE, vec2(u + angularStep, 0.75))).x;
-    if (abs(left - right) > 0.125 || max(left, right) >= dist || front > max(left, right))
+    if (abs(left - right) > 0.125 || front > max(left, right))
         discard;
+
+    // Clyde rounds both the grid origin and tile vertices, but FOV uses unsnapped edges.
+    // Allow one pixel per axis, capped at two source pixels when zoomed out.
+    highp float pixelSize = 2.0 * length(clipToDiff[0].xy) * SCREEN_PIXEL_SIZE.x;
+    highp float margin = min(1.414214 * pixelSize, 2.0 / 32.0);
+    // Matching neighbours also cover a single missing back-face sample.
+    if (depth - dist > margin && max(left, right) >= dist)
+        discard;
+    // SCM-end
 
     COLOR = occludeColor;
 }

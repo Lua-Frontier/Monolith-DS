@@ -1,8 +1,8 @@
 ﻿<Control
     xmlns="https://spacestation14.io"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls">
-    <!-- SCM-start: Dead Space 14 AHelp visual -->
-    <PanelContainer StyleClasses="DS14MenuShell">
+    <!-- SCM-start -->
+    <PanelContainer StyleClasses="SCMMenuShell">
         <BoxContainer Orientation="Vertical"
                       Margin="8"
                       SeparationOverride="8">
@@ -23,16 +23,16 @@
             <BoxContainer Name="AdminActions" Orientation="Horizontal"
                           SeparationOverride="6"
                           MinHeight="32">
-                <CheckBox Name="AdminOnly" Access="Public" Text="{Loc 'admin-ahelp-admin-only'}" ToolTip="{Loc 'admin-ahelp-admin-only-tooltip'}" StyleClasses="DS14MenuProfileControl" />
-                <CheckBox Name="PlaySound" Access="Public" Text="{Loc 'admin-bwoink-play-sound'}" Pressed="True" StyleClasses="DS14MenuProfileControl" />
-                <Button Visible="True" Name="PopOut" Access="Public" Text="{Loc 'admin-logs-pop-out'}" StyleClasses="DS14MenuProfileControl" HorizontalAlignment="Left" />
+                <CheckBox Name="AdminOnly" Access="Public" Text="{Loc 'admin-ahelp-admin-only'}" ToolTip="{Loc 'admin-ahelp-admin-only-tooltip'}" StyleClasses="SCMMenuProfileControl" />
+                <CheckBox Name="PlaySound" Access="Public" Text="{Loc 'admin-bwoink-play-sound'}" Pressed="True" StyleClasses="SCMMenuProfileControl" />
+                <Button Visible="True" Name="PopOut" Access="Public" Text="{Loc 'admin-logs-pop-out'}" StyleClasses="SCMMenuProfileControl" HorizontalAlignment="Left" />
                 <Control HorizontalExpand="True" />
-                <Button Visible="False" Name="Bans" Text="{Loc 'admin-player-actions-bans'}" StyleClasses="DS14MenuProfileControl" />
-                <Button Visible="False" Name="Notes" Text="{Loc 'admin-player-actions-notes'}" StyleClasses="DS14MenuProfileControl" />
-                <Button Visible="False" Name="Kick" Text="{Loc 'admin-player-actions-kick'}" StyleClasses="DS14MenuProfileControlDanger" />
-                <Button Visible="False" Name="Ban" Text="{Loc 'admin-player-actions-ban'}" StyleClasses="DS14MenuProfileControlDanger" />
-                <Button Visible="False" Name="Respawn" Text="{Loc 'admin-player-actions-respawn'}" StyleClasses="DS14MenuProfileControl" />
-                <Button Visible="False" Name="Follow" Text="{Loc 'admin-player-actions-follow'}" StyleClasses="DS14MenuProfileControl" />
+                <Button Visible="False" Name="Bans" Text="{Loc 'admin-player-actions-bans'}" StyleClasses="SCMMenuProfileControl" />
+                <Button Visible="False" Name="Notes" Text="{Loc 'admin-player-actions-notes'}" StyleClasses="SCMMenuProfileControl" />
+                <Button Visible="False" Name="Kick" Text="{Loc 'admin-player-actions-kick'}" StyleClasses="SCMMenuProfileControlDanger" />
+                <Button Visible="False" Name="Ban" Text="{Loc 'admin-player-actions-ban'}" StyleClasses="SCMMenuProfileControlDanger" />
+                <Button Visible="False" Name="Respawn" Text="{Loc 'admin-player-actions-respawn'}" StyleClasses="SCMMenuProfileControl" />
+                <Button Visible="False" Name="Follow" Text="{Loc 'admin-player-actions-follow'}" StyleClasses="SCMMenuProfileControl" />
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

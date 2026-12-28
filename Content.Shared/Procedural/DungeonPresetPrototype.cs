@@ -12,4 +12,7 @@ public sealed partial class DungeonPresetPrototype : IPrototype
     /// </summary>
     [DataField("roomPacks", required: true)]
     public List<Box2i> RoomPacks = new();
+
+    [DataField] public Box2i? ExpeditionRoomPack; // SCM
+    [DataField] public List<Box2i>? ExpeditionFloorPacks; // SCM
 }

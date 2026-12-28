@@ -1,4 +1,8 @@
 using Content.Shared._Mono.ShipRepair.Components;
+// SCM-start
+using Content.Shared._SCM.Vehicles;
+using Content.Shared._SCM.Vehicles.Components;
+// SCM-end
 using Content.Shared.Eye;
 using Content.Shared.Hands;
 using Content.Shared.Inventory.Events;
@@ -15,7 +19,35 @@ public sealed partial class ShipRepairSystem
         SubscribeLocalEvent<ShipRepairToolComponent, GotEquippedEvent>(OnScanEquipped);
         SubscribeLocalEvent<ShipRepairToolComponent, GotUnequippedEvent>(OnScanUnequipped);
         SubscribeLocalEvent<RepairDataEyeComponent, GetVisMaskEvent>(OnGetVis);
+        // SCM-start
+        SubscribeLocalEvent<ShipRepairToolComponent, VehicleTurretControlChangedEvent>(OnRepairControlChanged);
+        SubscribeLocalEvent<ShipRepairToolComponent, ComponentShutdown>(OnRepairToolShutdown);
+        // SCM-end
     }
+
+    // SCM-start
+    private void OnRepairControlChanged(Entity<ShipRepairToolComponent> ent, ref VehicleTurretControlChangedEvent args)
+    {
+        if (args.Manned)
+            OnEquip(args.User);
+        else
+            ReleaseRepairDriver(ent, args.User);
+    }
+
+    private void OnRepairToolShutdown(Entity<ShipRepairToolComponent> ent, ref ComponentShutdown args)
+    {
+        if (TryComp<VehicleTurretComponent>(ent, out var turret) && turret.Manned &&
+            TryComp<VehicleSeatsComponent>(ent, out var seats) && seats.Driver is { } driver)
+            ReleaseRepairDriver(ent, driver);
+    }
+
+    private void ReleaseRepairDriver(Entity<ShipRepairToolComponent> ent, EntityUid driver)
+    {
+        CancelRepairs(ent);
+        if (!TerminatingOrDeleted(driver))
+            OnUnequip(driver);
+    }
+    // SCM-end
 
     private void OnEquip(EntityUid user)
     {

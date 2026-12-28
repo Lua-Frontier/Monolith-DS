@@ -1890,8 +1890,13 @@ namespace Content.Client.Stylesheets
                     {
                         Modulate = ButtonColorGoodDefault
                     }),
-//            }).ToList()); // Commented by SCM
-            }).Concat(HudThemeStyles.GetRules(resCache)).Concat(DeadSpaceAHelpStyles.GetRules(resCache)).Concat(ConsoleStyles.GetRules(resCache)).Concat(LobbyHudStyles.GetRules(resCache)).Concat(Content.Client._SCM.RpPanel.RpPanelStyles.GetRules(resCache)).ToList()); // SCM: register the Dead Space 14 AHelp visual rules in the legacy stylesheet pipeline. // SCM: + console styles // SCM: + lobby styles // SCM: + hud theme
+            // SCM-start
+            }).Concat(HudThemeStyles.GetRules(resCache))
+                .Concat(ConsoleStyles.GetRules(resCache))
+                .Concat(LobbyHudStyles.GetRules(resCache))
+                .Concat(Content.Client._SCM.RpPanel.RpPanelStyles.GetRules(resCache))
+                .ToList());
+            // SCM-end
         }
     }
 }

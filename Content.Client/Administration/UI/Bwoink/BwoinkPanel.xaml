@@ -5,14 +5,14 @@
     HorizontalExpand="True"
     VerticalExpand="True"
     SeparationOverride="6">
-    <!-- SCM-start: Dead Space 14 AHelp visual -->
+    <!-- SCM-start -->
     <OutputPanel Name="TextOutput"
                  VerticalExpand="True"
-                 StyleClasses="DS14MenuTextArea" />
+                 StyleClasses="SCMMenuTextArea" />
     <RichTextLabel Name="TypingIndicator"
                    Access="Public" />
     <HistoryLineEdit Name="SenderLineEdit"
-                     StyleClasses="DS14MenuInput" />
+                     StyleClasses="SCMMenuInput" />
     <RichTextLabel Name="RelayedToDiscordLabel"
                    Access="Public"
                    Visible="False" />

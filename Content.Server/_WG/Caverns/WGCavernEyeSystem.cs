@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server._CE.ZLevels.Core;
 using Content.Server.Parallax;
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Robust.Shared;
 using Robust.Shared.Configuration;
@@ -95,6 +96,24 @@ public sealed partial class WGCavernEyeSystem : EntitySystem
         if (Transform(viewer).MapUid != ground)
             return false;
 
+        // SCM-start: both expedition floors are already generated. Only stream the lower one near a shaft.
+        var seeing = CompOrNull<WGCavernViewerComponent>(viewer)?.Ground == ground;
+        var reach = _viewHalf * viewScale + (seeing ? LeaveMargin : EnterMargin);
+        if (TryComp<SalvageExpeditionComponent>(ground, out var expedition) && expedition.Basement is { } lower)
+        {
+            if (!TryComp<SalvageExpeditionBasementComponent>(lower, out var basement) || TerminatingOrDeleted(lower))
+                return false;
+
+            foreach (var tile in basement.StairOpenings)
+            {
+                if (InReach(tile, position, reach))
+                    return true;
+            }
+
+            return false;
+        }
+        // SCM-end
+
         // A ghost that may not generate terrain would generate the cavern through its eye.
         if (!_biome.WgCanLoad(viewer))
             return false;
@@ -102,8 +121,6 @@ public sealed partial class WGCavernEyeSystem : EntitySystem
         if (!TryComp<WGCavernGroundComponent>(ground, out var comp) || TerminatingOrDeleted(comp.Cavern))
             return false;
 
-        var seeing = CompOrNull<WGCavernViewerComponent>(viewer)?.Ground == ground;
-        var reach = _viewHalf * viewScale + (seeing ? LeaveMargin : EnterMargin);
         return AnyHoleWithin(comp, position, reach);
     }
 
@@ -113,13 +130,19 @@ public sealed partial class WGCavernEyeSystem : EntitySystem
     {
         foreach (var tile in ground.Shades.Keys)
         {
-            var dx = MathF.Max(MathF.Max(tile.X - position.X, position.X - tile.X - 1f), 0f);
-            var dy = MathF.Max(MathF.Max(tile.Y - position.Y, position.Y - tile.Y - 1f), 0f);
-
-            if (dx <= reach && dy <= reach)
+            if (InReach(tile, position, reach)) // SCM
                 return true;
         }
 
         return false;
     }
+
+    // SCM-start
+    private static bool InReach(Vector2i tile, Vector2 position, float reach)
+    {
+        var dx = MathF.Max(MathF.Max(tile.X - position.X, position.X - tile.X - 1f), 0f);
+        var dy = MathF.Max(MathF.Max(tile.Y - position.Y, position.Y - tile.Y - 1f), 0f);
+        return dx <= reach && dy <= reach;
+    }
+    // SCM-end
 }

@@ -1,4 +1,4 @@
-safety-deposit-console-box-label = Ячейка { $id }
+﻿safety-deposit-console-box-label = Ячейка { $id }
 safety-deposit-popup-invalid-size = Ошибка: неверный размер ячейки.
 safety-deposit-popup-no-character = Ошибка: не удалось загрузить данные персонажа.
 safety-deposit-popup-no-bank = Ошибка: банковский счёт не найден.
@@ -9,6 +9,8 @@ safety-deposit-popup-insert-box = Вставьте сейфовую ячейку
 safety-deposit-popup-invalid-box = Неподходящая сейфовая ячейка.
 safety-deposit-popup-not-owner = Эта ячейка вам не принадлежит.
 safety-deposit-popup-no-storage = Ошибка: у ячейки нет хранилища.
+# SCM
+safety-deposit-popup-save-failed = Не удалось сохранить ячейку. Извлеките «{ $item }» и попробуйте снова.
 safety-deposit-popup-stored = Содержимое ячейки сохранено, ячейка сдана на хранение.
 safety-deposit-popup-not-found = Ячейка не найдена.
 safety-deposit-popup-not-lost = Эта ячейка не утеряна, вернуть её нельзя.

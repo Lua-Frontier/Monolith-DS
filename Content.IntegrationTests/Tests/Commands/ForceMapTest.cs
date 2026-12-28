@@ -1,3 +1,7 @@
+// SCM-start
+using System.Linq;
+using Content.IntegrationTests.Tests._NF;
+// SCM-end
 using Content.Server.Maps;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
@@ -12,9 +16,16 @@ public sealed class ForceMapTest
     private const string BadMapName = "asdf_asd-fa__sdfAsd_f"; // Hopefully no one ever names a map this...
     private const string TestMapEligibleName = "ForceMapTestEligible";
     private const string TestMapIneligibleName = "ForceMapTestIneligible";
+    private const string IneligiblePool = "ForceMapTestPool"; // SCM
 
     [TestPrototypes]
     private static readonly string TestMaps = @$"
+# SCM-start
+- type: gameMapPool
+  id: {IneligiblePool}
+  maps: [{TestMapIneligibleName}]
+# SCM-end
+
 - type: gameMap
   id: {TestMapIneligibleName}
   mapName: {TestMapIneligibleName}
@@ -40,6 +51,31 @@ public sealed class ForceMapTest
         - type: StationNameSetup
           mapNameTemplate: ""Empty""
 ";
+
+    // SCM-start
+    [Test]
+    public async Task FrontierIsFallbackWhenNoMapIsEligible()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var maps = server.ResolveDependency<IGameMapManager>();
+        await server.WaitAssertion(() =>
+        {
+            var previous = server.CfgMan.GetCVar(CCVars.GameMapPool);
+            try
+            {
+                server.CfgMan.SetCVar(CCVars.GameMapPool, IneligiblePool);
+                Assert.That(maps.AllVotableMaps().Single().ID, Is.EqualTo(TestMapIneligibleName));
+                Assert.That(maps.CurrentlyEligibleMaps().Single().ID, Is.EqualTo(FrontierConstants.Frontier));
+            }
+            finally
+            {
+                server.CfgMan.SetCVar(CCVars.GameMapPool, previous);
+            }
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task TestForceMapCommand()

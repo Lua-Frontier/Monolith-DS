@@ -37,6 +37,7 @@
   minLimit: 0
   loadouts:
   - StationRepClothingHandsGlovesCombat # Mono
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: StationRepPDA

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "license": "CC-BY-NC-SA-3.0",
-  "copyright": "made by okhrimm(discord) for SS14 Server Dead Space. Do not reuse",
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation at https://github.com/vgstation-coders/vgstation13/blob/Bleeding-Edge/icons/mob/mask.dmi. erhardsteinhauer (discord/github) grayscaled and added additional sprites for species, modified by zeranov (disc:core_mene) for monolith station and RU S.T.A.K.L.E.R. SCM redesign, icons, in-hand sprites and species variants by c_quarian (discord).",
   "size": {
     "x": 32,
     "y": 32
@@ -41,6 +41,38 @@
     },
     {
       "name": "equipped-BALACLAVA-avali",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-arachnid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-chitinid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-diona",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-ipc",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-protogen",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-shark",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-demon",
+      "directions": 4
+    },
+    {
+      "name": "equipped-BALACLAVA-tajaran",
       "directions": 4
     },
     {

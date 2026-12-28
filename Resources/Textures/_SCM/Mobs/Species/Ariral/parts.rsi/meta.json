@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "by marteeno on discord for ShibaStation, head_f head_m resprite HacksLua, torso_f chest and full torso redrawn by c_quarian (discord)",
+    "copyright": "by marteeno on discord for ShibaStation, head_f head_m resprite HacksLua, torso_f chest and full torso redrawn by c_quarian (discord), hip and thigh shading by c_quarian (discord) based on MobDemon by lunalita and melissandravov",
     "size": {
       "x": 32,
       "y": 32
@@ -9,6 +9,14 @@
     "states": [
       {
         "name": "full"
+      },
+      {
+        "name": "torso_f",
+        "directions": 4
+      },
+      {
+        "name": "torso_m",
+        "directions": 4
       },
       {
         "name": "head_f",
@@ -19,31 +27,11 @@
         "directions": 4
       },
       {
-        "name": "l_arm",
-        "directions": 4
-      },
-      {
-        "name": "l_foot",
-        "directions": 4
-      },
-      {
-        "name": "l_hand",
-        "directions": 4
-      },
-      {
-        "name": "l_leg",
-        "directions": 4
-      },
-      {
         "name": "r_arm",
         "directions": 4
       },
       {
-        "name": "r_foot",
-        "directions": 4
-      },
-      {
-        "name": "r_hand",
+        "name": "l_arm",
         "directions": 4
       },
       {
@@ -51,11 +39,23 @@
         "directions": 4
       },
       {
-        "name": "torso_f",
+        "name": "l_leg",
         "directions": 4
       },
       {
-        "name": "torso_m",
+        "name": "l_foot",
+        "directions": 4
+      },
+      {
+        "name": "r_foot",
+        "directions": 4
+      },
+      {
+        "name": "l_hand",
+        "directions": 4
+      },
+      {
+        "name": "r_hand",
         "directions": 4
       }
     ]

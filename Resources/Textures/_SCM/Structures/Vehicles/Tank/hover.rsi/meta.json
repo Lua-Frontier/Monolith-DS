@@ -12,11 +12,19 @@
       "directions": 4
     },
     {
+      "name": "drives_trim",
+      "directions": 4
+    },
+    {
       "name": "shadow",
       "directions": 4
     },
     {
       "name": "far_drives",
+      "directions": 4
+    },
+    {
+      "name": "far_drives_trim",
       "directions": 4
     },
     {

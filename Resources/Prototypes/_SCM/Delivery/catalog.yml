@@ -35,8 +35,8 @@
   - TraderDepot
   - TraderDepotAlt
   - TraderTradeMall
-  - CrocusPDVArmory
-  - CrocusTSFArmory
+  - VerdanskPDVArmory # SCM
+  - VerdanskTSFArmory # SCM
   - BlueSpaceVendInventory
   - MieyoAutomatedTrader
   - EmptyVendingMachineInventory

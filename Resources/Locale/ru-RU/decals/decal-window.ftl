@@ -6,4 +6,8 @@ decal-placer-window-enable-auto = Использовать автонастро�
 decal-placer-window-enable-snap = Привязка к тайлу
 decal-placer-window-enable-cleanable = Стираемый
 decal-placer-window-palette = Палитра
+# SCM-start
+decal-placer-window-copy = Копировать декаль
+decal-placer-window-copy-hint = ЛКМ копирует выбранную декаль, ПКМ отменяет выбор. Привязка к тайлу сохраняется.
+# SCM-end
 palette-color-picker-window-title = Палитры

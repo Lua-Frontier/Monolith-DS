@@ -4,6 +4,9 @@
 ent-SCMVehicleTankOneMan = { ent-SCMVehicleTank }
     .desc = { ent-SCMVehicleTank.desc }
     .suffix = Одноручный
+ent-SCMVehicleTankFV150HOneMan = { ent-SCMVehicleTankFV150H }
+    .desc = { ent-SCMVehicleTankFV150H.desc }
+    .suffix = Одноручный
 ent-SCMVehicleSPPVanOneMan = { ent-SCMVehicleSPPVan }
     .desc = { ent-SCMVehicleSPPVan.desc }
     .suffix = Одноручный

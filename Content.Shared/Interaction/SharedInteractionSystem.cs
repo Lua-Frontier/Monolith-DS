@@ -678,8 +678,6 @@ namespace Content.Shared.Interaction
             if (MathHelper.CloseTo(length, 0))
                 return true;
 
-            predicate ??= _ => false;
-
             if (length > MaxRaycastRange)
             {
                 Log.Warning("InRangeUnobstructed check performed over extreme range. Limiting CollisionRay size.");
@@ -687,9 +685,10 @@ namespace Content.Shared.Interaction
             }
 
             var ray = new CollisionRay(origin.Position, dir.Normalized(), (int) collisionMask);
-            var rayResults = _broadphase.IntersectRayWithPredicate(origin.MapId, ray, length, predicate.Invoke, false).ToList();
-
-            return rayResults.Count == 0;
+            // SCM-start
+            return !_broadphase.IntersectRayWithPredicate(origin.MapId, ray, predicate,
+                static (uid, ignored) => ignored?.Invoke(uid) ?? false, length, returnOnFirstHit: false).Any();
+            // SCM-end
         }
 
         public bool InRangeUnobstructed(

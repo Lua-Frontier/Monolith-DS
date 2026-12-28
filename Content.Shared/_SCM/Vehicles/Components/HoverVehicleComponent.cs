@@ -32,6 +32,8 @@ public sealed partial class HoverVehicleComponent : Component
     [DataField] public float CoastDeceleration;
     [DataField] public float LiftHeight;
     [DataField] public float LiftDuration = 1.5f;
+    [DataField] public float ExhaustWidth = 0.55f;
+    [DataField] public float? ExhaustSideWidth;
     [DataField] public Dictionary<Direction, List<Vector2>> ExhaustPixels = new();
 
     // Клиентская фаза подъёма. Физический корпус не отрывается от карты.

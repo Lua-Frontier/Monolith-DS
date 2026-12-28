@@ -16,6 +16,7 @@ public sealed partial class TrailOverlay : Overlay
 {
     private const int MaxPoints = 8;
     private const int MaxTrails = 256;
+    private const int BatchSize = 64; // SCM
     private const float Lifetime = 0.09f;
     private const float SampleInterval = 1f / 90f;
     private const float MaxJump = 3f;
@@ -37,7 +38,7 @@ public sealed partial class TrailOverlay : Overlay
     private readonly Dictionary<EntityUid, Trail> _trails = new();
     private readonly Stack<Trail> _pool = new();
     private readonly List<EntityUid> _expired = new();
-    private readonly DrawVertexUV2DColor[] _vertices = new DrawVertexUV2DColor[MaxPoints * 2];
+    private readonly DrawVertexUV2DColor[] _vertices = new DrawVertexUV2DColor[BatchSize * (MaxPoints * 2 + 2) - 2]; // SCM
     private float _now;
     private EntityUid _frame;
     private MapId _frameMap;
@@ -201,10 +202,14 @@ public sealed partial class TrailOverlay : Overlay
         trail.Frame = frame;
     }
 
+    // SCM-start
     protected override void Draw(in OverlayDrawArgs args)
     {
         var world = args.WorldHandle;
         var bounds = args.WorldAABB.Enlarged(MaxJump);
+        var transform = Matrix3x2.Identity;
+        var strips = 0;
+        var count = 0;
         world.UseShader(_shader);
         foreach (var trail in _trails.Values)
         {
@@ -212,22 +217,39 @@ public sealed partial class TrailOverlay : Overlay
                 continue;
 
             var toWorld = _transforms.GetWorldMatrix(trail.Frame);
-            toWorld.Translation += trail.Shift; // SCM
+            toWorld.Translation += trail.Shift;
             if (!bounds.Contains(Vector2.Transform(trail.Last, toWorld)))
                 continue;
 
-            var count = BuildStrip(trail);
-            world.SetTransform(toWorld);
-            world.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, Texture.White, _vertices.AsSpan(0, count));
+            if (strips > 0 && (strips == BatchSize || transform != toWorld))
+            {
+                Flush(world, transform, count);
+                strips = 0;
+                count = 0;
+            }
+
+            transform = toWorld;
+            count = AppendStrip(trail, count);
+            strips++;
         }
+        if (count > 0)
+            Flush(world, transform, count);
+
         world.SetTransform(Matrix3x2.Identity);
         world.UseShader(null);
     }
 
-    // -- Лента сужается и гаснет к хвосту; самая свежая точка — голова у снаряда
-    private int BuildStrip(Trail trail)
+    private void Flush(DrawingHandleWorld world, Matrix3x2 transform, int count)
     {
-        var count = 0;
+        world.SetTransform(transform);
+        world.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, Texture.White, _vertices.AsSpan(0, count));
+    }
+
+    // -- Лента сужается и гаснет к хвосту; самая свежая точка — голова у снаряда
+    private int AppendStrip(Trail trail, int offset)
+    {
+        var count = offset == 0 ? 0 : offset + 2;
+        var tint = Color.FromSrgb(trail.Color);
         for (var i = 0; i < trail.Count; i++)
         {
             var point = trail.Points[i];
@@ -237,13 +259,21 @@ public sealed partial class TrailOverlay : Overlay
             var normal = Vector2.Normalize(new Vector2(-direction.Y, direction.X));
             var life = Math.Clamp(1f - (_now - trail.Times[i]) / Lifetime, 0f, 1f);
             var half = normal * trail.Width * life;
-            var color = Color.FromSrgb(trail.Color.WithAlpha(trail.Color.A * life));
+            var color = tint.WithAlpha(tint.A * life);
             _vertices[count++] = new DrawVertexUV2DColor(point + half, Vector2.Zero, color);
             _vertices[count++] = new DrawVertexUV2DColor(point - half, Vector2.Zero, color);
         }
 
+        // Повторяем крайние вершины, чтобы на стыке лент остались только вырожденные треугольники.
+        if (offset > 0)
+        {
+            _vertices[offset] = _vertices[offset - 1];
+            _vertices[offset + 1] = _vertices[offset + 2];
+        }
+
         return count;
     }
+    // SCM-end
 
     protected override void DisposeBehavior()
     {

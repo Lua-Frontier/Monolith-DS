@@ -28,7 +28,7 @@ public sealed class FireControlNavControl : ShuttleNavControl
     private readonly SharedPhysicsSystem _physics;
     private readonly RadarBlipsSystem _blips;
 
-    private EntityUid? _activeConsole;
+    private FireControlConsoleComponent? _activeConsole; // SCM
     private FireControllableEntry[]? _controllables;
     private HashSet<NetEntity> _selectedWeapons = new();
 
@@ -128,9 +128,17 @@ public sealed class FireControlNavControl : ShuttleNavControl
         }
     }
 
+    // SCM-start
+    // Read the latest snapshot independently of the order in which the two component states arrive.
+    public override List<DockingPortState>? GetDocks(NetEntity grid)
+    {
+        return _activeConsole?.DockState is { } state ? state.Docks.GetValueOrDefault(grid) : base.GetDocks(grid);
+    }
+
     public void UpdateControllables(EntityUid console, FireControllableEntry[] controllables)
     {
-        _activeConsole = console;
+        EntManager.TryGetComponent(console, out _activeConsole);
+        // SCM-end
         _controllables = controllables;
         _los.Clear(); // SCM
     }

@@ -15,8 +15,8 @@ nullspace: []
 tilemap:
   1: Space
   3: FloorOldConcreteSmooth
-  0: FloorPlanetGrassCrocus
-  2: FloorPlanetGrassCrocusNoEdge
+  0: FloorPlanetGrassVerdansk
+  2: FloorPlanetGrassVerdanskNoEdge
   5: RMCPlanetHybrisaAsphaltSidewalkNorth
   4: RMCPlanetHybrisaAsphaltSidewalkSouth
   7: SkyratFloorIronKitchenSmall

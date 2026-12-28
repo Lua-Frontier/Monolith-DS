@@ -1,14 +1,14 @@
 # Every world keeps its procedural dungeons beside the authored sites. On Verda they sit off the roads, which join the
 # house and the gas station; elsewhere the roads join the dungeons.
 # The mechanic's garage and the roadside inn carry their own strip of asphalt, so they go only on the paved worlds:
-# always on Verda, now and then on Merak. The hospital sits on its own stretch of road too, on Verda alone: its grounds
-# are Verda's crocus grass.
+# always on Verda, now and then on Merak. Only Verda has a hospital, with its own stretch of road
+# and the same grass tiles as Verdansk.
 # A site that finds no room is skipped, so the counts are ceilings.
 # Armour (the Reaver APC road patrols) drives only Verda's and Merak's roads; the other worlds keep their parked
 # civilian vehicles and nothing heavier.
 
 - type: wgPlanetPoiTable
-  id: WGPoisAsclepiu
+  id: WGPoisVerda # SCM
   wrecks:
     theme: WGWreckThemeVerda
     # SCM-start: leave the outer wilderness available to wrecks.
@@ -28,13 +28,14 @@
     width: 5
     shoulderTile: RMCPlanetHybrisaSidewalk
     shoulderWidth: 1
-    dressing: WGRoadDressingAsclepiu
+    dressing: WGRoadDressingVerda # SCM
     tunnels:
       wall: WallRock
       clutter: [ SpiderWeb, MaterialBones1 ]
-  # SCM: eight guaranteed sites and two or three weighted picks.
-  minCount: 10
-  maxCount: 11
+  # SCM-start: one of each site, with randomized layouts, rotations and positions.
+  minCount: 16
+  maxCount: 16
+  # SCM-end
   entries:
   - mapPath: /Maps/_WG/PlanetComms/comms_outpost.yml
     name: wg-poi-comms-outpost
@@ -66,7 +67,7 @@
     name: wg-poi-planetary-vault
     expeditions: false
     footprint: -9,-21,16,10
-    minCount: 0
+    minCount: 1 # SCM
     maxCount: 1
     connection: Isolated
     trail: true
@@ -90,7 +91,7 @@
     name: wg-poi-ancient-temple
     expeditions: false
     footprint: -15,-1,14,31
-    minCount: 0
+    minCount: 1 # SCM
     maxCount: 1
     connection: Isolated
     trail: true
@@ -117,8 +118,8 @@
     name: wg-poi-verda-corner-house
     expeditions: false
     footprint: -3,-8,6,2
-    minCount: 0 # SCM
-    maxCount: 3
+    minCount: 1 # SCM
+    maxCount: 1 # SCM
     connection: Isolated
     trail: true
     dwelling: true
@@ -130,8 +131,8 @@
     name: wg-poi-verda-small-house
     expeditions: false
     footprint: -1,-8,10,5
-    minCount: 0 # SCM
-    maxCount: 2
+    minCount: 1 # SCM
+    maxCount: 1 # SCM
     connection: Isolated
     trail: true
     dwelling: true
@@ -143,7 +144,7 @@
     name: wg-poi-abandoned-bandit-hideout
     expeditions: false
     footprint: -4,-4,13,10
-    minCount: 0 # SCM
+    minCount: 1 # SCM
     maxCount: 1
     connection: Isolated
     trail: true
@@ -204,20 +205,28 @@
     - offset: 24,-52
       direction: East
     rotate: true
-  - dungeon: WGPoiAsclepiuResearch
-    name: wg-poi-asclepiu-research
+  # SCM-start: reserve the complexes before small houses. Larger layouts expand to their actual bounds.
+  - dungeon: WGPoiVerdaResearch
+    name: wg-poi-verda-research # SCM
     connection: Isolated
+    footprint: -32,-32,33,33
+    minCount: 1
     maxCount: 1
-  - dungeon: WGPoiAsclepiuClinic
-    name: wg-poi-asclepiu-clinic
+  - dungeon: WGPoiVerdaClinic # SCM
+    name: wg-poi-verda-clinic # SCM
     connection: Isolated
+    footprint: -32,-32,33,33
+    minCount: 1
     maxCount: 1
-  - dungeon: WGPoiAsclepiuDorms
-    name: wg-poi-asclepiu-dorms
+  - dungeon: WGPoiVerdaDorms # SCM
+    name: wg-poi-verda-dorms # SCM
     connection: Isolated
+    footprint: -32,-32,33,33
+    minCount: 1
     maxCount: 1
-  spacing: 96
-  edgeMargin: 96
+  spacing: 80
+  edgeMargin: 72
+  # SCM-end
   centreClear: 96
 - type: wgPlanetPoiTable
   id: WGPoisMerak

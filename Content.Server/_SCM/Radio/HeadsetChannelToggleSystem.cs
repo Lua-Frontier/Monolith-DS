@@ -98,7 +98,10 @@ public sealed partial class HeadsetChannelToggleSystem : EntitySystem
             return;
 
         Dirty(ent);
-        _headset.RefreshRadioChannels(ent);
+        // SCM-start
+        if (TryComp<HeadsetComponent>(ent, out var headset))
+            _headset.RefreshRadioChannels(ent, headset);
+        // SCM-end
         _intrinsicKeys.Refresh(ent);
         UpdateUi(ent);
     }

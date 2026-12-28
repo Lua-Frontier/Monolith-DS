@@ -5,6 +5,7 @@ scm-vehicle-verb-take-seat = Take { $seat }
 scm-vehicle-verb-switch-seat = Move to { $seat }
 scm-vehicle-examine-integrity = Hull integrity: [color=lightgreen]{ $percent }%[/color].
 scm-vehicle-examine-wrecked = The hull is [color=red]wrecked[/color] ({ $percent }%), it needs welding repairs.
+scm-vehicle-examine-wrecked-no-repair = The hull is [color=red]wrecked[/color] ({ $percent }%). It cannot be repaired from outside.
 scm-vehicle-turret-take = Take turret controls
 scm-vehicle-turret-release = Release turret controls
 scm-vehicle-turret-hands = Free both hands to operate the turret.

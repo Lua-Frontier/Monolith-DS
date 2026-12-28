@@ -447,7 +447,10 @@ public sealed partial class SuitSensorSystem : EntitySystem
 
                     // Frontier modification
                     /// Checks if sensor is present on expedition grid
-                    if(TryComp<SalvageExpeditionComponent>(transform.GridUid.Value, out var salvageComp))
+                    // SCM-start
+                    if (HasComp<SalvageExpeditionComponent>(transform.GridUid.Value) ||
+                        HasComp<SalvageExpeditionBasementComponent>(transform.GridUid.Value))
+                    // SCM-end
                     {
                         locationName = Loc.GetString("suit-sensor-location-expedition");
                     }

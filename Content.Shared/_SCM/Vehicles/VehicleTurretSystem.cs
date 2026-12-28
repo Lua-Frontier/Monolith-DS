@@ -8,6 +8,13 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._SCM.Vehicles.Components;
 using Content.Shared._SCM.Weapons;
+// SCM-start
+using Content.Shared.Charges.Components;
+using Content.Shared.Charges.Systems;
+using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Storage.EntitySystems;
+// SCM-end
 using Content.Shared.ActionBlocker;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Ranged.Components;
@@ -17,6 +24,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Player;
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Shared._SCM.Vehicles;
 
@@ -25,11 +33,16 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private VehicleCrewProtectionSystem _protection = default!;
     [Dependency] private SharedGunSystem _guns = default!; // SCM
+    [Dependency] private VehicleSeatsSystem _seats = default!; // SCM
+    // SCM-start
+    [Dependency] private SharedChargesSystem _charges = default!;
+    // SCM-end
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!; // SCM
 
     public const float PixelsPerMeter = 32f;
     public const double DefaultSpriteDirectionBias = -0.05;
@@ -40,16 +53,44 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     {
         base.Initialize();
 
+        // SCM-start
+        SubscribeLocalEvent<VehicleTurretComponent, InteractUsingEvent>(OnLoadMatter, before: [typeof(SharedStorageSystem)]);
+        SubscribeLocalEvent<LimitedChargesAmmoComponent, UseInHandEvent>(OnMatterInHand);
+        // SCM-end
         SubscribeNetworkEvent<VehicleTurretAimEvent>(OnAim);
         SubscribeLocalEvent<VehicleOccupantComponent, SCMGetGunEvent>(OnGetGun);
         SubscribeLocalEvent<VehicleOccupantComponent, ShotAttemptedEvent>(OnShotAttempted); // SCM
         SubscribeLocalEvent<VehicleOccupantComponent, SCMGetShootOriginEvent>(OnOccupantShootOrigin);
+        SubscribeLocalEvent<VehicleAutopilotComponent, SCMGetShootOriginEvent>(OnAutopilotShootOrigin); // SCM
         SubscribeLocalEvent<HardpointItemComponent, AttemptShootEvent>(OnAttemptShoot);
         SubscribeLocalEvent<HardpointItemComponent, GunShotEvent>(OnGunShot); // SCM
         SubscribeLocalEvent<HardpointItemComponent, SCMGetMuzzleFlashOriginEvent>(OnMuzzleFlashOrigin);
         SubscribeLocalEvent<VehicleTurretComponent, VehicleSwitchWeaponActionEvent>(OnSwitchWeapon);
         SubscribeLocalEvent<VehicleTurretComponent, EntParentChangedMessage>(OnParentChanged);
     }
+
+    // SCM-start
+    private void OnLoadMatter(Entity<VehicleTurretComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || ent.Comp.FixedState == null || !TryComp<LimitedChargesAmmoComponent>(args.Used, out var ammo))
+            return;
+
+        args.Handled = true;
+        if (_timing.IsFirstTimePredicted)
+            _charges.RefillAmmo((args.Used, ammo), ent, args.User);
+    }
+
+    private void OnMatterInHand(Entity<LimitedChargesAmmoComponent> ent, ref UseInHandEvent args)
+    {
+        if (args.Handled || !TryComp<VehicleOccupantComponent>(args.User, out var rider) ||
+            !TryComp<VehicleTurretComponent>(rider.Vehicle, out var turret) || turret.FixedState == null ||
+            !_seats.IsAboard(rider.Vehicle, args.User))
+            return;
+
+        if (_timing.IsFirstTimePredicted)
+            args.Handled = _charges.RefillAmmo(ent, rider.Vehicle, args.User);
+    }
+    // SCM-end
 
     public override void Update(float frameTime)
     {
@@ -165,7 +206,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
     private void OnParentChanged(Entity<VehicleTurretComponent> ent, ref EntParentChangedMessage args)
     {
-        if (_net.IsClient || !ent.Comp.Tracking || args.OldParent is not { } old || !old.IsValid() || // SCM
+        if (!ent.Comp.Tracking || args.OldParent is not { } old || !old.IsValid() || // SCM
             TerminatingOrDeleted(old) || TerminatingOrDeleted(ent))
         {
             return;
@@ -173,11 +214,17 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
         var parent = args.Transform.ParentUid;
         var delta = _transform.GetWorldRotation(old) - (parent.IsValid() ? _transform.GetWorldRotation(parent) : Angle.Zero);
-        ent.Comp.Rotation = (ent.Comp.Rotation + delta).Reduced();
+        // SCM-start
+        // Курсор локальный. Угол при применении состояния уже передан в осях нового родителя.
         if (ent.Comp.AimOffset is { } offset)
             ent.Comp.AimOffset = delta.RotateVec(offset);
 
+        if (_timing.ApplyingState)
+            return;
+
+        ent.Comp.Rotation = (ent.Comp.Rotation + delta).Reduced();
         Dirty(ent);
+        // SCM-end
     }
 
     public bool IsAligned(Entity<VehicleTurretComponent> ent, MapCoordinates target)
@@ -199,7 +246,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         return hasAim && Math.Abs(Angle.ShortestDistance(ent.Comp.Rotation, target).Degrees) <= ent.Comp.FireGraceDegrees;
     }
 
-    private EntityCoordinates GetBarrelTarget(Entity<VehicleTurretComponent> ent, EntityCoordinates muzzle, EntityCoordinates target)
+    private EntityCoordinates GetBarrelTarget(Entity<VehicleTurretComponent> ent, EntityCoordinates muzzle, EntityCoordinates target, HardpointItemComponent gun) // SCM
     {
         var muzzleMap = _transform.ToMapCoordinates(muzzle);
         var targetMap = _transform.ToMapCoordinates(target);
@@ -208,19 +255,39 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             : MaxAimDistance;
 
         var barrel = GetWorldRotation(ent, ent.Comp).ToWorldVec();
-        return _transform.ToCoordinates(new MapCoordinates(muzzleMap.Position + barrel * distance, muzzleMap.MapId));
+        // SCM-start
+        // Боковая установка сводится с осью башни на дальности цели, не меняя направление самой башни.
+        var end = muzzleMap.Position + barrel * distance;
+        if (gun.Type != HardpointType.Cannon && gun.VisualSprite != null)
+        {
+            var (position, rotation) = _transform.GetWorldPositionRotation(ent);
+            var pivot = position + rotation.RotateVec(GetTurretPivot(ent));
+            var projection = Vector2.Dot(muzzleMap.Position - pivot, barrel);
+            end = pivot + barrel * (projection + distance);
+        }
+
+        return _transform.ToCoordinates(new MapCoordinates(end, muzzleMap.MapId));
+        // SCM-end
     }
 
-    public static Vector2 GetTurretPivot(VehicleTurretComponent turret, Direction hullDir)
+    // SCM-start
+    public static Vector2 GetTurretPivot(VehicleTurretComponent turret, Direction hullDir, Angle hullRotation)
     {
         var offset = turret.PixelOffsets.TryGetValue(hullDir, out var px) ? px / PixelsPerMeter : Vector2.Zero;
-        return (-hullDir.ToAngle()).RotateVec(offset);
+        var pivot = (-hullDir.ToAngle()).RotateVec(offset);
+        // Погон вращается с корпусом, высота башни остаётся вертикальной в осях грида или карты.
+        if (turret.PivotHeightPixels != 0f)
+            pivot += (-hullRotation).RotateVec(Vector2.UnitY * (turret.PivotHeightPixels / PixelsPerMeter));
+
+        return pivot;
     }
 
     private Vector2 GetTurretPivot(Entity<VehicleTurretComponent> ent)
     {
-        return GetTurretPivot(ent.Comp, GetSpriteDirection(GetHullScreenRotation(ent)));
+        var rotation = GetHullScreenRotation(ent);
+        return GetTurretPivot(ent.Comp, GetSpriteDirection(rotation), rotation);
     }
+    // SCM-end
 
     private Angle GetHullScreenRotation(EntityUid vehicle)
     {
@@ -263,7 +330,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     }
     // SCM-end
 
-    private EntityCoordinates GetMuzzle(Entity<VehicleTurretComponent> ent, EntityUid weapon)
+    public EntityCoordinates GetMuzzle(Entity<VehicleTurretComponent> ent, EntityUid weapon) // SCM
     {
         var (pos, rot) = _transform.GetWorldPositionRotation(ent);
         var local = GetMuzzleLocal(ent, weapon);
@@ -278,6 +345,22 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         args.Origin = new EntityCoordinates(turret, GetMuzzleLocal(turret, ent));
     }
 
+    // SCM-start
+    private void OnAutopilotShootOrigin(Entity<VehicleAutopilotComponent> ent, ref SCMGetShootOriginEvent args)
+    {
+        if (args.Origin == null && TryComp<VehicleTurretComponent>(ent, out var turret) &&
+            turret.Mode == VehicleTurretMode.Autonomous && turret.ActiveGun == args.Gun)
+            SetBarrelOrigin((ent.Owner, turret), ref args);
+    }
+
+    private void SetBarrelOrigin(Entity<VehicleTurretComponent> turret, ref SCMGetShootOriginEvent args)
+    {
+        var muzzle = GetMuzzle(turret, args.Gun);
+        args.Origin = muzzle;
+        args.Target = GetBarrelTarget(turret, muzzle, args.Target, Comp<HardpointItemComponent>(args.Gun));
+    }
+    // SCM-end
+
     private void OnOccupantShootOrigin(Entity<VehicleOccupantComponent> ent, ref SCMGetShootOriginEvent args)
     {
         if (args.Origin != null)
@@ -287,9 +370,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         if (IsManning(vehicle, ent.Owner) && // SCM
             TryGetTurretVehicle(args.Gun, out var turret) && turret.Owner == vehicle)
         {
-            var muzzle = GetMuzzle(turret, args.Gun);
-            args.Origin = muzzle;
-            args.Target = GetBarrelTarget(turret, muzzle, args.Target);
+            SetBarrelOrigin(turret, ref args); // SCM
             return;
         }
 
@@ -355,17 +436,57 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         if (offset.LengthSquared() > MaxAimDistance * MaxAimDistance)
             offset = Vector2.Normalize(offset) * MaxAimDistance;
 
+        // SCM-start
+        // Пока прицел летел по сети, танк мог пересечь границу повёрнутого грида.
+        var hull = Transform(vehicle.Value);
+        var parent = hull.ParentUid;
+        if (GetNetEntity(parent) != msg.Parent)
+        {
+            if (!parent.IsValid() || !TryGetEntity(msg.Parent, out var from) ||
+                !TryComp<TransformComponent>(from, out var frame) || frame.MapID != hull.MapID)
+                return;
+
+            offset = (_transform.GetWorldRotation(frame) - _transform.GetWorldRotation(parent)).RotateVec(offset);
+        }
+        // SCM-end
         turret.AimOffset = offset;
     }
 
+    // SCM-start
+    private static readonly HardpointType[] WeaponOrder = [HardpointType.Cannon, HardpointType.Launcher, HardpointType.Support];
+
     public bool TryGetSelectedWeapon(EntityUid vehicle, VehicleTurretComponent turret, [NotNullWhen(true)] out EntityUid? weapon, [NotNullWhen(true)] out GunComponent? gun)
     {
-        if (_hardpoints.TryGetWeapon(vehicle, turret.SelectedWeapon, out weapon, out gun))
-            return true;
+        if (_hardpoints.GetSlotItem(vehicle, turret.TurretSlot) == null)
+        {
+            weapon = null;
+            gun = null;
+            return false;
+        }
 
-        var other = turret.SelectedWeapon == HardpointType.Cannon ? HardpointType.Launcher : HardpointType.Cannon;
-        return _hardpoints.TryGetWeapon(vehicle, other, out weapon, out gun);
+        return _hardpoints.TryGetWeapon(vehicle, turret.SelectedWeapon, out weapon, out gun) ||
+               TryNextWeapon(vehicle, turret.SelectedWeapon, out weapon, out gun);
     }
+
+    private bool TryNextWeapon(EntityUid vehicle, HardpointType current, [NotNullWhen(true)] out EntityUid? weapon,
+        [NotNullWhen(true)] out GunComponent? gun)
+    {
+        var index = Array.IndexOf(WeaponOrder, current);
+        for (var i = 1; i < WeaponOrder.Length; i++)
+        {
+            var next = WeaponOrder[(index + i) % WeaponOrder.Length];
+            if (_hardpoints.TryGetWeapon(vehicle, next, out weapon, out gun))
+                return true;
+        }
+
+        weapon = null;
+        gun = null;
+        return false;
+    }
+
+    public bool HasAlternateWeapon(EntityUid vehicle, VehicleTurretComponent turret)
+        => TryNextWeapon(vehicle, turret.SelectedWeapon, out _, out _);
+    // SCM-end
 
     // SCM-start
     private EntityUid? GetCrewGun(Entity<VehicleOccupantComponent> ent)
@@ -452,6 +573,10 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             !TryGetSelectedWeapon(vehicle, vehicle.Comp, out var selected, out _) || selected != weapon)
             return false;
 
+        if (vehicle.Comp.Mode == VehicleTurretMode.Autonomous)
+            return _net.IsServer && shooter == vehicle.Owner && vehicle.Comp.ActiveGun == weapon &&
+                   seats.Gunner == null && HasComp<VehicleAutopilotComponent>(vehicle);
+
         return vehicle.Comp.Manned && seats.Gunner == shooter && _actionBlocker.CanConsciouslyPerformAction(shooter);
     }
     // SCM-end
@@ -507,8 +632,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             return;
 
         args.Handled = true;
-        var next = ent.Comp.SelectedWeapon == HardpointType.Cannon ? HardpointType.Launcher : HardpointType.Cannon;
-        if (!_hardpoints.TryGetWeapon(ent, next, out var weapon, out _))
+        if (!TryNextWeapon(ent, ent.Comp.SelectedWeapon, out var weapon, out _)) // SCM
         {
             _popup.PopupClient(Loc.GetString("scm-vehicle-turret-no-other-weapon"), ent, args.Performer);
             return;
@@ -522,7 +646,11 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         }
         // SCM-end
 
-        ent.Comp.SelectedWeapon = next;
+        // SCM-start
+        ent.Comp.SelectedWeapon = Comp<HardpointItemComponent>(weapon.Value).Type;
+        if (_net.IsServer)
+            _seats.SyncTurretActions(ent, ent.Comp, args.Performer);
+        // SCM-end
         Dirty(ent);
         _popup.PopupClient(Loc.GetString("scm-vehicle-turret-selected", ("weapon", weapon.Value)), ent, args.Performer);
     }

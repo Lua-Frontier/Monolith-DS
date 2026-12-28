@@ -13,16 +13,20 @@ public sealed class HyposprayStatusControl : Control
 {
     private readonly Entity<HyposprayComponent> _parent;
     private readonly RichTextLabel _label;
-    private readonly SharedSolutionContainerSystem _solutionContainers;
+    // SCM-start
+    private readonly SharedHypospraySystem _hypospray;
+    private FixedPoint2 _prevDose;
+    private bool _missingVial;
+    // SCM-end
 
     private FixedPoint2 PrevVolume;
     private FixedPoint2 PrevMaxVolume;
     private bool PrevOnlyAffectsMobs;
 
-    public HyposprayStatusControl(Entity<HyposprayComponent> parent, SharedSolutionContainerSystem solutionContainers)
+    public HyposprayStatusControl(Entity<HyposprayComponent> parent, SharedHypospraySystem hypospray) // SCM
     {
         _parent = parent;
-        _solutionContainers = solutionContainers;
+        _hypospray = hypospray; // SCM
         _label = new RichTextLabel { StyleClasses = { StyleNano.StyleClassItemStatus } };
         AddChild(_label);
     }
@@ -31,18 +35,40 @@ public sealed class HyposprayStatusControl : Control
     {
         base.FrameUpdate(args);
 
-        if (!_solutionContainers.TryGetSolution(_parent.Owner, _parent.Comp.SolutionName, out _, out var solution))
+        // SCM-start
+        if (!_hypospray.TryGetSolution(_parent, out _, out var solution))
+        {
+            if (_parent.Comp.VialSlot != null && !_missingVial)
+            {
+                _missingVial = true;
+                _label.SetMessage(Loc.GetString("viper-hypospray-no-vial"));
+            }
+
             return;
+        }
+        // SCM-end
 
         // only updates the UI if any of the details are different than they previously were
         if (PrevVolume == solution.Volume
             && PrevMaxVolume == solution.MaxVolume
+            && !_missingVial && _prevDose == _parent.Comp.TransferAmount // SCM
             && PrevOnlyAffectsMobs == _parent.Comp.OnlyAffectsMobs)
             return;
 
         PrevVolume = solution.Volume;
         PrevMaxVolume = solution.MaxVolume;
         PrevOnlyAffectsMobs = _parent.Comp.OnlyAffectsMobs;
+
+        // SCM-start
+        _missingVial = false;
+        _prevDose = _parent.Comp.TransferAmount;
+        if (_parent.Comp.VialSlot != null)
+        {
+            _label.SetMarkup(Loc.GetString("viper-hypospray-status",
+                ("volume", solution.Volume), ("max", solution.MaxVolume), ("dose", _prevDose)));
+            return;
+        }
+        // SCM-end
 
         var modeStringLocalized = Loc.GetString(_parent.Comp.OnlyAffectsMobs switch
         {

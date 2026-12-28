@@ -163,6 +163,9 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
 
         private void OnTransferRateChangeMessage(EntityUid uid, GasFilterComponent filter, GasFilterChangeRateMessage args)
         {
+            if (!float.IsFinite(args.Rate)) // SCM
+                return; // SCM
+
             filter.TransferRate = Math.Clamp(args.Rate, 0f, filter.MaxTransferRate);
             _adminLogger.Add(LogType.AtmosVolumeChanged, LogImpact.Medium,
                 $"{ToPrettyString(args.Actor):player} set the transfer rate on {ToPrettyString(uid):device} to {args.Rate}");
@@ -172,6 +175,16 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
         // Funky Station Start - Sets multigas filter server-side from message args
         private void OnChangeGasesMessage(EntityUid uid, GasFilterComponent filter, GasFilterChangeGasesMessage args)
         {
+            // SCM-start
+            if (args.Gases == null)
+                return;
+            foreach (var gas in args.Gases)
+            {
+                if ((int) gas is < 0 or >= Atmospherics.TotalNumberOfGases)
+                    return;
+            }
+            // SCM-end
+
             filter.FilterGases = new HashSet<Gas>(args.Gases);
             _adminLogger.Add(LogType.AtmosFilterChanged, LogImpact.Medium,
                 $"{ToPrettyString(args.Actor):player} set the filter gases on {ToPrettyString(uid):device} to {string.Join(", ", args.Gases)}");

@@ -33,6 +33,16 @@ public sealed partial class WGPlanetMapComponent : Component
     [ViewVariables, AutoNetworkedField]
     public List<WGPlanetMapLine> Lines = new();
 
+    // SCM-start
+    /// <summary>Authored streets in world tile coordinates, with exclusive upper edges.</summary>
+    [ViewVariables, AutoNetworkedField]
+    public Box2i[] Streets = Array.Empty<Box2i>();
+
+    /// <summary>Disjoint parts of the city silhouettes, independent of site discovery.</summary>
+    [ViewVariables, AutoNetworkedField]
+    public WGPlanetMapBuildingBlock[] Buildings = Array.Empty<WGPlanetMapBuildingBlock>();
+    // SCM-end
+
     [ViewVariables, AutoNetworkedField]
     public List<WGPlanetMapSite> Sites = new();
 
@@ -87,6 +97,14 @@ public enum WGPlanetMapGround : byte
 public readonly record struct WGPlanetMapLine(WGPlanetMapLineKind Kind, Vector2i[] Points);
 
 public enum WGPlanetMapLineKind : byte { Road, Trail, Tunnel }
+
+// SCM-start
+[Serializable, NetSerializable]
+public readonly record struct WGPlanetMapBuildingBlock(Vector2i Origin, Vector2i Size, byte Storeys)
+{
+    public Box2i Bounds => new(Origin, Origin + Size);
+}
+// SCM-end
 
 /// <summary>
 /// One site on the map. Its kind and name are hidden until the site is identified, except a city's or a cargo depot's

@@ -5,6 +5,11 @@
  */
 
 using Content.Client._WG.Roofs;
+// SCM-start
+using Content.Shared._WG.Liquids;
+using Content.Shared._WG.Planets;
+using Content.Shared.Maps;
+// SCM-end
 using Content.Shared.Light.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -18,6 +23,8 @@ namespace Content.Client._SCM.Planets;
 public sealed partial class SCMDaylightSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private WGRoofSystem _roofSystem = default!; // SCM
+    [Dependency] private ITileDefinitionManager _tileDefs = default!; // SCM
     [Dependency] private EntityQuery<OccluderComponent> _occluders = default!;
     [Dependency] private EntityQuery<IsRoofComponent> _roofs = default!;
 
@@ -65,7 +72,25 @@ public sealed partial class SCMDaylightSystem : EntitySystem
         }
     }
 
-    public float Exposure(Entity<MapGridComponent, RoofComponent> grid, Vector2i tile)
+    // SCM-start
+    public bool Applies(EntityUid map, EntityUid grid) =>
+        HasComp<WGPlanetLayerComponent>(map) && !_roofSystem.Underground(map) &&
+        !HasComp<WGSwimBelowComponent>(map) &&
+        (grid == map || HasComp<WGSwimSurfaceComponent>(map) && HasComp<WGSurfaceSiteComponent>(grid));
+
+    public bool ImplicitlyCovered(Tile tile) =>
+        !tile.IsEmpty && _tileDefs[tile.TypeId] is not ContentTileDefinition { MapAtmosphere: true };
+
+    public Color Shade(Entity<MapGridComponent, RoofComponent?> grid, Vector2i tile, Color roof, Color ambient)
+    {
+        var share = Exposure(grid, tile);
+        return new Color(MathF.Max(roof.R, ambient.R * share),
+            MathF.Max(roof.G, ambient.G * share),
+            MathF.Max(roof.B, ambient.B * share), roof.A);
+    }
+
+    public float Exposure(Entity<MapGridComponent, RoofComponent?> grid, Vector2i tile)
+    // SCM-end
     {
         var index = SharedMapSystem.GetChunkIndices(tile, Size);
         var key = (grid.Owner, index);
@@ -87,14 +112,20 @@ public sealed partial class SCMDaylightSystem : EntitySystem
         return chunk.Exposure[relative.Y * Size + relative.X];
     }
 
-    private bool Sample(Entity<MapGridComponent, RoofComponent> grid, Vector2i origin, Cell[] cells)
+    private bool Sample(Entity<MapGridComponent, RoofComponent?> grid, Vector2i origin, Cell[] cells) // SCM
     {
         var changed = false;
         for (var y = 0; y < Width; y++)
         for (var x = 0; x < Width; x++)
         {
             var tile = origin + new Vector2i(x, y);
-            var cell = WGRoofSystem.IsRoofed(grid.Comp2, tile) ? Cell.Covered : Cell.Sky;
+            // SCM-start
+            // On an implicit roof the edge of the floor and open grating admit daylight.
+            var covered = grid.Comp2 is { } roofData
+                ? WGRoofSystem.IsRoofed(roofData, tile)
+                : _maps.TryGetTile(grid.Comp1, tile, out var floor) && ImplicitlyCovered(floor);
+            var cell = covered ? Cell.Covered : Cell.Sky;
+            // SCM-end
             var anchored = _maps.GetAnchoredEntities(grid.Owner, grid.Comp1, tile);
             while (anchored.MoveNext(out var uid))
             {

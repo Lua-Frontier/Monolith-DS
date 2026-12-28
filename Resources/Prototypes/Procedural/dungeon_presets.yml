@@ -1,5 +1,12 @@
 - type: dungeonPreset
   id: Bucket
+  # SCM-start
+  expeditionFloorPacks:
+    - -8,-8,9,9
+    - -34,-8,-17,9
+    - 18,-8,35,9
+  # SCM-end
+  expeditionRoomPack: 0,20,17,37 # SCM
   roomPacks:
     - 0,0,17,17
     - 20,0,37,17
@@ -9,6 +16,13 @@
 
 - type: dungeonPreset
   id: SpaceShip
+  # SCM-start
+  expeditionFloorPacks:
+    - -8,-8,9,9
+    - -34,4,-17,21
+    - 18,4,35,21
+  # SCM-end
+  expeditionRoomPack: 0,30,17,47 # SCM
   roomPacks:
     - 0,10,17,27
     - 20,0,37,17
@@ -18,6 +32,13 @@
 
 - type: dungeonPreset
   id: Tall
+  # SCM-start
+  expeditionFloorPacks:
+    - -8,-8,9,9
+    - -34,-3,-17,14
+    - 0,18,17,35
+  # SCM-end
+  expeditionRoomPack: -20,37,-3,54 # SCM
   roomPacks:
     - 0,0,17,17
     - 0,20,17,37
@@ -27,6 +48,13 @@
 
 - type: dungeonPreset
   id: Wow
+  # SCM-start
+  expeditionFloorPacks:
+    - -8,-8,9,9
+    - -34,2,-17,19
+    - 18,-18,35,-1
+  # SCM-end
+  expeditionRoomPack: 0,0,17,17 # SCM
   roomPacks:
     - 0,20,17,37
     - 20,0,37,17

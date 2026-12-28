@@ -383,13 +383,16 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
         ent.Comp.Remote = isRemote;
 
-        EntityCoordinates? coords = ent.Comp.RemoteEntity != null ? Transform(ent.Comp.RemoteEntity.Value).Coordinates : null;
+        EntityCoordinates? coords = TryComp(ent.Comp.RemoteEntity, out TransformComponent? current) ? current.Coordinates : null; // SCM
 
         // Attach new eye
         ClearEye(ent);
 
-        if (SetupEye(ent, coords))
+        // SCM-start
+        // Power loss clears the camera. OnCorePower will restore it in the selected mode.
+        if ((coords != null || PowerReceiver.IsPowered(ent.Owner)) && SetupEye(ent, coords))
             AttachEye(ent);
+        // SCM-end
 
         // Adjust user FoV
         var user = GetInsertedAI(ent);

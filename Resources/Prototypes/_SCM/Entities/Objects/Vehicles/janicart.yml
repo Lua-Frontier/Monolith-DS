@@ -190,6 +190,7 @@
       spraybottle_slot: !type:ContainerSlot
       bucket_slot: !type:ContainerSlot
       trashbag_slot: !type:ContainerSlot
+      storagebase: !type:Container # SCM
   - type: Tag
     tags:
     - Wringer

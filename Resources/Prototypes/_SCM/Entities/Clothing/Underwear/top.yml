@@ -558,69 +558,74 @@
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/Security/warden/women/bra.rsi
 
-# source: _DeadSpace/Entities/Clothing/Underwear/top.yml
+# SCM-start
 - type: entity
-  parent: ClothingUnderwearFittedBraBase
-  id: USSPSFClothingUnderwearTopBraHeadofPersonnel
-  suffix: USSP
-  name: бра начальника отдела кадров
-  description: Лёгкое бра с тонкой окантовкой в цвет формы начальника отдела кадров.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/women/bra.rsi
-- type: entity
-  parent: ClothingUnderwearFittedBraBase
   id: USSPSFClothingUnderwearTopBraCaptain
-  suffix: USSP
+  parent: ClothingUnderwearFittedBraBase
   name: бра капитана
-  description: Эластичное бра из комплекта капитана. Лямки плотно прилегают к плечам.
+  suffix: USSP
+  description: Красное бра с золотистой тесьмой вдоль выреза. Две тонкие бретели сходятся на широкой ленте сзади.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Command/captain/women/bra.rsi
-- type: entity
-  parent: ClothingUnderwearFittedBraBase
-  id: USSPSFClothingUnderwearTopBraBlueShieldOfficer
-  suffix: USSP
-  name: бра оперативника КГБ
-  description: Мягкий бюстгальтер под форму оперативника КГБ. Края отделаны узкой тесьмой.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Command/blueshield/women/bra.rsi
 
-# Engineering
 - type: entity
+  id: USSPSFClothingUnderwearTopBraHeadofPersonnel
   parent: ClothingUnderwearFittedBraBase
-  id: USSPSFClothingUnderwearTopBraBrigmedic
+  name: бра начальника отдела кадров
   suffix: USSP
-  name: бра дежурного врача
-  description: Бра из комплекта дежурного врача. Тонкие бретели почти не ощущаются под одеждой.
+  description: Бра из бордовой ткани. Тёмная окантовка переходит в узкие бретели.
   components:
   - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/women/bra.rsi
+    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/women/bra.rsi
+
 - type: entity
-  parent: ClothingUnderwearFittedBraBase
-  id: USSPSFClothingUnderwearTopBraCadet
-  suffix: USSP
-  name: бра младшего милиционера
-  description: Бюстгальтер из комплекта младшего милиционера с мягкими чашками и плоскими швами.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/women/bra.rsi
-- type: entity
-  parent: ClothingUnderwearFittedBraBase
   id: USSPSFClothingUnderwearTopBraHeadofSecurity
-  suffix: USSP
+  parent: ClothingUnderwearFittedBraBase
   name: бра начальника милиции
-  description: Лёгкое бра с тонкой окантовкой в цвет формы начальника милиции.
+  suffix: USSP
+  description: Чёрное бра с алой отделкой. У основания каждой бретели поблёскивает золотистый стежок.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Security/head_of_security/women/bra.rsi
+
 - type: entity
-  parent: ClothingUnderwearFittedBraBase
   id: USSPSFClothingUnderwearTopBraSecurityOfficer
-  suffix: USSP
+  parent: ClothingUnderwearFittedBraBase
   name: бра милиционера
-  description: Эластичное бра из комплекта милиционера. Лямки плотно прилегают к плечам.
+  suffix: USSP
+  description: Тёмно-серое бра с бордовым кантом и узкими бретелями. На спине кант образует небольшой уголок.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Security/security_officer/women/bra.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearTopBraCadet
+  parent: ClothingUnderwearFittedBraBase
+  name: бра младшего милиционера
+  suffix: USSP
+  description: Серое бра с красной тесьмой по краю. Бретели прошиты в тон ткани.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/women/bra.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearTopBraBrigmedic
+  parent: ClothingUnderwearFittedBraBase
+  name: бра дежурного врача
+  suffix: USSP
+  description: Бра из тёмно-красного трикотажа с коричневым кантом. На спине виден светлый стежок.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/women/bra.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearTopBraBlueShieldOfficer
+  parent: ClothingUnderwearFittedBraBase
+  name: бра оперативника КГБ
+  suffix: USSP
+  description: Тёмно-красное бра с чёрными бретелями. Края чашек обшиты узкой чёрной лентой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Command/blueshield/women/bra.rsi
+# SCM-end

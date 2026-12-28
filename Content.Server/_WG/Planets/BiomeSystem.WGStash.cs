@@ -1,4 +1,5 @@
 using Content.Shared._WG.CCVar;
+using Content.Shared._WG.LandingGuide; // SCM
 using Content.Shared._WG.Planets;
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.Map;
@@ -21,6 +22,10 @@ namespace Content.Server.Parallax;
 public sealed partial class BiomeSystem
 {
     [Dependency] private EntityLookupSystem _wgLookup = default!;
+    // SCM-start
+    [Dependency] private WGLandingSurveySystem _landingSurvey = default!;
+    private List<Entity<MapGridComponent>> _occupyingHulls = new();
+    // SCM-end
 
     /// <summary>Per stashed chunk to lay again this pass: how far from its nearest loader, and whether it goes at once.</summary>
     private readonly List<(int Distance, Vector2i Chunk, bool Now)> _wgRestores = new();
@@ -266,20 +271,17 @@ public sealed partial class BiomeSystem
         biome.ModifiedTiles.TryGetValue(chunk, out var modified);
         modified ??= _tilePool.Get();
 
-        // Someone who walked onto a stashed tile isn't walled in: the tile goes without, this time only.
-        WgOccupiedTiles(map, grid, chunk);
-        _wgOccupied.ExceptWith(modified);
-        modified.UnionWith(_wgOccupied);
-
+        // SCM-start
+        // LoadEntities already checks temporary occupancy. Never subtract it from permanent edits.
         try
         {
             LoadEntities(biome, map, grid, chunk, biome.Seed, modified);
         }
         finally
         {
-            modified.ExceptWith(_wgOccupied);
             FinalizeChunk(biome, chunk, modified);
         }
+        // SCM-end
     }
 
     /// <summary>Fills <see cref="_wgOccupied"/> with the chunk's tiles under something solid that moves.</summary>
@@ -298,5 +300,29 @@ public sealed partial class BiomeSystem
 
             _wgOccupied.Add(_mapSystem.LocalToTile(map, grid, xform.Coordinates));
         }
+
+        // SCM-start
+        // A ship can settle before the biome streams in. Its origin covers at most one tile.
+        if (!HasComp<WGPlanetLayerComponent>(map))
+            return;
+
+        _occupyingHulls.Clear();
+        _mapSystem.FindGridsIntersecting(map, box, ref _occupyingHulls, approx: true, includeMap: false);
+        foreach (var hull in _occupyingHulls)
+        {
+            if (WgSkipHull(hull))
+                continue;
+
+            for (var x = chunk.X; x < chunk.X + ChunkSize; x++)
+            for (var y = chunk.Y; y < chunk.Y + ChunkSize; y++)
+            {
+                var index = new Vector2i(x, y);
+                var centre = _mapSystem.GridTileToWorldPos(map, grid, index);
+                if (_landingSurvey.UnderHull(hull, centre, grid.TileSize))
+                    _wgOccupied.Add(index);
+            }
+        }
+        _occupyingHulls.Clear();
+        // SCM-end
     }
 }

@@ -163,7 +163,7 @@ public sealed partial class MagnetPickupSystem : EntitySystem
             // SCM-end
             {
                 // Frontier: stop spamming bags
-                if (count >= MaxEntitiesToInsert)
+                if (count >= MaxEntitiesToInsert || slotCount >= totalSlots) // SCM
                     break;
 
                 if (near == uid || near == parentUid) // SCM: near == uid ||
@@ -177,7 +177,7 @@ public sealed partial class MagnetPickupSystem : EntitySystem
 
                 var itemSize = _item.GetItemShape((near, item)).GetArea();
                 if (itemSize > totalSlots - slotCount)
-                    break;
+                    continue; // SCM
 
                 // Count only objects we _could_ insert.
                 count++;
@@ -192,7 +192,7 @@ public sealed partial class MagnetPickupSystem : EntitySystem
                 var nearCoords = _transform.ToCoordinates(moverCoords.EntityId, nearMap);
 
                 if (!_storage.Insert(uid, near, out var stacked, storageComp: storage, playSound: !playedSound))
-                    break; // Frontier: continue<break
+                    continue; // SCM
 
                 slotCount += itemSize; // Frontier: adjust size (assume it's in a new slot)
 

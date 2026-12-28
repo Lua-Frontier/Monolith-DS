@@ -40,12 +40,12 @@
     randomMode: false
     mode: SensorVitals
 
-# Clothing w/ insulation because reptillians will freeze and pass out instantly on crocus lol
+# Clothing w/ insulation because reptillians will freeze and pass out instantly on verdansk lol
 
 - type: entity
   parent: ClothingUniformTSFMC
-  id: ClothingUniformTSFMCCrocus
-  suffix: Crocus
+  id: ClothingUniformTSFMCVerdansk # SCM
+  suffix: Verdansk # SCM
   components:
   - type: TemperatureProtection
     heatingCoefficient: 1.1
@@ -53,8 +53,8 @@
 
 - type: entity
   parent: ClothingUniformTSFMCDesert
-  id: ClothingUniformTSFMCDesertCrocus
-  suffix: Crocus
+  id: ClothingUniformTSFMCDesertVerdansk # SCM
+  suffix: Verdansk # SCM
   components:
   - type: TemperatureProtection
     heatingCoefficient: 1.1
@@ -62,8 +62,8 @@
 
 - type: entity
   parent: ClothingUniformTSFMCForest
-  id: ClothingUniformTSFMCForestCrocus
-  suffix: Crocus
+  id: ClothingUniformTSFMCForestVerdansk # SCM
+  suffix: Verdansk # SCM
   components:
   - type: TemperatureProtection
     heatingCoefficient: 1.1
@@ -71,8 +71,8 @@
 
 - type: entity
   parent: ClothingUniformPDVInfantry
-  id: ClothingUniformPDVInfantryCrocus
-  suffix: Crocus
+  id: ClothingUniformPDVInfantryVerdansk # SCM
+  suffix: Verdansk # SCM
   components:
   - type: TemperatureProtection
     heatingCoefficient: 1.1

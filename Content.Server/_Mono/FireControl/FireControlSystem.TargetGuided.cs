@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Server._Mono.Projectiles.TargetGuided;
 using Content.Shared._Mono.FireControl;
 using Content.Shared.Projectiles;
@@ -99,14 +98,8 @@ public sealed partial class FireControlSystem
                 continue;
 
             // If firing ship is in FTL, missile won't have guidance
-            if (shooter.HasValue && Transform(shooter.Value).GridUid is { } shipGrid)
-            {
-                if (TryComp<FTLComponent>(shipGrid, out _))
-                {
-                    // Skip guidance setup if ship is in FTL
-                    continue;
-                }
-            }
+            if (ShooterInFtl(shooter)) // SCM
+                continue;
 
             // Set up initial target for guided missile
             guidedComp.TargetPosition = targetCoords.Value;
@@ -121,6 +114,14 @@ public sealed partial class FireControlSystem
             }
         }
     }
+
+    // SCM-start
+    private bool ShooterInFtl(EntityUid? shooter)
+    {
+        return TryComp<TransformComponent>(shooter, out var transform) &&
+               HasComp<FTLComponent>(transform.GridUid);
+    }
+    // SCM-end
 
     /// <summary>
     /// Cleanup guided missiles when they're destroyed
@@ -149,9 +150,7 @@ public sealed partial class FireControlSystem
 
             // Don't update position if the missile's ship is in FTL
             if (TryComp<ProjectileComponent>(missile, out var projectileComp) &&
-                projectileComp.Shooter.HasValue &&
-                Transform(projectileComp.Shooter.Value).GridUid is { } shipGrid &&
-                TryComp<FTLComponent>(shipGrid, out _))
+                ShooterInFtl(projectileComp.Shooter)) // SCM
             {
                 continue;
             }
@@ -189,8 +188,9 @@ public sealed partial class FireControlSystem
         }
 // SCM-end.
 
-        // Update target positions for active missiles based on the current cursor position
-        foreach (var missileUid in _activeMissiles.ToArray())
+        // SCM-start
+        _activeConsoles.Clear();
+        foreach (var missileUid in _activeMissiles)
         {
             if (!TryComp<TargetGuidedComponent>(missileUid, out var guidedComp) ||
                 !guidedComp.ControllingConsole.HasValue)
@@ -198,20 +198,20 @@ public sealed partial class FireControlSystem
 
             // Get the controlling console
             var consoleUid = guidedComp.ControllingConsole.Value;
+            _activeConsoles.Add(consoleUid);
+            // SCM-end
             if (!_consoleMousePositions.TryGetValue(consoleUid, out var mousePosition))
                 continue;
 
             // Don't update position if the missile's ship is in FTL
             if (TryComp<ProjectileComponent>(missileUid, out var projectileComp) &&
-                projectileComp.Shooter.HasValue &&
-                Transform(projectileComp.Shooter.Value).GridUid is { } shipGrid &&
-                TryComp<FTLComponent>(shipGrid, out _))
+                ShooterInFtl(projectileComp.Shooter)) // SCM
             {
                 continue;
             }
 
             // Update the missile's target to the console's current mouse position
-            _targetGuided.SetTargetPosition(missileUid, mousePosition);
+            _targetGuided.SetTargetPosition(missileUid, mousePosition, guidedComp); // SCM
         }
 
         // Clean up any console positions for consoles that no longer exist or have no active missiles
@@ -223,25 +223,14 @@ public sealed partial class FireControlSystem
     /// </summary>
     private void CleanupConsolePositions()
     {
-        // Get all consoles that are actually controlling missiles
-        var activeConsoles = _activeConsoles; // SCM: new HashSet > reused buffer
-        activeConsoles.Clear(); // SCM
-        foreach (var missileUid in _activeMissiles)
+        // SCM-start
+        foreach (var consoleUid in _consoleMousePositions.Keys)
         {
-            if (TryComp<TargetGuidedComponent>(missileUid, out var guidedComp) &&
-                guidedComp.ControllingConsole.HasValue)
-            {
-                activeConsoles.Add(guidedComp.ControllingConsole.Value);
-            }
-        }
-
-        // Remove positions for consoles without any missiles
-        foreach (var consoleUid in _consoleMousePositions.Keys.ToList())
-        {
-            if (!activeConsoles.Contains(consoleUid) || !Exists(consoleUid))
+            if (!_activeConsoles.Contains(consoleUid) || !Exists(consoleUid))
             {
                 _consoleMousePositions.Remove(consoleUid);
             }
         }
+        // SCM-end
     }
 }

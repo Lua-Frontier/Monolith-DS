@@ -27,7 +27,7 @@ public sealed class StellarVariantsTest
         ("TypeMStar", "Арктур"), ("TypeFStar", "Эридани"),
         ("StarProteus", "Протеус"), ("BlackHoleG", "Гаргантюа"), ("BlackHoleB", "Ральджин"), ("BlackHoleC", "Це-Кваринус"),
         ("BlackHoleDebris", "Тартар"), ("StarPulsar", "Вела"), ("StarPulsarRentgen", "Даедалус"),
-        ("StarSupernova", "Супернова")
+        ("StarSupernova", "Супернова"), ("StarGalaxy", "Галактика") // SCM
     };
 
     [Test]
@@ -67,6 +67,7 @@ public sealed class StellarVariantsTest
             var planets = sector.StarSystem!.Planets;
             var count = pair.Server.EntMan.Count<Content.Server.Shuttles.Components.FTLBeaconComponent>();
             Assert.That(stars.SetStar((map.MapUid, sector), "StarProteus"), Is.True);
+            var proteusRadius = sector.StarSystem.Star.VisualRadius; // SCM
             Assert.That(sector.StarSystem.AsteroidBelt, Is.Not.Null);
             Assert.That(sector.StarSystem.Planets, Is.SameAs(planets));
             Assert.That(stars.SetStar((map.MapUid, sector), "BlackHoleB"), Is.True);
@@ -77,6 +78,11 @@ public sealed class StellarVariantsTest
             Assert.That(sector.StarSystem.Star.Name, Is.EqualTo("Тартар"));
             Assert.That(sector.StarSystem.Star.VisualRadius, Is.EqualTo(reference.VisualRadius * 0.5f));
             Assert.That(sector.StarSystem.Star.SolarMass, Is.EqualTo(reference.SolarMass));
+            // SCM-start
+            Assert.That(stars.SetStar((map.MapUid, sector), "StarGalaxy"), Is.True);
+            Assert.That(sector.StarSystem.Star.VisualRadius, Is.EqualTo(proteusRadius));
+            Assert.That(sector.StarSystem.AsteroidBelt, Is.Null);
+            // SCM-end
             Assert.That(pair.Server.EntMan.Count<Content.Server.Shuttles.Components.FTLBeaconComponent>(), Is.EqualTo(count));
         });
         await pair.Client.WaitAssertion(() =>
@@ -100,6 +106,11 @@ public sealed class StellarVariantsTest
                     ("hasRings", "Bool"), ("ringsRadiusInner", "Float"), ("ringsRadiusOuter", "Float"),
                     ("ringsBandFrequency", "Float"), ("ringsColor1", "Vec3"), ("ringsColor2", "Vec3"),
                     ("ringsColor3", "Vec3"), ("useFov", "Bool"), ("fovDepth", "Sampler2D"));
+                // SCM-start
+                if (variant.Id == "StarGalaxy")
+                    AssertUniforms(prototype, ("scopePixelWidth", "Float"), ("fovOrigin", "Vec2"),
+                        ("parallaxFactor", "Float"), ("solarRadiusFactor", "Float"), ("noise_tex", "Sampler2D"));
+                // SCM-end
                 if (lensing)
                     AssertUniforms(prototype,
                         ("SCREEN_TEXTURE", "Sampler2D"), ("hasBackground", "Bool"),

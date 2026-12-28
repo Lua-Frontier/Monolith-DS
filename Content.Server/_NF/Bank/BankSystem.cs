@@ -13,6 +13,7 @@ using Content.Shared._Mono.CCVar; // Mono
 using Content.Shared._Mono.Traits.Physical;
 using Content.Shared._NF.Bank.Events;
 using Content.Shared.GameTicking;
+using Robust.Shared.Enums; // SCM
 using Robust.Shared.Network;
 
 namespace Content.Server._NF.Bank;
@@ -22,6 +23,7 @@ public sealed partial class BankSystem : SharedBankSystem
     [Dependency] private IServerPreferencesManager _prefsManager = default!;
     [Dependency] private ISharedPlayerManager _playerManager = default!;
     [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private UserDbDataManager _userDb = default!; // SCM
     [Dependency] private MonoCoinsManager _coins = default!;
 
     private ISawmill _log = default!;
@@ -163,11 +165,12 @@ public sealed partial class BankSystem : SharedBankSystem
             GetTaxedDepositAmount(amount, bank.Balance, out var afterTax, out var taxedAway);
             toSector = afterTax;
             toLongTerm = taxedAway;
-            _ = _coins.AddMonoCoinsAsync(session.UserId, taxedAway);
         }
 
         if (TryBankDeposit(session, prefs, profile, toSector, out var newBalance))
         {
+            if (toLongTerm != 0) // SCM
+                _ = ObserveBalanceSave(session.UserId, _coins.AddMonoCoinsAsync(session.UserId, toLongTerm)); // SCM
             bank.Balance = newBalance.Value;
             Dirty(mobUid, bank);
             _log.Info($"{mobUid} deposited {amount} (sector: {toSector}, savings: {toLongTerm})");
@@ -212,25 +215,16 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        int leftoverAmount = amount;
-        if (spendLongTerm)
-        {
-            var longTermBalance = totalBalance - balance;
-            var toSpend = (int)Math.Min(longTermBalance, (long)leftoverAmount);
-            leftoverAmount -= toSpend;
-            _ = _coins.AddMonoCoinsAsync(session.UserId, -toSpend);
-        }
-        balance -= leftoverAmount;
-
-        var newProfile = profile.WithBankBalance(balance);
+        // SCM-start
+        var toSpend = (int)Math.Min(totalBalance - balance, amount);
         var index = prefs.IndexOfCharacter(profile);
-        if (index == -1)
-        {
-            _log.Info($"TryBankWithdraw: {session.UserId} tried to adjust the balance of {profile.Name}, but they were not in the user's character set.");
+        if (!TryChangeCachedBalance(session.UserId, index, profile, toSpend - amount, out balance, out var save))
             return false;
-        }
-        _prefsManager.SetProfile(session.UserId, index, newProfile);
+        _ = ObserveBalanceSave(session.UserId, save);
+        if (toSpend > 0)
+            _ = ObserveBalanceSave(session.UserId, _coins.AddMonoCoinsAsync(session.UserId, -toSpend));
         newBalance = balance;
+        // SCM-end
         // Update any active admin UI with new balance
         RaiseLocalEvent(new BalanceChangedEvent(session, newBalance.Value));
         return true;
@@ -255,20 +249,75 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        newBalance = profile.BankBalance + amount;
-
-        var newProfile = profile.WithBankBalance(newBalance.Value);
+        // SCM-start
         var index = prefs.IndexOfCharacter(profile);
-        if (index == -1)
-        {
-            _log.Info($"{session.UserId} tried to adjust the balance of {profile.Name}, but they were not in the user's character set.");
+        if (!TryChangeCachedBalance(session.UserId, index, profile, amount, out var balance, out var save))
             return false;
-        }
-        _prefsManager.SetProfile(session.UserId, index, newProfile);
+        _ = ObserveBalanceSave(session.UserId, save);
+        newBalance = balance;
+        // SCM-end
         // Update any active admin UI with new balance
         RaiseLocalEvent(new BalanceChangedEvent(session, newBalance.Value));
         return true;
     }
+
+    // SCM-start
+    private bool TryChangeCachedBalance(NetUserId userId, int slot, HumanoidCharacterProfile profile, int delta,
+        out int balance, out Task save)
+    {
+        balance = 0;
+        save = Task.CompletedTask;
+        // A refund may have awaited a database read while the character was edited or reconnected.
+        if (!_prefsManager.TryGetCachedPreferences(userId, out var prefs) ||
+            !prefs.Characters.TryGetValue(slot, out var current) ||
+            current is not HumanoidCharacterProfile latest || latest.Name != profile.Name)
+            return false;
+
+        var updated = (long)latest.BankBalance + delta;
+        if (updated is < 0 or > int.MaxValue)
+            return false;
+
+        balance = (int)updated;
+        return _prefsManager.TrySetProfile(userId, slot, latest.WithBankBalance(balance), out save);
+    }
+
+    private async Task ObserveBalanceSave(NetUserId userId, Task save)
+    {
+        try
+        {
+            await save;
+        }
+        catch (Exception e)
+        {
+            _log.Error($"Failed to persist bank balance for {userId}: {e}");
+        }
+    }
+
+    private async Task<bool> TryChangeOfflineBalance(NetUserId userId, int slot, HumanoidCharacterProfile profile, int delta)
+    {
+        // A reconnect may already have queued a read of the old balance.
+        if (_playerManager.TryGetSessionById(userId, out var session) &&
+            session.Status == SessionStatus.InGame && !_prefsManager.HavePreferencesLoaded(session))
+        {
+            try
+            {
+                await _userDb.WaitLoadComplete(session);
+            }
+            catch (OperationCanceledException)
+            {
+                // Disconnected again. Check the cache before falling back to the database.
+            }
+        }
+
+        if (!_prefsManager.TryGetCachedPreferences(userId, out _))
+            return await _db.TryChangeBankBalanceAsync(userId, slot, profile.Name, delta);
+
+        if (!TryChangeCachedBalance(userId, slot, profile, delta, out _, out var save))
+            return false;
+        await save;
+        return true;
+    }
+    // SCM-end
 
     /// <summary>
     /// Attempts to remove money from an offline character's bank account.
@@ -295,9 +344,6 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        balance -= amount;
-
-        var newProfile = profile.WithBankBalance(balance);
         var index = prefs.IndexOfCharacter(profile);
         if (index == -1)
         {
@@ -305,16 +351,10 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        // Update preferences in cache if the player data exists
-        if (_prefsManager.TryGetCachedPreferences(userId, out var cachedPrefs))
-        {
-            _ = _prefsManager.SetProfile(userId, index, newProfile);
-        }
-        else
-        {
-            // If not in cache, save directly to database
-            await _db.SaveCharacterSlotAsync(userId, newProfile, index);
-        }
+        // SCM-start
+        if (!await TryChangeOfflineBalance(userId, index, profile, -amount))
+            return false;
+        // SCM-end
 
         _log.Info($"Offline player {userId} withdrew {amount}");
         return true;
@@ -337,9 +377,6 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        int newBalance = profile.BankBalance + amount;
-
-        var newProfile = profile.WithBankBalance(newBalance);
         var index = prefs.IndexOfCharacter(profile);
         if (index == -1)
         {
@@ -347,16 +384,10 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
-        // Update preferences in cache if the player data exists
-        if (_prefsManager.TryGetCachedPreferences(userId, out var cachedPrefs))
-        {
-            _ = _prefsManager.SetProfile(userId, index, newProfile);
-        }
-        else
-        {
-            // If not in cache, save directly to database
-            await _db.SaveCharacterSlotAsync(userId, newProfile, index);
-        }
+        // SCM-start
+        if (!await TryChangeOfflineBalance(userId, index, profile, amount))
+            return false;
+        // SCM-end
 
         _log.Info($"Offline player {userId} deposited {amount}");
         return true;

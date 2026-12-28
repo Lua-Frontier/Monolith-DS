@@ -1,0 +1,46 @@
+- type: entity
+  parent: BaseItem
+  id: HyposprayViperGroup
+  name: Viper Group hypospray
+  description: A needle-free injector with an adjustable dose. Insert a standard or bluespace vial and select the dose from the context menu.
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/Medical/hypospray_viper_group.rsi
+    layers:
+    - state: base
+    - state: vial
+      map: [vial]
+      visible: false
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _SCM/Objects/Specific/Medical/hypospray_viper_group.rsi
+  - type: ItemSlots
+    slots:
+      vial:
+        swap: true
+        whitelist:
+          tags: [CentrifugeCompatible]
+  - type: ContainerContainer
+    containers:
+      vial: !type:ContainerSlot
+  - type: Appearance
+  - type: ItemMapper
+    containerWhitelist: [vial]
+    mapLayers:
+      vial:
+        whitelist:
+          tags: [CentrifugeCompatible]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 10
+    fillBaseName: fill-
+  - type: Hypospray
+    vialSlot: vial
+    onlyAffectsMobs: true
+    injectOnly: true
+    transferAmount: 20
+    transferAmounts: [1, 5, 10, 20, 30]
+    doAfterTime: 1.5
+  - type: UseDelay
+    delay: 2.5

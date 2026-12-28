@@ -28,6 +28,10 @@ using Robust.Shared.Player;
 using Robust.Shared.Utility;
 using FTLMapComponent = Content.Shared.Shuttles.Components.FTLMapComponent;
 using Content.Server.Salvage.Expeditions;
+// SCM-start
+using Content.Server._CE.ZLevels.Core;
+using Content.Shared.Salvage.Expeditions;
+// SCM-end
 using Content.Shared._Mono.Ships;
 using Content.Shared._Crescent.SpaceBiomes;
 using Robust.Shared.Prototypes;
@@ -283,9 +287,10 @@ public sealed partial class ShuttleSystem
         }
 
         // Check if the shuttle is in an expedition
-        if (TryComp(shuttleUid, out TransformComponent? xform) &&
-            xform.MapUid != null &&
-            HasComp<SalvageExpeditionComponent>(xform.MapUid))
+        // SCM-start
+        if (TryComp(shuttleUid, out TransformComponent? xform) && IsExpeditionMap(xform.MapUid) ||
+            destination is { } target && IsTargetExpedition(target))
+        // SCM-end
         {
             reason = Loc.GetString("shuttle-console-in-expedition");
             return false;
@@ -305,9 +310,9 @@ public sealed partial class ShuttleSystem
     }
 
     /// <summary>
-    /// Moves a shuttle from its current position to the target one without any checks. Goes through the hyperspace map while the timer is running.
+    /// Requests travel to the target. Returns true only if this request started an FTL countdown.
     /// </summary>
-    public void FTLToCoordinates(
+    public bool FTLToCoordinates( // SCM
         EntityUid shuttleUid,
         ShuttleComponent component,
         EntityCoordinates coordinates,
@@ -315,49 +320,36 @@ public sealed partial class ShuttleSystem
         float? startupTime = null,
         float? hyperspaceTime = null,
         string? priorityTag = null)
+        => TryFTLToCoordinates(shuttleUid, component, coordinates, angle, startupTime, hyperspaceTime, priorityTag, null); // SCM
+
+    // SCM-start
+    internal bool ReturnFromExpedition(EntityUid surface, EntityUid shuttle, ShuttleComponent component,
+        EntityCoordinates destination, float startup)
     {
-        // SCM-start
+        return _mapSystem.TryGetMap(_ticker.DefaultMap, out var home) && destination.EntityId == home &&
+               TryFTLToCoordinates(shuttle, component, destination, 0f, startup, 50f, null, surface);
+    }
+
+    private bool TryFTLToCoordinates(EntityUid shuttleUid, ShuttleComponent component, EntityCoordinates coordinates,
+        Angle angle, float? startupTime, float? hyperspaceTime, string? priorityTag, EntityUid? returningFrom)
+    {
         if (!coordinates.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
         {
             Log.Error($"Found invalid FTL destination with coordinates {coordinates} and angle {angle} for shuttle {shuttleUid}");
-            return;
+            return false;
         }
+
+        var mapId = _transform.GetMapId(coordinates);
+        var mapUid = _mapSystem.GetMap(mapId);
+        var inbound = IsExpeditionMap(mapUid);
+        if (inbound && (coordinates.EntityId != mapUid ||
+            !TryComp<SalvageExpeditionComponent>(mapUid, out var mission) ||
+            mission.Shuttle != shuttleUid || mission.Stage != ExpeditionStage.Added || mission.Closing || mission.Aborted))
+            return false;
+
+        if (!TrySetupFTL(shuttleUid, component, inbound, returningFrom, out var hyperspace))
+            return false;
         // SCM-end
-
-        // Check if destination is an expedition map
-        bool isExpedition = IsTargetExpedition(coordinates);
-
-        // If going to an expedition, undock all other shuttles before FTL
-        if (isExpedition)
-        {
-            // Get all docked shuttles, ignoring FTLLock status for expeditions
-            var dockedShuttles = new HashSet<EntityUid>();
-            GetAllDockedShuttlesIgnoringFTLLock(shuttleUid, dockedShuttles);
-
-            Log.Info($"FTL to expedition detected. Shuttle {ToPrettyString(shuttleUid)} has {dockedShuttles.Count} docked shuttles (including self)");
-
-            // Undock all other shuttles
-            foreach (var dockedUid in dockedShuttles)
-            {
-                if (dockedUid == shuttleUid)
-                    continue;
-
-                Log.Info($"Undocking {ToPrettyString(dockedUid)} from {ToPrettyString(shuttleUid)} before expedition FTL");
-
-                // Find docks connecting this shuttle to others
-                var dockedShuttleDocks = _dockSystem.GetDocks(dockedUid);
-                foreach (var dockPort in dockedShuttleDocks)
-                {
-                    if (!TryComp<DockingComponent>(dockPort, out var dockComp) || !dockComp.Docked || dockComp.DockedWith == null)
-                        continue;
-
-                    _dockSystem.Undock((dockPort, dockComp));
-                }
-            }
-        }
-
-        if (!TrySetupFTL(shuttleUid, component, out var hyperspace))
-            return;
 
         startupTime ??= DefaultStartupTime;
         hyperspaceTime ??= DefaultTravelTime;
@@ -373,10 +365,9 @@ public sealed partial class ShuttleSystem
 
         _console.RefreshShuttleConsoles(shuttleUid);
 
-        var mapId = _transform.GetMapId(coordinates);
-        var mapUid = _mapSystem.GetMap(mapId);
         var ev = new FTLRequestEvent(mapUid);
         RaiseLocalEvent(shuttleUid, ref ev, true);
+        return true; // SCM
     }
 
     /// <summary>
@@ -400,41 +391,11 @@ public sealed partial class ShuttleSystem
             return;
         }
 
-        if (!dest.Enabled)
+        // SCM-start: docking must not replace the coordinates of a pending expedition flight.
+        if (!dest.Enabled || IsExpeditionMap(Transform(target).MapUid) ||
+            TryComp<FTLComponent>(shuttleUid, out var flight) && IsTargetExpedition(flight.TargetCoordinates))
             return;
-
-        // Check if destination is in an expedition map
-        var targetCoords = new EntityCoordinates(target, Vector2.Zero);
-        bool isExpedition = IsTargetExpedition(targetCoords);
-
-        // If going to an expedition, undock all other shuttles before FTL
-        if (isExpedition)
-        {
-            // Get all docked shuttles, ignoring FTLLock status for expeditions
-            var dockedShuttles = new HashSet<EntityUid>();
-            GetAllDockedShuttlesIgnoringFTLLock(shuttleUid, dockedShuttles);
-
-            Log.Info($"FTL dock to expedition detected. Shuttle {ToPrettyString(shuttleUid)} has {dockedShuttles.Count} docked shuttles (including self)");
-
-            // Undock all other shuttles - for expeditions, ALL docked shuttles must be undocked
-            foreach (var dockedUid in dockedShuttles)
-            {
-                if (dockedUid == shuttleUid)
-                    continue;
-
-                Log.Info($"Undocking {ToPrettyString(dockedUid)} from {ToPrettyString(shuttleUid)} before expedition FTL");
-
-                // Find docks connecting this shuttle to others
-                var dockedShuttleDocks = _dockSystem.GetDocks(dockedUid);
-                foreach (var dockPort in dockedShuttleDocks)
-                {
-                    if (!TryComp<DockingComponent>(dockPort, out var dockComp) || !dockComp.Docked || dockComp.DockedWith == null)
-                        continue;
-
-                    _dockSystem.Undock((dockPort, dockComp));
-                }
-            }
-        }
+        // SCM-end
 
         var hyperspace = EnsureComp<FTLComponent>(shuttleUid);
         SetupFTL(shuttleUid, hyperspace, startupTime, hyperspaceTime, priorityTag);
@@ -569,11 +530,11 @@ public sealed partial class ShuttleSystem
     /// <summary>
     /// Sets up FTL for a shuttle after a console command.
     /// </summary>
-    private bool TrySetupFTL(EntityUid uid, ShuttleComponent shuttle, [NotNullWhen(true)] out FTLComponent? component)
+    private bool TrySetupFTL(EntityUid uid, ShuttleComponent shuttle, bool inbound, EntityUid? returningFrom, [NotNullWhen(true)] out FTLComponent? component) // SCM
     {
         component = null;
 
-        if (WgRefusesFtlDeparture(uid)) // WOLFGATE(Planets): a planet is left from orbit, never from the surface, the air or mid-transit.
+        if (WgRefusesFtlDeparture(uid, returningFrom)) // SCM
             return false;
 
         if (HasComp<FTLComponent>(uid))
@@ -582,9 +543,12 @@ public sealed partial class ShuttleSystem
             return false;
         }
 
-        // Get all docked shuttles to determine which ones are traveling together
+        // SCM-start
+        // Expeditions fly solo. An empty group releases only this ship's docks after the departure checks.
         var dockedShuttles = new HashSet<EntityUid>();
-        GetAllDockedShuttles(uid, dockedShuttles);
+        if (!inbound && returningFrom == null)
+            GetAllDockedShuttles(uid, dockedShuttles);
+        // SCM-end
 
         // Force undock emergency and arrivals shuttles
         if (HasComp<EmergencyShuttleComponent>(uid) || HasComp<ArrivalsShuttleComponent>(uid))
@@ -679,10 +643,7 @@ public sealed partial class ShuttleSystem
         if (!Exists(coordinates.EntityId))
             return false;
 
-        var mapId = _transform.GetMapId(coordinates);
-        var mapUid = _mapSystem.GetMap(mapId);
-
-        return HasComp<SalvageExpeditionComponent>(mapUid);
+        return IsExpeditionMap(Transform(coordinates.EntityId).MapUid); // SCM
     }
 
     /// <summary>
@@ -700,7 +661,7 @@ public sealed partial class ShuttleSystem
         comp.State = FTLState.Arriving;
 
         // Create visualizer if it doesn't exist
-        if (comp.VisualizerProto != null && comp.VisualizerEntity == null)
+        if (comp.VisualizerProto != null && comp.VisualizerEntity == null && !TerminatingOrDeleted(comp.TargetCoordinates.EntityId)) // SCM
         {
             comp.VisualizerEntity = SpawnAttachedTo(entity.Comp1.VisualizerProto, entity.Comp1.TargetCoordinates);
             DebugTools.Assert(Transform(comp.VisualizerEntity.Value).ParentUid == entity.Comp1.TargetCoordinates.EntityId);
@@ -893,7 +854,7 @@ public sealed partial class ShuttleSystem
         // Re-enable map if it was paused.
         if (TryComp<FTLDestinationComponent>(_mapSystem.GetMapOrInvalid(mapId), out var dest))
         {
-            dest.Enabled = true;
+            dest.Enabled = !HasComp<SalvageExpeditionComponent>(xform.MapUid); // SCM
         }
 
         _mapSystem.SetPaused(mapId, false);
@@ -921,7 +882,10 @@ public sealed partial class ShuttleSystem
 
             // Disable shuttle if it's on a planet; unfortunately can't do this in parent change messages due
             // to event ordering and awake body shenanigans (at least for now).
-            if (HasComp<MapGridComponent>(xform.MapUid))
+            // SCM-start: CE handles contact and takeoff for expedition hulls with a flight layer.
+            if (HasComp<MapGridComponent>(xform.MapUid) &&
+                (!TryComp<SalvageExpeditionComponent>(xform.MapUid, out var expedition) || expedition.Airspace == null))
+            // SCM-end
             {
                 Disable(uid, component: body);
             }
@@ -1432,6 +1396,11 @@ public sealed partial class ShuttleSystem
         var transform = _physics.GetRelativePhysicsTransform((uid, xform), mapUid.Value);
         var aabbs = new List<Box2>(manager.Fixtures.Count);
         var tileSet = new List<(Vector2i, Tile)>();
+        // SCM-start
+        // SalvageSystem already reserved the exact deck outline and its border on arrival.
+        var expeditionLanding = TryComp<SalvageExpeditionComponent>(mapUid, out var expedition)
+            && expedition.Shuttle == uid && expedition.CoveredGround.Count != 0;
+        // SCM-end
 
         // Mono: grids crush other grids
         var crushedGrids = new HashSet<EntityUid>();
@@ -1449,11 +1418,14 @@ public sealed partial class ShuttleSystem
             // Shift it slightly
             // Create a small border around it.
             aabb = aabb.Enlarged(0.2f);
-            aabbs.Add(aabb);
-
-            // Handle clearing biome stuff as relevant.
-            tileSet.Clear();
-            _biomes.ReserveTiles(mapUid.Value, aabb, tileSet);
+            // SCM-start
+            if (!expeditionLanding)
+            {
+                aabbs.Add(aabb);
+                tileSet.Clear();
+                _biomes.ReserveTiles(mapUid.Value, aabb, tileSet);
+            }
+            // SCM-end
             _lookupEnts.Clear();
             _immuneEnts.Clear();
             // TODO: Ideally we'd query first BEFORE moving grid but needs adjustments above.
@@ -1583,6 +1555,11 @@ public sealed partial class ShuttleSystem
         if (comp.LinkedShuttle.HasValue)
             return;
         var xform = _xformQuery.GetComponent(entity);
+
+        // SCM-start: as with a CE layer change, passengers must leave their old contacts behind.
+        if (IsExpeditionMap(xform.MapUid))
+            EntityManager.System<CEZLevelsSystem>().WgDestroyRiderContacts(uid);
+        // SCM-end
 
         if (TrySkipHyperspace(entity, xform)) // Lua: instant jump
             return;

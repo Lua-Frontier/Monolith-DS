@@ -128,12 +128,16 @@ public sealed class ShiftInfoPanel : PanelContainer
             _objectiveLabel.FontColorOverride = done ? DoneColor : TimeColor;
         }
 
-        _directionLabel.Visible = hud.DungeonDirection != null;
-        if (hud.DungeonDirection is { } direction)
+        // SCM-start
+        _directionLabel.Visible = hud.Surface != null || hud.DungeonDirection != null;
+        if (hud.Surface != null)
+            SetText(_directionLabel, Loc.GetString("shift-info-expedition-basement"));
+        else if (hud.DungeonDirection is { } direction)
         {
             SetText(_directionLabel, Loc.GetString("shift-info-expedition-direction",
                 ("direction", ContentLocalizationManager.FormatDirection(direction).ToLower())));
         }
+        // SCM-end
 
         _rewardLabel.Visible = hud.Reward > 0;
         if (_rewardLabel.Visible)

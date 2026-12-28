@@ -312,7 +312,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
                 }
 
                 // SCM-start
-                /* LuaCorp - Avoid resending unchanged atmosphere regions on every sensor poll.
+                /* SCM - Avoid resending unchanged atmosphere regions on every sensor poll.
                    This code is licensed under AGPLv3. See AGPLv3.txt */
                 // Region equality compares sets by reference. Keep the seed order used by the client's bounded flood fill.
                 if (navMap.RegionProperties.TryGetValue(netEnt, out var previous) &&

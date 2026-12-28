@@ -1,3 +1,4 @@
+using System.Linq; // SCM
 using System.Numerics;
 using Content.Client._WG.PlanetMap;
 using Content.Shared._WG.PlanetCargoHubs;
@@ -27,20 +28,34 @@ public partial class ShuttleNavControl
 
     private static readonly Color WgMapRoadColour = Color.FromHex("#C9B57E");
     private static readonly Color WgMapShoulderColour = Color.FromHex("#6B6656");
-    private static readonly Color WgMapTunnelColour = Color.FromHex("#6E6044");
-    private static readonly Color WgMapTunnelCasingColour = Color.FromHex("#1C1A16");
+    // SCM-start
+    private static readonly Color WgMapTunnelColour = Color.FromHex("#9E895F");
+    private static readonly Color WgMapTunnelCasingColour = Color.FromHex("#22272C");
+    private static readonly Color WgMapTunnelRockColour = Color.FromHex("#77838C");
+    private static readonly Color WgMapTunnelPortalColour = Color.FromHex("#BEC9CE");
+    // SCM-end
     private static readonly Color WgMapTrailColour = Color.FromHex("#A8946A");
     private static readonly Color WgMapEdgeColour = Color.FromHex("#8A9BA8").WithAlpha(0.6f);
     private static readonly Color WgMapLandingColour = Color.FromHex("#7FD1FF");
     private static readonly Color WgMapSiteColour = Color.FromHex("#FFB347");
     private static readonly Color WgMapUnknownColour = Color.FromHex("#C8C8C8");
-    private static readonly Color WgMapCityFill = Color.FromHex("#8C8C8C").WithAlpha(0.35f);
+    // SCM-start
+    private static readonly Color[] WgMapBuildingColours =
+    {
+        Color.ToSrgb(Color.FromHex("#314854")), Color.ToSrgb(Color.FromHex("#476675")),
+        Color.ToSrgb(Color.FromHex("#628493")), Color.ToSrgb(Color.FromHex("#81A3B2")),
+    };
+    private static readonly Color WgMapBuildingEdge = Color.ToSrgb(Color.FromHex("#9BBCC7"));
+    private WGPlanetMapBuildingBlock[]? _wgMapBuildings;
+    private readonly List<(Box2 Bounds, Color Colour, DrawPrimitiveTopology Topology, Vector2[] Vertices)> _wgMapCityMeshes = new();
+    // SCM-end
 
     /// <summary>Pixels per metre above which identified sites get their names.</summary>
     private const float WgMapLabelScale = 0.5f;
 
     private WGPlanetMapTerrain? _wgMapTerrain;
     private List<WGPlanetMapLine>? _wgMapLines;
+    private Box2i[]? _wgMapStreets; // SCM
     private float _wgMapScale;
     private readonly List<WGPlanetMapMesh.Patch> _wgMapPatches = new();
     private Vector2[] _wgMapBase = Array.Empty<Vector2>();
@@ -76,6 +91,15 @@ public partial class ShuttleNavControl
                 if (patch.Bounds.Intersects(view))
                     handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, patch.Triangles, WgMapGroundColours[(int) patch.Ground]);
             }
+
+            // SCM-start: omit fine edges on the overview, keeping heights and streets readable.
+            foreach (var (bounds, colour, topology, vertices) in _wgMapCityMeshes)
+            {
+                if (!bounds.Intersects(view) || topology == DrawPrimitiveTopology.LineList && scale < UIScale * 0.8f)
+                    continue;
+                handle.DrawPrimitives(topology, vertices, colour);
+            }
+            // SCM-end
 
             foreach (var (bounds, colour, triangles) in _wgMapLineMeshes)
             {
@@ -126,9 +150,27 @@ public partial class ShuttleNavControl
             }
         }
 
-        if (ReferenceEquals(_wgMapLines, map.Lines) && MathF.Abs(_wgMapScale - scale) <= scale * 0.02f)
+        // SCM-start
+        if (!ReferenceEquals(_wgMapBuildings, map.Buildings))
+        {
+            _wgMapBuildings = map.Buildings;
+            _wgMapCityMeshes.Clear();
+            _wgMapScratch.Clear();
+            foreach (var (storeys, mesh) in WGPlanetMapMesh.Buildings(map.Buildings, _wgMapScratch))
+            {
+                var colour = WgMapBuildingColours[Math.Clamp(storeys - 1, 0, WgMapBuildingColours.Length - 1)];
+                WgMapAddCityMesh(mesh, colour, DrawPrimitiveTopology.TriangleList);
+            }
+
+            WgMapAddCityMesh(_wgMapScratch, WgMapBuildingEdge, DrawPrimitiveTopology.LineList);
+        }
+
+        if (ReferenceEquals(_wgMapLines, map.Lines) && ReferenceEquals(_wgMapStreets, map.Streets)
+            && MathF.Abs(_wgMapScale - scale) <= scale * 0.02f)
             return;
 
+        _wgMapStreets = map.Streets;
+        // SCM-end
         _wgMapLines = map.Lines;
         _wgMapScale = scale;
         _wgMapLineMeshes.Clear();
@@ -140,11 +182,63 @@ public partial class ShuttleNavControl
 
         // Casings first, so every road's tarmac lies over every shoulder where two roads meet.
         WgMapAddLines(map, WGPlanetMapLineKind.Road, casing, WgMapShoulderColour, false);
-        WgMapAddLines(map, WGPlanetMapLineKind.Tunnel, casing, WgMapTunnelCasingColour, false);
         WgMapAddLines(map, WGPlanetMapLineKind.Trail, trail, WgMapTrailColour, true, 5f * pixel, 4f * pixel);
         WgMapAddLines(map, WGPlanetMapLineKind.Road, road, WgMapRoadColour, false);
-        WgMapAddLines(map, WGPlanetMapLineKind.Tunnel, road, WgMapTunnelColour, true, 6f * pixel, 3f * pixel);
+        WgMapAddTunnels(map, road, casing, pixel); // SCM
+
+        // SCM-start
+        _wgMapScratch.Clear();
+        WGPlanetMapMesh.Streets(_wgMapScratch, map.Streets, 1.4f * pixel);
+        if (_wgMapScratch.Count > 0)
+            _wgMapLineMeshes.Add((WGPlanetMapMesh.Bounds(_wgMapScratch), WgMapRoadColour, _wgMapScratch.ToArray()));
+        // SCM-end
     }
+
+    // SCM-start
+    private void WgMapAddCityMesh(List<Vector2> mesh, Color colour, DrawPrimitiveTopology topology)
+    {
+        // DrawingHandle copies each batch onto the stack. Split on both triangle and line boundaries.
+        foreach (var vertices in mesh.Chunk(1536))
+            _wgMapCityMeshes.Add((WGPlanetMapMesh.Bounds(vertices), colour, topology, vertices));
+    }
+
+    private void WgMapAddTunnels(WGPlanetMapComponent map, float road, float casing, float pixel)
+    {
+        // The rock is two tiles thick on each side in the planet road tables.
+        var outside = casing + 2f * MathF.Max(2f, pixel);
+        foreach (var line in map.Lines)
+        {
+            if (line.Kind != WGPlanetMapLineKind.Tunnel || line.Points.Length < 2)
+                continue;
+
+            _wgMapPoints.Clear();
+            foreach (var tile in line.Points)
+            {
+                var point = (Vector2) tile + new Vector2(0.5f);
+                if (_wgMapPoints.Count == 0 || _wgMapPoints[^1] != point)
+                    _wgMapPoints.Add(point);
+            }
+            if (_wgMapPoints.Count < 2)
+                continue;
+
+            var bounds = WGPlanetMapMesh.Bounds(_wgMapPoints).Enlarged(outside);
+            void Band(float width, Color colour)
+            {
+                _wgMapScratch.Clear();
+                WGPlanetMapMesh.Strip(_wgMapScratch, _wgMapPoints, width);
+                _wgMapLineMeshes.Add((bounds, colour, _wgMapScratch.ToArray()));
+            }
+
+            Band(outside, WgMapTunnelRockColour);
+            Band(casing, WgMapTunnelCasingColour);
+            Band(road, WgMapTunnelColour);
+            _wgMapScratch.Clear();
+            WGPlanetMapMesh.TunnelPortals(_wgMapScratch, _wgMapPoints, outside, pixel);
+            if (_wgMapScratch.Count > 0)
+                _wgMapLineMeshes.Add((bounds, WgMapTunnelPortalColour, _wgMapScratch.ToArray()));
+        }
+    }
+    // SCM-end
 
     private void WgMapAddLines(WGPlanetMapComponent map, WGPlanetMapLineKind kind, float width, Color colour, bool dashed,
         float dash = 0f, float gap = 0f)
@@ -199,33 +293,20 @@ public partial class ShuttleNavControl
         handle.DrawString(Font, centre + new Vector2(-size.X / 2f, -radius - size.Y), label, UIScale * 0.7f, WgMapLandingColour);
     }
 
-    /// <summary>A glyph for every site by kind, a "?" for unknown ones, an outline for cities and names when zoomed in.</summary>
+    /// <summary>A glyph for every site by kind, a "?" for unknown ones and names when zoomed in.</summary>
     private void WgMapDrawSites(DrawingHandleScreen handle, Matrix3x2 worldToView, WGPlanetMapComponent map, float scale)
     {
         var size = 4f * UIScale;
         var bounds = new UIBox2(new Vector2(-size * 4f), (Vector2) PixelSize + new Vector2(size * 4f));
         foreach (var site in map.Sites)
         {
-            var point = Vector2.Transform(new Vector2(site.Position.X + 0.5f, site.Position.Y + 0.5f), worldToView);
+            // SCM-start
+            var position = site.Kind == WGPlanetMapSiteKind.City ? site.Bounds.Center : (Vector2) site.Position + new Vector2(0.5f);
+            var point = Vector2.Transform(position, worldToView);
+            // SCM-end
             var known = site.Name.Length > 0;
             var depot = site.Kind == WGPlanetMapSiteKind.Depot;
             var colour = depot ? WGPlanetCargoHubSites.Colour : known ? WgMapSiteColour : WgMapUnknownColour;
-
-            if (site.Kind == WGPlanetMapSiteKind.City)
-            {
-                // The radar turns with the ship, so the box is four corners and not a screen rectangle.
-                var corners = WGPlanetMapMesh.BoxCorners(site.Bounds.BottomLeft, site.Bounds.TopRight, worldToView);
-                var min = Vector2.Min(Vector2.Min(corners[0], corners[1]), Vector2.Min(corners[2], corners[3]));
-                var max = Vector2.Max(Vector2.Max(corners[0], corners[1]), Vector2.Max(corners[2], corners[3]));
-                if (new UIBox2(min, max).Intersects(bounds))
-                {
-                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList,
-                        new[] { corners[0], corners[1], corners[2], corners[0], corners[2], corners[3] }, WgMapCityFill);
-                    for (var i = 0; i < corners.Length; i++)
-                        handle.DrawLine(corners[i], corners[(i + 1) % corners.Length], colour);
-                }
-                point = (corners[0] + corners[2]) / 2f;
-            }
 
             if (!bounds.Contains(point))
                 continue;

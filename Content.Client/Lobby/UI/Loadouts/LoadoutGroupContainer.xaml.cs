@@ -18,6 +18,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 {
     private const int FlatListLimit = 10; // SCM
     private const int PinnedLimit = 12; // SCM
+    private const int OtherCategoryOrder = 1000; // SCM - Use an order above 1000 to place a category after Other.
 
     private readonly LoadoutGroupPrototype _groupProto;
     private readonly HashSet<string> _expanded = new(); // SCM
@@ -156,7 +157,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
             var id = category?.ID ?? LoadoutCategorizer.OtherCategory;
             if (!categories.TryGetValue(id, out var bucket))
             {
-                bucket = (category?.Name ?? "loadout-category-other", category?.Order ?? int.MaxValue, new());
+                bucket = (category?.Name ?? "loadout-category-other", category?.Order ?? OtherCategoryOrder, new());
                 categories[id] = bucket;
             }
             bucket.Items.Add((entry.Create, entry.Pressed, entry.Icon));
@@ -170,7 +171,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
             categories.Remove(id);
             if (!categories.TryGetValue(LoadoutCategorizer.OtherCategory, out var other))
             {
-                other = ("loadout-category-other", int.MaxValue, new());
+                other = ("loadout-category-other", OtherCategoryOrder, new());
                 categories[LoadoutCategorizer.OtherCategory] = other;
             }
             other.Items.AddRange(bucket.Items);

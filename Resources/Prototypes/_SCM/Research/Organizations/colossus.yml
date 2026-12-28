@@ -2,12 +2,12 @@
 - type: technology
   id: ColossusBasicArmor
   name: research-technology-colossus-basic-armor
-  entityIcon: ClothingHeadHardsuitM92
+  entityIcon: ClothingHeadHardsuitM102 # SCM
   discipline: Colossus
   tier: 1
   cost: 20000
   recipeUnlocks:
-  - ClothingHeadHardsuitM92
+  - ClothingHeadHardsuitM102 # SCM
   - ClothingShoesBootsMagColossusRecipe
   - JetpackColossusRecipe
   - ClothingMaskGasColossusRecipe
@@ -18,13 +18,13 @@
 - type: technology
   id: ColossusHeavyArmor
   name: research-technology-colossus-heavy-armor
-  entityIcon: ClothingOuterHardsuitM93
+  entityIcon: ClothingOuterHardsuitM103 # SCM
   discipline: Colossus
   tier: 2
   cost: 35000
   recipeUnlocks:
-  - ClothingHeadHardsuitM92x
-  - ClothingOuterHardsuitM93
+  - ClothingHeadHardsuitM102x # SCM
+  - ClothingOuterHardsuitM103 # SCM
   technologyPrerequisites:
   - ColossusBasicArmor
   position: 9, 6

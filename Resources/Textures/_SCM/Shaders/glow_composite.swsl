@@ -7,13 +7,37 @@ uniform highp float intensity;
 uniform sampler2D streakTexture;
 uniform highp float streakIntensity;
 uniform highp vec3 streakTint;
+// SCM-start
+uniform highp float colorBleed;
+uniform highp float softHighlights;
+// SCM-end
 
 void fragment() {
     highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
     highp vec3 scene = zTextureSpec(sceneTexture, uv).rgb;
     highp vec3 glow = texture2D(glowTexture, uv).rgb * intensity;
+    // SCM-start
+    if (colorBleed > 0.5) {
+        // Ignore small channel differences in the R11G11B10 glow pyramid near white.
+        highp float neutral = min(glow.r, min(glow.g, glow.b));
+        highp vec3 chroma = max(glow - neutral * 1.06, vec3(0.0));
+        highp float strength = max(chroma.r, max(chroma.g, chroma.b));
+        // Fade out on the emitters themselves. Black pixels reflect nothing.
+        highp float peak = max(scene.r, max(scene.g, scene.b));
+        // Keep weak spill unchanged. Limit the gain on brighter surfaces so midtones stay in order.
+        highp float divisor = max(0.004 + strength, strength * (1.0 + 2.0 * peak));
+        scene += scene * (1.0 - smoothstep(0.16, 0.64, peak)) * chroma / divisor;
+    }
+    // SCM-end
     highp vec3 color = scene + glow;
     if (streakIntensity > 0.0)
         color += texture2D(streakTexture, uv).rgb * streakTint * streakIntensity;
+    // SCM-start
+    if (softHighlights > 0.5) {
+        // Compress only the added light into the remaining range of each channel.
+        highp vec3 added = color - scene;
+        color = scene + (1.0 - scene) * added / (1.0 + added);
+    }
+    // SCM-end
     COLOR = vec4(color, 1.0);
 }

@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._Mono.PersonalShield;
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared.Inventory;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -100,7 +101,12 @@ public sealed partial class PersonalShieldOverlay : Overlay
             brightness += MathF.Max(1f - brightness, 0f) * flare;
 
             shader.SetParameter("progress", GetProgress(shield));
-            shader.SetParameter("skin_color", shield.Visuals.Color);
+            // SCM-start
+            var color = shield.VehicleMounted && _entManager.TryGetComponent(uid, out VehiclePaintComponent? paint)
+                ? paint.Tint.WithAlpha(shield.Visuals.Color.A)
+                : shield.Visuals.Color;
+            shader.SetParameter("skin_color", color);
+            // SCM-end
             shader.SetParameter("brightness", shield.Visuals.Brightness * brightness);
             shader.SetParameter("pixel_grid", shield.Visuals.PixelGrid);
             shader.SetParameter("hex_density", shield.Visuals.HexDensity);

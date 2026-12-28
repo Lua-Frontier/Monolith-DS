@@ -57,8 +57,6 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
     [DataField]
     public bool RequirePowered = true;
 
-    private EntityCoordinates? wasTarget = null;
-
     private const string TargetingCancelToken = "ShipTargetingCancelToken";
 
     public override void Initialize(IEntitySystemManager sysManager)
@@ -71,7 +69,8 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)
     {
-        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager))
+        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager)
+            || !targetCoordinates.IsValid(_entManager)) // SCM
         {
             return (false, null);
         }
@@ -88,7 +87,11 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
 
         // Need to remove the planning value for execution.
         blackboard.Remove<EntityCoordinates>(NPCBlackboard.OwnerCoordinates);
-        var targetCoordinates = blackboard.GetValue<EntityCoordinates>(TargetKey);
+        // SCM-start
+        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager)
+            || !targetCoordinates.IsValid(_entManager))
+            return;
+        // SCM-end
         var uid = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
 
         var comp = _targeting.Target(uid, targetCoordinates);
@@ -104,6 +107,7 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
 
         if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var target, _entManager)
+            || !target.IsValid(_entManager) // SCM
             || !_entManager.TryGetComponent<TransformComponent>(owner, out var xform)
             // also fail if we're anchorable but are unanchored and require to be anchored
             || RequireAnchored
@@ -113,23 +117,16 @@ public sealed partial class ShipFireGunsOperator : HTNOperator, IHtnConditionalS
         )
             return HTNOperatorStatus.Failed;
 
-        // hack to update ShipMoveTo or such when we swap targets
-        if (wasTarget != null && wasTarget != target)
+        // SCM-start: only a change to this pilot's target should restart the movement plan.
+        if (_entManager.TryGetComponent<ShipTargetingComponent>(owner, out var targeting) && targeting.Target != target)
+            return HTNOperatorStatus.Finished;
+        if (targeting == null)
         {
-            wasTarget = null;
-            return HTNOperatorStatus.Finished;
+            if (_targeting.Target(owner, target) is not { } restored)
+                return HTNOperatorStatus.Failed;
+            restored.LeadingAccuracy = LeadingAccuracy;
         }
-
-        // ensure we're still targeting if we e.g. move grids
-        var comp = _targeting.Target(owner, target);
-
-        wasTarget = target;
-
-        if (comp == null)
-            return HTNOperatorStatus.Finished;
-
-        if (target.EntityId == EntityUid.Invalid)
-            return HTNOperatorStatus.Finished;
+        // SCM-end
 
         if (ShutdownState == HTNPlanState.PlanFinished)
             return HTNOperatorStatus.Finished;

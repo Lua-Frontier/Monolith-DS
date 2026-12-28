@@ -53,34 +53,30 @@ public sealed partial class LaserPointerSystem : SharedLaserPointerSystem
 
         var player = _player.LocalEntity.Value;
 
-        EntityUid? hovered = null;
-        MapCoordinates? mousePos = null;
-        if (_state.CurrentState is GameplayStateBase screen && TryComp(player, out CombatModeComponent? combat) &&
-            combat.IsInCombatMode)
-        {
-            mousePos = _eye.PixelToMap(_input.MouseScreenPosition);
-
-            if (mousePos.Value.MapId == MapId.Nullspace)
-                mousePos = null;
-            else
-                hovered = screen.GetDamageableClickedEntity(mousePos.Value);
-        }
-
-        Vector2? dir = mousePos == null ? null : mousePos.Value.Position - _transform.GetWorldPosition(xform);
-
+        // SCM-start
+        NetEntity? hovered = null;
+        Vector2? dir = null;
+        var aimChecked = false;
         foreach (var held in _hands.EnumerateHeld(player, hands))
         {
-            if (!HasComp<LaserPointerComponent>(held))
+            if (!HasComp<LaserPointerComponent>(held) ||
+                !TryComp(held, out WieldableComponent? wieldable) || !wieldable.Wielded)
                 continue;
 
-            if (hovered == null || !TryComp(held, out WieldableComponent? wieldable) || !wieldable.Wielded)
+            if (!aimChecked && _state.CurrentState is GameplayStateBase screen &&
+                TryComp(player, out CombatModeComponent? combat) && combat.IsInCombatMode)
             {
-                RaisePredictiveEvent(new LaserPointerEntityHoveredEvent(null, dir, GetNetEntity(held)));
-                continue;
+                var mousePos = _eye.PixelToMap(_input.MouseScreenPosition);
+                if (mousePos.MapId != MapId.Nullspace)
+                {
+                    hovered = GetNetEntity(screen.GetDamageableClickedEntity(mousePos));
+                    dir = mousePos.Position - _transform.GetWorldPosition(xform);
+                }
             }
+            aimChecked = true;
 
-            RaisePredictiveEvent(
-                new LaserPointerEntityHoveredEvent(GetNetEntity(hovered.Value), dir, GetNetEntity(held)));
+            RaisePredictiveEvent(new LaserPointerEntityHoveredEvent(hovered, dir, GetNetEntity(held)));
         }
+        // SCM-end
     }
 }

@@ -7,6 +7,19 @@
 using Content.Server._Mono.GridClaimer;
 using Content.Server._NF.StationEvents.Components;
 using Content.Server.GameTicking;
+// SCM-start
+using System.Collections.Generic;
+using System.Numerics;
+using Content.Server.StationEvents.Components;
+using Content.Server.Worldgen.Components;
+using Content.Server.Worldgen.Components.Debris;
+using Content.Server.Worldgen.Systems;
+using Content.Server.Worldgen.Systems.Debris;
+using Content.Server.Worldgen.Systems.GC;
+using Content.Shared._SCM.Performance;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
+// SCM-end
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._SCM;
@@ -25,6 +38,135 @@ public sealed class BluespaceGridCleanupTests
         """;
 
     // SCM-start
+    [TestPrototypes]
+    private const string Debris = """
+        - type: entity
+          id: SCMTestDebrisPiece
+
+        - type: entity
+          parent: WorldChunk
+          id: SCMTestDebrisChunk
+          components:
+          - type: DebrisFeaturePlacerController
+            densityNoiseChannel: DensityUnclipped
+            randomCancelChance: 0
+          - type: SimpleDebrisSelector
+            debrisTable:
+            - id: SCMTestDebrisPiece
+        """;
+
+    [Test]
+    public async Task BudgetedChunksDropStaleLoadersAndKeepTowedClaims()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            var world = server.System<WorldControllerSystem>();
+            var claims = server.System<GridClaimerSystem>();
+            var transform = server.System<SharedTransformSystem>();
+            var controller = em.EnsureComponent<WorldControllerComponent>(map.MapUid);
+            var loader = em.SpawnEntity(null, new EntityCoordinates(map.MapUid, 10, 10));
+            em.EnsureComponent<WorldLoaderComponent>(loader);
+            server.CfgMan.SetCVar(PerformanceCVars.ChunkLoadBudgetMs, 0.000001f);
+            world.Update(1f);
+            Assert.That(controller.Chunks, Has.Count.EqualTo(1));
+            var origin = controller.Chunks[Vector2i.Zero];
+            Assert.That(em.GetComponent<LoadedChunkComponent>(origin).Loaders, Does.Contain(loader));
+            world.Update(0f);
+            Assert.That(controller.Chunks, Has.Count.EqualTo(2));
+            em.DeleteEntity(loader);
+            world.Update(0f);
+            Assert.That(controller.Chunks, Has.Count.EqualTo(2));
+
+            var nextCoords = new Vector2i(3, 0);
+#pragma warning disable RA0002
+            controller.ChunkProto = "SCMTestDebrisChunk";
+#pragma warning restore RA0002
+            var next = world.GetOrCreateChunk(nextCoords, map.MapUid)!.Value;
+            var oldPlacer = em.EnsureComponent<DebrisFeaturePlacerControllerComponent>(origin);
+            var newPlacer = em.GetComponent<DebrisFeaturePlacerControllerComponent>(next);
+            var wreck = em.SpawnEntity(null, new EntityCoordinates(map.MapUid, 10, 10));
+            var owned = em.EnsureComponent<OwnedDebrisComponent>(wreck);
+#pragma warning disable RA0002
+            owned.OwningController = origin;
+            owned.LastKey = new Vector2(10, 10);
+            oldPlacer.OwnedDebris[owned.LastKey] = wreck;
+#pragma warning restore RA0002
+            var first = em.SpawnEntity(null, map.GridCoords);
+            var second = em.SpawnEntity(null, map.GridCoords);
+            var flag = em.EnsureComponent<GridClaimerComponent>(first);
+            var otherFlag = em.EnsureComponent<GridClaimerComponent>(second);
+            claims.ClaimGrid(wreck, (first, flag));
+            claims.ClaimGrid(wreck, (second, otherFlag));
+            transform.SetWorldPosition(wreck, new Vector2(385, 10));
+            Assert.That(oldPlacer.OwnedDebris, Is.Empty);
+            Assert.That(newPlacer.OwnedDebris.Values, Does.Contain(wreck));
+            claims.UnclaimGrid((first, flag));
+            var check = new TryCancelGC();
+            em.EventBus.RaiseLocalEvent(wreck, ref check);
+            Assert.That(check.Cancelled, Is.True);
+            claims.UnclaimGrid((second, otherFlag));
+            check = new TryCancelGC();
+            em.EventBus.RaiseLocalEvent(wreck, ref check);
+            Assert.That(check.Cancelled, Is.False);
+
+            em.EnsureComponent<LoadedChunkComponent>(next);
+            Assert.That(newPlacer.OwnedDebris.Values, Does.Contain(wreck));
+            var keep = new HashSet<EntityUid>();
+            foreach (var debris in newPlacer.OwnedDebris.Values)
+            {
+                if (debris is { } uid && uid != wreck)
+                    keep.Add(uid);
+            }
+            Assert.That(keep, Is.Not.Empty);
+            var placer = server.System<DebrisFeaturePlacerSystem>();
+            Assert.That(placer.TryRespawnDebris((next, newPlacer, em.GetComponent<WorldChunkComponent>(next)),
+                keep, 0.000001f), Is.False);
+            Assert.That(em.EntityExists(wreck), Is.False);
+            Assert.That(newPlacer.OwnedDebris.Values, Is.EquivalentTo(keep));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ClaimedSplitGridSurvivesParentAndPendingCollection()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            var claims = server.System<GridClaimerSystem>();
+            var parent = em.SpawnEntity(null, new EntityCoordinates(map.MapUid, 10, 10));
+            var other = em.SpawnEntity(null, new EntityCoordinates(map.MapUid, 20, 10));
+            em.EnsureComponent<LinkedLifecycleGridParentComponent>(parent);
+            var split = new GridSplitEvent([map.Grid, other], parent);
+            em.EventBus.RaiseLocalEvent(parent, ref split);
+            Assert.That(em.HasComponent<LinkedLifecycleGridChildComponent>(map.Grid), Is.True);
+
+            var device = em.SpawnEntity(null, map.GridCoords);
+            var flag = em.EnsureComponent<GridClaimerComponent>(device);
+            claims.ClaimGrid(map.Grid, (device, flag));
+            em.DeleteEntity(parent);
+            Assert.That(em.EntityExists(other), Is.False);
+            Assert.That(em.EntityExists(map.Grid), Is.True);
+            Assert.That(em.HasComponent<LinkedLifecycleGridChildComponent>(map.Grid), Is.False);
+
+            var check = new TryCancelGC();
+            em.EventBus.RaiseLocalEvent(map.Grid, ref check);
+            Assert.That(check.Cancelled, Is.True);
+            claims.UnclaimGrid((device, flag));
+            check = new TryCancelGC();
+            em.EventBus.RaiseLocalEvent(map.Grid, ref check);
+            Assert.That(check.Cancelled, Is.False);
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [TestCase(true)]
     [TestCase(false)]
     public async Task GridPreparationCanBeCancelledBeforeSpawn(bool cancel)

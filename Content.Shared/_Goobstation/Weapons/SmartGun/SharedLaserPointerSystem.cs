@@ -1,6 +1,6 @@
-using System.Linq;
 using System.Numerics;
 using Content.Shared.Damage.Components;
+using Content.Shared.Hands.EntitySystems; // SCM
 using Content.Shared.Standing;
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
@@ -10,7 +10,6 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
-using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Weapons.SmartGun;
 
@@ -21,6 +20,7 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedHandsSystem _sharedHands = default!; // SCM
 
     public override void Initialize()
     {
@@ -28,7 +28,7 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
 
         SubscribeLocalEvent<LaserPointerComponent, ItemWieldedEvent>(OnWield);
         SubscribeLocalEvent<LaserPointerComponent, ItemUnwieldedEvent>(OnUnwield);
-        SubscribeLocalEvent<LaserPointerComponent, EntityTerminatingEvent>(OnTerminating);
+        SubscribeLocalEvent<LaserPointerComponent, ComponentShutdown>(OnShutdown); // SCM
         SubscribeAllEvent<LaserPointerEntityHoveredEvent>(OnHovered);
     }
 
@@ -36,13 +36,16 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
     {
         var pointer = GetEntity(msg.LaserPointerEntity);
 
-        if (!TryComp(pointer, out LaserPointerComponent? laser))
+        // SCM-start
+        if (args.SenderSession.AttachedEntity is not { } user ||
+            !TryComp(pointer, out LaserPointerComponent? laser) ||
+            !TryComp(pointer, out WieldableComponent? wieldable) || !wieldable.Wielded ||
+            !_sharedHands.IsHolding(user, pointer) ||
+            msg.Dir is { } dir && !float.IsFinite(dir.LengthSquared()))
             return;
 
         laser.LastNetworkEventTime = Timing.CurTime;
-
-        if (!TryComp(pointer, out WieldableComponent? wieldable))
-            return;
+        // SCM-end
 
         var hovered = GetEntity(msg.Hovered);
 
@@ -81,6 +84,11 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
         }
         else
         {
+            // SCM-start
+            if (value.Color == color && value.Start == start && value.End == end)
+                return;
+            // SCM-end
+
             value.Color = color;
             value.Start = start;
             value.End = end;
@@ -139,23 +147,32 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
         var requiresTargetQuery = GetEntityQuery<RequireProjectileTargetComponent>();
 
         var ray = new CollisionRay(pos, normalized, comp.CollisionMask);
-        var hit = _physics.IntersectRay(xform.MapID, ray, rayLength, xform.ParentUid, false)
-            .OrderBy(x => x.Distance)
-            .FirstOrNull(x =>
-                x.HitEntity == targetedEntity || lying ||
-                !requiresTargetQuery.TryComp(x.HitEntity, out var requiresTarget) || !requiresTarget.Active);
-        if (hit != null)
-            rayLength = hit.Value.Distance;
+        // SCM-start
+        // IntersectRay already returns hits in distance order.
+        foreach (var hit in _physics.IntersectRay(xform.MapID, ray, rayLength, xform.ParentUid, false))
+        {
+            if (hit.HitEntity != targetedEntity && !lying &&
+                requiresTargetQuery.TryComp(hit.HitEntity, out var requiresTarget) && requiresTarget.Active)
+                continue;
+
+            rayLength = hit.Distance;
+            break;
+        }
+        // SCM-end
 
         var end = pos + normalized * rayLength;
 
         AddLine(laserPointer, targetedEntity == null ? comp.DefaultColor : comp.TargetedColor, pos, end);
     }
 
-    private void OnTerminating(Entity<LaserPointerComponent> ent, ref EntityTerminatingEvent args)
+    // SCM-start
+    private void OnShutdown(Entity<LaserPointerComponent> ent, ref ComponentShutdown args)
     {
-        RemoveLine(GetNetEntity(ent.Owner));
+        // Client PVS eviction must not erase a stationary beam when the weapon comes back.
+        if (_net.IsServer && TryGetNetEntity(ent.Owner, out var pointer))
+            RemoveLine(pointer.Value);
     }
+    // SCM-end
 
     private void OnUnwield(Entity<LaserPointerComponent> ent, ref ItemUnwieldedEvent args)
     {

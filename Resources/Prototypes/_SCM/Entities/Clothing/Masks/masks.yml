@@ -59,7 +59,7 @@
   parent: ClothingMaskGasSwat
   id: ClothingMaskGasColossus
   name: Colossus security gas mask
-  description: An advanced tactical gas mask in the colours of the M92x hardsuit. It protects the eyes from welding.
+  description: An advanced tactical gas mask in the colours of the M102x hardsuit. It protects the eyes from welding. # SCM
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Mask/gascolossus.rsi

@@ -289,10 +289,10 @@
   id: VendingMachineTSFGear
   name: TSF infantry armaments vendor
   description: Dispenses basic armaments for a TSF platoon.
-  suffix: Crocus, DO NOT MAP
+  suffix: Verdansk, DO NOT MAP # SCM
   components:
   - type: VendingMachine
-    pack: CrocusTSFArmory
+    pack: VerdanskTSFArmory # SCM
     offState: off
     brokenState: broken
     normalState: normal-unshaded
@@ -316,4 +316,4 @@
   description: Dispenses basic armaments for a PDV platoon.
   components:
   - type: VendingMachine
-    pack: CrocusPDVArmory
+    pack: VerdanskPDVArmory # SCM

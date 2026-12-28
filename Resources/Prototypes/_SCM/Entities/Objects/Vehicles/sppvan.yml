@@ -138,6 +138,7 @@
     containers:
       turret: !type:ContainerSlot
       wheel: !type:ContainerSlot
+      storagebase: !type:Container # SCM
   - type: VehicleTurret
     rotationSpeedDegrees: 180
     muzzleLength: 0.6

@@ -7,6 +7,7 @@ using Content.Server.PowerCell;
 using Content.Shared._Goobstation.Clothing.Components;
 using Content.Shared._Goobstation.Clothing.Systems;
 using Content.Shared._SCM.Clothing.ModsuitModules;
+using Content.Shared._SCM.Movement; // SCM
 using Content.Shared._Mono.PersonalShield;
 using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared._WG.Planets.Jetpack; // SCM
@@ -93,8 +94,27 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
             suit.GrantedSurgery = false;
         }
 
+        // SCM-start
+        // Removing the last attached part can leave the controller itself intact.
+        if (!TryComp<ToggleableClothingComponent>(ent, out var clothing))
+        {
+            suit.ActiveWearer = null;
+            if (active || TerminatingOrDeleted(ent.Owner))
+                return;
+
+            suit.Gloves = null;
+            suit.Weapon = null;
+            suit.Speed = suit.ShieldSpeed = 1f;
+            Dirty(ent);
+            RemoveJetpack(ent.Owner);
+            if (!TerminatingOrDeleted(wearer))
+                _movement.RefreshMovementSpeedModifiers(wearer);
+            return;
+        }
+
         suit.ActiveWearer = active ? wearer : null;
-        var parts = Comp<ToggleableClothingComponent>(ent).ClothingUids;
+        var parts = clothing.ClothingUids;
+        // SCM-end
         foreach (var (part, slot) in parts)
         {
             if (TerminatingOrDeleted(part) || !TryComp<ModsuitSocketsComponent>(part, out var mount))
@@ -184,7 +204,9 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         }
 
         // SCM-start
-        if (Comp<ModsuitSocketsComponent>(ent).Sockets["mod_jet"].Item is not { } moduleId)
+        if (!TryComp<ModsuitSocketsComponent>(ent, out var socketsComp) ||
+            !socketsComp.Sockets.TryGetValue("mod_jet", out var jetSlot) ||
+            jetSlot.Item is not { } moduleId)
             return;
 
         if (!active)
@@ -224,7 +246,12 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         if (!TryComp<JetpackComponent>(core, out var pack))
             return;
 
-        _jetpacks.SetEnabled(core, pack, false, pack.JetpackUser);
+        // SetEnabled also disarms the wearer. Preserve any different pack selected in the meantime.
+        if (TryComp<ArmedJetpackComponent>(pack.JetpackUser, out var armed) && armed.Jetpack != core)
+            RemComp<ActiveJetpackComponent>(core);
+        else
+            _jetpacks.SetEnabled(core, pack, false, pack.JetpackUser);
+
         _actions.RemoveAction(pack.ToggleActionEntity);
         QueueDel(pack.ToggleActionEntity);
         RemComp<JetpackComponent>(core);

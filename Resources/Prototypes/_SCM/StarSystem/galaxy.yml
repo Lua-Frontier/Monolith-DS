@@ -1,0 +1,18 @@
+- type: starType
+  id: StarGalaxy
+  name: Галактика
+  shader: GalaxyStar
+  solarMass: 0.26
+  color: '#FFD4BA'
+  rotation: -0.62
+
+- type: shader
+  id: GalaxyStar
+  kind: source
+  path: "/Textures/_SCM/Shaders/galaxy.swsl"
+  params:
+    parallaxFactor: 0.05
+    # Match the 100-unit Proteus disk (100 / 0.26^0.9).
+    solarRadiusFactor: 336.143
+    # World draws must restore this uniform after the mass scanner uses the same program.
+    scopePixelWidth: 0.0 # SCM

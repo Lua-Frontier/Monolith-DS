@@ -274,11 +274,13 @@ public sealed partial class MapScreen : BoxContainer
             return;
 
         // Centre map screen to the shuttle.
-        if (_shuttleEntity != null)
+        // SCM-start
+        if (_entManager.TryGetComponent(_shuttleEntity, out TransformComponent? shuttle) && shuttle.MapID != MapId.Nullspace)
         {
-            var mapPos = _xformSystem.GetMapCoordinates(_shuttleEntity.Value);
+            var mapPos = _xformSystem.GetMapCoordinates(shuttle);
             MapRadar.SetMap(mapPos.MapId, mapPos.Position);
         }
+        // SCM-end
 
         RequestMapRefresh(); // SCM
     }
@@ -295,12 +297,10 @@ public sealed partial class MapScreen : BoxContainer
 
         RebuildMapObjects();
 
-        // Immediately add all objects to the map instead of queueing them
-        foreach (var mapObj in _pendingMapObjects)
-        {
-            AddMapObject(mapObj.mapId, mapObj.mapobj);
-        }
-        _pendingMapObjects.Clear();
+        // SCM-start
+        if (_mapCategory >= 0 || _mapSearch.Length > 0)
+            ApplyMapSearch();
+        // SCM-end
 
         _nextPing = _timing.CurTime + _pingCooldown;
 //        MapRebuildButton.Disabled = true; // Commented by SCM
@@ -353,16 +353,13 @@ public sealed partial class MapScreen : BoxContainer
     {
         ClearMapObjects();
 
-        if (_shuttleEntity == null)
+        // SCM-start
+        if (!_entManager.TryGetComponent(_shuttleEntity, out TransformComponent? shuttleXform))
             return;
 
         var mapComps = _entManager.AllEntityQueryEnumerator<MapComponent, TransformComponent, MetaDataComponent>();
-        MapId ourMap = MapId.Nullspace;
-
-        if (_entManager.TryGetComponent(_shuttleEntity, out TransformComponent? shuttleXform))
-        {
-            ourMap = shuttleXform.MapID;
-        }
+        var ourMap = shuttleXform.MapID;
+        // SCM-end
 
         while (mapComps.MoveNext(out var mapUid, out var mapComp, out var mapXform, out var mapMetadata))
         {
@@ -496,7 +493,7 @@ public sealed partial class MapScreen : BoxContainer
 
         // Need to sort from furthest way to nearest (as we will pop from the end of the list first).
         // Also prioritise those on our map first.
-        var shuttlePos = _xformSystem.GetWorldPosition(_shuttleEntity.Value);
+        var shuttlePos = _xformSystem.GetWorldPosition(shuttleXform); // SCM
 
         _pendingMapObjects.Sort((x, y) =>
         {
@@ -511,6 +508,13 @@ public sealed partial class MapScreen : BoxContainer
 
             return (yMapPos.Position - shuttlePos).Length().CompareTo((xMapPos.Position - shuttlePos).Length());
         });
+
+        // SCM-start: both manual and automatic refreshes build complete sections.
+        foreach (var (mapId, mapObj) in _pendingMapObjects)
+            AddMapObject(mapId, mapObj);
+        _pendingMapObjects.Clear();
+        SortMapSections();
+        // SCM-end
     }
 
     /// <summary>
@@ -549,6 +553,10 @@ public sealed partial class MapScreen : BoxContainer
             return;
 
         var coordinates = _shuttles.GetMapCoordinates(mapObject);
+        // SCM-start
+        if (coordinates.MapId == MapId.Nullspace)
+            return;
+        // SCM-end
         MapRadar.SelectMapObject(mapObject); // SCM: full size label for the picked object
 
         // SCM-start: a grid row selects the object for the target block, the crosshair button centres the map
@@ -566,10 +574,16 @@ public sealed partial class MapScreen : BoxContainer
     // Frontier: entity tracking
     private void OnMapObjectTrackPress(IMapObject mapObject)
     {
-        if (mapObject is not GridMapObject gridObj)
+        // SCM-start
+        if (mapObject is not GridMapObject gridObj || !_entManager.TryGetNetEntity(gridObj.Entity, out var target))
             return;
 
-        RequestTrackEntity?.Invoke(_shuttleEntity is null ? null : _entManager.GetNetEntity(_shuttleEntity.Value), _entManager.GetNetEntity(gridObj.Entity));
+        NetEntity? shuttle = null;
+        if (_shuttleEntity != null && !_entManager.TryGetNetEntity(_shuttleEntity, out shuttle))
+            return;
+
+        RequestTrackEntity?.Invoke(shuttle, target.Value);
+        // SCM-end
     }
     // End Frontier: entity tracking
 
@@ -643,13 +657,17 @@ public sealed partial class MapScreen : BoxContainer
         var gridContainer = CreateMapObjectRow(mapObj);
         _mapObjectControls.Add(gridContainer, GetMapObjectSortKey(mapObj));
         gridContents.AddChild(gridContainer);
-        if (_mapCategory >= 0 || _mapSearch.Length > 0) // SCM
-            ApplyMapSearch();
 // Lua-end
+    }
 
-        if (gridContents.ChildCount > 1)
+    // SCM-start
+    private void SortMapSections()
+    {
+        foreach (var gridContents in _mapHeadings.Values)
         {
-            // Re-sort the children
+            if (gridContents.ChildCount < 2)
+                continue;
+
             _sortChildren.Clear();
 
             foreach (var child in gridContents.Children)
@@ -658,26 +676,17 @@ public sealed partial class MapScreen : BoxContainer
                 _sortChildren.Add(child);
             }
 
-            foreach (var child in _sortChildren)
+            _sortChildren.Sort((x, y) => CompareMapObjectSortKeys(_mapObjectControls[x], _mapObjectControls[y]));
+            for (var i = 0; i < _sortChildren.Count; i++)
             {
-                child.Orphan();
-            }
-
-            _sortChildren.Sort((x, y) =>
-            {
-//                var xText = _mapObjectControls[x];
-//                var yText = _mapObjectControls[y];
-
-//                return string.Compare(xText, yText, StringComparison.CurrentCultureIgnoreCase); // Commented by Lua
-                return CompareMapObjectSortKeys(_mapObjectControls[x], _mapObjectControls[y]); // Lua
-            });
-
-            foreach (var control in _sortChildren)
-            {
-                gridContents.AddChild(control);
+                var row = _sortChildren[i];
+                if (row.GetPositionInParent() != i)
+                    row.SetPositionInParent(i);
             }
         }
+        _sortChildren.Clear();
     }
+    // SCM-end
 
     protected override void FrameUpdate(FrameEventArgs args)
     {

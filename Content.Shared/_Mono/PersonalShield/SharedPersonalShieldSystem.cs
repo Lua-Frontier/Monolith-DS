@@ -49,7 +49,7 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
         SubscribeLocalEvent<PersonalShieldComponent, ItemToggleActivateAttemptEvent>(OnActivateAttempt);
         SubscribeLocalEvent<PersonalShieldComponent, GotUnequippedEvent>(OnUnequipped);
         SubscribeLocalEvent<PersonalShieldComponent, ExaminedEvent>(OnExamined);
-        // LuaM-start
+        // SCM-start
         SubscribeLocalEvent<PersonalShieldComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
         SubscribeLocalEvent<ProjectileComponent, ProjectileHitEvent>(OnProjectileHit);
 
@@ -98,7 +98,7 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             },
         });
     }
-        // LuaM-end
+        // SCM-end
 
     private void OnAction(Entity<PersonalShieldComponent> ent, ref PersonalShieldActionEvent ev)
     {

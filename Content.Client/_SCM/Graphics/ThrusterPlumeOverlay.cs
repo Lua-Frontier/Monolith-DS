@@ -3,7 +3,6 @@ using System.Numerics;
 using Content.Client._SCM.Vehicles;
 using Content.Shared._SCM.Vehicles.Components;
 // SCM-end
-using Content.Client.Shuttles;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -75,7 +74,7 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
         foreach (var (uid, xform) in _effects.Thrusters(args.MapId))
         {
             if (!_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree || sprite.Color.A <= 0f ||
-                !_sprites.TryGetLayer((uid, sprite), ThrusterVisualLayers.ThrustingUnshaded, out var plume, false) ||
+                !_sprites.TryGetLayer((uid, sprite), EffectSourcesSystem.ThrusterPlumeKey, out var plume, false) ||
                 plume.Blank || plume.Color.A <= 0f)
                 continue;
 

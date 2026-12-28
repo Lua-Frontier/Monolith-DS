@@ -3,6 +3,11 @@ using Content.Shared.Salvage;
 using Content.Shared.Salvage.Expeditions;
 using Robust.Client.Player;
 using Robust.Shared.GameStates;
+// SCM-start
+using Content.Client._Crescent.SpaceBiomes;
+using Content.Shared._SCM.Salvage;
+using Robust.Shared.Player;
+// SCM-end
 
 namespace Content.Client.Salvage;
 
@@ -14,7 +19,11 @@ public sealed partial class SalvageSystem : SharedSalvageSystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<PlayAmbientMusicEvent>(OnPlayAmbientMusic);
+        // SCM-start
+        SubscribeLocalEvent<SpaceBiomeMapChangeMessage>(OnMapChanged);
+        SubscribeLocalEvent<LocalPlayerAttachedEvent>(_ => RefreshExpeditionMusic());
+        SubscribeLocalEvent<LocalPlayerDetachedEvent>(_ => _audio.SetMusicSuppressed(nameof(SalvageSystem), false));
+        // SCM-end
         SubscribeLocalEvent<SalvageExpeditionComponent, ComponentHandleState>(OnExpeditionHandleState);
     }
 
@@ -24,27 +33,30 @@ public sealed partial class SalvageSystem : SharedSalvageSystem
             return;
 
         component.Stage = state.Stage;
-
-        if (component.Stage >= ExpeditionStage.MusicCountdown)
-        {
-            _audio.DisableAmbientMusic();
-        }
+        RefreshExpeditionMusic(); // SCM
     }
 
-    private void OnPlayAmbientMusic(ref PlayAmbientMusicEvent ev)
+    // SCM-start
+    private EntityUid? LocalSurface()
     {
-        if (ev.Cancelled)
-            return;
+        if (!TryComp(_playerManager.LocalEntity, out TransformComponent? xform))
+            return null;
 
-        var player = _playerManager.LocalEntity;
-
-        if (!TryComp(player, out TransformComponent? xform) ||
-            !TryComp<SalvageExpeditionComponent>(xform.MapUid, out var expedition) ||
-            expedition.Stage < ExpeditionStage.MusicCountdown)
-        {
-            return;
-        }
-
-        ev.Cancelled = true;
+        return TryComp<ExpeditionHudComponent>(xform.MapUid, out var hud) ? hud.Surface ?? xform.MapUid : xform.MapUid;
     }
+
+    private void OnMapChanged(ref SpaceBiomeMapChangeMessage ev)
+    {
+        var expedition = RefreshExpeditionMusic();
+        if (expedition != null)
+            ev.Biome = expedition.Biome;
+    }
+
+    private SalvageExpeditionComponent? RefreshExpeditionMusic()
+    {
+        TryComp<SalvageExpeditionComponent>(LocalSurface(), out var expedition);
+        _audio.SetMusicSuppressed(nameof(SalvageSystem), expedition?.Stage >= ExpeditionStage.MusicCountdown);
+        return expedition;
+    }
+    // SCM-end
 }

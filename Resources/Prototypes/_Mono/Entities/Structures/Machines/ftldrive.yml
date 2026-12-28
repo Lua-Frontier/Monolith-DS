@@ -15,11 +15,10 @@
       snapCardinals: true
       layers:
       - state: control
-      - state: control_on
+      - state: control_on # SCM
         map: ["enum.PowerDeviceVisualLayers.Powered"]
         visible: false
         shader: unshaded
-        color: "#349BEB"
     - type: FTLDrive
       range: 5000
       thermalSignature: 2000000 # ~2828m range
@@ -110,11 +109,10 @@
     snapCardinals: true
     layers:
     - state: control
-    - state: control_on
+    - state: control_on_red # SCM
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
       shader: unshaded
-      color: "#E6173E"
   - type: FTLDrive
     range: 10000
     thermalSignature: 4000000 # ~4000m range
@@ -147,11 +145,10 @@
     snapCardinals: true
     layers:
     - state: control
-    - state: control_on
+    - state: control_on_violet # SCM
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
       shader: unshaded
-      color: "#7E16F7"
   - type: FTLDrive
     range: 5000
     cooldown: 7.5

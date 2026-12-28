@@ -6,7 +6,7 @@
   <Import Project="../MSBuild/Content.props" />
 
     <ItemGroup>
-      <PackageReference Include="YamlDotNet" />
+      <PackageReference Include="YamlDotNet" VersionOverride="18.1.2" /> <!-- SCM -->
     </ItemGroup>
 
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />

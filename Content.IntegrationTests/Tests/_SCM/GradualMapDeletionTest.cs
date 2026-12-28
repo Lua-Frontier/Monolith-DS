@@ -1,6 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server._SCM.Maps;
+// SCM-start
+using Content.Server._Mono.Cleanup;
+using Content.Server.Tabletop;
+using Content.Server.Tabletop.Components;
+// SCM-end
 using Content.Shared._SCM.Performance;
 using Content.Shared.Ghost;
 using Content.Shared.Mind;
@@ -14,6 +19,62 @@ namespace Content.IntegrationTests.Tests._SCM;
 [TestFixture]
 public sealed class GradualMapDeletionTest
 {
+    // SCM-start
+    [Test]
+    public async Task TabletopReopensAfterItsMapIsDeleted()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        EntityUid board = default;
+        NetEntity newCamera = default;
+        await server.WaitAssertion(() =>
+        {
+            var entities = server.EntMan;
+            var maps = server.System<SharedMapSystem>();
+            var tabletop = server.System<TabletopSystem>();
+            var player = pair.Player!;
+            var user = entities.SpawnEntity("MobHuman", map.GridCoords);
+            server.PlayerMan.SetAttachedEntity(player, user);
+            board = entities.SpawnEntity("ChessBoard", map.GridCoords);
+            var game = entities.GetComponent<TabletopGameComponent>(board);
+            tabletop.OpenSessionFor(player, board);
+            var first = tabletop.EnsureSession(game);
+            var camera = first.Players[player].Camera;
+            Assert.That(entities.EntityExists(camera));
+
+            maps.DeleteMap(first.Position.MapId);
+            Assert.That(entities.EntityExists(camera), Is.False);
+            Assert.That(first.Players, Is.Empty);
+            Assert.That(entities.HasComponent<TabletopGamerComponent>(user), Is.False);
+
+            tabletop.OpenSessionFor(player, board);
+            var second = tabletop.EnsureSession(game);
+            Assert.That(second, Is.Not.SameAs(first));
+            Assert.That(entities.HasComponent<CleanupImmuneComponent>(maps.GetMap(second.Position.MapId)));
+            Assert.That(entities.GetComponent<TransformComponent>(second.Players[player].Camera).MapID,
+                Is.EqualTo(second.Position.MapId));
+            Assert.That(second.Entities, Is.Not.Empty);
+            newCamera = entities.GetNetEntity(second.Players[player].Camera);
+        });
+        await pair.RunTicksSync(8);
+        await pair.Client.WaitAssertion(() =>
+        {
+            var entities = pair.Client.EntMan;
+            Assert.That(entities.HasComponent<EyeComponent>(entities.GetEntity(newCamera)), Is.True);
+        });
+        await server.WaitAssertion(() =>
+        {
+            var player = pair.Player!;
+            var session = server.EntMan.GetComponent<TabletopGameComponent>(board).Session;
+            Assert.That(session?.Players.ContainsKey(player), Is.True);
+            server.System<TabletopSystem>().CloseSessionFor(player, board);
+            server.PlayerMan.SetAttachedEntity(player, null);
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task MapIsDeletedOverSeveralTicks()
     {

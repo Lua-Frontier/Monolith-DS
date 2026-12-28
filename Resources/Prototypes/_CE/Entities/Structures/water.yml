@@ -127,8 +127,8 @@
 
 - type: entity
   parent: CEWater
-  id: CEWaterCrocus
-  suffix: Crocus
+  id: CEWaterVerdansk # SCM
+  suffix: Verdansk # SCM
   components:
   - type: SpeedModifierContacts
     walkSpeedModifier: 0.2

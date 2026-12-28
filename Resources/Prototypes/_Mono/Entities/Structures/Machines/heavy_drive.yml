@@ -27,6 +27,18 @@
     sprite: _Mono/Structures/ShuttleComponents/drive_heavy_core.rsi
     layers:
     - state: control
+    # SCM-start
+    - state: control_on
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  # SCM-end
   - type: FTLDrive
     range: 25000
     cooldown: 60

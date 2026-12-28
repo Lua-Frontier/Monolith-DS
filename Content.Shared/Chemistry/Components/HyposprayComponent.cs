@@ -12,6 +12,17 @@ public sealed partial class HyposprayComponent : Component
     [DataField]
     public string SolutionName = "hypospray";
 
+    // SCM-start
+    [DataField]
+    public string? VialSlot;
+
+    [DataField]
+    public FixedPoint2[]? TransferAmounts;
+
+    public DoAfterId? ActiveInjection;
+
+    [AutoNetworkedField]
+    // SCM-end
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public FixedPoint2 TransferAmount = FixedPoint2.New(5);

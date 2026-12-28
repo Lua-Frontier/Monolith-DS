@@ -159,7 +159,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     private void OnStrapAttempt(Entity<VehicleSeatsComponent> ent, ref StrapAttemptEvent args)
     {
         // SCM-start
-        if (_net.IsClient || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
+        if (_net.IsClient || ent.Comp.AccessDisabled || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
             args.Strap.Comp.BuckledEntities.Count >= slots.Offsets.Count ||
             slots.Requested.TryGetValue(args.Buckle.Owner, out var seat) && !IsSeatFree(ent, seat))
         {
@@ -265,7 +265,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     }
 
     public bool CanAccessTrunk(EntityUid vehicle, EntityUid user)
-        => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || !seats.Locked || IsAboard(vehicle, user);
+        => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) ||
+           !seats.AccessDisabled && (!seats.Locked || IsAboard(vehicle, user));
 
     private void OnSeatUiAttempt(EntityUid uid, VehicleSeatsComponent component, BoundUserInterfaceMessageAttempt args)
     {
@@ -555,7 +556,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     {
         var user = args.User;
         if (!args.CanAccess || !args.CanInteract || !TryComp<VehicleSeatsComponent>(ent, out var seats) ||
-            seats.Gunner != user || !IsAboard(ent, user) || !_turrets.TryGetSelectedWeapon(ent, ent.Comp, out _, out _))
+            seats.Gunner != user || !IsAboard(ent, user) ||
+            (ent.Comp.FixedState == null && !_turrets.TryGetSelectedWeapon(ent, ent.Comp, out _, out _)))
             return;
 
         var take = !ent.Comp.Manned;
@@ -580,9 +582,16 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
             return true;
         }
 
-        if (_hardpoints.GetSlotItem(ent, turret.TurretSlot) is not { } mount ||
-            !_turrets.TryGetSelectedWeapon(ent, turret, out var weapon, out _))
-            return false;
+        var mount = ent.Owner;
+        EntityUid? weapon = null;
+        if (turret.FixedState == null)
+        {
+            if (_hardpoints.GetSlotItem(ent, turret.TurretSlot) is not { } item ||
+                !_turrets.TryGetSelectedWeapon(ent, turret, out weapon, out _))
+                return false;
+
+            mount = item;
+        }
 
         var required = ent.Comp.Driver == user ? 1 : 2;
         if (!TryComp<HandsComponent>(user, out var hands) || hands.CountFreeHands() < required)
@@ -591,22 +600,29 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
             return false;
         }
 
-        // Руль привязан к машине, рукоятки — к башне. При отпускании руль остаётся в руке.
+        // У встроенной турели нет предмета башни. Запоминаем её рукоятку отдельно от руля.
+        var handle = mount;
         for (var i = 0; i < required; i++)
         {
             if (!_virtualItem.TrySpawnVirtualItemInHand(mount, user, out var grip))
             {
-                _virtualItem.DeleteInHandsMatching(user, mount);
+                if (turret.FixedState == null)
+                    _virtualItem.DeleteInHandsMatching(user, mount);
                 return false;
             }
 
             EnsureComp<UnremoveableComponent>(grip.Value);
+            if (turret.FixedState != null)
+                handle = grip.Value;
         }
 
         InterruptPersonalGuns(user);
-        turret.MannedTurret = mount;
-        turret.SelectedWeapon = Comp<HardpointItemComponent>(weapon.Value).Type;
-        _turrets.SetMode((ent.Owner, turret), VehicleTurretMode.Manual, weapon.Value);
+        turret.MannedTurret = handle;
+        if (weapon != null)
+            turret.SelectedWeapon = Comp<HardpointItemComponent>(weapon.Value).Type;
+        _turrets.SetMode((ent.Owner, turret), VehicleTurretMode.Manual, weapon);
+        var control = new VehicleTurretControlChangedEvent(user, true);
+        RaiseLocalEvent(ent, ref control);
         occupant.HandsBlocked = true;
         Dirty(user, occupant);
         SyncTurretActions(ent, turret, user);
@@ -616,7 +632,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     private void OnGripLost(EntityUid user, VehicleOccupantComponent occupant, VirtualItemDeletedEvent args)
     {
         if (_net.IsServer && TryComp<VehicleTurretComponent>(occupant.Vehicle, out var turret) &&
-            turret.MannedTurret == args.BlockingEntity && _turrets.IsManning(occupant.Vehicle, user))
+            (turret.FixedState != null ? occupant.Vehicle : turret.MannedTurret) == args.BlockingEntity &&
+            _turrets.IsManning(occupant.Vehicle, user))
             ReleaseTurret(occupant.Vehicle, turret, user, occupant);
     }
 
@@ -630,12 +647,20 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         _turrets.SetMode((vehicle, turret), VehicleTurretMode.Locked);
         occupant.HandsBlocked = false;
         Dirty(user, occupant);
-        _virtualItem.DeleteInHandsMatching(user, mount);
+        if (turret.FixedState != null)
+            QueueDel(mount);
+        else
+            _virtualItem.DeleteInHandsMatching(user, mount);
+        var control = new VehicleTurretControlChangedEvent(user, false);
+        RaiseLocalEvent(vehicle, ref control);
         SyncTurretActions(vehicle, turret, user);
     }
 
-    private void SyncTurretActions(EntityUid vehicle, VehicleTurretComponent turret, EntityUid user)
+    internal void SyncTurretActions(EntityUid vehicle, VehicleTurretComponent turret, EntityUid user)
     {
+        if (_net.IsServer && !TerminatingOrDeleted(user) && TryComp<ContentEyeComponent>(user, out var eye))
+            _eye.UpdatePvsScale(user, eye);
+
         foreach (var (id, action) in _actions.GetActions(user))
         {
             if (action.Container != vehicle || action is not InstantActionComponent instant)
@@ -643,11 +668,13 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
             if (instant.Event is VehicleTurretControlActionEvent)
             {
-                _actions.SetEnabled(id, _turrets.TryGetSelectedWeapon(vehicle, turret, out _, out _));
+                _actions.SetEnabled(id, turret.FixedState != null || _turrets.TryGetSelectedWeapon(vehicle, turret, out _, out _));
                 _actions.SetToggled(id, turret.Manned);
             }
-            else if (instant.Event is VehicleSwitchWeaponActionEvent or VehicleSwitchShellActionEvent)
-                _actions.SetEnabled(id, turret.Manned);
+            else if (instant.Event is VehicleSwitchWeaponActionEvent)
+                _actions.SetEnabled(id, turret.Manned && _turrets.HasAlternateWeapon(vehicle, turret));
+            else if (instant.Event is VehicleSwitchShellActionEvent)
+                _actions.SetEnabled(id, turret.Manned && HasComp<VehicleShellMagazineComponent>(turret.ActiveGun));
         }
     }
 
@@ -657,14 +684,15 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
             return;
 
         // Не переключаем удерживаемый спуск с демонтированной пушки на гранатомёт.
-        if (turret.Tracking && (!_turrets.TryGetSelectedWeapon(ent, turret, out var weapon, out _) || weapon != turret.ActiveGun))
+        if (turret.Manned && turret.FixedState == null &&
+            (!_turrets.TryGetSelectedWeapon(ent, turret, out var weapon, out _) || weapon != turret.ActiveGun))
         {
             if (ent.Comp.Gunner is { } gunner && TryComp<VehicleOccupantComponent>(gunner, out var occupant))
                 ReleaseTurret(ent, turret, gunner, occupant);
             else
                 _turrets.SetMode((ent.Owner, turret), VehicleTurretMode.Locked);
         }
-        else if (!turret.Tracking && ent.Comp.Gunner is { } user)
+        else if (ent.Comp.Gunner is { } user)
             SyncTurretActions(ent, turret, user);
     }
     // SCM-end
@@ -917,6 +945,9 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         // Загружаем объекты за краем кадра до того, как машина до них доедет.
         var zoom = MathF.Max(seats.Zoom.X, seats.Zoom.Y);
         args.Scale += MathF.Max(0f, zoom * 1.15f - 1f);
+        if (seats.Gunner == ent.Owner && TryComp<VehicleTurretComponent>(ent.Comp.Vehicle, out var turret) &&
+            turret.Manned && TryComp<HardpointItemComponent>(_hardpoints.GetSlotItem(ent.Comp.Vehicle, "support"), out var support))
+            args.Scale += support.GunnerPvsBonus;
     }
     // SCM-end
 
@@ -1109,7 +1140,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         // SCM-end
     }
 
-    private bool IsAboard(EntityUid vehicle, EntityUid other)
+    internal bool IsAboard(EntityUid vehicle, EntityUid other) // SCM
     {
         return TryComp<BuckleComponent>(other, out var buckle) && buckle.BuckledTo == vehicle;
     }

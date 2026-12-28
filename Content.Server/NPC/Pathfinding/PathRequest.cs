@@ -16,6 +16,7 @@ public abstract class PathRequest
 
     public Task<PathResult> Task => Tcs.Task;
     public readonly TaskCompletionSource<PathResult> Tcs;
+    public readonly CancellationToken Cancellation; // SCM
 
     public List<PathPoly> Polys = new();
 
@@ -44,7 +45,8 @@ public abstract class PathRequest
         Flags = flags;
         CollisionLayer = layer;
         CollisionMask = mask;
-        Tcs = new TaskCompletionSource<PathResult>(cancelToken);
+        Cancellation = cancelToken; // SCM
+        Tcs = new TaskCompletionSource<PathResult>(); // SCM
     }
 }
 

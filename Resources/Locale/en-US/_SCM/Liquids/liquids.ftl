@@ -2,6 +2,36 @@
 wg-liquids-shallows = shallows
 wg-liquids-sea = open water
 wg-liquids-surface = Neris
+# SCM-start
+wg-liquids-beacon = Southeast beacon
+wg-liquids-pier-note = note from the pier
+wg-liquids-pier-note-content =
+    Life jackets are in the crate. If the radio goes quiet, follow the pier back to shore. Head north from the clearing to the relay station.
+
+    Bearings from the crate on the pier, clockwise from north.
+    Tern pontoon, { $pontoonBearing }°, { $pontoonRange } m. We left the dive log there.
+    Island refuge, { $shelterBearing }°, { $shelterRange } m.
+ent-SCMNerisCoastalFishing = ripples in the shallows
+    .desc = Fish and shellfish hide among the rocks.
+ent-SCMNerisPier = pier decking
+    .desc = A sturdy deck over the water.
+ent-SCMNerisPierPatched = patched pier decking
+    .desc = Rust is already creeping along the welds.
+ent-SCMNerisPierStained = oil-stained pier decking
+    .desc = Thick fuel oil clings to the grating.
+ent-SCMNerisPierLitter = littered pier decking
+    .desc = Soggy scraps of paper are all that remain of the shipping manifests.
+ent-SCMNerisPierEdge = pier edge
+    .desc = Yellow stripes mark the edge of the deck.
+ent-SCMNerisPierFender = pier fender
+    .desc = An old tire hangs over the edge of the pier.
+ent-SCMNerisMarker = shore light
+    .desc = A self-powered waterproof light.
+ent-SCMNerisBeacon = island beacon
+    .desc = Its cool beam is visible from the water at night.
+ent-SCMNerisRescueCache = rescue kit
+    .desc = Life jackets, a lantern and a first aid kit for oxygen deprivation.
+# SCM-end
 wg-liquids-seabed = Neris seabed
 wg-liquids-climate = Warm freshwater seas
 wg-liquids-hazard = Deep water and strong currents
@@ -16,6 +46,17 @@ wg-liquids-under-land = Rock overhead. Swim out from under the island to surface
 wg-liquids-shelter = Neris island refuge
 wg-liquids-pontoon = Tern pontoon
 wg-liquids-wreck = Sunken survey launch
+# SCM-start
+wg-liquids-dive-log = Pontoon dive log
+wg-liquids-dive-log-content =
+    Tern pontoon. Latest survey
+    Bearings are clockwise from north, measured from the centre of the pontoon.
+
+    Research station. Bearing { $stationBearing }°, distance { $stationRange } m. Depth at the station is 3 m.
+    Sunken survey launch. Bearing { $wreckBearing }°, distance { $wreckRange } m. Depth in the trench is 8 m.
+
+    Check your oxygen before diving. Save enough for the return trip.
+# SCM-end
 ent-WGMarineLight = marine cabin lamp
     .desc = A sealed, self-powered fixture for shore huts.
 wg-liquids-sand-bed = sand shelf

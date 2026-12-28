@@ -137,7 +137,7 @@
     threshold: 0.58
     noise: { seed: 61, frequency: 0.012, noiseType: OpenSimplex2, fractalType: FBm, octaves: 2, lacunarity: 2 }
 
-  # Blood lakes override all terrestrial features, as Asclepiu's lakes do. They took over from the old rivers: still
+  # Blood lakes override all terrestrial features, as Verda's lakes do. They took over from the old rivers: still
   # water laid like every other world's, not square channels.
   - !type:BiomeMetaLayer
     template: WGCarcinomaBloodOcean

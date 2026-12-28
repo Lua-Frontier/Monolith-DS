@@ -1,13 +1,13 @@
-# Binds the Asclepiu sector body to its surface and describes the whole z-stack.
+# Binds the Verda sector body to its surface and describes the whole z-stack.
 
 - type: wgPlanetSurface
-  id: WGSurfaceAsclepiu
+  id: WGSurfaceVerda # SCM
   planetType: PlanetTypeHabitable # SCM: Verda
   scmSwitch: Verda # SCM: scm.planet_verda
-  ground: WGAsclepiuSurface
+  ground: WGVerdaSurface # SCM
   radius: 384
-  pois: WGPoisAsclepiu
-  # No cloud layer: its opaque deck hides the ground from orbit. Four air layers hold Crocus's upper levels (WGCityCrocus).
+  pois: WGPoisVerda # SCM
+  # No cloud layer: its opaque deck hides the ground from orbit. Four air layers hold Verdansk's upper levels (WGCityVerdansk).
   airLayers: 4
   cloudLayer: false
   orbitRange: 2000

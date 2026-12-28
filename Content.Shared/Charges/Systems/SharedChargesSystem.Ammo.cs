@@ -34,22 +34,25 @@ public abstract partial class SharedChargesSystem : EntitySystem
         args.PushText(examineMessage);
     }
 
-    private void RefillAmmo(Entity<LimitedChargesAmmoComponent> ent, EntityUid target, EntityUid user)
+    // SCM-start
+    public bool RefillAmmo(Entity<LimitedChargesAmmoComponent> ent, EntityUid target, EntityUid user)
     {
         if (!TryComp<LimitedChargesComponent>(target, out var charges)
             || _whitelist.IsWhitelistFail(ent.Comp.Whitelist, target)
         )
-            return;
+            return false;
         var count = Math.Min(charges.MaxCharges - charges.Charges, GetAmmoCharges(ent));
         if (count <= 0)
         {
             _popup.PopupClient(Loc.GetString("limited-charges-ammo-component-after-interact-full"), target, user);
-            return;
+            return true;
         }
 
         _popup.PopupClient(Loc.GetString("limited-charges-ammo-component-after-interact-refilled"), target, user);
         AddCharges(target, TakeCharges(ent, count), charges);
+        return true;
     }
+    // SCM-end
 
     private void OnAmmoUsingInteract(Entity<LimitedChargesAmmoComponent> ent, ref InteractUsingEvent args)
     {

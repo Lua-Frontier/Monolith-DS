@@ -13,6 +13,7 @@ public sealed partial class VignetteOverlay : Overlay
 
     private readonly ShaderInstance _shader;
 
+    public bool Enabled; // SCM
     public float Strength = 1f; // SCM
 
     public VignetteOverlay()
@@ -32,7 +33,7 @@ public sealed partial class VignetteOverlay : Overlay
     {
         // Mono: Prevent a stupid bug with Z eyes causing multiple vignettes showing causing rendering issues.
         // This took me too long to find for how simple it was.
-        return Strength > 0f && args.Viewport.Eye is not ScalingViewport.ZEye;
+        return Enabled && Strength > 0f && args.Viewport.Eye is not ScalingViewport.ZEye;
     }
     // SCM-end
 

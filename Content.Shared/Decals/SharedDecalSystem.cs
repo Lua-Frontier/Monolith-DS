@@ -111,28 +111,22 @@ namespace Content.Shared.Decals
 
         public virtual HashSet<(uint Index, Decal Decal)> GetDecalsInRange(EntityUid gridId, Vector2 position, float distance = 0.75f, Func<Decal, bool>? validDelegate = null)
         {
-            // NOOP on client atm.
-//            return new HashSet<(uint Index, Decal Decal)>(); // Commented by Erida
-// Erida-start:
-            var decalIds = new HashSet<(uint, Decal)>();
-            var chunkCollection = ChunkCollection(gridId);
-            var chunkIndices = GetChunkIndices(position);
-            if (chunkCollection == null || !chunkCollection.TryGetValue(chunkIndices, out var chunk))
-                return decalIds;
+            // SCM-start
+            // Keep predicted tile queries within the same chunk as the server's gameplay query.
+            var matches = new HashSet<(uint, Decal)>();
+            if (distance < 0 || !TryComp<DecalGridComponent>(gridId, out var grid) ||
+                !grid.ChunkCollection.ChunkCollection.TryGetValue(GetChunkIndices(position), out var chunk))
+                return matches;
 
-            foreach (var (uid, decal) in chunk.Decals)
+            var origin = position - new Vector2(0.5f);
+            foreach (var (id, decal) in chunk.Decals)
             {
-                if ((position - decal.Coordinates - new Vector2(0.5f, 0.5f)).Length() > distance)
-                    continue;
-
-                if (validDelegate == null || validDelegate(decal))
-                {
-                    decalIds.Add((uid, decal));
-                }
+                if (Vector2.Distance(origin, decal.Coordinates) <= distance && validDelegate?.Invoke(decal) != false)
+                    matches.Add((id, decal));
             }
 
-            return decalIds;
-// Erida-end.
+            return matches;
+            // SCM-end
         }
 
         public virtual bool RemoveDecal(EntityUid gridId, uint decalId, DecalGridComponent? component = null)

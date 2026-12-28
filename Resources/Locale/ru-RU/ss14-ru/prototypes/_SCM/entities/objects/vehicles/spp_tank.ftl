@@ -1,0 +1,12 @@
+﻿ent-SCMVehicleTankSSP2Bastion = SSP2 "Бастион" P-17702
+    .desc = Тяжёлый ховертанк SSP2 "Бастион" на четыре места со сменным основным орудием и дополнительной огневой установкой.
+ent-SCMVehicleTankSSP2BastionOneMan = { ent-SCMVehicleTankSSP2Bastion }
+    .suffix = Одноручный
+    .desc = { ent-SCMVehicleTankSSP2Bastion.desc }
+ent-SCMVehicleTankSSP2BastionRailgun = SSP2 "Бастион" Railgun
+    .desc = { ent-SCMVehicleTankSSP2Bastion.desc }
+ent-SCMVehicleTankSSP2BastionRailgunOneMan = { ent-SCMVehicleTankSSP2BastionRailgun }
+    .suffix = Одноручный
+    .desc = { ent-SCMVehicleTankSSP2BastionRailgun.desc }
+ent-SCMSSP2Turret = башня ховертанка SSP2 "Бастион"
+    .desc = Поворотная башня SSP2 "Бастион" с креплениями для основного и вспомогательного оружия.

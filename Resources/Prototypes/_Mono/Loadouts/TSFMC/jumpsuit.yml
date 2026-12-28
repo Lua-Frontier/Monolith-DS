@@ -23,19 +23,19 @@
   equipment:
     jumpsuit: ClothingUniformTSFMCDress
 
-# Crocus (insulated)
+# Verdansk (insulated)
 
 - type: loadout
-  id: TsfmcClothingJumpsuitCrocus
+  id: TsfmcClothingJumpsuitVerdansk # SCM
   equipment:
-    jumpsuit: ClothingUniformTSFMCCrocus
+    jumpsuit: ClothingUniformTSFMCVerdansk # SCM
 
 - type: loadout
-  id: TsfmcClothingJumpsuitType47DCrocus
+  id: TsfmcClothingJumpsuitType47DVerdansk # SCM
   equipment:
-    jumpsuit: ClothingUniformTSFMCDesertCrocus
+    jumpsuit: ClothingUniformTSFMCDesertVerdansk # SCM
 
 - type: loadout
-  id: TsfmcClothingJumpsuitType47FCrocus
+  id: TsfmcClothingJumpsuitType47FVerdansk # SCM
   equipment:
-    jumpsuit: ClothingUniformTSFMCForestCrocus
+    jumpsuit: ClothingUniformTSFMCForestVerdansk # SCM

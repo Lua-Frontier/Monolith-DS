@@ -1,4 +1,4 @@
 salvage-biome-mod-mono-desert = Пустыня
 
 shuttle-destination-desert-planet = Планета-пустыня
-shuttle-destination-crocus = Кросус
+shuttle-destination-verdansk = Верданск

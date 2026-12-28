@@ -9,6 +9,192 @@
     radius: 5
     energy: 1.4
 
+# SCM-start
+- type: entity
+  id: SCMNerisPier
+  parent: CMCatwalk
+  components:
+  - type: Sprite
+    layers:
+    - state: shiva_plating_catwalk
+    - sprite: Decals/dirty.rsi
+      state: dirtmedium
+
+# These sit above the grating and disappear with it if the deck is destroyed.
+- type: entity
+  id: SCMNerisPierPatched
+  parent: SCMNerisPier
+  components:
+  - type: Sprite
+    layers:
+    - state: prison_plating_catwalk
+    - sprite: Decals/dirty.rsi
+      state: damaged
+      color: "#FFFFFF24"
+    - sprite: Decals/dirty.rsi
+      state: rust
+    - sprite: _WG/DecorImport/Decals/decals_darkpack.rsi
+      state: decal15
+      color: "#B77849AD"
+
+- type: entity
+  id: SCMNerisPierStained
+  parent: SCMNerisPier
+  components:
+  - type: Sprite
+    layers:
+    - state: shiva_plating_catwalk
+    - sprite: Decals/dirty.rsi
+      state: dirtheavy-mono
+    - sprite: _WG/DecorImport/Decals/decals_darkpack.rsi
+      state: decal21
+      color: "#FFFFFFBB"
+
+- type: entity
+  id: SCMNerisPierLitter
+  parent: SCMNerisPier
+  components:
+  - type: Sprite
+    layers:
+    - state: shiva_plating_catwalk
+    - sprite: Decals/dirty.rsi
+      state: rust
+    - sprite: _WG/Streets/Decals/hybrisa.rsi
+      state: trash_5
+
+- type: entity
+  id: SCMNerisPierEdge
+  parent: SCMNerisPier
+  components:
+  - type: Sprite
+    layers:
+    - state: prison_plating_catwalk_alt
+    - sprite: Decals/markings.rsi
+      state: warn_line_s
+      color: "#FFF2BE9E"
+    - sprite: Decals/dirty.rsi
+      state: dirtheavy-mono
+    - sprite: Decals/dirty.rsi
+      state: rust
+      color: "#FFFFFFAB"
+
+- type: entity
+  id: SCMNerisPierFender
+  parent: SCMNerisPierEdge
+  components:
+  - type: Sprite
+    layers:
+    - state: prison_plating_catwalk_alt
+    - sprite: Decals/markings.rsi
+      state: warn_line_s
+      color: "#FFF2BE9E"
+    - sprite: Decals/dirty.rsi
+      state: rust
+    - sprite: _WG/DecorImport/Structures/Decoration/alleyway.rsi
+      state: tire
+      offset: 0, -0.30
+
+# Ground cover stays below hulls and has no collision or harvestable logs.
+- type: decal
+  id: SCMNerisGrass
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass_32x48.rsi
+    state: grass_3
+
+- type: decal
+  id: SCMNerisGrassDense
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass_32x48.rsi
+    state: grass_4
+
+- type: decal
+  id: SCMNerisBloom
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: shrub2
+
+- type: decal
+  id: SCMNerisShrub
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: shrub3
+
+- type: decal
+  id: SCMNerisThicket
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: thicket2
+
+- type: entity
+  id: SCMNerisMarker
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _WG/DecorImport/Structures/Lighting/small_floor.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: base
+    - sprite: _Paradise/Structures/Lighting/floorlights.rsi
+      state: glow
+      shader: unshaded
+      color: "#FFE5AA"
+  - type: PointLight
+    enabled: true
+    radius: 5
+    energy: 1.4
+    color: "#FFE5BC"
+    castShadows: false
+
+- type: entity
+  id: SCMNerisBeacon
+  parent: RMCTallFloodlight
+  components:
+  - type: PointLight
+    color: "#C2F6FF"
+    radius: 13
+    energy: 2
+
+- type: entity
+  id: SCMNerisRescueCache
+  parent: CrateWood
+  components:
+  - type: StorageFill
+    contents:
+    - id: WGLifeJacket
+      amount: 3
+    - id: MedkitOxygenFilled
+    - id: FlashlightLantern
+
+- type: entity
+  id: SCMNerisCoastalFishing
+  parent: FishingSpotWater
+  components:
+  - type: FishingSpot
+    fishList: !type:GroupSelector
+      children:
+      - !type:NestedSelector
+        tableId: BasicFishingLootTable
+        weight: 40
+      - !type:NestedSelector
+        tableId: WaterFishTable
+        weight: 30
+      - id: WGFishOyster
+        weight: 15
+      - id: WGFishClam
+        weight: 15
+# SCM-end
+
 - type: entity
   id: WGLifeJacket
   parent: ClothingOuterVestHazard

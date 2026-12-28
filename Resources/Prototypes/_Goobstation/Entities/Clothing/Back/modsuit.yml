@@ -66,6 +66,7 @@
     slots:
       cell_slot: true
       storage_module: true # SCM
+      mod_jet: true # SCM
   - type: PowerCellDraw
     drawRate: 0.1 # Sealed draw rate
     useRate: 0.5 # Draw rate for sealing

@@ -227,7 +227,7 @@ public sealed class ExplosionGridTileFlood : ExplosionTileFlood
     }
 
     // SCM-start
-    /* LuaCorp - Explosion cover - Adapted from Wolfgate #1191.
+    /* SCM - Explosion cover - Adapted from Wolfgate #1191.
     This code is licensed under AGPLv3. See AGPLv3.txt */
     internal readonly UniqueVector2iSet FinishedTiles = new();
 

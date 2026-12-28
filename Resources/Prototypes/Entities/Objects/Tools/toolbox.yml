@@ -22,6 +22,10 @@
     maxItemSize: Normal
     grid:
     - 0,0,6,3
+    # SCM-start
+    storageOpenSound: /Audio/Items/toolbox_open.ogg
+    storageCloseSound: /Audio/Items/toolbox_close.ogg
+    # SCM-end
   - type: Item
     size: Ginormous
   - type: MeleeWeapon

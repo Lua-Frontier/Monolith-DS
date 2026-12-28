@@ -442,6 +442,7 @@
   - MonoMercenaryGloves
   - PilotGloves
   - ContractorGloves
+  - SCMArmWarmers # SCM
 
 - type: loadoutGroup
   id: MMCMercenaryGlasses

@@ -4,6 +4,8 @@ using System.Runtime.InteropServices; // SCM
 using System.Text; // SCM
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server.Salvage.Expeditions; // SCM
+using Content.Server._SCM.Maps; // SCM
 using Content.Shared.NPC;
 using Content.Shared.Physics;
 using Robust.Shared.Collections;
@@ -20,6 +22,7 @@ namespace Content.Server.NPC.Pathfinding;
 
 public sealed partial class PathfindingSystem
 {
+    [Dependency] private GradualMapDeletionSystem _mapDeletion = default!; // SCM
     private static readonly TimeSpan UpdateCooldown = TimeSpan.FromSeconds(0.45);
 
     // SCM-start
@@ -115,6 +118,17 @@ public sealed partial class PathfindingSystem
             // SCM-start
             if (builtChunks >= MaxChunksPerTick || _stopwatch.Elapsed >= GridBuildBudget)
                 break;
+
+            // Both floors are paused and still changing. Keep dirty chunks until the layout is final.
+            if (MetaData(uid).EntityPaused)
+            {
+                if (_mapDeletion.IsDeleting(uid))
+                    continue;
+
+                var surface = TryComp<SalvageExpeditionBasementComponent>(uid, out var lower) ? lower.Surface : uid;
+                if (TryComp<SalvageExpeditionComponent>(surface, out var expedition) && (expedition.Generating || expedition.Closing))
+                    continue;
+            }
             // SCM-end
 
             var dirtyPortals = comp.DirtyPortals;

@@ -5,6 +5,7 @@
  */
 
 using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared._WG.Liquids; // SCM
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Popups;
@@ -32,7 +33,20 @@ public sealed partial class VehicleEngineSystem : EntitySystem
         SubscribeLocalEvent<VehicleEngineComponent, VehicleCanMoveEvent>(OnCanMove);
         SubscribeLocalEvent<VehicleEngineComponent, UnstrapAttemptEvent>(OnUnstrapAttempt);
         SubscribeLocalEvent<VehicleOccupantComponent, PlayerAttachedEvent>(OnPlayerAttached);
+        // SCM-start
+        SubscribeLocalEvent<VehicleEngineComponent, AfterAutoHandleStateEvent>(
+            (Entity<VehicleEngineComponent> ent, ref AfterAutoHandleStateEvent args) => RefreshWaterLift(ent));
     }
+
+    private void RefreshWaterLift(EntityUid uid)
+    {
+        if (!HasComp<HoverVehicleComponent>(uid) || !HasComp<WGSwimSurfaceComponent>(Transform(uid).GridUid))
+            return;
+
+        var changed = new VehicleWaterLiftChangedEvent();
+        RaiseLocalEvent(uid, ref changed);
+    }
+    // SCM-end
 
     public override void Update(float frameTime)
     {
@@ -91,7 +105,9 @@ public sealed partial class VehicleEngineSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        Stop(ent);
+        // Keep the lift fans running until the driver actually leaves the seat.
+        if (!HasComp<HoverVehicleComponent>(ent) || !HasComp<WGSwimSurfaceComponent>(Transform(ent).GridUid))
+            Stop(ent);
         ent.Comp.Exiting = driver;
         ent.Comp.ExitSeat = seat;
         ent.Comp.ExitAt = _timing.CurTime + ent.Comp.ExitDelay;
@@ -171,12 +187,16 @@ public sealed partial class VehicleEngineSystem : EntitySystem
     // -- Уже работающий мотор повторно не заводим, иначе звук запуска ляжет поверх гула
     public void TryStart(EntityUid vehicle)
     {
-        if (TryComp<VehicleEngineComponent>(vehicle, out var engine) &&
-            TryComp<VehicleSeatsComponent>(vehicle, out var seats) &&
-            seats.Driver is { } driver && HasComp<ActorComponent>(driver))
-        {
+        // SCM-start
+        if (!TryComp<VehicleEngineComponent>(vehicle, out var engine) ||
+            !TryComp<VehicleSeatsComponent>(vehicle, out var seats))
+            return;
+
+        if (seats.Driver is { } driver && HasComp<ActorComponent>(driver))
             Start((vehicle, engine), driver);
-        }
+        else if (seats.Driver == null && HasComp<VehicleAutopilotComponent>(vehicle))
+            Start((vehicle, engine), vehicle);
+        // SCM-end
     }
 
     public void Stall(EntityUid vehicle)
@@ -201,6 +221,7 @@ public sealed partial class VehicleEngineSystem : EntitySystem
             return;
 
         ent.Comp.EngineOn = true;
+        RefreshWaterLift(ent); // SCM
         ent.Comp.ReadyAt = _timing.CurTime + ent.Comp.StartDelay;
         ent.Comp.StartStream = _audio.PlayPvs(ent.Comp.StartSound, ent, ent.Comp.EngineParams(ent.Comp.StartSound))?.Entity; // SCM
         Dirty(ent);
@@ -213,6 +234,8 @@ public sealed partial class VehicleEngineSystem : EntitySystem
 
         ent.Comp.EngineOn = false;
         Dirty(ent);
+
+        RefreshWaterLift(ent); // SCM
 
         if (_net.IsClient)
             return;

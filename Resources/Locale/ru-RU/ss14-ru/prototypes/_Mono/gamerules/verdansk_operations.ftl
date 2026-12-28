@@ -1,0 +1,10 @@
+ent-BaseFactionalObjectives = { ent-BaseGameRule }
+    .desc = { ent-BaseGameRule.desc }
+ent-PDVObjectivesVerdansk = { ent-BaseFactionalObjectives }
+    .desc = { ent-BaseFactionalObjectives.desc }
+ent-PDVVerdanskObjectiveBase = { ent-BaseStealObjective }
+    .desc = { ent-BaseStealObjective.desc }
+ent-PDVVerdanskObjectiveNanites = { ent-PDVVerdanskObjectiveBase }
+    .desc = { ent-PDVVerdanskObjectiveBase.desc }
+ent-PDVVerdanskObjectivePDAs = { ent-PDVVerdanskObjectiveBase }
+    .desc = { ent-PDVVerdanskObjectiveBase.desc }

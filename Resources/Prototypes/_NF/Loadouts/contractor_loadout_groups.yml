@@ -635,6 +635,7 @@
   - ContractorClothingHandsGlovesBoxingYellow
   - ContractorClothingHandsGlovesCaptain
   - ContractorClothingHandsGlovesColorWhite
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: ContractorNeck

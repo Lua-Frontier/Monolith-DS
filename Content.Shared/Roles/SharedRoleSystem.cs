@@ -5,6 +5,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components; // SCM
 using Content.Shared.Roles.Jobs;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -197,7 +198,7 @@ public abstract partial class SharedRoleSystem : EntitySystem
     /// <returns>
     ///     True if this changed the mind's role type
     /// </returns>>
-    private bool MindRolesUpdate(Entity<MindComponent?> ent)
+    private bool MindRolesUpdate(Entity<MindComponent?> ent, EntityUid? previousOwner = null) // SCM
     {
         if(!Resolve(ent.Owner, ref ent.Comp))
             return false;
@@ -208,7 +209,7 @@ public abstract partial class SharedRoleSystem : EntitySystem
         if (ent.Comp.RoleType == roleType &&  ent.Comp.Subtype == subtype)
             return false;
 
-        SetRoleType(ent.Owner, roleType, subtype);
+        SetRoleType(ent.Owner, roleType, subtype, previousOwner); // SCM
         return true;
     }
 
@@ -239,7 +240,7 @@ public abstract partial class SharedRoleSystem : EntitySystem
         return (result);
     }
 
-    private void SetRoleType(EntityUid mind, ProtoId<RoleTypePrototype> roleTypeId, LocId? subtype)
+    private void SetRoleType(EntityUid mind, ProtoId<RoleTypePrototype> roleTypeId, LocId? subtype, EntityUid? previousOwner) // SCM
     {
         if (!TryComp<MindComponent>(mind, out var comp))
         {
@@ -268,7 +269,11 @@ public abstract partial class SharedRoleSystem : EntitySystem
 
         if (comp.OwnedEntity is null)
         {
-            Log.Error($"{ToPrettyString(mind)} does not have an OwnedEntity!");
+            // SCM-start
+            // TransferTo clears OwnedEntity before raising MindRemovedMessage on the former body.
+            if (previousOwner == null)
+                Log.Error($"{ToPrettyString(mind)} does not have an OwnedEntity!");
+            // SCM-end
             _adminLogger.Add(LogType.Mind,
                 LogImpact.Medium,
                 $"Role Type of {ToPrettyString(mind)} changed to {roleTypeId}, {subtype}");
@@ -286,7 +291,15 @@ public abstract partial class SharedRoleSystem : EntitySystem
     /// <param name="mind">The mind to remove the role from.</param>
     /// <typeparam name="T">The type of the role to remove.</typeparam>
     /// <returns>Returns false if the role did not exist. True if successful</returns>>
+    // SCM-start
     public bool MindRemoveRole<T>(Entity<MindComponent?> mind) where T : IComponent
+        => MindRemoveRole<T>(mind, null);
+
+    public bool MindRemoveRole<T>(MindRemovedMessage removal) where T : IComponent
+        => MindRemoveRole<T>(removal.Mind.Owner, removal.Container.Owner);
+
+    private bool MindRemoveRole<T>(Entity<MindComponent?> mind, EntityUid? previousOwner) where T : IComponent
+    // SCM-end
     {
         if (typeof(T) == typeof(MindRoleComponent))
             throw new InvalidOperationException();
@@ -319,14 +332,14 @@ public abstract partial class SharedRoleSystem : EntitySystem
             _entityManager.DeleteEntity(role);
         }
 
-        var update = MindRolesUpdate(mind);
+        var update = MindRolesUpdate(mind, previousOwner); // SCM
 
         var message = new RoleRemovedEvent(mind.Owner, mind.Comp, update);
         RaiseLocalEvent(mind, message, true);
 
         _adminLogger.Add(LogType.Mind,
             LogImpact.Low,
-            $"All roles of type '{typeof(T).Name}' removed from mind of {ToPrettyString(mind.Comp.OwnedEntity)}");
+            $"All roles of type '{typeof(T).Name}' removed from mind of {ToPrettyString(mind.Comp.OwnedEntity ?? previousOwner)}"); // SCM
 
         return true;
     }

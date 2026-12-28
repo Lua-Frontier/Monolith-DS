@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Server._Mono.GridClaimer; // SCM
 using Content.Server.StationEvents.Components;
 using Content.Shared._NF.Bank.Components;
 using Content.Shared.Humanoid;
@@ -63,7 +64,18 @@ public sealed partial class LinkedLifecycleGridSystem : EntitySystem
 
         // Destroy child entities
         foreach (var entity in component.LinkedEntities)
+        {
+            // SCM-start: a split piece can be claimed independently of its parent.
+            if (TryComp<ClaimableGridComponent>(entity, out var claimable) && claimable.Claimed)
+            {
+                if (TryComp<LinkedLifecycleGridChildComponent>(entity, out var child) && child.LinkedUid == uid)
+                    RemComp<LinkedLifecycleGridChildComponent>(entity);
+                continue;
+            }
+            // SCM-end
+
             UnparentPlayersFromGrid(entity, true);
+        }
     }
 
     // Try to get parent of entity where appropriate.

@@ -80,22 +80,24 @@ public sealed partial class CurrencyTransferCommand : LocalizedCommands
 
         try
         {
-            // Check if sender has enough MonoCoins
-            var senderBalance = await _coins.GetMonoCoinsBalanceAsync(senderUserId);
-            if (senderBalance < amount)
+            // SCM-start
+            if (await _coins.TryTransferMonoCoinsAsync(senderUserId, targetUserId, amount) is not { } balances)
             {
-                shell.WriteError($"Insufficient currency. You have ${senderBalance}, cannot transfer ${amount}.");
+                shell.WriteError($"Cannot transfer ${amount}. Check available funds and target account.");
                 return;
             }
 
-            // Perform the transfer (subtract from sender, add to target)
-            var newSenderBalance = await _coins.AddMonoCoinsAsync(senderUserId, -amount);
-            var newTargetBalance = await _coins.AddMonoCoinsAsync(targetUserId, amount);
+            var (newSenderBalance, newTargetBalance) = balances;
+            // SCM-end
 
             // Notify both players
             shell.WriteLine($"Successfully transferred ${amount} to {targetPlayerName}. New balance: ${newSenderBalance}");
 
             // Notify the target player via chat
+            // SCM-start
+            if (!targetSession.Channel.IsConnected)
+                return;
+            // SCM-end
             var notificationMessage = $"Received ${amount} from {senderSession.Name}. New balance: ${newTargetBalance}";
             _chatManager.ChatMessageToOne(
                 ChatChannel.Notifications,

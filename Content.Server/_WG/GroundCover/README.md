@@ -81,7 +81,7 @@ puddles under or in it, and footprints and tracks of the ground below are skippe
 (`WGGroundCoverSystem.IsUnderVessel`). A vessel never holds snow cover on the server either (`CanHoldCover`).
 
 Snow and frost go by the air over a tile, and on a planet open sky takes the planet's air: built ground such as a
-city street holds its own air from when it was laid, which the climate never moves, so Crocus kept its build-day
+city street holds its own air from when it was laid, which the climate never moves, so Verdansk kept its build-day
 temperature and never took snow.
 
 Lakes and ponds freeze (`WGFreezableWater` on `MonoFloorWaterEntity`, and `WGThrasciasLakeWater` on Thrascias). Nothing
@@ -94,7 +94,7 @@ then thaws the ice from the shore the same way: a winter night's ice holds throu
 spring day melts it through. Ice is walkable and a little slippery: the water's wading slowdown is set to none, its floor occlusion
 (the waist-deep look) and splash trigger are off and it gets friction contacts, and steps sound of ice, or crunch under
 snow. Snow lies on ice and melts into open water. A pickaxe or crowbar breaks a hole (four seconds), which freezes over
-again five minutes later. Water first seen in frost is frozen already, so Thrascias stays frozen and Asclepiu's lakes
+again five minutes later. Water first seen in frost is frozen already, so Thrascias stays frozen and Verda's lakes
 freeze in winter and thaw in spring; warm worlds never freeze. It is worked with the snow, by the same chunks and only
 near players (`WGIceCoverComponent` on the grid: each water tile's distance to the shore and how far the ice has spread
 or thawed). A chunk nobody watched is caught up when someone comes back: a gap over ten minutes is walked in steps
@@ -157,7 +157,6 @@ Entry points: `WGGroundCoverSystem.StepMap`, `UpdateChunk`, `GetDepth`, `SetDept
 
 ### Integration tests
 
-- [`Content.IntegrationTests/Tests/_WG/GroundCover/CrocusWeatherTest.cs`](../../../Content.IntegrationTests/Tests/_WG/GroundCover/CrocusWeatherTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/GroundCover/FrozenWaterTest.cs`](../../../Content.IntegrationTests/Tests/_WG/GroundCover/FrozenWaterTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/GroundCover/GroundCoverOverlayTest.cs`](../../../Content.IntegrationTests/Tests/_WG/GroundCover/GroundCoverOverlayTest.cs)
 - [`Content.IntegrationTests/Tests/_WG/GroundCover/GroundCoverRound12Test.cs`](../../../Content.IntegrationTests/Tests/_WG/GroundCover/GroundCoverRound12Test.cs)

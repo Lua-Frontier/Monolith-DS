@@ -516,7 +516,7 @@ public sealed partial class ShuttleSystem
 
     private bool IsImpactTileCovered(Entity<MapGridComponent> grid, Vector2i tile)
     {
-        var anchored = _mapSystem.GetAnchoredEntitiesEnumerator(grid, grid.Comp, tile);
+        var anchored = _mapSystem.GetAnchoredEntities(grid, tile); // SCM
         while (anchored.MoveNext(out var uid))
         {
             if (_physicsQuery.TryComp(uid.Value, out var physics) && !TerminatingOrDeleted(uid.Value) && IsImpactCover(uid.Value, physics))

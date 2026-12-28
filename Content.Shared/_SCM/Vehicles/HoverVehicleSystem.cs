@@ -117,9 +117,9 @@ public sealed partial class HoverVehicleSystem : EntitySystem
         if (!mover.Floating || xform.GridUid is { } grid &&
             TryComp<MapGridComponent>(grid, out var map) &&
             _map.TryGetTileRef(grid, map, xform.Coordinates, out var tile) && !tile.Tile.IsEmpty)
-            return (mover.MaxSpeed, MathF.Min(mover.Deceleration, hover.CoastDeceleration));
+            return (mover.EffectiveMaxSpeed, MathF.Min(mover.Deceleration, hover.CoastDeceleration));
 
-        return (hover.MaxSpeed, hover.CoastDeceleration);
+        return (hover.MaxSpeed * mover.ModuleSpeedMultiplier, hover.CoastDeceleration);
     }
 
     private static Vector2 Fly(HoverVehicleComponent hover, Vector2 velocity, float speed, Vector2 course,
@@ -127,7 +127,7 @@ public sealed partial class HoverVehicleSystem : EntitySystem
     {
         var limit = topSpeed * mover.SpeedLimit;
         // При влёте на палубу гасим превышение скорости с прежней силой.
-        var brakeRate = MathF.Max(coast, hover.BrakeDeceleration(speed > topSpeed ? hover.MaxSpeed : topSpeed));
+        var brakeRate = MathF.Max(coast, hover.BrakeDeceleration(speed > topSpeed ? hover.MaxSpeed * mover.ModuleSpeedMultiplier : topSpeed));
 
         // При торможении сохраняем направление импульса. Без газа байк продолжает лететь.
         if (brake || course == Vector2.Zero || Vector2.Dot(velocity, course) < 0f)

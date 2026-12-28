@@ -65,6 +65,13 @@
   kind: source
   path: "/Textures/_SCM/Shaders/contact_shadow.swsl"
 
+# SCM-start
+- type: shader
+  id: SCMVehicleInSpace
+  kind: source
+  path: "/Textures/_SCM/Shaders/vehicle_in_space.swsl"
+# SCM-end
+
 - type: shader
   id: SCMItemGlowSource
   kind: source

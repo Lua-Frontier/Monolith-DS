@@ -34,6 +34,12 @@
                 <CheckBox Name="GlowStreaksCheckBox"
                           Text="{Loc 'ui-options-scm-glow-streaks'}"
                           ToolTip="{Loc 'ui-options-scm-glow-streaks-tooltip'}" />
+                <CheckBox Name="ColorBleedCheckBox"
+                          Text="{Loc 'ui-options-scm-color-bleed'}"
+                          ToolTip="{Loc 'ui-options-scm-color-bleed-tooltip'}" />
+                <CheckBox Name="SoftHighlightsCheckBox"
+                          Text="{Loc 'ui-options-scm-soft-highlights'}"
+                          ToolTip="{Loc 'ui-options-scm-soft-highlights-tooltip'}" />
                 <CheckBox Name="ItemGlowCheckBox"
                           Text="{Loc 'ui-options-scm-item-glow'}"
                           ToolTip="{Loc 'ui-options-scm-item-glow-tooltip'}" />
@@ -52,19 +58,34 @@
                 <CheckBox Name="DamageAberrationCheckBox"
                           Text="{Loc 'ui-options-scm-damage-aberration'}"
                           ToolTip="{Loc 'ui-options-scm-damage-aberration-tooltip'}" />
+                <CheckBox Name="ScpVignetteCheckBox"
+                          Text="{Loc 'ui-options-scp-vignette'}"
+                          ToolTip="{Loc 'ui-options-scp-vignette-tooltip'}" />
                 <CheckBox Name="FilmGrainCheckBox"
                           Text="{Loc 'ui-options-scm-film-grain'}"
                           ToolTip="{Loc 'ui-options-scm-film-grain-tooltip'}" />
+                <CheckBox Name="FilmToneCheckBox"
+                          Text="{Loc 'ui-options-scm-film-tone'}"
+                          ToolTip="{Loc 'ui-options-scm-film-tone-tooltip'}" />
                 <CheckBox Name="DustMotesCheckBox"
                           Text="{Loc 'ui-options-scm-dust-motes'}"
                           ToolTip="{Loc 'ui-options-scm-dust-motes-tooltip'}" />
+                <CheckBox Name="LightScatteringCheckBox"
+                          Text="{Loc 'ui-options-scm-light-scattering'}"
+                          ToolTip="{Loc 'ui-options-scm-light-scattering-tooltip'}" />
+                <CheckBox Name="MetalFloorSheenCheckBox"
+                          Text="{Loc 'ui-options-scm-metal-floor-sheen'}"
+                          ToolTip="{Loc 'ui-options-scm-metal-floor-sheen-tooltip'}" />
                 <CheckBox Name="PuddleReflectionsCheckBox"
                           Text="{Loc 'ui-options-scm-puddle-reflections'}"
                           ToolTip="{Loc 'ui-options-scm-puddle-reflections-tooltip'}" />
+                <CheckBox Name="PuddleRipplesCheckBox"
+                          Text="{Loc 'ui-options-scm-puddle-ripples'}"
+                          ToolTip="{Loc 'ui-options-scm-puddle-ripples-tooltip'}" />
                 <CheckBox Name="EntityShadowsCheckBox"
                           Text="{Loc 'ui-options-scm-entity-shadows'}"
                           ToolTip="{Loc 'ui-options-scm-entity-shadows-tooltip'}" />
-                <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />
+                <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-scm-ambient-occlusion'}" />
                 <CheckBox Name="ContactShadowsCheckBox"
                           Text="{Loc 'ui-options-scm-contact-shadows'}"
                           ToolTip="{Loc 'ui-options-scm-contact-shadows-tooltip'}" />
@@ -104,6 +125,11 @@
                 <CheckBox Name="UIScaleAutoCheckBox" />
                 <!-- SCM-end -->
                 <CheckBox Name="ViewportStretchCheckBox" Text="{Loc 'ui-options-vp-stretch'}" />
+                <!-- SCM-start -->
+                <ui:OptionDropDown Name="DropDownFilterMode"
+                                   Title="{Loc 'ui-options-filter-label'}"
+                                   ToolTip="{Loc 'ui-options-filter-tooltip'}" />
+                <!-- SCM-end -->
                 <ui:OptionSlider Name="ViewportScaleSlider" Title="{Loc ui-options-vp-scale}" />
                 <ui:OptionSlider Name="ViewportWidthSlider" Title="{Loc ui-options-vp-width}" />
                 <CheckBox Name="IntegerScalingCheckBox"

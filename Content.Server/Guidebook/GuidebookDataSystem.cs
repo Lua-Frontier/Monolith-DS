@@ -40,6 +40,14 @@ public sealed partial class GuidebookDataSystem : EntitySystem
         if (!args.WasModified<EntityPrototype>())
             return;
 
+        // SCM-start
+        // Keep a full rebuild for removals and reloads without a detailed change set.
+        if (args.Removed?.ContainsKey(typeof(EntityPrototype)) != true &&
+            args.ByType.TryGetValue(typeof(EntityPrototype), out var changes) &&
+            changes.Modified.Count > 0 && !TouchesGuidebook(changes))
+            return;
+        // SCM-end
+
         // The entity prototypes changed! Clear our cache and regather data
         RebuildDataCache();
 
@@ -47,6 +55,26 @@ public sealed partial class GuidebookDataSystem : EntitySystem
         var ev = new UpdateGuidebookDataEvent(_cachedData);
         RaiseNetworkEvent(ev);
     }
+
+    // SCM-start
+    private bool TouchesGuidebook(PrototypesReloadedEventArgs.PrototypeChangeSet changes)
+    {
+        foreach (var (id, prototype) in changes.Modified)
+        {
+            // Include components that were just removed, as well as additions on descendants.
+            if (_cachedData.Data.ContainsKey(id))
+                return true;
+
+            foreach (var component in ((EntityPrototype) prototype).Components.Keys)
+            {
+                if (_tagged.ContainsKey(component))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+    // SCM-end
 
     private void GatherData(ref GuidebookData cache)
     {

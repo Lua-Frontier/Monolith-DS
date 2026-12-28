@@ -70,7 +70,7 @@ public sealed partial class VehicleSoundComponent : Component
 }
 
 // -- Двигатель заводит только водитель-игрок; звук мотора клиент собирает из слоёв по скорости
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true), AutoGenerateComponentPause] // SCM
 public sealed partial class VehicleEngineComponent : Component
 {
     [DataField]

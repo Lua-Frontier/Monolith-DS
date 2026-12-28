@@ -225,11 +225,14 @@ namespace Content.Client.Atmos.Overlays
                     // SCM-start: smoothing is tracked a little past the view, so tiles scrolling in keep their state
                     var smoothed = state.smoother.Begin(uid);
                     var smoothBounds = new Box2i(localBounds.Left - 16, localBounds.Bottom - 16, localBounds.Right + 16, localBounds.Top + 16);
+                    // Box2i includes both endpoints. The last tile in a chunk has offset ChunkSize - 1.
+                    const int last = GasTileOverlaySystem.ChunkSize - 1;
+                    var lastTile = new Vector2i(last, last);
                     // SCM-end
                     foreach (var chunk in comp.Chunks.Values)
                     {
                         // SCM-start
-                        var chunkBounds = new Box2i(chunk.Origin, chunk.Origin + new Vector2i(GasTileOverlaySystem.ChunkSize, GasTileOverlaySystem.ChunkSize));
+                        var chunkBounds = new Box2i(chunk.Origin, chunk.Origin + lastTile);
                         if (!smoothBounds.Intersects(chunkBounds))
                             continue;
                         // SCM-end
@@ -285,6 +288,12 @@ namespace Content.Client.Atmos.Overlays
                     state.drawHandle.UseShader(state.shader);
                     foreach (var chunk in comp.Chunks.Values)
                     {
+                        // SCM-start
+                        var chunkBounds = new Box2i(chunk.Origin, chunk.Origin + lastTile);
+                        if (!localBounds.Intersects(chunkBounds))
+                            continue;
+                        // SCM-end
+
                         var enumerator = new GasChunkEnumerator(chunk);
 
                         while (enumerator.MoveNext(out var gas))

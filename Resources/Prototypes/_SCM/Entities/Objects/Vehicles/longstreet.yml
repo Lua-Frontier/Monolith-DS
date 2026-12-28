@@ -1,11 +1,12 @@
+# SCM-start
 - type: entity
-  parent: SCMVehicleTank
-  id: SCMVehicleTankYutani
-  name: M34A2 Longstreet "Yutani" hover tank
-  description: A five-seat heavy hover tank for ground and space operations. The sealed hull protects against vacuum but supplies no breathing gas.
+  abstract: true
+  parent: SCMVehicleTankBase
+  id: SCMHoverTankBase
   components:
+# SCM-end
   - type: Sprite
-    sprite: _SCM/Structures/Vehicles/Tank/yutani.rsi
+    sprite: _SCM/Structures/Vehicles/Tank/longstreet.rsi
     layers:
     - map: [ shadow ]
       sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
@@ -33,16 +34,45 @@
     - map: [ farDrives ]
       sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
       state: far_drives
+    - sprite: _SCM/Structures/Vehicles/Tank/hover.rsi # SCM
+      state: far_drives_trim
     - map: [ armor ] # SCM
       state: armor
-    - map: [ base ]
+    # SCM-start
+    - state: armor_trim
+    - map: [ accent ]
+      state: accent
+    # SCM-end
+    - map: [ base, baked-shadow ] # SCM
       state: tank_base
+    - map: [ baseTrim ] # SCM
+      state: tank_base_trim
+    # SCM-start
+    - map: [ extraArmor ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: ballistic
+      visible: false
+    - map: [ extraArmorTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: ballistic_trim
+      visible: false
+    - map: [ extraSupport ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: overdrive
+      visible: false
+    - map: [ extraSupportTrim ]
+      sprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+      state: overdrive_trim
+      visible: false
+    # SCM-end
     - map: [ damaged ]
       state: damaged_frame
       visible: false
     - map: [ drives ]
       sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
       state: drives
+    - sprite: _SCM/Structures/Vehicles/Tank/hover.rsi # SCM
+      state: drives_trim
     - map: [ indicators ]
       sprite: _SCM/Structures/Vehicles/Tank/hover.rsi
       state: indicators
@@ -53,13 +83,16 @@
       shader: unshaded
       visible: false
   - type: Icon
-    sprite: _SCM/Structures/Vehicles/Tank/yutani.rsi
+    sprite: _SCM/Structures/Vehicles/Tank/longstreet.rsi
     state: icon
   - type: InteractionOutline # SCM
     ignoreIsolatedPixels: true
   - type: VehiclePaint
-    layers: [ base, armor ]
-    accentLayers: [ drives, farDrives ]
+    # SCM-start
+    layers: [ base, armor, drives, farDrives, extraArmor, extraSupport ]
+    accentLayers: [ accent ]
+    turretTrim: tank_turret_0_trim
+    # SCM-end
   - type: Fixtures
     fixtures:
       hull:
@@ -73,17 +106,17 @@
           - "-0.98,1.9375"
           - "-1.23,1.6875"
           - "-1.23,-1.6875"
-        density: 1604.6644 # SCM — сохраняем массу после удлинения контура до 124 пикселей.
+        density: 1604.6644 # SCM - сохраняем массу после удлинения контура до 124 пикселей.
         mask: [ LargeMobMask ]
         layer: [ LargeMobLayer ]
   - type: Strap
     size: 600
   - type: VehicleSeats
+    gunnerSeat: -1
     driverActions:
     - ActionSCMVehicleHorn
     - ActionSCMVehicleSpotlight
     - ActionSCMVehicleRadar
-    - ActionSCMVehicleShield
   - type: RadarConsole
     followEntity: true
     noRotate: true # SCM
@@ -105,10 +138,10 @@
     - 0, 0.69
     - -0.69, 0.69
   - type: VehicleInterior
-    sprite: _SCM/Structures/Vehicles/Tank/yutani.rsi
+    sprite: _SCM/Structures/Vehicles/Tank/longstreet.rsi
     state: interior
     fadedAlpha: 0.07
-    fadeLayers: [ shadow, base, damaged ]
+    fadeLayers: [ shadow, base, baseTrim, damaged, extraArmor, extraArmorTrim, extraSupport, extraSupportTrim ] # SCM
     seatOffsets:
       South: ["17,-23", "-17,-23", "22,23", "0,23", "-22,23"]
       North: ["-17,25", "17,25", "-22,-21", "0,-21", "22,-21"]
@@ -118,7 +151,7 @@
     gravityMultiplier: 0
   - type: HoverVehicle
     thrust: 4
-    maxSpeed: 22.222222 # 80 км/ч
+    maxSpeed: 25 # SCM - 90 км/ч
     coastDeceleration: 16
     rotationSpeedDegrees: 132
     inertialSteering: true
@@ -146,27 +179,68 @@
     driftMaxDegrees: 21
     driftDrag: 1
   - type: VehicleEngine
-    startSound: /Audio/_SCM/Vehicles/Yutani/start.ogg
-    stopSound: /Audio/_SCM/Vehicles/Yutani/stop.ogg
+    startSound: /Audio/_SCM/Vehicles/Longstreet/start.ogg
+    stopSound: /Audio/_SCM/Vehicles/Longstreet/stop.ogg
     startDelay: 1.5
     exitDelay: 0.85
     stopFadeDelay: 0
     stopFadeTime: 0.4
-    idleSound: /Audio/_SCM/Vehicles/Yutani/idle.ogg
-    slowSound: /Audio/_SCM/Vehicles/Yutani/slow.ogg
-    mediumSound: /Audio/_SCM/Vehicles/Yutani/medium.ogg
-    fastSound: /Audio/_SCM/Vehicles/Yutani/fast.ogg
+    idleSound: /Audio/_SCM/Vehicles/Longstreet/idle.ogg
+    slowSound: /Audio/_SCM/Vehicles/Longstreet/slow.ogg
+    mediumSound: /Audio/_SCM/Vehicles/Longstreet/medium.ogg
+    fastSound: /Audio/_SCM/Vehicles/Longstreet/fast.ogg
     basePitch: 1
     pitchRange: 0.2
   - type: VehicleIntegrity
     maxIntegrity: 5000
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: VehicleFuel
+    consumptionPerMinute: 12
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 10000
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:ExplodeBehavior
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# SCM-start
+- type: entity
+  abstract: true
+  parent: SCMHoverTankBase
+  id: SCMHoverCombatTank
+  components:
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      turret: !type:ContainerSlot
+      armor: !type:ContainerSlot
+      support: !type:ContainerSlot
+  - type: VehicleSeats
+    gunnerSeat: 1
+    driverActions:
+    - ActionSCMVehicleHorn
+    - ActionSCMVehicleSpotlight
+    - ActionSCMVehicleRadar
+    - ActionSCMVehicleShield
+# SCM-end
   # SCM-start
   - type: PersonalShield
     vehicleMounted: true
     visuals:
-      fillLevel: 0.2
+      fillLevel: 0.085
+      lineLevel: 0.32
+      rimLevel: 0.66
+      coreFade: 0.985
       hexDensity: 6
-      pixelGrid: 192
+      pixelGrid: 0
+      alphaBands: 0
       color: "#E0FFFF"
       scale: 1.9
     shield:
@@ -192,89 +266,210 @@
     soundFailToActivate:
       path: /Audio/Machines/button.ogg
   # SCM-end
-  - type: ExplosionResistance
-    damageCoefficient: 0.5
-  - type: VehicleFuel
-    consumptionPerMinute: 12
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 10000
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalGlassBreak
-      - !type:ExplodeBehavior
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-  - type: HardpointSlots
-    family: Longstreet
-    slots:
-    - id: turret
-      hardpointType: Turret
-      startingItem: SCMYutaniTurret
-      insertDelay: 3
   - type: VehicleTurret
-    sprite: _SCM/Structures/Vehicles/Tank/yutani.rsi
+    sprite: _SCM/Structures/Vehicles/Tank/longstreet.rsi
     fadedAlpha: 0.13
     rotationSpeedDegrees: 118.75
     muzzleLength: 2.75
+    # SCM-start
+    pivotHeightPixels: 10
     weaponPixelOffsets:
-      South: 0, -50
-      North: 0, 30
-      East: 30, 0
-      West: -30, 0
+      South: 0.5, -56
+      North: 0.5, 32
+      East: 29, -13.5
+      West: -29, -13.5
     pixelOffsets:
-      South: 0, 5
-      North: 0, -2
-      East: 1, -2
-      West: -1, -2
+      South: 0, 6
+      North: 0, -6
+      East: -6, 0
+      West: 6, 0
+    # SCM-end
+# SCM-start
 
 - type: entity
-  parent: SCMVehicleTankYutani
-  id: SCMVehicleTankYutaniOneMan
+  parent: SCMHoverCombatTank
+  id: SCMVehicleTankLongstreet
+  name: M34A2 "Longstreet" LTB Cannon
+  description: A five-seat heavy hover tank for ground and space operations. The sealed hull protects against vacuum but supplies no breathing gas.
+  components:
+  - type: HardpointSlots
+    family: Longstreet
+    loadout:
+      turret-cannon: SCMLongstreetCannon
+    slots:
+    - id: turret
+      hardpointType: Turret
+      startingItem: SCMLongstreetTurretFrame
+      insertDelay: 3
+    - id: armor
+      hardpointType: Armor
+      visualLayer: extraArmor
+    - id: support
+      hardpointType: Support
+      visualLayer: extraSupport
+
+# SCM-start
+- type: entity
+  parent: SCMVehicleTankLongstreet
+  id: SCMVehicleTankLongstreetHostile
+  suffix: Autonomous, hostile, HE
+  description: An unmanned hover tank guarding the area. Its automatic loader supplies the LTB cannon with unlimited high-explosive shells.
+  components:
+  - type: AutonomousTank
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: VehicleSeats
+    accessDisabled: true
+  - type: VehicleInterior
+    fadeRate: 0 # SCM - при наведении корпус и башня остаются непрозрачными.
+    seatOffsets:
+      South: []
+      North: []
+      East: []
+      West: []
+  - type: StrapSlots
+    offsets: []
+  - type: VehicleFuel
+    enabled: false
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetCannonHE
+# SCM-end
+
+- type: entity
+  parent: SCMVehicleTankLongstreet
+  id: SCMVehicleTankLongstreetOneMan
   suffix: One-man
   components:
   - type: VehicleSeats
     driverIsGunner: true
 
 - type: entity
+  parent: SCMVehicleTankLongstreet
+  id: SCMVehicleTankLongstreetMinigun
+  name: M34A2 "Longstreet" LTAAAP Minigun
+  components:
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/loadouts.rsi
+    state: longstreet_minigun
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetMinigun
+
+- type: entity
+  parent: SCMVehicleTankLongstreetMinigun
+  id: SCMVehicleTankLongstreetMinigunOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTankLongstreet
+  id: SCMVehicleTankLongstreetAce
+  name: M34A2 "Longstreet" ACE Autocannon
+  components:
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/loadouts.rsi
+    state: longstreet_ace
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetAce
+
+- type: entity
+  parent: SCMVehicleTankLongstreetAce
+  id: SCMVehicleTankLongstreetAceOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTankLongstreet
+  id: SCMVehicleTankLongstreetDrgn
+  name: M34A2 "Longstreet" DRGN Flamer
+  components:
+  - type: Icon
+    sprite: _SCM/Structures/Vehicles/Tank/loadouts.rsi
+    state: longstreet_drgn
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetDrgn
+
+- type: entity
+  parent: SCMVehicleTankLongstreetDrgn
+  id: SCMVehicleTankLongstreetDrgnOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+# SCM-end
+
+- type: entity
   parent: SCMTankTurret
-  id: SCMYutaniTurret
+  id: SCMLongstreetTurretFrame # SCM
   name: M34A2 Longstreet turret
   description: A traversable turret with an expanded ammunition rack for the M34A2.
   components:
   - type: Sprite
-    sprite: _SCM/Structures/Vehicles/Tank/yutani.rsi
-    state: tank_turret_0
+    sprite: _SCM/Structures/Vehicles/Tank/longstreet.rsi
+    # SCM-start
+    layers:
+    - state: tank_turret_0
+    - state: tank_turret_0_trim
+    # SCM-end
     scale: 0.5, 0.5
   - type: HardpointItem
     hardpointType: Turret
     family: Longstreet
+    visualSprite: _SCM/Structures/Vehicles/Tank/longstreet.rsi # SCM
   - type: HardpointSlots
     family: Longstreet
     slots:
     - id: turret-cannon
       hardpointType: Cannon
-      startingItem: SCMYutaniCannon
       insertDelay: 3
+  # SCM-start
+  - type: ContainerContainer
+    containers:
+      turret-cannon: !type:ContainerSlot
+  # SCM-end
+
+# SCM-start
+- type: entity
+  parent: SCMLongstreetTurretFrame
+  id: SCMLongstreetTurret
+  suffix: LTB Cannon
+  components:
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetCannon
+# SCM-end
 
 - type: entity
   parent: SCMTankCannon
-  id: SCMYutaniCannon
-  name: M34A2 Longstreet tank cannon
+  id: SCMLongstreetCannon
+  name: LTB Cannon # SCM
   description: A tank cannon with storage for 24 shells of each type.
   components:
+  # SCM-start
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/weapons.rsi
+    state: ltb_cannon
+  # SCM-end
   - type: HardpointItem
     hardpointType: Cannon
     family: Longstreet
     visualState: cannon
+    visualSprite: _SCM/Structures/Vehicles/Tank/longstreet.rsi # SCM
     muzzleOffsets:
-      South: -1, -82
-      North: -1, 86
-      East: 89, 13
-      West: -89, 13
+      # SCM-start
+      South: 0, -88
+      North: 0, 88
+      East: 88, 0
+      West: -88, 0
+      # SCM-end
   - type: VehicleShellMagazine
     loadedSound: /Audio/Weapons/Guns/Cock/batrifle_cock.ogg
     switchSound: /Audio/Weapons/Guns/Cock/shotgun_open.ogg
@@ -294,6 +489,23 @@
       name: scm-vehicle-shell-heat
       capacity: 24
       startingCount: 24
+
+# SCM-start
+- type: entity
+  parent: SCMLongstreetCannon
+  id: SCMLongstreetCannonHE
+  suffix: HE
+  categories: [ HideSpawnMenu ]
+  description: A single-shot LTB cannon fed by the autonomous tank's high-explosive shell loader.
+  components:
+  - type: VehicleShellMagazine
+    shells:
+    - ammoType: TankShellHE
+      proto: SCMCartridgeTankHE
+      name: scm-vehicle-shell-he
+      capacity: 1
+      startingCount: 1
+# SCM-end
 
 # SCM-start
 - type: entity

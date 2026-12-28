@@ -207,12 +207,12 @@
 
 # clusters
 - type: ambientMusic
-  id: CrocusBiomeJianghuiIndustrial
+  id: VerdanskBiomeIndustrial # SCM
   sound:
-    collection: CrocusBiomeJianghuiIndustrial
+    collection: VerdanskBiomeIndustrial # SCM
 
 - type: soundCollection
-  id: CrocusBiomeJianghuiIndustrial
+  id: VerdanskBiomeIndustrial # SCM
   files:
   - /Audio/_Crescent/Ambient/Wilds/wilds_1.ogg
   - /Audio/_Crescent/Ambient/Wilds/wilds_2.ogg
@@ -226,12 +226,12 @@
   - /Audio/_Crescent/Ambient/Wilds/wilds_10.ogg
 
 - type: ambientMusic
-  id: CrocusBiomeJianghuiCity
+  id: VerdanskBiomeCity # SCM
   sound:
-    collection: CrocusBiomeJianghuiCity
+    collection: VerdanskBiomeCity # SCM
 
 - type: soundCollection
-  id: CrocusBiomeJianghuiCity
+  id: VerdanskBiomeCity # SCM
   files:
   - /Audio/_Crescent/Ambient/Wilds/wilds_1.ogg
   - /Audio/_Crescent/Ambient/Wilds/wilds_2.ogg
@@ -245,12 +245,12 @@
   - /Audio/_Crescent/Ambient/Wilds/wilds_10.ogg
 
 - type: ambientMusic
-  id: CrocusBiomeJianghuiPort
+  id: VerdanskBiomePort # SCM
   sound:
-    collection: CrocusBiomeJianghuiPort
+    collection: VerdanskBiomePort # SCM
 
 - type: soundCollection
-  id: CrocusBiomeJianghuiPort
+  id: VerdanskBiomePort # SCM
   files:
   - /Audio/_Crescent/Ambient/Wilds/wilds_1.ogg
   - /Audio/_Crescent/Ambient/Wilds/wilds_2.ogg
@@ -264,12 +264,12 @@
   - /Audio/_Crescent/Ambient/Wilds/wilds_10.ogg
 
 - type: ambientMusic
-  id: CrocusBiome
+  id: VerdanskBiome # SCM
   sound:
-    collection: CrocusBiome
+    collection: VerdanskBiome # SCM
 
 - type: soundCollection
-  id: CrocusBiome
+  id: VerdanskBiome # SCM
   files:
   - /Audio/_Crescent/Ambient/Wilds/wilds_1.ogg
   - /Audio/_Crescent/Ambient/Wilds/wilds_2.ogg

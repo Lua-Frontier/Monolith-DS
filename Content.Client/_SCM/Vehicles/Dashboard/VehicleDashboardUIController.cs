@@ -142,7 +142,7 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
                      _entMan.HasComponent<GridVehicleMoverComponent>(vehicle);
         var gunner = _entMan.TryGetComponent<VehicleSeatsComponent>(vehicle, out var seats) &&
                      seats.Gunner == _player.LocalEntity &&
-                     _entMan.TryGetComponent<VehicleTurretComponent>(vehicle, out var turret) && turret.Manned; // SCM
+                     _entMan.TryGetComponent<VehicleTurretComponent>(vehicle, out var turret) && turret.Manned && turret.FixedState == null; // SCM
 
         // SCM-start
         // Панели появляются и без смены машины при пересадке и выборе башни.
@@ -232,7 +232,11 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
             panel.ShieldUp = shield.IsUp;
         }
         else
+        {
             panel.ShieldCapacity = 0f;
+            panel.ShieldCharge = 0f;
+            panel.ShieldUp = false;
+        }
         // SCM-end
         panel.EngineOn = engineOn;
         panel.EngineStarting = starting;
@@ -244,7 +248,7 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
         panel.Gear = forwardSpeed < -0.05f ? "R" : forwardSpeed > 0.05f ? "D" : "N";
         panel.MaxSpeed = (hoverComp != null
             ? _entMan.System<HoverVehicleSystem>().GetMaxSpeed(vehicle, hoverComp, mover)
-            : mover.MaxSpeed) * KmhPerTile;
+            : mover.EffectiveMaxSpeed) * KmhPerTile; // SCM
         // SCM-end
         if (snap)
             panel.Title = _entMan.GetComponent<MetaDataComponent>(vehicle).EntityName;

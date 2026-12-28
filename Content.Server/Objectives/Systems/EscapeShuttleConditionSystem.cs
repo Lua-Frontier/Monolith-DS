@@ -20,12 +20,10 @@ public sealed partial class EscapeShuttleConditionSystem : EntitySystem
 
     private void OnGetProgress(EntityUid uid, EscapeShuttleConditionComponent comp, ref ObjectiveGetProgressEvent args)
     {
-        // Mono - Check for mind, to slightly less hardcode it. I need objectives for other things too!
-        if (TryComp<MindComponent>(uid, out var mind))
-            args.Progress = GetProgress(args.MindId, mind);
+        args.Progress = TryComp<MindComponent>(args.MindId, out var mind) ? GetProgress(mind) : 0f; // SCM
     }
 
-    private float GetProgress(EntityUid mindId, MindComponent mind)
+    private float GetProgress(MindComponent mind) // SCM
     {
         // not escaping alive if you're deleted/dead
         if (mind.OwnedEntity == null || _mind.IsCharacterDeadIc(mind))

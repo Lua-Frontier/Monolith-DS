@@ -34,20 +34,27 @@ public sealed partial class ShuttleSystem
     {
         switch (mapObj)
         {
+            // SCM-start
+            // A cached contact can outlive its grid or coordinate anchor between map scans.
             case ShuttleBeaconObject beacon:
-                return XformSystem.ToMapCoordinates(GetCoordinates(beacon.Coordinates));
+                return XformSystem.ToMapCoordinates(GetCoordinates(beacon.Coordinates), logError: false);
             case ShuttleExclusionObject exclusion:
-                return XformSystem.ToMapCoordinates(GetCoordinates(exclusion.Coordinates));
+                return XformSystem.ToMapCoordinates(GetCoordinates(exclusion.Coordinates), logError: false);
             case GridMapObject grid:
-                var gridXform = Transform(grid.Entity);
+                if (!TryComp(grid.Entity, out TransformComponent? gridXform) || gridXform.MapID == MapId.Nullspace)
+                    return MapCoordinates.Nullspace;
 
                 if (HasComp<MapComponent>(grid.Entity))
                 {
                     return new MapCoordinates(gridXform.LocalPosition, gridXform.MapID);
                 }
 
-                Entity<PhysicsComponent?, TransformComponent?> gridEnt = (grid.Entity, null, gridXform);
+                if (!TryComp(grid.Entity, out PhysicsComponent? body))
+                    return MapCoordinates.Nullspace;
+
+                Entity<PhysicsComponent?, TransformComponent?> gridEnt = (grid.Entity, body, gridXform);
                 return new MapCoordinates(Maps.GetGridPosition(gridEnt), gridXform.MapID);
+            // SCM-end
             default:
                 throw new ArgumentOutOfRangeException();
         }

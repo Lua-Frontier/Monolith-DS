@@ -37,6 +37,7 @@ loadout-category-neck-scarf = Scarves and ties
 loadout-category-gloves-combat = Combat gloves
 loadout-category-gloves-color = Colored gloves
 loadout-category-gloves-boxing = Boxing gloves
+loadout-category-gloves-arm-warmers = Arm warmers
 loadout-category-belt-webbing = Webbing
 loadout-category-belt-bag = Bags and folders
 loadout-category-eyes-hud = HUDs and visors

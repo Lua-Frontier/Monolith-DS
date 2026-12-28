@@ -9,9 +9,9 @@
   # - WeaponSniperHunter101 # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
   - WeaponRifleFPDMR
   - WeaponPistolCCTCGalactica
-  - ClothingHeadHardsuitM92
-  - ClothingHeadHardsuitM92x
-  - ClothingOuterHardsuitM93
+  - ClothingHeadHardsuitM102 # SCM
+  - ClothingHeadHardsuitM102x # SCM
+  - ClothingOuterHardsuitM103 # SCM
   - ClothingShoesBootsMagColossusRecipe
   - ClothingShoesBootsMagAdvColossusRecipe
   - JetpackColossusRecipe

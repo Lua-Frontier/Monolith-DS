@@ -51,7 +51,24 @@ public sealed partial class StationAiSystem : SharedStationAiSystem
         base.Initialize();
 
         SubscribeLocalEvent<ExpandICChatRecipientsEvent>(OnExpandICChatRecipients);
+        SubscribeLocalEvent<EyeComponent, EntityTerminatingEvent>(OnEyeTerminating); // SCM
     }
+
+    // SCM-start
+    // An AI eye can be deleted with a different map while the core survives.
+    private void OnEyeTerminating(Entity<EyeComponent> eye, ref EntityTerminatingEvent args)
+    {
+        var query = AllEntityQuery<StationAiCoreComponent>();
+        while (query.MoveNext(out var uid, out var core))
+        {
+            if (core.RemoteEntity != eye.Owner || TerminatingOrDeleted(uid))
+                continue;
+
+            core.RemoteEntity = null;
+            Dirty(uid, core);
+        }
+    }
+    // SCM-end
 
     private void OnExpandICChatRecipients(ExpandICChatRecipientsEvent ev)
     {

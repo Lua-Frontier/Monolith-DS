@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server._Mono.Cleanup;
+using Content.Server.Tabletop.Components; // SCM
 using Content.Shared.GameTicking;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -30,7 +31,25 @@ namespace Content.Server.Tabletop
         private void InitializeMap()
         {
             SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+            SubscribeLocalEvent<MapRemovedEvent>(OnTabletopMapRemoved); // SCM
         }
+
+        // SCM-start
+        private void OnTabletopMapRemoved(MapRemovedEvent ev)
+        {
+            if (ev.MapId != TabletopMap)
+                return;
+
+            // Boards can survive their shared map. Discard old coordinates before the next camera is created.
+            TabletopMap = MapId.Nullspace;
+            var query = AllEntityQuery<TabletopGameComponent>();
+            while (query.MoveNext(out var uid, out var board))
+            {
+                if (board.Session?.Position.MapId == ev.MapId)
+                    CleanupSession(uid);
+            }
+        }
+        // SCM-end
 
         /// <summary>
         ///     Gets the next available position for a tabletop, and increments the tabletop count.

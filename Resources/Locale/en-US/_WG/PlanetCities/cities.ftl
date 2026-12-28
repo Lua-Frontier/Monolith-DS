@@ -1,1 +1,1 @@
-wg-city-crocus = Jianghui Industrial
+wg-city-verdansk = Verdansk

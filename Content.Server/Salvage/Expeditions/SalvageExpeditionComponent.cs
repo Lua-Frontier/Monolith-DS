@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared.Salvage;
 using Content.Shared.Salvage.Expeditions;
 using Robust.Shared.Audio;
+using Robust.Shared.Map; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -33,6 +34,30 @@ public sealed partial class SalvageExpeditionComponent : SharedSalvageExpedition
     /// </summary>
     [DataField("station")]
     public EntityUid Station;
+
+    // SCM-start
+    [ViewVariables] public EntityUid Shuttle;
+    [ViewVariables] public EntityUid? Basement;
+    [ViewVariables] public EntityUid? Airspace;
+    [ViewVariables] public EntityUid? Network;
+    [ViewVariables] public EntityUid? BasementStream;
+    [ViewVariables] public EntityUid? AirspaceStream;
+    public readonly HashSet<EntityUid> TransitMaps = new();
+    public readonly Dictionary<Vector2i, Tile> CoveredGround = new();
+    public Vector2 LandingPosition;
+    public Angle LandingRotation;
+    public bool LandingMoving;
+    [ViewVariables] public bool Generating;
+    [ViewVariables] public bool Closing;
+    [ViewVariables] public bool Aborted;
+    [ViewVariables] public TimeSpan NextReturnAttempt;
+    [ViewVariables] public TimeSpan SongLength;
+
+    public bool ContainsMap(EntityUid surface, EntityUid? map)
+    {
+        return map is { } uid && (uid == surface || uid == Basement || uid == Airspace || TransitMaps.Contains(uid));
+    }
+    // SCM-end
 
     [ViewVariables] public bool Completed = false;
 
@@ -71,3 +96,18 @@ public sealed partial class SalvageExpeditionComponent : SharedSalvageExpedition
     public List<EntProtoId> Rewards = default!;
     // End Frontier: expedition difficulty and rewards
 }
+
+// SCM-start
+[RegisterComponent]
+public sealed partial class SalvageExpeditionBasementComponent : Component
+{
+    [ViewVariables] public EntityUid Surface;
+    public readonly HashSet<Vector2i> StairOpenings = new();
+}
+
+[RegisterComponent]
+public sealed partial class SalvageExpeditionAirspaceComponent : Component
+{
+    [ViewVariables] public EntityUid Surface;
+}
+// SCM-end

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehicles/tank.dmi, tank_base, tank_turret_0 and wheels_0/1 by github noctyrnal. aev_base taken from CMSS13-PvE https://github.com/cmss13-devs/cmss13-pve/pull/256 by github AndroBetel. Via Wolfgate tank.rsi and wytank.rsi (tank pmc color scheme by lopz_174, including ltb_cannon_0 and tank_turret_1). T92 hover conversion, Typhoon turret rebuild, lamps and interiors by c_quarian (discord). Cabin details adapted from Tank/interior.rsi and Tank/longstreet.rsi (CMSS13 tank.dmi and general.dmi via Wolfgate, seats and console adapted from Humvee/interior.rsi by c_quarian). SRD turret and socket by c_quarian (discord).",
+  "size": {
+    "x": 128,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "tank_base",
+      "directions": 4
+    },
+    {
+      "name": "tank_base_trim",
+      "directions": 4
+    },
+    {
+      "name": "accent",
+      "directions": 4
+    },
+    {
+      "name": "armor",
+      "directions": 4
+    },
+    {
+      "name": "armor_trim",
+      "directions": 4
+    },
+    {
+      "name": "headlights",
+      "directions": 4
+    },
+    {
+      "name": "damaged_frame",
+      "directions": 4
+    },
+    {
+      "name": "typhoon_base",
+      "directions": 4
+    },
+    {
+      "name": "typhoon_base_trim",
+      "directions": 4
+    },
+    {
+      "name": "tank_turret_0",
+      "directions": 4
+    },
+    {
+      "name": "tank_turret_0_trim",
+      "directions": 4
+    },
+    {
+      "name": "interior",
+      "directions": 4
+    },
+    {
+      "name": "typhoon_interior",
+      "directions": 4
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "typhoon_icon"
+    },
+    {
+      "name": "repair_turret",
+      "directions": 4
+    },
+    {
+      "name": "repair_turret_trim",
+      "directions": 4
+    }
+  ]
+}

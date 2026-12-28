@@ -3,8 +3,8 @@
 Cities on planet surfaces, in two kinds.
 
 <!-- SCM-start -->
-**Fixed cities** use a `wgFixedCity` prototype and a hand-made game map. Crocus
-(`WGCityCrocus`, Jianghui Industrial) appears on Verda (`WGSurfaceAsclepiu`).
+**Fixed cities** use a `wgFixedCity` prototype and a hand-made game map. Verdansk
+(`WGCityVerdansk`) appears on Verda (`WGSurfaceVerda`).
 The planner reserves a random site before placing other POIs. A city without a
 suitable site is skipped with a warning. The prototype supplies tile and entity
 replacements and the entrances that connect city streets to the road network.
@@ -15,7 +15,7 @@ station owns the mapped tiles on each floor. Several cities can share a layer.
 `SharedStationSystem.GetOwningStation` looks up the tile under the entity on its
 current grid. Spawn point selection and lightning protection use these same
 boundaries. Gaps between buildings remain outside the station wherever the
-source map has no tile. The loader omits the game map's job overrides. Crocus
+source map has no tile. The loader omits the game map's job overrides. Verdansk
 currently has the `safe` fate and no resident roster.
 
 Underground terrain listed in `terrain` gives way to the world's own rock.
@@ -95,13 +95,13 @@ wade) and catwalks where it turns.
 ### Integration tests
 
 - [`Content.IntegrationTests/Tests/_WG/PlanetCities/CityTemplateTest.cs`](../../../Content.IntegrationTests/Tests/_WG/PlanetCities/CityTemplateTest.cs)
-- [`Content.IntegrationTests/Tests/_WG/PlanetCities/CrocusAirTest.cs`](../../../Content.IntegrationTests/Tests/_WG/PlanetCities/CrocusAirTest.cs)
-- [`Content.IntegrationTests/Tests/_WG/PlanetCities/CrocusLevelsTest.cs`](../../../Content.IntegrationTests/Tests/_WG/PlanetCities/CrocusLevelsTest.cs)
+- [Verdansk station and planet names](../../../Content.IntegrationTests/Tests/_SCM/PlanetsSwitchedOffTest.cs)
+- [Stairs between levels](../../../Content.IntegrationTests/Tests/_SCM/ZLevelStairTests.cs)
 - [`Content.IntegrationTests/Tests/_WG/PlanetCities/FixedCityTest.cs`](../../../Content.IntegrationTests/Tests/_WG/PlanetCities/FixedCityTest.cs)
 
 ### Prototypes
 
-- [`Resources/Prototypes/_WG/PlanetCities/crocus.yml`](../../../Resources/Prototypes/_WG/PlanetCities/crocus.yml)
+- [`Resources/Prototypes/_WG/PlanetCities/verdansk.yml`](../../../Resources/Prototypes/_WG/PlanetCities/verdansk.yml)
 - [`Resources/Prototypes/_WG/PlanetCities/markers.yml`](../../../Resources/Prototypes/_WG/PlanetCities/markers.yml)
 - [`Resources/Prototypes/_WG/PlanetCities/residents.yml`](../../../Resources/Prototypes/_WG/PlanetCities/residents.yml)
 - [`Resources/Prototypes/_WG/PlanetCities/turrets.yml`](../../../Resources/Prototypes/_WG/PlanetCities/turrets.yml)
@@ -151,7 +151,6 @@ wade) and catwalks where it turns.
 ## Non-modular edits
 
 - [`Content.Client/_CE/ZLevels/Core/Overlays/CEZLevelShadowOverlay.cs`](../../../Content.Client/_CE/ZLevels/Core/Overlays/CEZLevelShadowOverlay.cs): a city's upper floors are buildings, roofed already, not a ship overhead.
-- [`Resources/Prototypes/_Mono/Loadouts/Crocus/dockworker.yml`](../../../Resources/Prototypes/_Mono/Loadouts/Crocus/dockworker.yml): dockworkers spawn with a bag, headset, PDA, survival box and wallet
-- [`Resources/Prototypes/_Mono/Roles/Jobs/Crocus/dockworker.yml`](../../../Resources/Prototypes/_Mono/Roles/Jobs/Crocus/dockworker.yml): dockworkers keep Common so they can talk to anyone
+- [Verdansk dockworker and starting gear](../../../Resources/Prototypes/_Mono/Roles/Jobs/Verdansk/dockworker.yml)
 
 <!-- WOLFGATE-GENERATED END -->

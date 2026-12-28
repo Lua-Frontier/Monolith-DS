@@ -14,6 +14,16 @@
   - type: VehicleSeats
     driverIsGunner: true
 
+# SCM-start
+- type: entity
+  parent: SCMVehicleTankFV150H
+  id: SCMVehicleTankFV150HOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+# SCM-end
+
 - type: entity
   parent: SCMVehicleTankSyndicate
   id: SCMVehicleTankSyndicateOneMan

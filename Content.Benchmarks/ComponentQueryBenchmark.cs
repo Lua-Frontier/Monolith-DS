@@ -6,9 +6,11 @@ using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
 using Content.IntegrationTests;
 using Content.IntegrationTests.Pair;
+using Content.IntegrationTests.Tests._NF; // SCM
 using Content.Shared.Clothing.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Item;
+using Content.Shared.Maps; // SCM
 using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.EntitySerialization;
@@ -16,7 +18,7 @@ using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
-using Robust.Shared.Utility;
+using Robust.UnitTesting.Pool; // SCM
 
 namespace Content.Benchmarks;
 
@@ -29,8 +31,6 @@ namespace Content.Benchmarks;
 [CategoriesColumn]
 public class ComponentQueryBenchmark
 {
-    public const string Map = "Maps/saltern.yml";
-
     private TestPair _pair = default!;
     private IEntityManager _entMan = default!;
     private EntityQuery<ItemComponent> _itemQuery;
@@ -41,10 +41,15 @@ public class ComponentQueryBenchmark
     [GlobalSetup]
     public void Setup()
     {
+#if !DEBUG // SCM
         ProgramShared.PathOffset = "../../../../";
+#endif
         PoolManager.Startup(typeof(QueryBenchSystem).Assembly);
 
-        _pair = PoolManager.GetServerClient().GetAwaiter().GetResult();
+        // SCM-start
+        var context = new ExternalTestContext(nameof(ComponentQueryBenchmark), System.IO.TextWriter.Null);
+        _pair = PoolManager.GetServerClient(testContext: context).GetAwaiter().GetResult();
+        // SCM-end
         _entMan = _pair.Server.ResolveDependency<IEntityManager>();
 
         _itemQuery = _entMan.GetEntityQuery<ItemComponent>();
@@ -54,7 +59,7 @@ public class ComponentQueryBenchmark
         _pair.Server.ResolveDependency<IRobustRandom>().SetSeed(42);
         _pair.Server.WaitPost(() =>
         {
-            var map = new ResPath(Map);
+            var map = _pair.Server.ProtoMan.Index<GameMapPrototype>(FrontierConstants.Frontier).MapPath; // SCM
             var opts = DeserializationOptions.Default with {InitializeMaps = true};
             if (!_entMan.System<MapLoaderSystem>().TryLoadMap(map, out _, out _, opts))
                 throw new Exception("Map load failed");
@@ -79,7 +84,7 @@ public class ComponentQueryBenchmark
     #region TryComp
 
     /// <summary>
-    /// Baseline TryComp benchmark. When the benchmark was created, around 40% of the items were clothing.
+    /// Baseline TryComp benchmark on Frontier.
     /// </summary>
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("TryComp")]

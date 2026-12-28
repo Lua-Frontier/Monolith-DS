@@ -4,6 +4,7 @@
  * See AGPLv3.txt for details.
  */
 using System.Numerics;
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared.Buckle.Components;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
@@ -11,6 +12,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Rotation;
 using Content.Shared.Standing;
 using Content.Shared.Stealth.Components;
+using Content.Shared.Vehicle.Components; // SCM
 using Robust.Client.ComponentTrees;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -222,6 +224,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         foreach (var (uid, shadow) in _shadows)
         {
             if (!_entities.TryGetComponent(uid, out TransformComponent? xform) || xform.MapID != args.MapId
+                || !HasFloorParent(xform) // SCM
                 || !_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree
                 || sprite.Color.A <= 0f || _entities.TryGetComponent(uid, out StealthComponent? stealth) && stealth.Enabled)
             {
@@ -617,6 +620,20 @@ public sealed partial class EntityShadowOverlay : Overlay
         shadow.Casts.Add(update);
     }
 
+    // SCM-start
+    // Check between refreshes too. A visible passenger shares the vehicle's shadow.
+    private bool HasFloorParent(TransformComponent xform)
+    {
+        var parent = xform.ParentUid;
+        if (parent == xform.GridUid || parent == xform.MapUid)
+            return true;
+
+        return _entities.HasComponent<StrapComponent>(parent) &&
+               !_entities.HasComponent<GridVehicleMoverComponent>(parent) &&
+               !_entities.HasComponent<VehicleComponent>(parent);
+    }
+    // SCM-end
+
     // -- Тень падает только на пол: в космосе и на пустом тайле её нет; под крышей нет солнца
     private bool OnFloor(TransformComponent xform, out bool indoors)
     {
@@ -624,8 +641,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         if (xform.GridUid is not { } gridUid || !_entities.TryGetComponent(gridUid, out MapGridComponent? grid))
             return false;
 
-        // -- Несомое тело привязано к несущему: своей тени на полу у него нет. Пристёгнутое к стулу или кровати — привязано к ним, тень остаётся
-        if (xform.ParentUid != gridUid && xform.ParentUid != xform.MapUid && !_entities.HasComponent<StrapComponent>(xform.ParentUid))
+        if (!HasFloorParent(xform)) // SCM
             return false;
 
         var coordinates = _transforms.WithEntityId(xform.Coordinates, gridUid);
@@ -791,9 +807,11 @@ public sealed partial class EntityShadowOverlay : Overlay
         if (now < shadow.NextSurfaceCheck)
             return;
         shadow.NextSurfaceCheck = now + SurfaceCheckInterval;
-        if (xform.GridUid is not { } gridUid || !_entities.TryGetComponent(gridUid, out MapGridComponent? grid))
+        if (shadow.Casts.Count == 0 || xform.GridUid is not { } gridUid ||
+            !_entities.TryGetComponent(gridUid, out MapGridComponent? grid))
             return;
 
+        var toGrid = _transforms.GetInvWorldMatrix(gridUid);
         for (var i = 0; i < shadow.Casts.Count; i++)
         {
             var cast = shadow.Casts[i];
@@ -824,7 +842,12 @@ public sealed partial class EntityShadowOverlay : Overlay
         }
 
         bool HasFloor(Vector2 point)
-            => _maps.TryGetTileRef(gridUid, grid, point, out var tile) && !tile.Tile.IsEmpty;
+        {
+            // Same rounding as WorldToTile, with one inverse transform for all three probes on every step.
+            var local = Vector2.Transform(point, toGrid);
+            var indices = new Vector2i((int) Math.Floor(local.X / grid.TileSize), (int) Math.Floor(local.Y / grid.TileSize));
+            return _maps.TryGetTile(grid, indices, out var tile) && !tile.IsEmpty;
+        }
     }
     // SCM-end
 

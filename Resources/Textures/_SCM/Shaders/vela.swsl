@@ -28,6 +28,128 @@ highp vec2 velaRotate(highp vec2 v, highp float phase) {
     return vec2(c * v.x - s * v.y, s * v.x + c * v.y);
 }
 
+// SCM-start
+highp float velaGlow(highp float offset, highp float width) {
+    highp float x = offset / width;
+    return exp(-x * x);
+}
+
+// The same grains travel with the gas at every zoom level. Project their
+// footprint back onto the sky so the tilt doesn't flatten them into dashes.
+highp float velaGrains(highp vec2 flow, highp vec2 minor, highp float tilt, highp float scale, highp float pixel) {
+    highp float span = pixel * scale;
+    if (span >= 0.46) {
+        return 0.0;
+    }
+    highp vec2 cell = flow * scale;
+    highp vec2 seed = hash(floor(cell) + vec2(scale, 9.3));
+    highp vec2 offset = fract(cell) - 0.5 - 0.31 * seed;
+    highp float y = dot(offset, minor);
+    highp float d2 = dot(offset, offset) - (1.0 - tilt * tilt) * y * y;
+    highp float power = fract(dot(seed, vec2(41.3, 73.1)));
+    highp float radius = (0.034 + 0.038 * power) * mix(0.56, 1.0, smoothstep(0.012, 0.064, span));
+    highp float area = radius * radius + 0.27 * span * span;
+    highp float cover = radius * radius / area;
+    highp float fade = 1.0 - smoothstep(0.17, 0.46, span);
+    return exp(-d2 / area) * cover * fade * (0.25 + 2.8 * power * power);
+}
+
+// Use two rotating frames so the dust shears past the plasma without
+// winding up the texture over the course of a round.
+highp vec4 velaDisk(highp vec2 axis, highp float tilt, highp float pixel, highp float closeView, bool onScope) {
+    highp vec2 plane = vec2(axis.x, axis.y / tilt);
+    highp float orbit = length(plane);
+    if (orbit >= 1.43) {
+        return vec4(0.0);
+    }
+
+    highp float turn = TIME * 0.036;
+    highp vec2 slow = velaRotate(plane, turn);
+    highp vec2 fast = velaRotate(plane, TIME * 0.085);
+    highp vec2 dir = slow / max(orbit, 0.12);
+    highp float edge = 1.0 - smoothstep(0.87, 1.43, orbit);
+
+    highp float cloud = noise(slow * 3.6 + vec2(2.4, 0.7));
+    highp float drift = noise(fast * 8.5 + cloud * 0.33);
+    highp float r = orbit + 0.014 * cloud + 0.006 * drift;
+    highp float lanes = noise(dir * 1.65 + vec2(10.0, 3.0) * r);
+    highp float fibers = 0.0;
+    highp float knots = 0.0;
+    highp float grains = 0.0;
+    if (!onScope) {
+        highp vec2 stream = fast / max(orbit, 0.12);
+        fibers = noise(stream * 3.8 + vec2(26.0, 5.2) * r + lanes * 0.23);
+        knots = noise(slow * 42.0 + vec2(drift, fibers) * 0.54);
+        highp vec2 minor = velaRotate(vec2(0.0, 1.0), turn);
+        grains = velaGrains(slow, minor, tilt, 53.0, pixel);
+        grains += velaGrains(slow, minor, tilt, 126.0, pixel);
+        highp float detail = 1.0 - smoothstep(0.0015, 0.0045, pixel);
+        if (detail > 0.0) {
+            fibers += 0.61 * detail * noise(dir * 8.4 + vec2(63.0, 14.0) * r + knots * 0.28);
+            knots += 0.71 * detail * noise(fast * 118.0 + vec2(knots, drift) * 0.8);
+            grains += velaGrains(slow, minor, tilt, 342.0, pixel) * 0.63;
+        }
+    }
+
+    // The white source, amber bulge and violet gas overlap in linear light.
+    highp float textureGas = 0.54 * cloud + 0.62 * drift + 0.61 * lanes + 0.54 * fibers + 0.62 * knots;
+    highp float structure = smoothstep(0.06, 0.38, orbit);
+    highp float density = exp(textureGas * structure + 0.38 * closeView * (1.0 - structure) * (drift + knots));
+    highp float bulge = length(vec2(axis.x, (axis.y + mix(0.021, 0.006, closeView)) / 0.63));
+    highp float heat = velaGlow(bulge, 0.20);
+    highp float rose = velaGlow(bulge, 0.275);
+    highp float halo = velaGlow(orbit, 0.63);
+    // At player zoom keep a small white source inside the resolved gas.
+    highp vec3 core = vec3(7.7, 6.4, 4.8) * velaGlow(bulge, mix(0.107, 0.044, closeView));
+    core *= 1.0 - 0.58 * closeView;
+    highp vec3 gas = vec3(2.5, 1.18, 0.75) * heat + vec3(1.48, 0.34, 0.43) * rose;
+    gas *= mix(vec3(1.0), vec3(0.19, 0.24, 0.31), closeView);
+    gas += vec3(0.121, 0.035, 0.113) * velaGlow(orbit, 0.45);
+    gas += vec3(0.009, 0.010, 0.044) * (0.57 + 1.35 * halo);
+
+    // Keep the same filaments on both sides. Dust only deepens the gaps
+    // between them as they pass in front of the source.
+    highp float front = smoothstep(0.015, 0.24, -axis.y);
+    highp float dust = 0.24 * front / (1.0 + density * density);
+    highp vec3 light = core + gas * density;
+    highp vec3 sparks = mix(vec3(0.38, 0.46, 1.0), vec3(1.0, 0.76, 0.84), smoothstep(0.0, 0.23, rose));
+    light += sparks * (0.13 + 0.37 * halo + 1.25 * rose) * grains * density * (1.0 - 0.82 * closeView);
+    highp float opacity = 0.17 + 0.22 * halo + 0.4 * dust;
+    return vec4(light * (1.0 - dust), opacity) * edge;
+}
+
+highp vec3 velaJet(highp vec2 axis, highp float diskOpacity, highp float pixel, highp float closeView, bool onScope) {
+    highp float h = abs(axis.y);
+    highp float travel = h - TIME * 0.21;
+    highp float pulse = 0.5 + 0.5 * cos(travel * 13.0);
+    highp float lean = 0.008 * sin(TIME * 0.34) + 0.003 * sin(travel * 5.2);
+    highp float x = axis.x - axis.y * lean;
+    highp float root = velaGlow(h, 0.20) * (1.0 - 0.87 * closeView);
+    highp float width = 0.016 + 0.011 * h + 0.019 * root;
+    highp float side = x / width;
+    highp float flow = 0.0;
+    highp float threads = 0.0;
+    if (!onScope && abs(side) < 3.2) {
+        flow = noise(vec2(side * 1.15 + sign(axis.y) * 4.7, travel * 4.0));
+        threads = noise(vec2(side * 3.5 + flow * 0.29, travel * 8.0));
+    }
+
+    // Only the receding pole passes through the disk.
+    highp float nearPole = smoothstep(-0.08, 0.03, axis.y);
+    highp float through = smoothstep(0.27, 0.54, h) * (1.0 - 0.92 * diskOpacity);
+    highp float envelope = mix(0.68 * through, 1.0, nearPole) * (1.0 - smoothstep(0.67, 1.43, h));
+    highp float spineWidth = onScope ? 0.017 : 0.0036 + 0.47 * pixel;
+    highp float spine = velaGlow(x + 0.0025 * flow, spineWidth + 0.009 * root);
+    highp float sheath = velaGlow(side + 0.16 * flow, 0.93);
+    highp float haze = velaGlow(x, 2.25 * width + 0.018 * root);
+    highp float streaks = max(0.0, 0.58 + 0.42 * flow + 0.51 * threads + 0.20 * pulse);
+    highp vec3 color = mix(vec3(0.10, 0.23, 0.92), vec3(1.0, 0.38, 0.86), velaGlow(h, 0.37));
+    highp vec3 beam = color * (0.051 * haze + 0.37 * sheath * streaks + 1.85 * root * sheath);
+    beam += mix(color, vec3(1.0, 0.91, 1.0), velaGlow(h, 0.33)) * spine * (0.46 + 0.24 * pulse + 5.6 * root);
+    beam += vec3(1.0, 0.37, 0.72) * root * (1.44 * haze + 2.1 * sheath);
+    return beam * envelope;
+}
+
 void fragment() {
     highp vec2 worldPos = viewportMin + UV * viewportSize;
     if (useFov) {
@@ -36,70 +158,28 @@ void fragment() {
         }
     }
     highp vec2 center = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
-    highp vec2 p = (worldPos - center) / max(starRadius * solarRadiusFactor, 0.001);
+    highp float radius = max(starRadius * solarRadiusFactor, 0.001);
+    highp vec2 p = (worldPos - center) / radius;
     highp float r = length(p);
     if (r > 1.44) {
         discard;
     }
 
-    // Linear equivalents of #FFF4FF, #F5C4EE, #E889D5, #A63B91, #D832AD, #491052.
-    highp vec3 white = vec3(1.0, 0.905, 1.0);
-    highp vec3 blush = vec3(0.913, 0.552, 0.855);
-    highp vec3 pink = vec3(0.807, 0.250, 0.665);
-    highp vec3 orchid = vec3(0.381, 0.044, 0.283);
-    highp vec3 magenta = vec3(0.687, 0.032, 0.418);
-    highp vec3 violet = vec3(0.067, 0.005, 0.084);
+    // StarScopeSprite draws into a small UI rect with a normalized radius.
+    bool onScope = solarRadiusFactor == 1.0;
+    highp float pixel = viewportSize.y * SCREEN_PIXEL_SIZE.y / radius;
+    // Frame coverage controls exposure independently of render resolution.
+    highp float closeView = onScope ? 0.0 : 1.0 - smoothstep(0.48, 1.95, viewportSize.y / radius);
+    highp float tilt = max(sin(diskTilt), 0.001);
     highp vec2 axis = velaRotate(p, -rotationAngle);
-    highp vec2 plane = vec2(axis.x, axis.y / sin(diskTilt));
-    highp float orbit = length(plane);
-    highp float pulse = pow(0.5 + 0.5 * cos(TIME * 2.1), 5.0);
-    highp vec4 result = vec4(0.0);
-
-    if (orbit < 1.43) {
-        highp vec2 dir = plane / max(orbit, 0.001);
-        // Two independent patterns keep the inner filaments moving faster
-        // without accumulating radial shear during a long round.
-        highp vec2 fast = velaRotate(dir, -TIME * 0.24);
-        highp vec2 slow = velaRotate(dir, -TIME * 0.085);
-        highp float outer = smoothstep(0.24, 0.84, orbit);
-        highp float cloud = fbm(slow * 2.1 + plane * 2.7 + vec2(orbit * 6.0, 0.0));
-        highp float haze = (1.0 - smoothstep(0.55, 1.43, orbit)) * clamp(0.48 + cloud, 0.06, 0.92);
-        result = vec4(violet, haze);
-        highp float warp = orbit + 0.031 * cloud;
-        highp vec2 spiral = velaRotate(slow, 12.5 * warp);
-        highp vec2 inner = velaRotate(fast, 17.0 * warp);
-        highp float arm = mix(inner.x * inner.x, spiral.x * spiral.x, outer);
-        highp float fibers = fbm(slow * 3.2 + vec2(warp * 39.0, warp * 6.0));
-        highp float ridge = pow(clamp(arm, 0.0, 1.0), 4.0);
-        highp float filament = pow(0.5 + 0.5 * cos(warp * 87.0 + fibers * 1.9 + fast.y * 2.7), 3.0);
-        highp float falloff = 1.0 - smoothstep(0.67, 1.26, orbit);
-        highp float opacity = clamp(0.13 + ridge * 0.88 + filament * 0.38 + fibers * 0.28, 0.0, 1.0);
-        highp float hot = clamp(1.05 - orbit + ridge * 0.48 + fibers * 0.24, 0.0, 1.0);
-        highp vec3 gas = mix(orchid, pink, hot);
-        gas = mix(gas, blush, smoothstep(0.61, 1.0, hot));
-        gas = mix(gas, white, 1.0 - smoothstep(0.11, 0.39, orbit));
-        result = compositeOver(result, vec4(gas, falloff * max(opacity, 1.0 - smoothstep(0.08, 0.33, orbit))));
-
-        // Sparse knots ride the outer flow, independent of the spiral ridges.
-        highp float spark = smoothstep(0.75, 0.94, noise(slow * orbit * 52.0));
-        result = compositeOver(result, vec4(blush, spark * falloff * smoothstep(0.22, 0.45, orbit)));
+    highp vec4 disk = velaDisk(axis, tilt, pixel, closeView, onScope);
+    highp vec3 light = disk.rgb;
+    if (abs(axis.x) < 0.32) {
+        light += velaJet(axis, disk.a, pixel, closeView, onScope);
     }
 
-    // The receding jet is dimmer and disappears behind the inner disk.
-    highp vec2 jet = velaRotate(axis, 0.044 * sin(TIME * 0.32));
-    highp float h = abs(jet.y);
-    highp float side = jet.x / (0.017 + h * 0.026);
-    highp float envelope = (1.0 - smoothstep(0.42, 1.43, h)) *
-        mix(0.36 * smoothstep(0.24, 0.63, h), 1.0, smoothstep(-0.09, 0.09, jet.y));
-    highp float wave = pow(0.5 + 0.5 * cos(TIME * 2.1 - h * 6.2), 7.0);
-    highp float beam = exp(-side * side);
-    highp float bloom = exp(-side * side * 0.086);
-    highp vec3 jetColor = mix(magenta, white, clamp(1.12 - 1.55 * h + 0.32 * wave, 0.0, 1.0) * beam);
-    result = compositeOver(result, vec4(jetColor, envelope * (0.28 * bloom + beam * (0.50 + 0.21 * wave))));
-
-    highp float glow = exp(-r * 9.0) * (0.85 + 0.15 * pulse);
-    result = compositeOver(result, vec4(blush, glow));
-    highp float core = 1.0 - smoothstep(0.067, 0.103, r - 0.005 * pulse);
-    result = compositeOver(result, vec4(white * (0.94 + 0.12 * pulse), core));
-    COLOR = result;
+    highp vec3 emission = 1.0 - exp(-light);
+    highp float opacity = min(1.0, disk.a + max(max(emission.r, emission.g), emission.b));
+    COLOR = vec4(emission / max(opacity, 0.0001), opacity);
 }
+// SCM-end

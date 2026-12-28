@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13-pve/blob/master/icons/obj/vehicles/upptank.dmi Adapted from Wolfgate for Monolith-DS by c_quarian (discord), including placement, palette and mounting hardware.",
+  "size": {
+    "x": 128,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "array",
+      "directions": 4
+    },
+    {
+      "name": "array_trim",
+      "directions": 4
+    },
+    {
+      "name": "artillery",
+      "directions": 4
+    },
+    {
+      "name": "artillery_trim",
+      "directions": 4
+    },
+    {
+      "name": "hj35t",
+      "directions": 4
+    },
+    {
+      "name": "overdrive",
+      "directions": 4
+    },
+    {
+      "name": "overdrive_trim",
+      "directions": 4
+    },
+    {
+      "name": "p17702",
+      "directions": 4
+    },
+    {
+      "name": "railgun",
+      "directions": 4
+    },
+    {
+      "name": "reactive",
+      "directions": 4
+    },
+    {
+      "name": "reactive_trim",
+      "directions": 4
+    },
+    {
+      "name": "smoke",
+      "directions": 4
+    },
+    {
+      "name": "t60p3m",
+      "directions": 4
+    }
+  ]
+}

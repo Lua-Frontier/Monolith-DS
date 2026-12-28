@@ -134,6 +134,17 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
+        // SCM-start
+        public async Task<bool> TryChangeBankBalanceAsync(NetUserId userId, int slot, string name, int delta)
+        {
+            await using var db = await GetDb();
+            return await db.DbContext.Profile
+                .Where(p => p.Preference.UserId == userId.UserId && p.Slot == slot && p.CharacterName == name
+                    && (long) p.BankBalance + delta >= 0 && (long) p.BankBalance + delta <= int.MaxValue)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.BankBalance, p => p.BankBalance + delta)) == 1;
+        }
+        // SCM-end
+
         private static async Task DeleteCharacterSlot(ServerDbContext db, NetUserId userId, int slot)
         {
             var profile = await db.Profile.Include(p => p.Preference)
@@ -439,37 +450,66 @@ namespace Content.Server.Database
             return prefs?.MonoCoins ?? 0L;
         }
 
+        // SCM-start
         public async Task SetMonoCoinsAsync(NetUserId userId, long balance, CancellationToken cancel = default)
         {
             await using var db = await GetDb(cancel);
-
-            var prefs = await db.DbContext.Preference
-                .SingleOrDefaultAsync(p => p.UserId == userId.UserId, cancel);
-
-            if (prefs != null)
-            {
-                prefs.MonoCoins = Math.Max(0L, balance); // Ensure balance is never negative
-                await db.DbContext.SaveChangesAsync(cancel);
-            }
+            var value = Math.Max(0L, balance);
+            if (await db.DbContext.Preference.Where(p => p.UserId == userId.UserId)
+                    .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.MonoCoins, value), cancel) != 1)
+                throw new InvalidOperationException("MonoCoins account not found.");
         }
 
         public async Task<long> AddMonoCoinsAsync(NetUserId userId, long amount, CancellationToken cancel = default)
         {
             await using var db = await GetDb(cancel);
+            var context = db.DbContext;
+            await using var transaction = await context.Database.BeginTransactionAsync(cancel);
+            if (!await TryChangeMonoCoinsAsync(context, userId, amount, cancel))
+                throw new InvalidOperationException("Missing MonoCoins account or invalid balance.");
 
-            var prefs = await db.DbContext.Preference
-                .SingleOrDefaultAsync(p => p.UserId == userId.UserId, cancel);
-
-            if (prefs != null)
-            {
-                prefs.MonoCoins += amount;
-                prefs.MonoCoins = Math.Max(0L, prefs.MonoCoins); // Ensure balance is never negative
-                await db.DbContext.SaveChangesAsync(cancel);
-                return prefs.MonoCoins;
-            }
-
-            return 0;
+            var balance = await context.Preference.Where(p => p.UserId == userId.UserId)
+                .Select(p => p.MonoCoins).SingleAsync(cancel);
+            await transaction.CommitAsync(cancel);
+            return balance;
         }
+
+        private static async Task<bool> TryChangeMonoCoinsAsync(ServerDbContext context, NetUserId userId,
+            long delta, CancellationToken cancel)
+        {
+            if (delta == long.MinValue)
+                return false;
+
+            var min = delta < 0 ? -delta : 0L;
+            var max = delta > 0 ? long.MaxValue - delta : long.MaxValue;
+            return await context.Preference
+                .Where(p => p.UserId == userId.UserId && p.MonoCoins >= min && p.MonoCoins <= max)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.MonoCoins, p => p.MonoCoins + delta), cancel) == 1;
+        }
+
+        public async Task<(long Sender, long Target)?> TryTransferMonoCoinsAsync(NetUserId sender, NetUserId target,
+            long amount, CancellationToken cancel = default)
+        {
+            if (amount <= 0 || sender == target)
+                return null;
+
+            await using var db = await GetDb(cancel);
+            var context = db.DbContext;
+            await using var transaction = await context.Database.BeginTransactionAsync(cancel);
+            // Opposite transfers must acquire PostgreSQL row locks in the same order.
+            var senderFirst = sender.UserId.CompareTo(target.UserId) < 0;
+            var (first, second, delta) = senderFirst ? (sender, target, -amount) : (target, sender, amount);
+            if (!await TryChangeMonoCoinsAsync(context, first, delta, cancel) ||
+                !await TryChangeMonoCoinsAsync(context, second, -delta, cancel))
+                return null;
+
+            var balances = await context.Preference.Where(p => p.UserId == sender.UserId || p.UserId == target.UserId)
+                .Select(p => new { p.UserId, p.MonoCoins })
+                .ToDictionaryAsync(p => p.UserId, p => p.MonoCoins, cancel);
+            await transaction.CommitAsync(cancel);
+            return (balances[sender.UserId], balances[target.UserId]);
+        }
+        // SCM-end
 
         #endregion
 

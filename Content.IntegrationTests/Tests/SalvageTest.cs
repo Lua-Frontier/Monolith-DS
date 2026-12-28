@@ -1,5 +1,6 @@
 using Content.Shared.CCVar;
 using Content.Shared.Salvage;
+using Content.Shared.Salvage.Fulton; // SCM
 using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
@@ -10,6 +11,30 @@ namespace Content.IntegrationTests.Tests;
 [TestFixture]
 public sealed class SalvageTest
 {
+    // SCM-start
+    [Test]
+    public async Task DeletingBeaconOnlyUnlinksItsFultons()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var map = await pair.CreateTestMap();
+        var entities = pair.Server.EntMan;
+        await pair.Server.WaitAssertion(() =>
+        {
+            var beacon = entities.SpawnEntity("FultonBeacon", map.GridCoords);
+            var other = entities.SpawnEntity("FultonBeacon", map.GridCoords);
+            var first = entities.GetComponent<FultonComponent>(entities.SpawnEntity("Fulton", map.GridCoords));
+            var second = entities.GetComponent<FultonComponent>(entities.SpawnEntity("Fulton", map.GridCoords));
+            first.Beacon = beacon;
+            second.Beacon = other;
+
+            entities.DeleteEntity(beacon);
+            Assert.That(first.Beacon, Is.Null);
+            Assert.That(second.Beacon, Is.EqualTo(other));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     /// <summary>
     /// Asserts that all salvage maps have been saved as grids and are loadable.
     /// </summary>

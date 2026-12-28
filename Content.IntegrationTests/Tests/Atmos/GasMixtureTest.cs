@@ -1,4 +1,8 @@
 ﻿using Content.Server.Atmos;
+// SCM-start
+using Content.Server.Atmos.Components;
+using Content.Shared.Atmos.Components;
+// SCM-end
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos;
 using Robust.Shared.GameObjects;
@@ -9,6 +13,39 @@ namespace Content.IntegrationTests.Tests.Atmos
     [TestOf(typeof(GasMixture))]
     public sealed class GasMixtureTest
     {
+        // SCM-start
+        [TestCase(true)]
+        [TestCase(false)]
+        public async Task GasAnalyzerStopsWhenEndpointDeleted(bool deleteUser)
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var map = await pair.CreateTestMap();
+            var entities = pair.Server.EntMan;
+            EntityUid analyzer = default;
+            await pair.Server.WaitPost(() =>
+            {
+                analyzer = entities.SpawnEntity("GasAnalyzer", map.GridCoords);
+                var gas = entities.GetComponent<GasAnalyzerComponent>(analyzer);
+                gas.Enabled = true;
+                gas.User = entities.SpawnEntity(null, map.GridCoords);
+                var target = entities.SpawnEntity(null, map.GridCoords);
+                gas.Target = target;
+                entities.EnsureComponent<ActiveGasAnalyzerComponent>(analyzer);
+                entities.DeleteEntity(deleteUser ? gas.User : target);
+            });
+
+            await pair.RunTicksSync(2);
+            await pair.Server.WaitAssertion(() =>
+            {
+                var gas = entities.GetComponent<GasAnalyzerComponent>(analyzer);
+                Assert.That(gas.Target, Is.Null);
+                Assert.That(gas.Enabled, Is.False);
+                Assert.That(entities.HasComponent<ActiveGasAnalyzerComponent>(analyzer), Is.False);
+            });
+            await pair.CleanReturnAsync();
+        }
+        // SCM-end
+
         [Test]
         public async Task TestMerge()
         {

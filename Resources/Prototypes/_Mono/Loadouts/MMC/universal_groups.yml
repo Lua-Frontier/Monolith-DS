@@ -213,6 +213,7 @@
   - MMCSubMonoMercenaryGloves # SCM
   - PilotGloves # SCM
   - MMCSubContractorGloves # SCM
+  - SCMArmWarmers # SCM
   fallbacks:
   - MercenaryClothingHandsGlovesCombat
 

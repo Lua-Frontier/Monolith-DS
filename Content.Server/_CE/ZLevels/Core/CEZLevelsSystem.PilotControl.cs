@@ -164,12 +164,12 @@ public sealed partial class CEZLevelsSystem
     /// Vertical acceleration available to a docked set, in levels/s²: the sum of
     /// every member's thrusters over the set's total mass.
     /// </summary>
-    private float GetVerticalThrustAccel(EntityUid grid)
+    private float GetVerticalThrustAccel(EntityUid grid, HashSet<EntityUid> transitSet) // SCM
     {
         var thrust = 0f;
         var mass = 0f;
 
-        foreach (var member in CollectTransitSet(grid))
+        foreach (var member in transitSet) // SCM
         {
             if (TryComp<ShuttleComponent>(member, out var shuttle))
             {

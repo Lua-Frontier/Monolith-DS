@@ -12,7 +12,7 @@ public abstract partial class CESharedZLevelsSystem
         SubscribeLocalEvent<GridRemovalEvent>(OnGridRemoved);
     }
 
-    private void OnGridRemoved(GridRemovalEvent ev)
+    protected virtual void OnGridRemoved(GridRemovalEvent ev) // SCM
     {
         _previousGridPosition.Remove(ev.EntityUid);
         _wallsNearGrid.Remove(ev.EntityUid);

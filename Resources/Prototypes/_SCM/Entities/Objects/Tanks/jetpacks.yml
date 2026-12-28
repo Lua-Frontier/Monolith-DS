@@ -228,12 +228,12 @@
         Oxygen: 4.36
         Nitrogen: 16.42
 
-# Colossus security jetpacks in the colours of the M92x hardsuit.
+# Colossus security jetpacks in the colours of the M102x hardsuit.
 - type: entity
   parent: JetpackBlue
   id: JetpackColossus
   name: Colossus security jetpack
-  description: A jetpack in the colours of the M92x hardsuit. It can hold 5 L of gas.
+  description: A jetpack in the colours of the M102x hardsuit. It can hold 5 L of gas. # SCM
   components:
   - type: Item
     sprite: _SCM/Objects/Tanks/Jetpacks/colossus.rsi
@@ -261,7 +261,7 @@
   parent: JetpackVoid
   id: JetpackVoidColossus
   name: Colossus security heavy jetpack
-  description: A heavy jetpack with side tanks in the colours of the M92x hardsuit. It can hold 50 L of gas, like the void jetpack.
+  description: A heavy jetpack with side tanks in the colours of the M102x hardsuit. It can hold 50 L of gas, like the void jetpack. # SCM
   components:
   - type: Item
     sprite: _SCM/Objects/Tanks/Jetpacks/void_colossus.rsi

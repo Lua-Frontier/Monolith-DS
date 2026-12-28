@@ -56,7 +56,7 @@ public sealed partial class HoloCommsWindow : FancyWindow
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        UseDeadSpaceMenuStyle();
+        UseSCMMenuStyle(); // SCM
 
         ContactsList.OnContactPicked += target => OnCall?.Invoke(target);
         DoNotDisturbButton.OnToggled += args => OnDoNotDisturb?.Invoke(args.Pressed);

@@ -16,11 +16,11 @@
       shader: unshaded
   - type: HoverVehicle
     thrust: 4
-    maxSpeed: 13.8465 # SCM
+    maxSpeed: 13.888889 # SCM — 50 км/ч
     rotationSpeedDegrees: 140
   - type: GridVehicleMover
     selectHeadingAtRest: false # SCM — поворот корпуса на месте
-    maxSpeed: 10.769
+    maxSpeed: 9.722222 # SCM — 35 км/ч
     weightClass: Weak
     maxReverseSpeed: 3
     acceleration: 7

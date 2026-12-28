@@ -6,10 +6,16 @@
 
 using System.Numerics;
 using Content.Client.Gameplay;
+// SCM-start
+using Content.Shared._Mono.Tiles;
+using Content.Client.Movement.Components;
+using Content.Client.Movement.Systems;
+// SCM-end
 using Content.Shared._SCM.Vehicles;
 using Content.Shared._SCM.Vehicles.Components;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Camera; // SCM
+using Content.Shared.Maps; // SCM
 using Content.Shared.Projectiles; // SCM
 using Content.Shared._SCM.Weapons; // SCM
 using Robust.Client.Audio;
@@ -20,6 +26,7 @@ using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -30,12 +37,17 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private EyeCursorOffsetSystem _cursor = default!; // SCM
     [Dependency] private VehicleSeatsSystem _seats = default!; // SCM
     [Dependency] private VehicleTurretSystem _turrets = default!; // SCM
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private HoverVehicleSystem _hover = default!; // SCM
     [Dependency] private IInputManager _input = default!;
     [Dependency] private Robust.Client.Player.IPlayerManager _player = default!; // SCM
+    // SCM-start
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    // SCM-end
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IStateManager _state = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -102,6 +114,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         public float WindowProgress;
         public Vector2 LiftOffset;
         public Vector2 ShadowOffset;
+        public bool? HasShadowSurface;
         public bool? WindowTarget;
         public EntityUid? WindowStream;
         // SCM-end
@@ -110,8 +123,20 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         public float HoverTime;
         public float LeaveTime;
         public Angle TurretRotation;
-        public string? TurretBase;
-        public string? TurretWeapon;
+        // SCM-start
+        public SpriteComponent.Layer? TurretTrim;
+        public int WeaponLayer => TurretTrim == null ? 1 : 2;
+        // SCM-end
+        // SCM-start
+        public string? FixedTurretState;
+        public HardpointItemComponent? TurretBase;
+        public HardpointItemComponent? TurretWeapon;
+        public HardpointItemComponent? Launcher;
+        public HardpointItemComponent? Support;
+        public SpriteComponent.Layer? LauncherLayer;
+        public SpriteComponent.Layer? SupportLayer;
+        public HardpointType Selected;
+        // SCM-end
     }
 
     public override void Initialize()
@@ -147,6 +172,16 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         // Компенсируем только смещение кресла. Обзор, отдача и точка видимости остаются у персонажа.
         args.Offset -= _transform.GetWorldRotation(vehicle).RotateVec(xform.LocalPosition);
+
+        if (!TryComp<VehicleSeatsComponent>(vehicle, out var seats) || seats.Gunner != rider.Owner ||
+            !TryComp<VehicleTurretComponent>(vehicle, out var turret) ||
+            _hardpoints.GetSlotItem(vehicle, "support") is not { } support || !TryComp<EyeCursorOffsetComponent>(support, out var scope))
+            return;
+
+        if (turret.Manned)
+            args.Offset += _cursor.OffsetAfterMouse(support, scope) ?? Vector2.Zero;
+        else
+            scope.CurrentPosition = scope.TargetPosition = Vector2.Zero;
     }
 
     private void OnPaintStartup(Entity<VehiclePaintComponent> ent, ref ComponentStartup args) => ApplyPaint(ent);
@@ -172,6 +207,26 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     }
     // SCM-end
 
+    // SCM-start: only these client-side sprites share their vehicle's waterline.
+    internal bool IsTurretPart(EntityUid vehicle, EntityUid child) =>
+        _states.TryGetValue(vehicle, out var state) && state.Turret == child ||
+        _riderStates.TryGetValue(vehicle, out var rider) && rider.Turret == child;
+
+    internal bool IsVisualPart(EntityUid vehicle, EntityUid child) =>
+        _states.TryGetValue(vehicle, out var state) && Matches(state, child) ||
+        _riderStates.TryGetValue(vehicle, out var rider) && Matches(rider, child);
+
+    private static bool Matches(VisualState state, EntityUid child) =>
+        state.Overlay == child || state.Interior == child || state.Turret == child;
+
+    private EntityUid SpawnVisual(EntProtoId prototype, EntityCoordinates coordinates)
+    {
+        var part = Spawn(prototype, coordinates);
+        EnsureComp<TileShaderTargetComponent>(part);
+        return part;
+    }
+    // SCM-end
+
     private void OnInteriorStartup(Entity<VehicleInteriorComponent> ent, ref ComponentStartup args)
     {
         var state = new VisualState();
@@ -182,7 +237,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         // SCM-end
 
         var coords = new EntityCoordinates(ent, Vector2.Zero);
-        var interior = Spawn(InteriorVisual, coords);
+        var interior = SpawnVisual(InteriorVisual, coords); // SCM
         if (TryComp<SpriteComponent>(interior, out var interiorSprite))
         {
             if (TryComp<SpriteComponent>(ent, out var hull))
@@ -195,7 +250,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         state.Interior = interior;
 
         if (HasComp<VehicleTurretComponent>(ent))
-            state.Turret = Spawn(TurretVisual, coords);
+            state.Turret = SpawnVisual(TurretVisual, coords); // SCM
     }
 
     // -- При удалении машины дочерние визуалы уже удалены вместе с ней, повторно их не трогаем
@@ -225,7 +280,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         // SCM-start
         if (ent.Comp.OverlayVisual is { } overlayProto)
         {
-            var overlay = Spawn(overlayProto, coords);
+            var overlay = SpawnVisual(overlayProto, coords);
             state.Overlay = overlay;
             FindLights(overlay, state);
         }
@@ -233,7 +288,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         if (ent.Comp.InteriorVisual is { } interiorProto)
         {
-            var interior = Spawn(interiorProto, coords);
+            var interior = SpawnVisual(interiorProto, coords); // SCM
             if (TryComp<SpriteComponent>(interior, out var interiorSprite))
                 _sprite.SetVisible((interior, interiorSprite), false);
 
@@ -241,7 +296,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         }
 
         if (hasTurret)
-            state.Turret = Spawn(TurretVisual, coords);
+            state.Turret = SpawnVisual(TurretVisual, coords); // SCM
     }
 
     private void OnRiderShutdown(Entity<VehicleRiderVisualsComponent> ent, ref ComponentShutdown args)
@@ -280,15 +335,21 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                 continue;
 
             var item = _hardpoints.GetSlotItem(ent, slot.Id);
-            if (item != null && TryComp<HardpointItemComponent>(item, out var hardpoint) && hardpoint.VisualState is { } state)
-            {
+            // SCM-start
+            // Пусковые с отдельным спрайтом вращаются вместе с башней.
+            var module = CompOrNull<HardpointItemComponent>(item);
+            var state = module?.VisualSprite == null ? module?.VisualState : null;
+            if (state != null)
                 _sprite.LayerSetRsiState((ent, sprite), layer, state);
-                _sprite.LayerSetVisible((ent, sprite), layer, true);
-            }
-            else
+            _sprite.LayerSetVisible((ent, sprite), layer, state != null);
+
+            if (_sprite.LayerMapTryGet((ent, sprite), layerKey + "Trim", out var trim, false))
             {
-                _sprite.LayerSetVisible((ent, sprite), layer, false);
+                if (state != null)
+                    _sprite.LayerSetRsiState((ent, sprite), trim, state + "_trim");
+                _sprite.LayerSetVisible((ent, sprite), trim, state != null);
             }
+            // SCM-end
         }
     }
 
@@ -320,6 +381,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             var hullDir = VehicleTurretSystem.GetSpriteDirection(worldRot + eyeRot, SpriteComponent.DirectionBias);
 
             // SCM-start
+            UpdateShadows(uid, sprite, xform, worldPos, state);
             if (TryComp<HoverVehicleComponent>(uid, out var hover) && hover.LiftHeight > 0f)
             {
                 UpdateLift(uid, sprite, hover, state, worldRot + eyeRot, frameTime);
@@ -340,6 +402,44 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     }
 
     // SCM-start
+    private void UpdateShadows(EntityUid uid, SpriteComponent sprite, TransformComponent xform,
+        Vector2 position, VisualState state)
+    {
+        var hasBakedShadow = _sprite.LayerMapTryGet((uid, sprite), "baked-shadow", out var hull, false);
+        if (!hasBakedShadow && state.Turret == null && !HasComp<HoverVehicleComponent>(uid))
+            return;
+
+        var hasFloor = xform.GridUid is { } gridId && TryComp<MapGridComponent>(gridId, out var grid) &&
+                       _maps.TryGetTileRef(gridId, grid, position, out var tile) &&
+                       !tile.Tile.IsEmpty && !_turf.IsSpace(tile);
+        if (state.HasShadowSurface == hasFloor)
+            return;
+
+        state.HasShadowSurface = hasFloor;
+        if (_sprite.TryGetLayer((uid, sprite), "shadow", out var shadow, false))
+            _sprite.LayerSetVisible(shadow, hasFloor);
+        if (hasBakedShadow)
+            SetBakedShadow(sprite, hull, hasFloor);
+
+        if (state.Turret is { } turret && TryComp<SpriteComponent>(turret, out var turretSprite))
+        {
+            SetBakedShadow(turretSprite, 0, hasFloor);
+            SetBakedShadow(turretSprite, state.WeaponLayer, hasFloor);
+        }
+    }
+
+    private static void SetBakedShadow(SpriteComponent sprite, int index, bool hasFloor)
+    {
+        const string shader = "SCMVehicleInSpace";
+        if (sprite[index] is not SpriteComponent.Layer layer)
+            return;
+
+        if (hasFloor && layer.ShaderPrototype?.Id == shader)
+            sprite.LayerSetShader(index, null, null);
+        else if (!hasFloor && layer.ShaderPrototype == null && layer.Shader == null)
+            sprite.LayerSetShader(index, shader);
+    }
+
     private void UpdateLift(EntityUid uid, SpriteComponent sprite, HoverVehicleComponent hover,
         VisualState state, Angle screenRotation, float frameTime)
     {
@@ -373,6 +473,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         var angle = Angle.FromDegrees(180) - dir.ToAngle();
         var length = 0.56f * lift;
+        var width = dir is Direction.East or Direction.West ? hover.ExhaustSideWidth ?? hover.ExhaustWidth : hover.ExhaustWidth;
         for (var i = 0; i < ExhaustLayers.Length; i++)
         {
             if (!_sprite.TryGetLayer((uid, sprite), ExhaustLayers[i], out var jet, false))
@@ -383,7 +484,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                 continue;
 
             var nozzle = (-dir.ToAngle()).RotateVec(nozzles[i] / VehicleTurretSystem.PixelsPerMeter);
-            _sprite.LayerSetScale(jet, new Vector2(0.55f, length));
+            _sprite.LayerSetScale(jet, new Vector2(width, length));
             _sprite.LayerSetRotation(jet, angle);
             _sprite.LayerSetOffset(jet, nozzle + angle.RotateVec(Vector2.UnitY * (length / 2f)));
         }
@@ -610,6 +711,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             if (_riderStates.TryGetValue(uid, out var state))
             {
                 // SCM-start
+                UpdateShadows(uid, sprite, xform, worldPos, state);
                 if (state.Overlay is { } overlay)
                     UpdateLights(uid, overlay, state);
                 // SCM-end
@@ -760,7 +862,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         EntityUid? turretGun = null;
         if (TryComp<HardpointItemComponent>(gun, out var item))
         {
-            if (item.Type is not (HardpointType.Cannon or HardpointType.Launcher))
+            if (item.Type is not (HardpointType.Cannon or HardpointType.Launcher or HardpointType.Support)) // SCM
                 return;
 
             var ev = new SCMGetMuzzleFlashOriginEvent();
@@ -860,7 +962,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                 {
                     var topSpeed = mover.Floating && TryComp<HoverVehicleComponent>(vehicle, out var hover)
                         ? _hover.GetMaxSpeed(vehicle, hover, mover)
-                        : mover.MaxSpeed;
+                        : mover.EffectiveMaxSpeed; // SCM
                     limit += topSpeed * MaxDriverLeadTime;
                 }
 
@@ -959,35 +1061,57 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             return;
         }
 
-        string? baseState = null;
-        string? weaponState = null;
+        // SCM-start
+        HardpointItemComponent? mount = null;
+        HardpointItemComponent? weapon = null;
+        HardpointItemComponent? launcher = null;
+        HardpointItemComponent? support = null;
         if (_hardpoints.GetSlotItem(vehicle, turret.TurretSlot) is { } turretItem)
         {
-            baseState = CompOrNull<HardpointItemComponent>(turretItem)?.VisualState;
-            foreach (var (_, slot, item) in _hardpoints.EnumerateSlots(turretItem))
+            mount = CompOrNull<HardpointItemComponent>(turretItem);
+            foreach (var (holder, slot, item) in _hardpoints.EnumerateSlots(vehicle))
             {
-                if (item == null || CompOrNull<HardpointItemComponent>(item)?.VisualState is not { } visual)
+                if (item == null || !TryComp<HardpointItemComponent>(item, out var part) || part.VisualState == null)
                     continue;
 
-                if (slot.Type == turret.SelectedWeapon)
-                {
-                    weaponState = visual;
-                    break;
-                }
-
-                weaponState ??= visual;
+                // На танках установки видны одновременно. У Humvee сменные стволы занимают один слой.
+                if (slot.Type == HardpointType.Support && part.VisualSprite != null)
+                    support = part;
+                else if (slot.Type == HardpointType.Launcher && part.VisualSprite != null)
+                    launcher = part;
+                else if (holder == turretItem && (weapon == null || slot.Type == turret.SelectedWeapon))
+                    weapon = part;
             }
         }
 
-        var changed = baseState != state.TurretBase || weaponState != state.TurretWeapon; // SCM
-        var removeFlash = changed && state.TurretBase != null; // SCM
+        TryComp<VehiclePaintComponent>(vehicle, out var paint);
+        var changed = state.FixedTurretState != turret.FixedState ||
+                      mount != state.TurretBase || weapon != state.TurretWeapon ||
+                      launcher != state.Launcher || support != state.Support;
+        var removeFlash = (changed || state.Selected != turret.SelectedWeapon) && state.TurretBase != null;
+        state.Selected = turret.SelectedWeapon;
         if (changed)
         {
-            state.TurretBase = baseState;
-            state.TurretWeapon = weaponState;
-            var rsi = new ResPath(turret.Sprite);
+            state.FixedTurretState = turret.FixedState;
+            state.TurretBase = mount;
+            state.TurretWeapon = weapon;
+            state.Launcher = launcher;
+            state.Support = support;
+            var rsi = new ResPath(mount?.VisualSprite ?? turret.Sprite);
+            var baseState = mount?.VisualState ?? turret.FixedState;
             SetTurretLayer((turretEnt, sprite), 0, rsi, baseState);
-            SetTurretLayer((turretEnt, sprite), 1, rsi, weaponState);
+            if (paint?.TurretTrim is { } trim && baseState != null)
+            {
+                state.TurretTrim ??= _sprite.AddBlankLayer((turretEnt, sprite), 1);
+                _sprite.LayerSetRsi(state.TurretTrim, rsi, trim);
+            }
+            if (state.TurretTrim != null)
+                _sprite.LayerSetVisible(state.TurretTrim, baseState != null);
+            SetTurretLayer((turretEnt, sprite), state.WeaponLayer,
+                weapon?.VisualSprite is { } path ? new ResPath(path) : rsi, weapon?.VisualState);
+            UpdateAuxiliary((turretEnt, sprite), ref state.LauncherLayer, launcher);
+            UpdateAuxiliary((turretEnt, sprite), ref state.SupportLayer, support);
+            // SCM-end
         }
 
         var target = worldRot + VehicleTurretSystem.GetLocalRotation(turret, vehicleXform); // SCM
@@ -1005,11 +1129,11 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                 SpriteComponent.DirectionBias);
             var pixels = offsets.GetValueOrDefault(dir);
             var shift = (-dir.ToAngle()).RotateVec(pixels / VehicleTurretSystem.PixelsPerMeter);
-            if (sprite[1] is SpriteComponent.Layer weaponLayer && weaponLayer.Offset != shift)
-                _sprite.LayerSetOffset((turretEnt, sprite), 1, shift);
+            if (sprite[state.WeaponLayer] is SpriteComponent.Layer weaponLayer && weaponLayer.Offset != shift)
+                _sprite.LayerSetOffset((turretEnt, sprite), state.WeaponLayer, shift);
         }
 
-        var localOffset = VehicleTurretSystem.GetTurretPivot(turret, hullDir) + state.LiftOffset;
+        var localOffset = VehicleTurretSystem.GetTurretPivot(turret, hullDir, vehicleXform.LocalRotation) + state.LiftOffset;
         // SCM-end
 
         var xform = Transform(turretEnt);
@@ -1047,12 +1171,29 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         var alpha = MathHelper.Lerp(1f, Math.Clamp(turret.FadedAlpha, 0f, 1f), state.Fade); // SCM
         // SCM-start
-        var tint = TryComp<VehiclePaintComponent>(vehicle, out var paint) ? paint.Tint : Color.White;
-        var color = tint.WithAlpha(alpha);
+        // Ствол и фурнитуру затеняем вместе с башней, краску наносим только на броню.
+        if (paint != null && sprite[0] is SpriteComponent.Layer armor && armor.Color != paint.Tint)
+            _sprite.LayerSetColor(armor, paint.Tint);
+
+        var color = Color.White.WithAlpha(alpha);
         if (sprite.Color != color)
             _sprite.SetColor((turretEnt, sprite), color);
         // SCM-end
     }
+
+    // SCM-start
+    private void UpdateAuxiliary(Entity<SpriteComponent> sprite, ref SpriteComponent.Layer? layer, HardpointItemComponent? part)
+    {
+        if (part?.VisualSprite is { } path && part.VisualState is { } state)
+        {
+            layer ??= _sprite.AddBlankLayer(sprite);
+            _sprite.LayerSetRsi(layer, new ResPath(path), state);
+            _sprite.LayerSetVisible(layer, true);
+        }
+        else if (layer != null)
+            _sprite.LayerSetVisible(layer, false);
+    }
+    // SCM-end
 
     private void SetTurretLayer(Entity<SpriteComponent> sprite, int layer, ResPath rsi, string? state)
     {

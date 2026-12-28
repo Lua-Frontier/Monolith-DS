@@ -128,10 +128,12 @@
     sprite: _WG/Streets/Objects/Misc/Lights/streetlight.rsi
     offset: "0.0,0.8"
     layers:
-    - state: street_on
+    # SCM-start
     - state: street_off
-      visible: false
+    - state: street_on
+      shader: unshaded
       map: [ light ]
+    # SCM-end
     drawdepth: Mobs
   - type: Destructible
     thresholds:

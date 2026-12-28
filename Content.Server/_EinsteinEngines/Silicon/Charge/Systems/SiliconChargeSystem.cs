@@ -147,11 +147,18 @@ public sealed partial class SiliconChargeSystem : EntitySystem
     /// </summary>
     public void UpdateChargeState(EntityUid uid, short chargePercent, SiliconComponent component)
     {
+        var refreshSpeed = !component.ChargeSpeedInitialized || component.ChargeState != chargePercent; // SCM
         component.ChargeState = chargePercent;
 
         RaiseLocalEvent(uid, new SiliconChargeStateUpdateEvent(chargePercent));
 
-        _moveMod.RefreshMovementSpeedModifiers(uid);
+        // SCM-start: shutdown can be cancelled and retried, but speed depends on the charge step.
+        if (refreshSpeed)
+        {
+            _moveMod.RefreshMovementSpeedModifiers(uid);
+            component.ChargeSpeedInitialized = true;
+        }
+        // SCM-end
 
         // If the battery was replaced and the no battery indicator is showing, replace the indicator
         if (_alerts.IsShowingAlert(uid, component.NoBatteryAlert) && chargePercent != 0)

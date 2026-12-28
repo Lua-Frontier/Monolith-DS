@@ -17,10 +17,10 @@ tiles-maint-floor-grid-dark = dark grid maintenance tile
 tiles-catwalk-floor-tile-horizontal = horizontal catwalk tile
 tiles-catwalk-floor-tile-vertical = vertical catwalk
 
-tiles-bedrock-crocus = crocus bedrock
-tiles-dirt-crocus = crocus dirt
-tiles-grass-crocus = crocus grass
-tiles-redgrass-crocus = crocus red grass
-tiles-concrete-crocus = crocus concrete
-tiles-concrete-smooth-crocus = crocus smooth concrete
-tiles-concrete-mono-crocus = crocus concrete slab
+tiles-bedrock-verdansk = verdansk bedrock
+tiles-dirt-verdansk = verdansk dirt
+tiles-grass-verdansk = verdansk grass
+tiles-redgrass-verdansk = verdansk red grass
+tiles-concrete-verdansk = verdansk concrete
+tiles-concrete-smooth-verdansk = verdansk smooth concrete
+tiles-concrete-mono-verdansk = verdansk concrete slab

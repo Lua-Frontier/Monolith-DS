@@ -1,5 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
+// SCM-start
+using Content.Server._SCM.Research;
+using Content.Server.Research.Disk;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
+// SCM-end
 using Content.Shared.Lathe;
 using Content.Shared.Research.Prototypes;
 using Robust.Shared.GameObjects;
@@ -12,6 +18,41 @@ namespace Content.IntegrationTests.Tests;
 [TestFixture]
 public sealed class ResearchTest
 {
+    // SCM-start
+    [Test]
+    public async Task OverlappingServerMagnetsCreditDiskOnce()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            ResearchServerComponent SpawnServer(int x)
+            {
+                server.System<SharedMapSystem>().SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, 0), map.Tile.Tile);
+                var uid = em.SpawnEntity("ResearchAndDevelopmentServer", new EntityCoordinates(map.Grid, x + 0.5f, 0.5f));
+                var magnet = em.GetComponent<ResearchServerMagnetComponent>(uid);
+                magnet.MagnetEnabled = true;
+                magnet.DisableAt = server.Timing.CurTime + magnet.ActiveDuration;
+                return em.GetComponent<ResearchServerComponent>(uid);
+            }
+
+            var left = SpawnServer(-1);
+            var right = SpawnServer(1);
+            var disk = em.SpawnEntity("ResearchDisk", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            var points = em.GetComponent<ResearchDiskComponent>(disk).Points;
+            var before = left.Points + right.Points;
+
+            server.System<ResearchServerMagnetSystem>().Update(0f);
+
+            Assert.That(em.IsQueuedForDeletion(disk), Is.True);
+            Assert.That(left.Points + right.Points - before, Is.EqualTo(points));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task DisciplineValidTierPrerequesitesTest()
     {

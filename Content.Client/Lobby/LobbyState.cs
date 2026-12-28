@@ -125,7 +125,7 @@ namespace Content.Client.Lobby
                 return;
             }
             // SCM-start
-            /* LuaCorp - Trait warning - Confirm the selected profile before opening late join.
+            /* SCM - Trait warning - Confirm the selected profile before opening late join.
             This code is licensed under AGPLv3. See AGPLv3.txt */
             _traitWarnings.RequestJoin(OpenSpawnPicker);
         }

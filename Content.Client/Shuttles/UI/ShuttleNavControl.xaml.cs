@@ -77,7 +77,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     public bool ShowIFF { get; set; } = true;
     public bool ShowIFFDetailed { get; set; } = true;
     public bool ShowDocks { get; set; } = true;
-    public List<DockingPortState>? GetDocks(NetEntity grid) => _docks.GetValueOrDefault(grid); // SCM: карта берёт порты отсюда
+    public virtual List<DockingPortState>? GetDocks(NetEntity grid) => _docks.GetValueOrDefault(grid); // SCM: карта берёт порты отсюда
 
     public float MaximumIFFDistance { get; set; } = 3000f; // Frontier // Mono - 3000 by default to not gigaclutter
 
@@ -1507,7 +1507,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         const float dockRadius = DockScale * sqrt2;
         // Worst-case bounds used to cull a dock:
         Box2 viewBounds = new Box2(-dockRadius, -dockRadius, PixelSize.X + dockRadius, PixelSize.Y + dockRadius); // Frontier: Size<PixelSize
-        if (_docks.TryGetValue(nent, out var docks))
+        if (GetDocks(nent) is { } docks) // SCM
         {
             foreach (var state in docks)
             {

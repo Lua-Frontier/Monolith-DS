@@ -75,6 +75,7 @@
   - PilotClothingHandsGlovesPilot
   subgroups:
   - ContractorGloves
+  - SCMArmWarmers # SCM
 
 - type: loadoutGroup
   id: PilotNeck

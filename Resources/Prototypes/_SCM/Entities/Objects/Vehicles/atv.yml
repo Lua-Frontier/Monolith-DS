@@ -76,5 +76,6 @@
   - type: ContainerContainer
     containers:
       bag: !type:ContainerSlot
+      storagebase: !type:Container # SCM
   - type: StaticPrice
     price: 750

@@ -232,7 +232,7 @@ public sealed partial class MapScreen
             }
 
             var coords = _shuttles.GetMapCoordinates(row.Object);
-            if (coords.MapId != ownMap)
+            if (coords.MapId == MapId.Nullspace || coords.MapId != ownMap) // SCM
             {
                 ContactHud.SetText(row.Distance, string.Empty);
                 continue;
@@ -375,7 +375,10 @@ public sealed partial class MapScreen
     private void CentreMapOn(IMapObject mapObj)
     {
         var coordinates = _shuttles.GetMapCoordinates(mapObj);
-        MapRadar.SetMap(coordinates.MapId, coordinates.Position, recentering: true);
+        // SCM-start
+        if (coordinates.MapId != MapId.Nullspace)
+            MapRadar.SetMap(coordinates.MapId, coordinates.Position, recentering: true);
+        // SCM-end
     }
 
     private void JumpToSelected()

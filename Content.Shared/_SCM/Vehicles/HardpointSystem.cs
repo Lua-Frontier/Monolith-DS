@@ -6,6 +6,11 @@
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared._SCM.Vehicles.Components;
+// SCM-start
+using Content.Shared.Damage;
+using Content.Shared.Explosion;
+using Content.Shared.Weapons.Ranged.Events;
+// SCM-end
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
@@ -26,6 +31,7 @@ public sealed partial class HardpointSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private VehicleSeatsSystem _seats = default!; // SCM
     [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private DamageableSystem _damageable = default!; // SCM
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -55,20 +61,161 @@ public sealed partial class HardpointSystem : EntitySystem
         SubscribeLocalEvent<HardpointSlotsComponent, VehicleCanMoveEvent>(OnCanMove);
         SubscribeLocalEvent<HardpointSlotsComponent, EntInsertedIntoContainerMessage>(OnContainerChanged);
         SubscribeLocalEvent<HardpointSlotsComponent, EntRemovedFromContainerMessage>(OnContainerChanged);
+        // SCM-start
+        SubscribeLocalEvent<HardpointSlotsComponent, ContainerIsRemovingAttemptEvent>(OnRemoveAttempt);
+        SubscribeLocalEvent<HardpointSlotsComponent, DamageModifyEvent>(OnHullDamageModify);
+        SubscribeLocalEvent<HardpointSlotsComponent, GetExplosionResistanceEvent>(OnExplosion);
+        SubscribeLocalEvent<HardpointSlotsComponent, DamageChangedEvent>(OnHullDamage);
+        SubscribeLocalEvent<HardpointItemComponent, GunRefreshModifiersEvent>(OnGunModifiers);
+        SubscribeLocalEvent<HardpointItemComponent, ExaminedEvent>(OnModuleExamined);
+        // SCM-end
     }
 
     // -- Список слотов кэшируется: его каждый тик спрашивает движение и каждый кадр отрисовка башни
     private void OnContainerChanged<T>(Entity<HardpointSlotsComponent> ent, ref T args) where T : ContainerModifiedMessage
     {
+        // SCM-start
+        if (!HasSlot(ent.Comp, args.Container.ID))
+            return;
+
+        if (_net.IsServer && args is EntRemovedFromContainerMessage && !TerminatingOrDeleted(args.Entity))
+            RefreshGuns(args.Entity);
+        // SCM-end
+
         var uid = ent.Owner;
         while (TryComp<HardpointSlotsComponent>(uid, out var comp))
         {
             comp.SlotCache = null;
+            // SCM-start
+            if (TryComp<GridVehicleMoverComponent>(uid, out var mover))
+            {
+                comp.PlowTarget = null;
+                comp.ActivePlowMultiplier = 1f;
+                mover.ModuleSpeedMultiplier = 1f;
+                mover.ModuleAccelerationMultiplier = 1f;
+                foreach (var (_, _, item) in EnumerateSlots(uid))
+                {
+                    if (!TryComp<HardpointItemComponent>(item, out var module))
+                        continue;
+
+                    mover.ModuleSpeedMultiplier *= module.SpeedMultiplier;
+                    mover.ModuleAccelerationMultiplier *= module.AccelerationMultiplier;
+                    if (module.Type is HardpointType.Armor or HardpointType.Support && module.StructureDamageMultiplier > 1f)
+                        comp.ActivePlowMultiplier = module.StructureDamageMultiplier * comp.PlowMultiplier;
+                }
+
+                if (_net.IsServer)
+                    RefreshGuns(uid);
+            }
+            // SCM-end
             var ev = new HardpointsChangedEvent();
             RaiseLocalEvent(uid, ref ev);
             uid = Transform(uid).ParentUid;
         }
     }
+
+    // SCM-start
+    private static bool HasSlot(HardpointSlotsComponent holder, string id)
+    {
+        foreach (var slot in holder.Slots)
+        {
+            if (slot.Id == id)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void RefreshGuns(EntityUid holder)
+    {
+        if (TryComp<GunComponent>(holder, out var detached))
+            _gun.RefreshModifiers((holder, detached));
+
+        foreach (var (_, _, item) in EnumerateSlots(holder))
+        {
+            if (item is { } uid && TryComp<GunComponent>(uid, out var gun))
+                _gun.RefreshModifiers((uid, gun));
+        }
+    }
+
+    private void OnGunModifiers(Entity<HardpointItemComponent> ent, ref GunRefreshModifiersEvent args)
+    {
+        if (args.Gun.Owner != ent.Owner || ent.Comp.Type is not (HardpointType.Cannon or HardpointType.Launcher))
+            return;
+
+        var uid = ent.Owner;
+        while (_container.TryGetContainingContainer(uid, out var mount) &&
+               TryComp<HardpointSlotsComponent>(mount.Owner, out var holder) &&
+               HasSlot(holder, mount.ID))
+        {
+            uid = mount.Owner;
+            if (TryComp<HardpointItemComponent>(GetSlotItem(uid, "support"), out var support))
+                args.FireRate *= support.FireRateMultiplier;
+        }
+    }
+
+    private void OnHullDamageModify(EntityUid uid, HardpointSlotsComponent comp, DamageModifyEvent args)
+    {
+        if (!args.Damage.AnyPositive())
+            return;
+
+        foreach (var (_, slot, item) in EnumerateSlots(uid))
+        {
+            if (slot.Type is not (HardpointType.Armor or HardpointType.Wheel) ||
+                item is not { } module || EntityManager.IsQueuedForDeletion(module) ||
+                !TryComp<HardpointItemComponent>(module, out var part) || part.ArmorModifiers is not { } modifiers)
+                continue;
+
+            args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage,
+                DamageSpecifier.PenetrateArmor(modifiers, args.ArmorPenetration));
+        }
+    }
+
+    private void OnExplosion(Entity<HardpointSlotsComponent> ent, ref GetExplosionResistanceEvent args)
+    {
+        if (GetSlotItem(ent, "armor") is { } uid && !EntityManager.IsQueuedForDeletion(uid) &&
+            TryComp<HardpointItemComponent>(uid, out var armor))
+            args.DamageCoefficient *= armor.ExplosionCoefficient;
+    }
+
+    private void OnHullDamage(Entity<HardpointSlotsComponent> ent, ref DamageChangedEvent args)
+    {
+        if (_net.IsClient || !args.DamageIncreased || args.DamageDelta is not { } delta)
+            return;
+
+        // Износ только от прошедшего через щит и броню урона. Ремонт корпуса не восстанавливает модули.
+        var amount = 0f;
+        foreach (var value in delta.DamageDict.Values)
+            amount += MathF.Max(0f, value.Float());
+
+        foreach (var (_, _, item) in EnumerateSlots(ent))
+        {
+            if (item is not { } uid || !TryComp<HardpointItemComponent>(uid, out var module) ||
+                module.WearFraction <= 0f || EntityManager.IsQueuedForDeletion(uid))
+                continue;
+
+            var wear = new DamageSpecifier();
+            wear.DamageDict["Structural"] = amount * module.WearFraction;
+            _damageable.TryChangeDamage(uid, wear, true, origin: args.Origin, ignoreGlobalModifiers: true);
+        }
+    }
+
+    private string? ModuleCondition(EntityUid item)
+    {
+        if (!TryComp<DamageableComponent>(item, out var damage) ||
+            damage.HealthBarThreshold is not { } max || max <= 0)
+            return null;
+
+        var percent = (int) MathF.Ceiling(Math.Clamp(1f - damage.TotalDamage.Float() / max.Float(), 0f, 1f) * 100f);
+        return Loc.GetString("scm-hardpoint-condition", ("percent", percent));
+    }
+
+    private void OnModuleExamined(Entity<HardpointItemComponent> ent, ref ExaminedEvent args)
+    {
+        if (args.IsInDetailsRange && ModuleCondition(ent) is { } condition)
+            args.PushMarkup(condition);
+    }
+    // SCM-end
 
     private void OnInit(Entity<HardpointSlotsComponent> ent, ref ComponentInit args)
     {
@@ -97,6 +244,31 @@ public sealed partial class HardpointSystem : EntitySystem
             if (!_container.Insert(item, container))
                 QueueDel(item);
         }
+
+        // SCM-start
+        if (ent.Comp.Loadout == null)
+            return;
+
+        foreach (var (id, proto) in ent.Comp.Loadout)
+        {
+            foreach (var (holder, slot, installed) in EnumerateSlots(ent))
+            {
+                if (slot.Id != id || installed != null)
+                    continue;
+
+                var container = _container.EnsureContainer<ContainerSlot>(holder, id);
+                var item = Spawn(proto, coords);
+                if (!TryComp<HardpointItemComponent>(item, out var module) || !Fits(holder, slot, module) ||
+                    !_container.Insert(item, container))
+                {
+                    Log.Error($"Failed to mount {proto} in {id} on {ToPrettyString(ent)}");
+                    QueueDel(item);
+                }
+
+                break;
+            }
+        }
+        // SCM-end
     }
 
     public List<(EntityUid Holder, HardpointSlot Slot, EntityUid? Item)> EnumerateSlots(EntityUid holder)
@@ -165,8 +337,10 @@ public sealed partial class HardpointSystem : EntitySystem
     public float GetStructureDamageMultiplier(EntityUid vehicle)
     {
         var multiplier = 1f;
-        foreach (var (_, _, item) in EnumerateSlots(vehicle))
+        foreach (var (_, slot, item) in EnumerateSlots(vehicle))
         {
+            if (slot.Type is HardpointType.Armor or HardpointType.Support) // SCM
+                continue;
             if (TryComp<HardpointItemComponent>(item, out var hardpoint))
                 multiplier *= hardpoint.StructureDamageMultiplier;
         }
@@ -192,15 +366,21 @@ public sealed partial class HardpointSystem : EntitySystem
             args.Cancelled = true;
     }
 
+    // SCM-start
+    private bool Fits(EntityUid holder, HardpointSlot slot, HardpointItemComponent item)
+    {
+        return slot.Type == item.Type &&
+               TryComp<HardpointSlotsComponent>(holder, out var parent) &&
+               (parent.Family == item.Family || item.AdditionalFamilies.Contains(parent.Family));
+    }
+    // SCM-end
+
     private bool TryFindFreeSlot(EntityUid vehicle, HardpointItemComponent item, out EntityUid holder, out HardpointSlot slot)
     {
         foreach (var (h, s, contained) in EnumerateSlots(vehicle))
         {
-            if (contained != null || s.Type != item.Type ||
-                !TryComp<HardpointSlotsComponent>(h, out var holderComp) || holderComp.Family != item.Family)
-            {
+            if (contained != null || !Fits(h, s, item)) // SCM
                 continue;
-            }
 
             holder = h;
             slot = s;
@@ -212,9 +392,29 @@ public sealed partial class HardpointSystem : EntitySystem
         return false;
     }
 
+    // SCM-start
+    private bool AccessDisabled(EntityUid holder)
+    {
+        // У пушки держатель - башня. Идём к корпусу только через крепления, минуя багажник.
+        while (_container.TryGetContainingContainer(holder, out var mount) &&
+               TryComp<HardpointSlotsComponent>(mount.Owner, out var parent) && HasSlot(parent, mount.ID))
+        {
+            holder = mount.Owner;
+        }
+
+        return TryComp<VehicleSeatsComponent>(holder, out var seats) && seats.AccessDisabled;
+    }
+
+    private void OnRemoveAttempt(Entity<HardpointSlotsComponent> ent, ref ContainerIsRemovingAttemptEvent args)
+    {
+        if (HasSlot(ent.Comp, args.Container.ID) && AccessDisabled(ent))
+            args.Cancel();
+    }
+    // SCM-end
+
     private void OnInteractUsing(Entity<HardpointSlotsComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || AccessDisabled(ent)) // SCM
             return;
 
         if (TryComp<VehicleAmmoBoxComponent>(args.Used, out var box))
@@ -267,7 +467,7 @@ public sealed partial class HardpointSystem : EntitySystem
     // A turret can be removed or replaced while the mechanic is working.
     private ContainerSlot? ResolveMount(EntityUid target, NetEntity holder, string slotId)
     {
-        if (!TryGetEntity(holder, out var owner))
+        if (AccessDisabled(target) || !TryGetEntity(holder, out var owner))
             return null;
 
         foreach (var (current, slot, _) in EnumerateSlots(target))
@@ -286,7 +486,8 @@ public sealed partial class HardpointSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (ResolveMount(ent, args.Holder, args.Slot) is not { ContainedEntity: null } container) // SCM
+        if (EntityManager.IsQueuedForDeletion(used) ||
+            ResolveMount(ent, args.Holder, args.Slot) is not { ContainedEntity: null } container) // SCM
             return;
 
         if (_container.Insert(used, container))
@@ -298,7 +499,7 @@ public sealed partial class HardpointSystem : EntitySystem
         if (!args.CanAccess || !args.CanInteract || args.Using is not { } tool || !_tool.HasQuality(tool, PryingQuality))
             return;
 
-        if (TryComp<VehicleOccupantComponent>(args.User, out var occupant) && occupant.Vehicle == ent.Owner)
+        if (AccessDisabled(ent) || TryComp<VehicleOccupantComponent>(args.User, out var occupant) && occupant.Vehicle == ent.Owner) // SCM
             return;
 
         var user = args.User;
@@ -335,7 +536,7 @@ public sealed partial class HardpointSystem : EntitySystem
         args.Handled = true;
         // SCM-start
         if (ResolveMount(ent, args.Holder, args.Slot) is not { ContainedEntity: { } item } container ||
-            GetNetEntity(item) != args.Item || !_container.Remove(item, container))
+            GetNetEntity(item) != args.Item || EntityManager.IsQueuedForDeletion(item) || !_container.Remove(item, container))
         {
             return;
         }
@@ -370,7 +571,7 @@ public sealed partial class HardpointSystem : EntitySystem
 
     private void OnAmmoDoAfter(Entity<HardpointSlotsComponent> ent, ref VehicleAmmoLoadDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled || args.Used is not { } used ||
+        if (args.Handled || args.Cancelled || args.Used is not { } used || AccessDisabled(ent) || // SCM
             !TryComp<VehicleAmmoBoxComponent>(used, out var box) || box.Amount <= 0 ||
             !TryGetEntity(args.Weapon, out var weapon) || EntityManager.IsQueuedForDeletion(weapon.Value)) // SCM
         {
@@ -434,7 +635,7 @@ public sealed partial class HardpointSystem : EntitySystem
                     ? Loc.GetString("scm-hardpoint-examine-ammo", ("count", ballistic.Count), ("capacity", ballistic.Capacity))
                     : TryComp<VehicleShellMagazineComponent>(installed, out var mag)
                         ? Loc.GetString("scm-hardpoint-examine-shells", ("shells", _shells.GetSummary(mag)))
-                        : string.Empty;
+                        : ModuleCondition(installed) is { } condition ? $" ({condition})" : string.Empty; // SCM
 
                 args.PushMarkup(Loc.GetString("scm-hardpoint-examine-installed", ("slot", slotName), ("item", installed), ("ammo", ammo)));
             }

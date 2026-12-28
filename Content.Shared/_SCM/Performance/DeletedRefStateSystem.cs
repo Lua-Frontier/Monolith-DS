@@ -1,4 +1,5 @@
 using Content.Shared._Mono.Shipyard;
+using Content.Shared._RMC14.Weapons.Ranged.Prediction; // SCM
 using Content.Shared.Projectiles;
 using Content.Shared.Station.Components;
 using Content.Shared.Weapons.Ranged.Components;
@@ -16,6 +17,10 @@ public sealed class DeletedRefStateSystem : EntitySystem
 
         SubscribeLocalEvent<ProjectileComponent, ComponentGetState>(OnProjectileGetState);
         SubscribeLocalEvent<ProjectileComponent, ComponentHandleState>(OnProjectileHandleState);
+        // SCM-start
+        SubscribeLocalEvent<PredictedProjectileServerComponent, ComponentGetState>(OnPredictedGetState);
+        SubscribeLocalEvent<PredictedProjectileServerComponent, ComponentHandleState>(OnPredictedHandleState);
+        // SCM-end
         SubscribeLocalEvent<TargetedProjectileComponent, ComponentGetState>(OnTargetedGetState);
         SubscribeLocalEvent<TargetedProjectileComponent, ComponentHandleState>(OnTargetedHandleState);
         SubscribeLocalEvent<ShipGuestAccessComponent, ComponentGetState>(OnGuestGetState);
@@ -44,6 +49,26 @@ public sealed class DeletedRefStateSystem : EntitySystem
         ent.Comp.IgnoreShooter = state.IgnoreShooter;
         ent.Comp.ProjectileSpent = state.ProjectileSpent;
     }
+
+    // SCM-start
+    private void OnPredictedGetState(Entity<PredictedProjectileServerComponent> ent, ref ComponentGetState args)
+    {
+        args.State = new PredictedProjectileServerComponent.PredictedProjectileServerComponent_AutoState
+        {
+            ClientId = ent.Comp.ClientId,
+            ClientEnt = Live(ent.Comp.ClientEnt),
+        };
+    }
+
+    private void OnPredictedHandleState(Entity<PredictedProjectileServerComponent> ent, ref ComponentHandleState args)
+    {
+        if (args.Current is not PredictedProjectileServerComponent.PredictedProjectileServerComponent_AutoState state)
+            return;
+
+        ent.Comp.ClientId = state.ClientId;
+        ent.Comp.ClientEnt = EnsureEntity<PredictedProjectileServerComponent>(state.ClientEnt, ent);
+    }
+    // SCM-end
 
     private void OnTargetedGetState(Entity<TargetedProjectileComponent> ent, ref ComponentGetState args)
     {

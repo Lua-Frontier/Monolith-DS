@@ -14,13 +14,19 @@ namespace Content.Client._SCM.Graphics;
 
 internal sealed partial class ItemGlowOverlay : Overlay
 {
-    // Keep 32px RSI frames at native resolution, with a black border for the glow kernel.
+    // SCM-start
+    // Keep normal and large RSI frames at native resolution, with a black border for the glow kernel.
     private const int Columns = 16;
-    private const int Rows = 8;
-    private const int Inner = 32;
+    private const int Rows = 10;
+    private const int MaxFrame = 64;
     private const int Border = 4;
-    private const int Cell = Inner + 2 * Border;
-    public const int Capacity = Columns * Rows;
+    private const int Cell = 32 + 2 * Border;
+    private const int PageSize = Columns * Rows;
+    public const int MaxEmitters = 2 * PageSize;
+    private readonly UIBox2[] _regions = new UIBox2[PageSize];
+    private int _start;
+    private int _end;
+    // SCM-end
 
     [Dependency] private IClyde _clyde = default!;
     private static readonly ProtoId<ShaderPrototype> SourceShader = "SCMItemGlowSource";
@@ -51,16 +57,34 @@ internal sealed partial class ItemGlowOverlay : Overlay
     protected override bool BeforeDraw(in OverlayDrawArgs args)
         => _sources.Prepare(args) && _sources.Emitters.Count != 0;
 
-    private static UIBox2 Region(int index, Texture texture)
+    // SCM-start
+    private void PackPage()
     {
-        var start = new Vector2(index % Columns * Cell + Border, index / Columns * Cell + Border);
-        var size = new Vector2(Math.Min(Inner, texture.Width), Math.Min(Inner, texture.Height));
-        return UIBox2.FromDimensions(start, size);
+        var x = 0;
+        var y = 0;
+        var rowHeight = 0;
+        for (_end = _start; _end < _sources.Emitters.Count && _end - _start < PageSize; _end++)
+        {
+            var texture = _sources.Emitters[_end].Texture;
+            var width = Math.Min(MaxFrame, texture.Width);
+            var height = Math.Min(MaxFrame, texture.Height);
+            if (x + width + 2 * Border > Columns * Cell)
+            {
+                x = 0;
+                y += rowHeight;
+                rowHeight = 0;
+            }
+            if (y + height + 2 * Border > Rows * Cell)
+                break;
+
+            _regions[_end - _start] = UIBox2.FromDimensions(new Vector2(x + Border, y + Border), new Vector2(width, height));
+            x += width + 2 * Border;
+            rowHeight = Math.Max(rowHeight, height + 2 * Border);
+        }
     }
 
-    // SCM-start
     internal static Vector2 GlowPadding(Texture texture)
-        => Vector2.Max(Vector2.One, (Vector2) texture.Size / Inner) * Border;
+        => Vector2.Max(Vector2.One, (Vector2) texture.Size / MaxFrame) * Border;
     // SCM-end
 
     private void FillAtlas()
@@ -68,12 +92,11 @@ internal sealed partial class ItemGlowOverlay : Overlay
         var handle = _handle!;
         var screen = handle.DrawingHandleScreen;
         screen.SetTransform(Matrix3x2.Identity);
+        // SCM-start
         screen.UseShader(_source);
-        for (var i = 0; i < _sources.Emitters.Count; i++)
-        {
-            var texture = _sources.Emitters[i].Texture;
-            screen.DrawTextureRect(texture, Region(i, texture));
-        }
+        for (var i = _start; i < _end; i++)
+            screen.DrawTextureRect(_sources.Emitters[i].Texture, _regions[i - _start]);
+        // SCM-end
 
         if (_sources.Masks.Count > 0)
             MaskCoveredPixels(handle, screen);
@@ -93,13 +116,16 @@ internal sealed partial class ItemGlowOverlay : Overlay
         {
             foreach (var (index, texture, transform, alpha) in _sources.Masks)
             {
+                if (index < _start || index >= _end)
+                    continue;
+
                 if (index != current)
                 {
                     var light = _sources.Emitters[index];
                     if (!Matrix3x2.Invert(light.Transform, out var inverse))
                         continue;
 
-                    var region = Region(index, light.Texture);
+                    var region = _regions[index - _start];
                     handle.SetScissor(new UIBox2i((int) region.Left - Border, (int) region.Top - Border,
                         (int) region.Right + Border, (int) region.Bottom + Border));
                     var scale = region.Size / (Vector2) light.Texture.Size * EyeManager.PixelsPerMeter;
@@ -124,32 +150,40 @@ internal sealed partial class ItemGlowOverlay : Overlay
             new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8),
             new TextureSampleParameters { Filter = true }, "scm-item-glow");
 
-        _handle = args.RenderHandle;
-        try
-        {
-            // Color.Transparent is white in Robust. Both emission and coverage must start at zero.
-            _handle.RenderInRenderTarget(_atlas, _fill, new Color(0f, 0f, 0f, 0f));
-        }
-        finally
-        {
-            _handle = null;
-        }
-
         var world = args.WorldHandle;
+        for (_start = 0; _start < _sources.Emitters.Count; _start = _end)
+        {
+            PackPage();
+            _handle = args.RenderHandle;
+            try
+            {
+                // Color.Transparent is white in Robust. Both emission and coverage must start at zero.
+                _handle.RenderInRenderTarget(_atlas, _fill, new Color(0f, 0f, 0f, 0f));
+            }
+            finally
+            {
+                _handle = null;
+            }
+
+            DrawGlow(world, _atlas.Texture);
+            world.UseShader(null);
+            world.SetTransform(Matrix3x2.Identity);
+        }
+    }
+
+    private void DrawGlow(DrawingHandleWorld world, Texture atlas)
+    {
         world.UseShader(_glow);
         var padding = new Vector2(Border);
-        for (var i = 0; i < _sources.Emitters.Count; i++)
+        for (var i = _start; i < _end; i++)
         {
             var (texture, transform, tint) = _sources.Emitters[i];
-            var region = Region(i, texture);
+            var region = _regions[i - _start];
             var outer = new UIBox2(region.TopLeft - padding, region.BottomRight + padding);
             var size = ((Vector2) texture.Size + 2f * GlowPadding(texture)) / EyeManager.PixelsPerMeter;
             world.SetTransform(transform);
-            world.DrawTextureRectRegion(_atlas.Texture, Box2.CenteredAround(Vector2.Zero, size), tint, outer);
+            world.DrawTextureRectRegion(atlas, Box2.CenteredAround(Vector2.Zero, size), tint, outer);
         }
-
-        world.UseShader(null);
-        world.SetTransform(Matrix3x2.Identity);
     }
     // SCM-end
 

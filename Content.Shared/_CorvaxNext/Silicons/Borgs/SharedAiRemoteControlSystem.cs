@@ -31,8 +31,7 @@ public abstract partial class SharedAiRemoteControlSystem : EntitySystem
             return;
 
         if (remoteComp?.AiHolder == null
-            || !_stationAiSystem.TryGetCore(remoteComp.AiHolder.Value, out var stationAiCore)
-            || stationAiCore.Comp?.RemoteEntity == null)
+            || !_stationAiSystem.TryGetCore(remoteComp.AiHolder.Value, out var stationAiCore, requireEye: false)) // SCM
             return;
 
         if (remoteComp.LinkedMind == null)
@@ -45,11 +44,19 @@ public abstract partial class SharedAiRemoteControlSystem : EntitySystem
 
         _mind.TransferTo(remoteComp.LinkedMind.Value, remoteComp.AiHolder);
 
-        _stationAiSystem.SwitchRemoteEntityMode(stationAiCore, true);
+        // SCM-start
         remoteComp.AiHolder = null;
         remoteComp.LinkedMind = null;
 
-        _xformSystem.SetCoordinates(stationAiCore.Comp.RemoteEntity.Value, Transform(entity).Coordinates);
+        // Restore remote mode even if the device's camera disappeared while controlled.
+        if (TerminatingOrDeleted(stationAiCore.Owner))
+            return;
+
+        _stationAiSystem.SwitchRemoteEntityMode(stationAiCore, true);
+        if (!TerminatingOrDeleted(entity) && stationAiCore.Comp?.RemoteEntity is { } eye &&
+            TryComp(entity, out TransformComponent? xform))
+            _xformSystem.SetCoordinates(eye, xform.Coordinates);
+        // SCM-end
     }
 }
 

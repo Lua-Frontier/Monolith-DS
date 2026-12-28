@@ -1,0 +1,247 @@
+- type: planet
+  id: Verdansk
+  biome: MonoVerdansk
+  mapName: shuttle-destination-verdansk
+  mapLight: "#FEFEFE"
+  addedComponents:
+  - type: FTLDestination
+  atmosphere:
+    volume: 2500
+    temperature: 274.6
+    moles:
+    - 32.458
+    - 68.213
+
+- type: biomeTemplate
+  id: MonoVerdansk
+  layers:
+  # Boulder Placement
+  - !type:BiomeEntityLayer
+    threshold: 0.95
+    noise:
+      seed: 0
+      frequency: 2
+      noiseType: OpenSimplex2
+    allowedTiles:
+    - FloorPlanetGrassVerdansk
+    - FloorPlanetRedGrassVerdansk
+    entities:
+    - FloraBoulderVerdansk
+  # Tree Placement
+  - !type:BiomeEntityLayer
+    threshold: 0.2
+    noise:
+      seed: 0
+      frequency: 2
+      noiseType: OpenSimplex2
+    allowedTiles:
+    - FloorPlanetGrassVerdansk
+    entities:
+    - FloraTreeVerdanskPine
+  - !type:BiomeEntityLayer
+    threshold: 0.4
+    noise:
+      seed: 0
+      frequency: 2
+      noiseType: OpenSimplex2
+    allowedTiles:
+    - FloorPlanetRedGrassVerdansk
+    entities:
+    - FloraTreeVerdanskPineRed
+  - !type:BiomeEntityLayer
+    threshold: 0.95
+    noise:
+      seed: 0
+      frequency: 2
+      noiseType: OpenSimplex2
+    allowedTiles:
+    - FloorPlanetRedGrassVerdansk
+    entities:
+    - FloraTreeVerdanskDead
+    - VerdanskStump
+  # Rock decals
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorPlanetGrassVerdansk
+    - FloorPlanetRedGrassVerdansk
+    - FloorPlanetDirtVerdansk
+    threshold: 0.9
+    divisions: 1
+    noise:
+      seed: 1
+      frequency: 2
+    decals:
+    - Basalt1
+    - Basalt2
+    - Basalt3
+    - Basalt4
+    - Basalt5
+    - Basalt6
+    - Basalt7
+    - Basalt8
+    - Basalt9
+  # Bush decals 1
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorPlanetGrassVerdansk
+    threshold: 0.9
+    divisions: 1
+    noise:
+      seed: 1
+      frequency: 0.9
+    decals:
+    - GrassVerdanskGreen1
+    - GrassVerdanskGreen2
+    - GrassVerdanskGreen3
+    - GrassVerdanskGreen4
+    - GrassVerdanskGreen5
+    - GrassVerdanskGreen6
+    - GrassVerdanskGreen7
+    - GrassVerdanskGreen8
+    - GrassVerdanskGreen9
+    - GrassVerdanskGreen10
+    - GrassVerdanskGreen11
+    - GrassVerdanskGreen12
+    - GrassVerdanskGreen13
+    - GrassVerdanskGreen14
+  # Bush decals 2
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorPlanetGrassVerdansk
+    threshold: 0.9
+    divisions: 1
+    noise:
+      seed: 1
+      frequency: 0.9
+    decals:
+    - BushVerdanskGreen1
+    - BushVerdanskGreen2
+    - BushVerdanskGreen3
+    - BushVerdanskGreen4
+    - BushVerdanskGreen5
+    - BushVerdanskGreen6
+    - BushVerdanskGreen7
+    - BushVerdanskGreen8
+    - BushVerdanskGreen9
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorPlanetRedGrassVerdansk
+    threshold: 0.9
+    divisions: 1
+    noise:
+      seed: 1
+      frequency: 0.9
+    decals:
+    - BushVerdanskRed1
+    - BushVerdanskRed2
+    - BushVerdanskRed3
+    - BushVerdanskRed4
+    - BushVerdanskRed5
+    - BushVerdanskRed6
+  # Large rock areas
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorPlanetDirtVerdansk
+    threshold: -0.1
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.05
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 5
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+    entities:
+    - WallRockVerdansk
+  - !type:BiomeDummyLayer
+    id: Loot
+  # Fill layer
+  # Base tiles
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: FloorPlanetRedGrassVerdansk
+  # Apply verdansk grass tile as noise so it doesnt look flat and boring
+  - !type:BiomeTileLayer
+    threshold: -0.40
+    tile: FloorPlanetRedGrassVerdansk
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.2
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 2
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+  - !type:BiomeTileLayer
+    threshold: -0.25
+    tile: FloorPlanetGrassVerdansk
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.2
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 2
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+  # tile for rock walls to be placed on
+  - !type:BiomeTileLayer
+    tile: FloorPlanetDirtVerdansk
+    threshold: -0.15
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.05
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 5
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+
+- type: biomeTemplate
+  id: MonoVerdanskUnderground
+  layers:
+  # Rock decals
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - FloorPlanetVerdanskBedrock
+    threshold: 0.9
+    divisions: 1
+    noise:
+      seed: 1
+      frequency: 2
+    decals:
+    - Basalt1
+    - Basalt2
+    - Basalt3
+    - Basalt4
+    - Basalt5
+    - Basalt6
+    - Basalt7
+    - Basalt8
+    - Basalt9
+  # Large rock areas
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - FloorPlanetVerdanskBedrock
+    threshold: -0.4
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.2
+      lacunarity: 2
+      fractalType: FBm
+      octaves: 2
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+    entities:
+    - WallRockVerdansk
+  - !type:BiomeDummyLayer
+    id: Loot
+  # Fill layer
+  # Base tiles
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: FloorPlanetVerdanskBedrock

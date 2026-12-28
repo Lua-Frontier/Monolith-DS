@@ -29,19 +29,21 @@ public sealed partial class DungeonJob
                 return;
             // SCM-end
 
-            if (reservedTiles.Contains(tile))
+            if (reservedTiles.Contains(tile) || _expeditionPaths?.Contains(tile) == true) // SCM
                 continue;
 
-            var blocked = _anchorable.TileFree((_gridUid, _grid), tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask);
-
-            if (blocked)
+            // SCM-start
+            // Keep the legacy roll sequence outside the two-storey generator.
+            var free = _anchorable.TileFree((_gridUid, _grid), tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask);
+            if (_expeditionDepth != null ? !free : free)
                 continue;
+            // SCM-end
 
             // If at least 2 adjacent tiles are blocked consider it a corner
             for (var i = 0; i < 4; i++)
             {
                 var dir = (Direction) (i * 2);
-                blocked = HasWall(tile + dir.ToIntVec());
+                var blocked = HasWall(tile + dir.ToIntVec()); // SCM
 
                 if (!blocked)
                     continue;

@@ -19,11 +19,10 @@
     snapCardinals: true
     layers:
     - state: control
-    - state: control_on
+    - state: control_on # SCM
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
-      color: "#FF3333"
   - type: GenericVisualizer
     visuals:
       enum.PowerDeviceVisuals.Powered:
@@ -140,11 +139,10 @@
     snapCardinals: true
     layers:
     - state: fobshield
-    - state: fobshield_on
+    - state: fobshield_on # SCM
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
-      color: "#FF9933"
   - type: Destructible
     thresholds:
     - trigger:
@@ -215,11 +213,10 @@
     snapCardinals: true
     layers:
     - state: fobshield
-    - state: fobshield_on
+    - state: fobshield_on_green # SCM
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
-      color: "#50C878"
   - type: PointLight
     enabled: false
     castShadows: true
@@ -279,11 +276,10 @@
     snapCardinals: true
     layers:
     - state: fobshield
-    - state: fobshield_on
+    - state: fobshield_on_pink # SCM
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
-      color: "#FF0A70"
   - type: Destructible
     thresholds:
     - trigger:
@@ -379,11 +375,10 @@
     snapCardinals: true
     layers:
     - state: control
-    - state: control_on
+    - state: control_on_violet # SCM
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
-      color: "#9933FF"
   - type: Destructible
     thresholds:
     - trigger:
@@ -466,11 +461,10 @@
     snapCardinals: true
     layers:
     - state: control
-    - state: control_on
+    - state: control_on_blue # SCM
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       visible: false
-      color: "#3399FF"
   - type: Destructible
     thresholds:
     - trigger:

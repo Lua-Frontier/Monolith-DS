@@ -140,13 +140,11 @@ namespace Content.Client.Tabletop
         /// </summary>
         private void OnTabletopPlay(TabletopPlayEvent msg)
         {
-            // Close the currently opened window, if it exists
-            _window?.Close();
-
-            _table = GetEntity(msg.TableUid);
-
-            // Get the camera entity that the server has created for us
-            var camera = GetEntity(msg.CameraUid);
+            // SCM-start
+            // A session opened and closed in one tick never publishes its camera to PVS.
+            if (!TryGetEntity(msg.CameraUid, out var camera) || !TryGetEntity(msg.TableUid, out var table))
+                return;
+            // SCM-end
 
             if (!TryComp<EyeComponent>(camera, out var eyeComponent))
             {
@@ -154,6 +152,19 @@ namespace Content.Client.Tabletop
                 Log.Error("Camera entity does not have eye component!");
                 return;
             }
+
+            // SCM-start
+            // The server already closed the old session. A late stop event could close the new one.
+            if (_window != null)
+            {
+                _window.OnClose -= OnWindowClose;
+                _window.Close();
+                StopDragging(false);
+                _releasedEntity = null;
+            }
+
+            _table = table;
+            // SCM-end
 
             // Create a window to contain the viewport
             _window = new TabletopWindow(eyeComponent.Eye, (msg.Size.X, msg.Size.Y))

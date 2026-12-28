@@ -4,6 +4,7 @@
  */
 
 using Content.Shared._CE.ZLevels.Core.Components;
+using Content.Shared._SCM.Salvage; // SCM
 using Content.Shared.Throwing;
 using Robust.Shared.Physics.Components;
 
@@ -189,6 +190,13 @@ public abstract partial class CESharedZLevelsSystem
         if (zPhysicsComponent.VelocityGravity)
         {
             var targetStatus = distanceToGround > AirborneHeightThreshold ? BodyStatus.InAir : BodyStatus.OnGround;
+            // SCM-start
+            // A hovering hull is at local height zero on the sky map, without touching the surface.
+            if (_gridQuery.HasComp(entity.Owner) && _transformQuery.TryComp(entity.Owner, out var hull)
+                && hull.MapUid is { } map && HasComp<ExpeditionFlightZoneComponent>(map)
+                && _zMapQuery.TryComp(map, out var level) && level.Depth > 0)
+                targetStatus = BodyStatus.InAir;
+            // SCM-end
             // WOLFGATE(Planets): a thrown body stays InAir until the throw lands, or friction eats a jump at once.
             if (targetStatus == BodyStatus.OnGround && HasComp<ThrownItemComponent>(entity))
                 targetStatus = entity.Comp2.BodyStatus;

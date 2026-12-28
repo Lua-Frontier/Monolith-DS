@@ -12,6 +12,11 @@ using Content.Server._WG.Planets;
 using Content.Server.Body.Systems;
 using Content.Server.Parallax;
 using Content.Shared._SCM.CCVar;
+// SCM-start
+using Content.Shared._SCM.Vehicles;
+using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared.Movement.Pulling.Systems;
+// SCM-end
 using Content.Shared._WG.Liquids;
 using Content.Shared._WG.Planets;
 using Content.Shared.Actions;
@@ -96,6 +101,125 @@ public sealed class NerisDivingTests
 
         await pair.CleanReturnAsync();
     }
+
+    // SCM-start
+    [Test]
+    public async Task VehicleHullCrossesOnlyClearWater()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var em = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var xform = server.System<SharedTransformSystem>();
+        var biomes = server.System<BiomeSystem>();
+        var ocean = server.System<WGOceanSystem>();
+        var vehicles = server.System<GridVehicleMoverSystem>();
+        var tiles = server.ResolveDependency<ITileDefinitionManager>();
+        var layers = new List<EntityUid>();
+        await EnableFeature(pair);
+        try
+        {
+            await server.WaitAssertion(() =>
+            {
+                server.CfgMan.SetCVar(SCMCVars.PlanetNeris, true);
+                var built = server.System<WGPlanetNetworkSystem>().BuildNetwork(server.ProtoMan.Index(Neris), Vector2.Zero, "Neris", null);
+                Assert.That(built, Is.Not.Null);
+                var network = em.GetComponent<WGPlanetNetworkComponent>(built!.Value);
+                layers.AddRange(network.Layers);
+                var ground = layers[0];
+                var below = network.LowerLayers[0];
+                var grid = em.GetComponent<MapGridComponent>(ground);
+                var bed = em.GetComponent<MapGridComponent>(below);
+                var origin = new Vector2i(3, 3);
+                biomes.WgLoadStairsLanding((ground, em.GetComponent<BiomeComponent>(ground), grid), origin);
+                biomes.WgLoadStairsLanding((below, em.GetComponent<BiomeComponent>(below), bed), origin);
+                for (var x = -2; x <= 2; x++)
+                for (var y = -2; y <= 2; y++)
+                {
+                    var cell = origin + new Vector2i(x, y);
+                    maps.SetTile(ground, grid, cell, new Tile(tiles[x < 0 ? "WGSeaReef" : "WGSea"].TileId));
+                    maps.SetTile(below, bed, cell, new Tile(tiles[x < 0 ? "WGReefBed" : "WGChannelBed"].TileId));
+                }
+
+                var center = maps.GridTileToLocal(ground, grid, origin);
+                var deep = center.Position + new Vector2(0.25f, 0f);
+                var east = origin + new Vector2i(1, 0);
+                var buggy = em.SpawnEntity("SCMVehicleBuggy", center);
+                var xf = em.GetComponent<TransformComponent>(buggy);
+                var mover = em.GetComponent<GridVehicleMoverComponent>(buggy);
+                var footprint = new List<Vector2i>();
+                xform.SetLocalRotation(buggy, Angle.FromDegrees(45));
+                Assert.That(vehicles.TryGetVehicleFootprint(buggy, ground, footprint), Is.True);
+                Assert.That(footprint, Does.Not.Contain(origin + new Vector2i(1, 1)), "Empty corner of the rotated bounding box.");
+                Assert.That(footprint, Does.Contain(origin + new Vector2i(-1, 1)));
+                xform.SetLocalRotation(buggy, Angle.Zero);
+                ocean.Update(0f);
+                Assert.That(xf.MapUid, Is.EqualTo(ground), "The left wheels are still on the reef.");
+
+                var wall = em.SpawnEntity("WallReinforced", maps.GridTileToLocal(below, bed, east));
+                xform.SetLocalPosition(buggy, deep, xf);
+                ocean.Update(0f);
+                Assert.That(xf.MapUid, Is.EqualTo(ground), "The right side would land in a wall.");
+                em.DeleteEntity(wall);
+                mover.CurrentSpeed = 5f;
+                mover.ImpactVelocity = Vector2.One;
+                em.GetComponent<VehicleEngineComponent>(buggy).EngineOn = true;
+                xform.SetLocalPosition(buggy, deep + new Vector2(0.01f, 0f), xf);
+                ocean.Update(0f);
+                Assert.That(xf.MapUid, Is.EqualTo(below), "The wheels left the reef without crossing a tile centre.");
+                Assert.That(mover.CurrentSpeed, Is.Zero);
+                Assert.That(mover.ImpactVelocity, Is.EqualTo(Vector2.Zero));
+                Assert.That(em.GetComponent<VehicleEngineComponent>(buggy).EngineOn, Is.False);
+
+                wall = em.SpawnEntity("WallReinforced", maps.GridTileToLocal(ground, grid, east));
+                var safe = xf.LocalPosition;
+                xform.SetLocalPosition(buggy, center.Position, xf);
+                ocean.Update(0f);
+                Assert.That(xf.MapUid, Is.EqualTo(below));
+                Assert.That(xf.LocalPosition, Is.EqualTo(safe), "A blocked shore must roll back the whole hull.");
+                em.DeleteEntity(wall);
+                xform.SetLocalPosition(buggy, center.Position, xf);
+                ocean.Update(0f);
+                Assert.That(xf.MapUid, Is.EqualTo(ground));
+
+                xform.SetLocalPosition(buggy, deep, xf);
+                ocean.Update(0f);
+                Assert.That(xf.MapUid, Is.EqualTo(below));
+                var tow = em.SpawnEntity("MobHuman", new EntityCoordinates(below, center.Position - Vector2.UnitX));
+                Assert.That(server.System<PullingSystem>().TryStartPull(tow, buggy), Is.True);
+                ocean.Update(0f);
+                Assert.That(em.GetComponent<TransformComponent>(tow).MapUid, Is.EqualTo(ground));
+                Assert.That(xf.MapUid, Is.EqualTo(ground), "A swimmer reaching the reef must bring the vehicle onto support.");
+                Assert.That(xf.LocalPosition, Is.Not.EqualTo(em.GetComponent<TransformComponent>(tow).LocalPosition));
+                ocean.Update(0f);
+                Assert.That(xf.MapUid, Is.EqualTo(ground));
+                em.DeleteEntity(tow);
+                em.DeleteEntity(buggy);
+
+                var hover = em.SpawnEntity("VehicleSCMHoverbike", new EntityCoordinates(ground, deep));
+                var bike = em.GetComponent<TransformComponent>(hover);
+                em.GetComponent<VehicleEngineComponent>(hover).EngineOn = true;
+                ocean.Update(0f);
+                Assert.That(bike.MapUid, Is.EqualTo(ground), "A running engine supports a stationary hover.");
+                server.System<VehicleEngineSystem>().Stall(hover);
+                ocean.Update(0f);
+                Assert.That(bike.MapUid, Is.EqualTo(below), "Engine shutdown must work without a movement event.");
+                ocean.Update(0f);
+                Assert.That(bike.MapUid, Is.EqualTo(below));
+                em.DeleteEntity(hover);
+                var parked = em.SpawnEntity("VehicleSCMHoverbike", new EntityCoordinates(ground, deep));
+                ocean.Update(0f);
+                Assert.That(em.GetComponent<TransformComponent>(parked).MapUid, Is.EqualTo(below));
+            });
+        }
+        finally
+        {
+            if (layers.Count > 0)
+                await Teardown(pair, layers);
+        }
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task SwimActionCrossesOnlyOpenWater()

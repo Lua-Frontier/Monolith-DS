@@ -1,4 +1,4 @@
-# Lua: ported from sector-frontier-14-ds, rebuilt on the CYREXA cannon.
+# Lua: ported from sector-frontier-14, rebuilt on the CYREXA cannon.
 # Same caliber, stats and weapon class (fire control points) as the CYREXA, but fires single shots instead of a doublet.
 
 - type: entity

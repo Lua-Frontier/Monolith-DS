@@ -56,6 +56,12 @@ public sealed partial class VehicleSeatsComponent : Component
     [DataField]
     public List<EntProtoId> GunnerActions = new();
 
+    // SCM-start
+    // Постоянный запрет доступа к салону, багажнику и модулям, независимо от замка дверей.
+    [DataField]
+    public bool AccessDisabled;
+    // SCM-end
+
     // -- Водитель и стрелок блокируют двери: выйти можно, сесть снаружи нельзя никому
     [DataField]
     public bool Lockable = true;
@@ -80,6 +86,14 @@ public sealed partial class VehicleSeatsComponent : Component
 }
 
 // SCM-start
+// Сервер задаёт курс и тягу. Движение и столкновения обрабатывает обычный контроллер машины.
+[RegisterComponent]
+public sealed partial class VehicleAutopilotComponent : Component
+{
+    public float Throttle;
+    public Angle? Heading;
+}
+
 // При переигрывании ввода нужен курс на подтверждённом тике. Его получает только водитель.
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VehicleCursorInputComponent : Component

@@ -74,7 +74,7 @@ public sealed partial class TTSSystem : EntitySystem
 
         var previewText = _rng.Pick(_sampleText);
         var soundData = await GenerateTTS(previewText, protoVoice.Speaker);
-        if (soundData is null)
+        if (soundData is null || args.SenderSession.Channel is not { IsConnected: true }) // SCM
             return;
 
         RaiseNetworkEvent(new PlayTTSEvent(soundData), Filter.SinglePlayer(args.SenderSession));
@@ -181,15 +181,14 @@ public sealed partial class TTSSystem : EntitySystem
         if (soundData is null)
             return;
 
-        byte[]? obfuscatedSoundData = null;
-        var obfuscatedMessage = string.Empty;
+        Task<byte[]?>? obfuscated = null; // SCM
 
         foreach (var session in recipients)
         {
             if (TerminatingOrDeleted(uid)) // SCM
                 return; // SCM
 
-            if (session.AttachedEntity is not { Valid: true } listener)
+            if (session.Channel is not { IsConnected: true } || session.AttachedEntity is not { Valid: true } listener) // SCM
                 continue;
 
             if (_language.CanUnderstand(listener, language.ID))
@@ -198,14 +197,12 @@ public sealed partial class TTSSystem : EntitySystem
                 continue;
             }
 
-            if (obfuscatedSoundData is null)
-            {
-                obfuscatedMessage = _language.ObfuscateSpeech(message, language);
-                obfuscatedSoundData = await GenerateTTS(obfuscatedMessage, speaker, isWhisper);
-            }
-
-            if (obfuscatedSoundData is not null)
-                RaiseNetworkEvent(new PlayTTSEvent(obfuscatedSoundData, GetNetEntity(uid), isWhisper), session);
+            // SCM-start
+            var sound = await (obfuscated ??= GenerateTTS(_language.ObfuscateSpeech(message, language), speaker, isWhisper));
+            if (sound is not null && session.Channel is { IsConnected: true } &&
+                session.AttachedEntity == listener && !TerminatingOrDeleted(uid))
+                RaiseNetworkEvent(new PlayTTSEvent(sound, GetNetEntity(uid), isWhisper), session);
+            // SCM-end
         }
     }
 
@@ -220,24 +217,31 @@ public sealed partial class TTSSystem : EntitySystem
         if (soundData is null)
             return;
 
-        byte[]? obfuscatedSoundData = null;
+        // SCM-start
+        Task<byte[]?>? obfuscated = null;
         var sent = new HashSet<EntityUid>();
 
         foreach (var target in targets)
         {
-            if (!sent.Add(target) || TerminatingOrDeleted(target)) // SCM
+            if (!sent.Add(target) || TerminatingOrDeleted(target) || !TryComp(target, out ActorComponent? actor))
+                continue;
+
+            var session = actor.PlayerSession;
+            if (session.Channel is not { IsConnected: true })
                 continue;
 
             if (_language.CanUnderstand(target, language.ID))
             {
-                RaiseNetworkEvent(new PlayTTSEvent(soundData, GetNetEntity(target)), Filter.Entities(target));
+                RaiseNetworkEvent(new PlayTTSEvent(soundData, GetNetEntity(target)), session);
                 continue;
             }
 
-            obfuscatedSoundData ??= await GenerateTTS(obfuscatedMessage, speaker);
-            if (obfuscatedSoundData is not null)
-                RaiseNetworkEvent(new PlayTTSEvent(obfuscatedSoundData, GetNetEntity(target)), Filter.Entities(target));
+            var sound = await (obfuscated ??= GenerateTTS(obfuscatedMessage, speaker));
+            if (sound is not null && session.Channel is { IsConnected: true } &&
+                session.AttachedEntity == target && !TerminatingOrDeleted(target))
+                RaiseNetworkEvent(new PlayTTSEvent(sound, GetNetEntity(target)), session);
         }
+        // SCM-end
     }
 
     private async void HandleRadio(
@@ -287,6 +291,9 @@ public sealed partial class TTSSystem : EntitySystem
             ? session
             : null;
     }
+
+    internal static Filter ConnectedRecipients(Filter filter)
+        => filter.Clone().RemoveWhere(static session => session.Channel is not { IsConnected: true });
     // SCM-end
 
     private async void HandleAnnounce(string message, LanguagePrototype? language, string speaker, Filter filter)
@@ -297,15 +304,17 @@ public sealed partial class TTSSystem : EntitySystem
 
         if (language == null)
         {
-            RaiseNetworkEvent(new PlayTTSEvent(soundData), filter);
+            RaiseNetworkEvent(new PlayTTSEvent(soundData), ConnectedRecipients(filter)); // SCM
             return;
         }
 
-        byte[]? obfuscatedSoundData = null;
-        var obfuscatedMessage = string.Empty;
-
+        // SCM-start
+        Task<byte[]?>? obfuscated = null;
         foreach (var session in filter.Recipients)
         {
+            if (session.Channel is not { IsConnected: true })
+                continue;
+
             if (session.AttachedEntity is not { Valid: true } listener ||
                 _language.CanUnderstand(listener, language.ID))
             {
@@ -313,15 +322,11 @@ public sealed partial class TTSSystem : EntitySystem
                 continue;
             }
 
-            if (obfuscatedSoundData is null)
-            {
-                obfuscatedMessage = _language.ObfuscateSpeech(message, language);
-                obfuscatedSoundData = await GenerateTTS(obfuscatedMessage, speaker);
-            }
-
-            if (obfuscatedSoundData is not null)
-                RaiseNetworkEvent(new PlayTTSEvent(obfuscatedSoundData), session);
+            var sound = await (obfuscated ??= GenerateTTS(_language.ObfuscateSpeech(message, language), speaker));
+            if (sound is not null && session.Channel is { IsConnected: true } && session.AttachedEntity == listener)
+                RaiseNetworkEvent(new PlayTTSEvent(sound), session);
         }
+        // SCM-end
     }
 
     private IReadOnlyCollection<ICommonSession> GetExpandedVoiceRecipients(EntityUid source, float voiceRange)

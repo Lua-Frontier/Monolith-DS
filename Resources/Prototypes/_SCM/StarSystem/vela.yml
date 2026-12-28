@@ -9,7 +9,7 @@
   solarMass: 0.62
   visualScale: 1.4
   color: '#E889D5'
-  rotation: 0.4886922 # 28 degrees
+  rotation: -0.4014257 # -23 degrees
 
 - type: shader
   id: VelaPulsar
@@ -18,4 +18,4 @@
   params:
     parallaxFactor: 0.05
     solarRadiusFactor: 49.0
-    diskTilt: 0.5585054 # 32 degrees from edge-on
+    diskTilt: 0.4115168 # projected minor axis is 40% of the major axis

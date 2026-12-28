@@ -12,7 +12,7 @@
   minLimit: 1
   hidden: true
   loadouts:
-  - PDVClothingJumpsuitInfantryCrocus
+  - PDVClothingJumpsuitInfantryVerdansk # SCM
 
 - type: loadoutGroup
   id: PDVNeck

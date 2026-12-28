@@ -112,6 +112,7 @@
   - type: ContainerContainer
     containers:
       turret: !type:ContainerSlot
+      storagebase: !type:Container # SCM
   - type: VehicleTurret
     turretSlot: turret
     sprite: _SCM/Structures/Vehicles/Buggy/turret.rsi

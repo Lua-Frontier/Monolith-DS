@@ -2,6 +2,7 @@
 extend-desc-throw-to-stick = Can be thrown to stick to targets.
 extend-desc-toggle-shielding = Alt-click or otherwise interact to toggle additional shielding.
 extend-desc-shield-m92x = The M92-x shield is designed to inhibit the velocity of incoming conventional firearms. However, it struggles against anything involving high-energy particles, such as lasers.
+extend-desc-shield-m102x = The M102x shield is designed to inhibit the velocity of incoming conventional firearms. However, it struggles against anything involving high-energy particles, such as lasers.
 extend-desc-shield-cv53 = The CV-53 hardshield is designed to inhibit the velocity of incoming conventional firearms. However, it struggles against anything involving high-energy particles, such as lasers.
 extend-desc-shield-medusa = The MEDUSA shield projector is designed to inhibit the velocity of incoming conventional firearms. However, it struggles against anything involving high-energy particles and close-range directed force.
 extend-desc-point-blank-immune = This creature is unaffected by projectiles fired within half a tile

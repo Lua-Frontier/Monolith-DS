@@ -22,7 +22,7 @@ public sealed class RpSoundOptionButton : OptionButton
             HorizontalAlignment = HAlignment.Right,
             VerticalAlignment = VAlignment.Center,
             ToolTip = Loc.GetString("rp-custom-emote-sound-preview"),
-            StyleClasses = { DeadSpaceAHelpStyles.ProfileControl },
+            StyleClasses = { AHelpStyles.ProfileControl }, // SCM
         };
         play.AddChild(new TextureRect
         {

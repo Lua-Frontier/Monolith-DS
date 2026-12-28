@@ -32,6 +32,7 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
     [Dependency] private ISerializationManager _serialization = default!;
     private readonly record struct BreakThreshold(int Damage, SoundSpecifier? Sound);
     private readonly Dictionary<string, List<BreakThreshold>?> _breakThresholds = new();
+    private readonly Dictionary<string, bool> _plowable = new();
     // SCM-end
 
     private List<VehicleSmashRulePrototype>? _rules;
@@ -53,7 +54,31 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
         _rules = null;
         _resolved.Clear();
         _breakThresholds.Clear(); // SCM
+        _plowable.Clear(); // SCM
     }
+
+    // SCM-start
+    public bool IsPlowable(EntityUid uid)
+    {
+        if (MetaData(uid).EntityPrototype is not { } proto)
+            return false;
+
+        if (_plowable.TryGetValue(proto.ID, out var allowed))
+            return allowed;
+
+        var structure = GetTags(proto)?.Contains(WallTag) == true;
+        foreach (var (id, _) in _proto.EnumerateAllParents<EntityPrototype>(proto.ID, includeSelf: true))
+        {
+            if (id is "BaseWallIndestructible" or "BaseStructureIndestructible" or "WallPlastitaniumIndestructible" or "BaseWallOutpost")
+                return _plowable[proto.ID] = false;
+
+            structure |= id is "BaseWall" or "Girder";
+        }
+
+        return _plowable[proto.ID] = (structure || TryGetRule(uid, out _)) &&
+            (_net.IsClient ? FindDestructibleMapping(proto.ID) != null : proto.Components.ContainsKey(ServerOnlyComponent));
+    }
+    // SCM-end
 
     public bool TryGetRule(EntityUid uid, [NotNullWhen(true)] out VehicleSmashRulePrototype? rule)
     {

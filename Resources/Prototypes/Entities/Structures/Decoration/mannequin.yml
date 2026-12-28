@@ -90,5 +90,23 @@
         showEnts: False
         occludes: False
         ent: null
+      # SCM-start
+      finger: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      necklace: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      hairpin: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      watches: !type:ContainerSlot
+        showEnts: False
+        occludes: False
+        ent: null
+      # SCM-end
   - type: Inventory
     templateId: mannequin

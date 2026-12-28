@@ -45,15 +45,16 @@
   - type: Sprite
     state: lgbtq_flag
     
-# SCM: replaced by the pirate banner (BannerPirates), see mono_migration.yml
-#- type: entity
-#  parent: BaseFlag
-#  id: PirateFlag
-#  name: pirate flag
-#  description: Raise the jolly roger, scallywags!
-#  components:
-#  - type: Sprite
-#    state: pirate_flag
+# SCM-start
+- type: entity
+  parent: BaseFlag
+  id: SCMPirateFlag
+  name: pirate flag
+  description: The Jolly Roger. No mast in sight, just a wall and two nails.
+  components:
+  - type: Sprite
+    state: pirate_flag
+# SCM-end
 
 - type: entity
   parent: BaseFlag

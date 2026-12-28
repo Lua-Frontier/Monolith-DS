@@ -38,7 +38,7 @@ namespace Content.Client.Administration.UI.Bwoink
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
 
-            // SCM-start: blue player selector for the Dead Space AHelp visual.
+            // SCM-start
             ChannelSelector.BackgroundPanel.PanelOverride = new StyleBoxFlat
             {
                 BackgroundColor = Color.FromHex("#0B2033F2"),
@@ -49,7 +49,7 @@ namespace Content.Client.Administration.UI.Bwoink
                 ContentMarginLeftOverride = 4,
                 ContentMarginRightOverride = 4,
             };
-            ChannelSelector.FilterLineEdit.AddStyleClass(DeadSpaceAHelpStyles.Input);
+            ChannelSelector.FilterLineEdit.AddStyleClass(AHelpStyles.Input);
             // SCM-end
 
             var uiController = _ui.GetUIController<AHelpUIController>();

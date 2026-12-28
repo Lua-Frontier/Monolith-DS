@@ -39,7 +39,7 @@ public sealed partial class ExpeditionHudSystem : EntitySystem
         hud.Completed = expedition.Completed;
         hud.DungeonDirection = expedition.DungeonLocation != Vector2.Zero ? expedition.DungeonLocation.GetDir() : null;
         hud.Reward = GetReward(expedition);
-        Dirty(mapUid, hud);
+        Publish(mapUid, hud); // SCM
     }
 
     public void SetObjectives(EntityUid mapUid, int remaining, bool completed)
@@ -49,7 +49,7 @@ public sealed partial class ExpeditionHudSystem : EntitySystem
 
         hud.ObjectiveRemaining = remaining;
         hud.Completed = completed;
-        Dirty(mapUid, hud);
+        Publish(mapUid, hud); // SCM
     }
 
     public void SetEndTime(EntityUid mapUid, TimeSpan endTime)
@@ -58,8 +58,54 @@ public sealed partial class ExpeditionHudSystem : EntitySystem
             return;
 
         hud.EndTime = endTime;
-        Dirty(mapUid, hud);
+        Publish(mapUid, hud); // SCM
     }
+
+    // SCM-start
+    private void Publish(EntityUid mapUid, ExpeditionHudComponent hud)
+    {
+        Dirty(mapUid, hud);
+        if (!TryComp<SalvageExpeditionComponent>(mapUid, out var mission))
+            return;
+
+        PublishLayer(mapUid, mission.Basement, hud);
+        PublishLayer(mapUid, mission.Airspace, hud);
+        foreach (var transit in mission.TransitMaps)
+            PublishLayer(mapUid, transit, hud);
+    }
+
+    internal void PublishLayer(EntityUid surface, EntityUid? layer, ExpeditionHudComponent? hud = null)
+    {
+        if (layer is not { } map || TerminatingOrDeleted(map) || !Resolve(surface, ref hud, false))
+            return;
+
+        var copy = EnsureComp<ExpeditionHudComponent>(map);
+        copy.Surface = surface;
+        copy.EndTime = hud.EndTime;
+        copy.MissionType = hud.MissionType;
+        copy.ObjectiveTotal = hud.ObjectiveTotal;
+        copy.ObjectiveRemaining = hud.ObjectiveRemaining;
+        copy.ObjectiveName = hud.ObjectiveName;
+        copy.Completed = hud.Completed;
+        copy.Reward = hud.Reward;
+        Dirty(map, copy);
+    }
+
+    public void Clear(EntityUid surface, SalvageExpeditionComponent mission)
+    {
+        if (!TerminatingOrDeleted(surface))
+            RemCompDeferred<ExpeditionHudComponent>(surface);
+        if (mission.Basement is { } lower && !TerminatingOrDeleted(lower))
+            RemCompDeferred<ExpeditionHudComponent>(lower);
+        if (mission.Airspace is { } air && !TerminatingOrDeleted(air))
+            RemCompDeferred<ExpeditionHudComponent>(air);
+        foreach (var transit in mission.TransitMaps)
+        {
+            if (!TerminatingOrDeleted(transit))
+                RemCompDeferred<ExpeditionHudComponent>(transit);
+        }
+    }
+    // SCM-end
 
     private List<EntityUid>? GetObjectives(EntityUid mapUid)
     {

@@ -6,6 +6,7 @@
 using System;
 using System.Numerics;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared._RMC14.Weapons.Ranged.Prediction; // SCM
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.GameObjects;
@@ -18,6 +19,68 @@ namespace Content.IntegrationTests.Tests._SCM;
 [TestFixture]
 public sealed class ShuttleGunneryTest
 {
+    // SCM-start
+    [Test]
+    public async Task PredictedProjectileOutlivesShooter()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        var map = await pair.CreateTestMap();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var client = pair.Client.EntMan;
+        EntityUid shooter = default;
+        EntityUid projectile = default;
+        NetEntity netShooter = default;
+        NetEntity netProjectile = default;
+
+        await server.WaitPost(() =>
+        {
+            var viewer = entities.SpawnEntity("MobHuman", map.GridCoords);
+            server.PlayerMan.SetAttachedEntity(pair.Player!, viewer);
+            shooter = entities.SpawnEntity(null, map.GridCoords);
+            projectile = entities.SpawnEntity(null, map.GridCoords);
+            var predicted = entities.AddComponent<PredictedProjectileServerComponent>(projectile);
+            predicted.ClientId = projectile.Id;
+            predicted.ClientEnt = shooter;
+            netShooter = entities.GetNetEntity(shooter);
+            netProjectile = entities.GetNetEntity(projectile);
+        });
+
+        await CheckClient(netShooter);
+        await server.WaitPost(() =>
+        {
+            entities.DeleteEntity(shooter);
+            entities.Dirty(projectile, entities.GetComponent<PredictedProjectileServerComponent>(projectile));
+        });
+        await CheckClient(NetEntity.Invalid);
+
+        await server.WaitAssertion(() =>
+        {
+            var predicted = entities.GetComponent<PredictedProjectileServerComponent>(projectile);
+            Assert.That(predicted.ClientEnt, Is.EqualTo(shooter));
+            predicted.ClientEnt = null;
+            entities.Dirty(projectile, predicted);
+        });
+        await CheckClient(null);
+
+        async Task CheckClient(NetEntity? expected)
+        {
+            await pair.RunTicksSync(5);
+            await pair.Client.WaitAssertion(() =>
+            {
+                var predicted = client.GetComponent<PredictedProjectileServerComponent>(client.GetEntity(netProjectile));
+                Assert.That(predicted.ClientId, Is.EqualTo(projectile.Id));
+                if (expected is { Valid: true })
+                    Assert.That(predicted.ClientEnt, Is.Not.EqualTo(EntityUid.Invalid));
+                Assert.That(predicted.ClientEnt, Is.EqualTo(client.GetEntity(expected)));
+            });
+        }
+
+        await server.WaitPost(() => server.PlayerMan.SetAttachedEntity(pair.Player!, null));
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task FangOnMovingGrid()
     {

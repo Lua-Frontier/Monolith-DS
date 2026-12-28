@@ -6,19 +6,24 @@
 // Set per-entity every frame by TileEntityShaderSystem:
 //   PIXELS_PER_TILE - render-target pixels one world tile covers.
 //   GROUND          - the sprite's bottom edge, in tiles from the sprite's centre.
-//   TILE_RECT       - xy = bottom-left, zw = top-right of the run of tiles sharing this shader
-//                     around the entity, in tiles from the sprite's centre.
+//   WG_ORIGIN       - xy = target centre in the mask, zw = screen offset from the hull in tiles.
 
-// Not a stylistic choice. Clyde renders the sprite into the post-shader target with lighting already
-// applied (Clyde.HLR.cs: "necessary for light application"), then blits that target through this
-// shader. A lit blit samples the light map a second time and multiplies, so the entity comes out
-// visibly darker than everything around it. Unshaded here means "already lit", not "ignore light".
-light_mode unshaded;
+#include "/Textures/_SCM/Liquids/surf.swsl" // SCM
 
 uniform highp float PIXELS_PER_TILE;
 uniform highp float GROUND;
 uniform highp float WG_VERTICAL_OFFSET; // WOLFGATE(Liquids): bob and sink loose objects without moving hitboxes
-uniform highp vec4 TILE_RECT;
+// SCM-start
+uniform highp vec4 WG_ORIGIN;
+uniform highp vec4 WG_AXES;
+uniform highp vec4 WG_ROWS_A;
+uniform highp vec4 WG_ROWS_B;
+uniform highp vec4 WG_ROWS_C;
+uniform highp float WG_SEABED;
+uniform highp float WG_VEHICLE;
+uniform highp vec2 WG_MASK_BASE;
+uniform highp float WG_FOAM;
+// SCM-end
 
 // How far up from the bottom of the sprite the liquid comes, in tiles.
 uniform highp float SUBMERGE_HEIGHT;
@@ -44,6 +49,69 @@ uniform highp float SURFACE_FALLOFF;
 uniform highp float SURFACE_WOBBLE;
 uniform highp float SURFACE_FREQUENCY;
 
+// SCM-start
+// Twelve cells fit in one exact highp float. Keep wet/dry boundaries on the grid as the camera turns.
+highp float depthBand(highp vec2 cell)
+{
+    highp vec4 rows = cell.y < 4.0 ? WG_ROWS_A : (cell.y < 8.0 ? WG_ROWS_B : WG_ROWS_C);
+    highp float index = mod(cell.y, 4.0);
+    highp float row = index < 2.0 ? (index < 1.0 ? rows.x : rows.y) : (index < 3.0 ? rows.z : rows.w);
+    return step(0.0, cell.x) * step(cell.x, 11.0) * step(0.0, cell.y) * step(cell.y, 11.0)
+        * mod(floor(row / exp2(2.0 * clamp(cell.x, 0.0, 11.0))), 4.0);
+}
+
+highp float hullCover(highp float band)
+{
+    if (WG_VEHICLE > 1.5)
+        return step(2.5, band);
+    return band < 0.5 ? 0.0 : (band < 1.5 ? 0.24 : (band < 2.5 ? 0.60 : 1.0));
+}
+
+highp float vehicleCover(highp vec2 pos, highp float band)
+{
+    highp float base = hullCover(band);
+    if (base == 0.0)
+        return 0.0;
+
+    // Interpolate depths on the wet side only. A roof, deck or dry track stays dry.
+    highp vec2 rel = fract(pos) - 0.5;
+    highp vec2 d = 0.5 - abs(rel);
+    highp vec2 n = sign(rel);
+    highp vec2 cell = floor(pos);
+    highp vec4 levels = vec4(base, hullCover(depthBand(cell + vec2(n.x, 0.0))),
+        hullCover(depthBand(cell + vec2(0.0, n.y))), hullCover(depthBand(cell + n)));
+    highp vec2 blend = 0.5 * (1.0 - smoothstep(vec2(0.0), vec2(0.40), d));
+    highp vec4 weights = vec4(1.0 - blend.x, blend.x, 1.0 - blend.x, blend.x)
+        * vec4(1.0 - blend.y, 1.0 - blend.y, blend.y, blend.y);
+    highp float cover = dot(levels, weights) / dot(step(vec4(0.01), levels), weights);
+
+    highp float edge = levels.w == 0.0 ? length(d) : 1.0;
+    if (levels.y == 0.0)
+        edge = min(edge, d.x);
+    if (levels.z == 0.0)
+        edge = min(edge, d.y);
+    if (edge < 0.46)
+    {
+        highp vec2 tilePos = WG_MASK_BASE + pos;
+        highp float t = TIME * 0.68;
+        highp float surge = surgeAt(tilePos, t, waveY(floor(tilePos * 32.0) / 32.0, t));
+        cover *= smoothstep(0.0, max(0.09, 0.46 - 0.84 * surge), edge);
+    }
+    return cover;
+}
+
+// Sample the silhouette of the physical body only. Do not outline guns, passengers or cabin layers.
+highp float hullEdge(highp vec2 uv, highp vec2 delta)
+{
+    highp vec2 margin = TEXTURE_PIXEL_SIZE * 0.5;
+    highp vec2 hi = vec2(1.0) - margin;
+    return max(max(texture2D(TEXTURE, clamp(uv + vec2(delta.x, 0.0), margin, hi)).a,
+                   texture2D(TEXTURE, clamp(uv - vec2(delta.x, 0.0), margin, hi)).a),
+               max(texture2D(TEXTURE, clamp(uv + vec2(0.0, delta.y), margin, hi)).a,
+                   texture2D(TEXTURE, clamp(uv - vec2(0.0, delta.y), margin, hi)).a));
+}
+// SCM-end
+
 void fragment()
 {
     highp vec2 uv = UV;
@@ -58,7 +126,13 @@ void fragment()
     //
     // TEXTURE_PIXEL_SIZE is one over the target's size, which turns UV into pixels and then tiles,
     // so at least the units survive the target being resized between sprites.
-    highp vec2 pos = (uv - 0.5) / (TEXTURE_PIXEL_SIZE * PIXELS_PER_TILE);
+    // SCM-start
+    highp vec2 offset = (uv - 0.5) / (TEXTURE_PIXEL_SIZE * PIXELS_PER_TILE);
+    highp vec2 pos = offset + WG_ORIGIN.zw;
+    highp vec2 maskPos = WG_ORIGIN.xy + WG_AXES.xy * offset.x + WG_AXES.zw * offset.y;
+    highp float band = depthBand(floor(maskPos));
+    highp float inside = step(0.5, band);
+    // SCM-end
 
     // Vertical ripple, used to displace the submerged part sideways.
     highp float ripple =
@@ -76,28 +150,27 @@ void fragment()
     // is supposed to be covering.
     highp float line = GROUND + SUBMERGE_HEIGHT + swell * SURFACE_WOBBLE;
 
-    // Only treat this fragment as wet if it is actually over liquid. This is the clamp: without it
-    // the submerged band runs the full width of the sprite and spills over dry neighbouring tiles
-    // when standing at the water's edge.
-    highp float inside =
-        step(TILE_RECT.x, pos.x) * step(pos.x, TILE_RECT.z) *
-        step(TILE_RECT.y, pos.y) * step(pos.y, TILE_RECT.w);
-
     highp float below = step(pos.y, line);
     highp float submerged = below * inside;
 
-    // Below the waterline but past the edge of the liquid: cut it entirely rather than letting it
-    // fall through to normal rendering. What is under water is only visible through the water, so
-    // where the water stops there is nothing to see through and the sprite simply ends.
-    highp float cut = below * (1.0 - inside);
+    // SCM: solid ground preserves a surface sprite and hides the seabed behind it.
+    highp float cut = WG_SEABED * (1.0 - inside);
 
     // Ease the refraction in with depth. At full strength right at the boundary the top row of the
     // distorted part is offset while the row above it is not, which reads as a tear along the line.
     highp float depth = clamp((line - pos.y) / max(WAVE_FADE, 0.0001), 0.0, 1.0);
 
+    // SCM-start: vehicle sprites are top-down. Screen Y has no relation to the height of a wheel or turret.
+    if (WG_VEHICLE > 0.5)
+    {
+        submerged = vehicleCover(maskPos, band);
+        depth = submerged;
+    }
+    // SCM-end
+
     // Back out of tiles into UV to actually move the sample.
     highp vec2 sampleUv = uv;
-    sampleUv.y -= WG_VERTICAL_OFFSET * PIXELS_PER_TILE * TEXTURE_PIXEL_SIZE.y; // WOLFGATE(Liquids): vertical travel relative to the surface
+    sampleUv.y -= WG_VERTICAL_OFFSET * inside * PIXELS_PER_TILE * TEXTURE_PIXEL_SIZE.y; // SCM
     sampleUv.x += ripple * WAVE_AMPLITUDE * submerged * depth * PIXELS_PER_TILE * TEXTURE_PIXEL_SIZE.x;
 
     // Refraction can push the sample off the render target. Zeroing rather than clamping keeps the
@@ -108,24 +181,43 @@ void fragment()
 
     highp vec4 tex = zTexture(sampleUv) * inBounds;
 
-    // WOLFGATE(Liquids) START: retain coverage on the premultiplied post-shader target
-    // tex.rgb = mix(tex.rgb, TINT.rgb, TINT_STRENGTH * submerged);
-    // tex.a *= mix(1.0, SUBMERGED_ALPHA, submerged) * (1.0 - cut);
-    tex.rgb = mix(tex.rgb, TINT.rgb * tex.a, TINT_STRENGTH * submerged);
+    // SCM-start: Wolfgate #1253. Only the added water colour needs lighting, the body is already lit.
+    highp vec3 waterLight = texture2D(lightMap, SCREEN_UV).rgb;
+    lightSample = vec3(1.0);
+    highp float hullAlpha = tex.a;
+    tex.rgb = mix(tex.rgb, TINT.rgb * waterLight * tex.a, TINT_STRENGTH * submerged);
     tex *= mix(1.0, SUBMERGED_ALPHA, submerged) * (1.0 - cut);
-    // WOLFGATE END
+
+    if (WG_VEHICLE > 0.5 && WG_FOAM > 0.0 && submerged > 0.0 && hullAlpha < 0.5)
+    {
+        highp vec2 px = TEXTURE_PIXEL_SIZE * max(1.0, PIXELS_PER_TILE / 32.0);
+        highp float contact = max(hullEdge(sampleUv, px), 0.54 * hullEdge(sampleUv, 2.15 * px));
+        if (contact > 0.3)
+        {
+            highp vec2 p = floor((WG_MASK_BASE + maskPos) * 32.0) / 32.0;
+            highp float t = TIME * 0.68;
+            highp float a = sin(p.x * 4.7 + sin(p.y * 3.2 + t) * 1.4 + t);
+            highp float b = waveY(p, t);
+            highp vec2 drift = p + vec2(b * 0.08 + t * 0.11, a * 0.05 - t * 0.06);
+            highp float froth = vnoise(drift * vec2(9.0, 13.0));
+            highp float foam = WG_FOAM * smoothstep(0.0, 0.24, submerged)
+                * smoothstep(0.40, 0.83, froth) * contact * (1.0 - hullAlpha);
+            tex += vec4(vec3(0.81, 0.93, 0.96) * waterLight, 1.0) * foam;
+        }
+    }
+    // SCM-end
 
     // The meniscus sits on top of the line and never below it, so it covers the seam instead of
     // bleeding down into the distorted part. Only colour is touched, never alpha: tinting a
     // transparent fragment is invisible, which keeps the highlight on the body rather than drawing
     // a line across open air beside it.
     highp float surface =
-        inside * step(line, pos.y)
+        inside * (1.0 - step(0.5, WG_VEHICLE)) * step(line, pos.y) // SCM
         * (1.0 - smoothstep(SURFACE_WIDTH * SURFACE_FALLOFF, SURFACE_WIDTH, pos.y - line));
 
     // WOLFGATE(Liquids) START: confine the highlight to the swimmer's silhouette
     // tex.rgb = mix(tex.rgb, SURFACE_COLOR.rgb, surface * SURFACE_COLOR.a);
-    tex.rgb = mix(tex.rgb, SURFACE_COLOR.rgb * tex.a, surface * SURFACE_COLOR.a);
+    tex.rgb = mix(tex.rgb, SURFACE_COLOR.rgb * waterLight * tex.a, surface * SURFACE_COLOR.a); // SCM
     if (tex.a < 0.001)
         discard;
     // WOLFGATE END

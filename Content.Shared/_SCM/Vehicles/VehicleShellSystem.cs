@@ -17,6 +17,7 @@ public sealed partial class VehicleShellSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private HardpointSystem _hardpoints = default!; // SCM
     [Dependency] private VehicleTurretSystem _turret = default!;
 
     public override void Initialize()
@@ -145,10 +146,12 @@ public sealed partial class VehicleShellSystem : EntitySystem
 
     public bool TryFindShellTarget(EntityUid vehicle, string ammoType, out Entity<VehicleShellMagazineComponent> target, out int index)
     {
-        if (TryComp<VehicleTurretComponent>(vehicle, out var turret) &&
-            _turret.TryGetSelectedWeapon(vehicle, turret, out var weapon, out _) &&
+        // SCM-start
+        // Заряжаем установленную пушку и при выбранном пулемёте или дымовой установке.
+        if (_hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out var weapon, out _) &&
             TryComp<VehicleShellMagazineComponent>(weapon, out var mag))
         {
+            // SCM-end
             for (var i = 0; i < mag.Shells.Count; i++)
             {
                 if (mag.Shells[i].AmmoType != ammoType || GetCount(mag, i) >= mag.Shells[i].Capacity)

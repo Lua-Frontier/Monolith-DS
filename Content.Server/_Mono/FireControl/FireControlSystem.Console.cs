@@ -14,7 +14,6 @@ using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Events;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -48,6 +47,7 @@ public sealed partial class FireControlSystem : EntitySystem
         SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleRefreshServerMessage>(OnRefreshServer);
         SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleFireMessage>(OnFire);
         SubscribeLocalEvent<FireControlConsoleComponent, BoundUIOpenedEvent>(OnUIOpened);
+        SubscribeLocalEvent<FireControlConsoleComponent, BoundUIClosedEvent>(OnUIClosed); // SCM
         SubscribeLocalEvent<FireControlConsoleComponent, ActivatableUIOpenAttemptEvent>(OnConsoleUIOpenAttempt);
     }
 
@@ -211,8 +211,26 @@ public sealed partial class FireControlSystem : EntitySystem
 
     public void OnUIOpened(EntityUid uid, FireControlConsoleComponent component, BoundUIOpenedEvent args)
     {
-        UpdateUi(uid, component);
+        // SCM-start
+        if (args.UiKey is FireControlConsoleUiKey.Key)
+            UpdateUi(uid, component);
+        // SCM-end
     }
+
+    // SCM-start
+    private void OnUIClosed(EntityUid uid, FireControlConsoleComponent component, BoundUIClosedEvent args)
+    {
+        if (args.UiKey is not FireControlConsoleUiKey.Key || _ui.IsUiOpen(uid, FireControlConsoleUiKey.Key))
+            return;
+
+        _ui.SetUiState(uid, FireControlConsoleUiKey.Key, null);
+        if (component.DockState == null)
+            return;
+
+        component.DockState = null;
+        Dirty(uid, component);
+    }
+    // SCM-end
 
     private void OnConsoleUIOpenAttempt(
         EntityUid uid,
@@ -318,8 +336,6 @@ public sealed partial class FireControlSystem : EntitySystem
             return;
 // SCM-end.
 
-        NavInterfaceState navState = _shuttleConsoleSystem.GetNavState(uid, _shuttleConsoleSystem.GetAllDocks());
-
         var array = Array.Empty<FireControllableEntry>(); // Lua: entries are built in BuildControllableEntries
         if (component.ConnectedServer != null && TryComp<FireControlServerComponent>(component.ConnectedServer, out var server))
         {
@@ -329,6 +345,16 @@ public sealed partial class FireControlSystem : EntitySystem
             array = BuildControllableEntries(server); // Lua
         }
 
+        // SCM-start
+        var docks = _shuttleConsoleSystem.GetAllDocks();
+        if (!ReferenceEquals(component.DockState?.Docks, docks))
+        {
+            component.DockState = new DockingInterfaceState(docks);
+            Dirty(uid, component);
+        }
+
+        var navState = _shuttleConsoleSystem.GetNavState(uid, []);
+        // SCM-end
         var state = new FireControlConsoleBoundInterfaceState(component.ConnectedServer != null, array, navState);
         _ui.SetUiState(uid, FireControlConsoleUiKey.Key, state);
     }
@@ -339,10 +365,13 @@ public sealed partial class FireControlSystem : EntitySystem
     /// </summary>
     public FireControllableEntry[] BuildControllableEntries(FireControlServerComponent server)
     {
-        var controllables = new List<FireControllableEntry>();
+        // SCM-start
+        var controllables = new FireControllableEntry[server.Controlled.Count];
+        var index = 0;
         foreach (var controllable in server.Controlled)
         {
-            var controlled = new FireControllableEntry();
+            ref var controlled = ref controllables[index++];
+            // SCM-end
             controlled.NetEntity = GetNetEntity(controllable);
             controlled.Coordinates = GetNetCoordinates(Transform(controllable).Coordinates);
             controlled.Name = MetaData(controllable).EntityName;
@@ -365,11 +394,9 @@ public sealed partial class FireControlSystem : EntitySystem
                 controlled.ReloadEnd = reloadEnd;
             }
             // End SCM
-
-            controllables.Add(controlled);
         }
 
-        return controllables.ToArray();
+        return controllables; // SCM
     }
     // Lua-end
 
@@ -420,16 +447,7 @@ public sealed partial class FireControlSystem : EntitySystem
             }
         }
 
-        if (TryComp<ProjectileBatteryAmmoProviderComponent>(weaponEntity, out _)
-            || TryComp<HitscanBatteryAmmoProviderComponent>(weaponEntity, out _)
-            )
-        {
-            var amm = new GetAmmoCountEvent();
-            RaiseLocalEvent(weaponEntity, ref amm, false);
-            return (amm.Count, true);
-        }
-
-        return (null, false);
+        return (null, false); // SCM: both battery providers already returned above.
     }
 
     /// <summary>

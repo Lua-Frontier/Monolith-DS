@@ -78,3 +78,19 @@
   technologyPrerequisites:
   - ViperGroupApparel
   position: 6, 7
+
+# SCM-start
+- type: technology
+  id: ViperGroupHypospray
+  name: research-technology-viper-group-hypospray
+  entityIcon: HyposprayViperGroup
+  discipline: Ussp
+  tier: 2
+  cost: 25000
+  recipeUnlocks:
+  - HyposprayViperGroup
+  technologyPrerequisites:
+  - ViperGroupApparel
+  - HypoMiniLimitedEdition
+  position: 7, 8
+# SCM-end

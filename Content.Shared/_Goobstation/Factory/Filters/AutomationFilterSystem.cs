@@ -356,15 +356,26 @@ public sealed partial class AutomationFilterSystem : EntitySystem
         return ev.Size;
     }
 
+    // SCM-start
+    public bool CanTakeFromStack(EntityUid? filter, EntityUid item, int split)
+    {
+        return (split == 0 || !_stackQuery.TryComp(item, out var stack) || stack.Count >= split) &&
+               IsAllowed(filter, item);
+    }
+    // SCM-end
+
     public EntityUid? TrySplit(EntityUid? filter, EntityUid item)
     {
         // if it's 0 don't need to split, take the item out directly
         var split = GetSplitSize(filter);
-        if (split == 0)
+        // SCM-start
+        if (split == 0 || !_stackQuery.TryComp(item, out var stack))
             return item;
+        if (stack.Count < split)
+            return null;
+        // SCM-end
 
         // don't need to split if it's already a multiple of the split size
-        var stack = Comp<StackComponent>(item);
         var excess = stack.Count % split;
         if (excess == 0)
             return item;

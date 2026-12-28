@@ -1,0 +1,9 @@
+// SCM - AGPLv3, Copyright (c) 2026 SCM Contributors.
+void fragment() {
+    // Vehicle hull and turret RSIs use alpha up to 128/255 for shadows. Test before cabin fade.
+    highp vec4 pixel = zTexture(UV);
+    if (pixel.a < 0.51)
+        discard;
+
+    COLOR = pixel;
+}

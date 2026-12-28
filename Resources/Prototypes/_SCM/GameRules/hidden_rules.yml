@@ -63,10 +63,10 @@
   - PortstrikeAnnounceRuleSeconds5
   - RoundEndRuleHour2
   - RoundEndRuleMinute2
-  # Crocus mode is disabled
-  - PDVObjectivesCrocus
-  - CrocusAnnouncementMinuteRoundStart
-  - CrocusAnnouncementMinute10m
+  # Verdansk mode is disabled
+  - PDVObjectivesVerdansk # SCM
+  - VerdanskAnnouncementMinuteRoundStart # SCM
+  - VerdanskAnnouncementMinute10m # SCM
   # Chimera and Asakim leftovers that nothing starts
   - MonoChimeraSTCShuttleSpawnerSchedulerTier2
   - MonoAsakimSTCShuttleSpawnerSchedulerApocalypse

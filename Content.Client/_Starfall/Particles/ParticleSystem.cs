@@ -79,8 +79,10 @@ public sealed partial class ParticleSystem : EntitySystem
         _overlay = new ParticleOverlay(this);
         _overlayManager.AddOverlay(_overlay);
 
-        _cfg.OnValueChanged(CCVars.ParticleQuality, OnQualityChanged, invokeImmediately: true);
-        _cfg.OnValueChanged(CCVars.ParticleGlobalBudget, v => _globalBudget = v, invokeImmediately: true);
+        // SCM-start
+        Subs.CVar(_cfg, CCVars.ParticleQuality, OnQualityChanged, true);
+        Subs.CVar(_cfg, CCVars.ParticleGlobalBudget, v => _globalBudget = v, true);
+        // SCM-end
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded); // SCM
     }
 
@@ -94,7 +96,6 @@ public sealed partial class ParticleSystem : EntitySystem
     public override void Shutdown()
     {
         base.Shutdown();
-        _cfg.UnsubValueChanged(CCVars.ParticleQuality, OnQualityChanged);
         _overlayManager.RemoveOverlay(_overlay);
         _emitters.Clear();
     }

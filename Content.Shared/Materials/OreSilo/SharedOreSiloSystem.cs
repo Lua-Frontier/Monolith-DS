@@ -56,10 +56,19 @@ public abstract partial class SharedOreSiloSystem : EntitySystem
             var inverseMats = new Dictionary<string, int>();
             foreach (var (mat, amount) in clientMats)
             {
+                if (!_materialStorage.CanChangeMaterialAmount(ent.Owner, mat, amount, localOnly: true)) // SCM
+                    return;
                 inverseMats.Add(mat, -amount);
             }
-            _materialStorage.TryChangeMaterialAmount(client, inverseMats, localOnly: true);
-            _materialStorage.TryChangeMaterialAmount(ent.Owner, clientMats);
+            // SCM-start
+            if (!_materialStorage.TryChangeMaterialAmount(client, inverseMats, localOnly: true))
+                return;
+            if (!_materialStorage.TryChangeMaterialAmount(ent.Owner, clientMats, localOnly: true))
+            {
+                _materialStorage.TryChangeMaterialAmount(client, clientMats, localOnly: true);
+                return;
+            }
+            // SCM-end
 
             ent.Comp.Clients.Add(client);
             Dirty(ent);
@@ -129,9 +138,13 @@ public abstract partial class SharedOreSiloSystem : EntitySystem
 
         foreach (var (mat, amount) in args.Materials)
         {
-            if (!_materialStorage.TryChangeMaterialAmount(silo, mat, amount, materialStorage))
-                continue;
-            args.Materials[mat] = 0;
+            // SCM-start
+            var change = amount < 0
+                ? Math.Max(amount, -_materialStorage.GetMaterialAmount(silo, mat, materialStorage, localOnly: true))
+                : amount;
+            if (change != 0 && _materialStorage.TryChangeMaterialAmount(silo, mat, change, materialStorage, localOnly: true))
+                args.Materials[mat] = amount - change;
+            // SCM-end
         }
     }
 

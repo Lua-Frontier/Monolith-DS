@@ -1,4 +1,6 @@
+using Content.Shared._Scp.ScpCCVars; // SCM
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration; // SCM
 using Robust.Shared.Player;
 
 namespace Content.Client._Scp.Vignette;
@@ -7,6 +9,7 @@ namespace Content.Client._Scp.Vignette;
 public sealed partial class VignetteOverlaySystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // SCM
 
     private VignetteOverlay _overlay = default!;
 
@@ -15,6 +18,7 @@ public sealed partial class VignetteOverlaySystem : EntitySystem
         base.Initialize();
 
         _overlay = new ();
+        Subs.CVar(_cfg, ScpCCVars.VignetteEnabled, enabled => _overlay.Enabled = enabled, true); // SCM
 
         SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<LocalPlayerDetachedEvent>(OnPlayerDetached);

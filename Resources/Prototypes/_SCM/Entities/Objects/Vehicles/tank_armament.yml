@@ -1,0 +1,844 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+# Adapted from Wolfgate Vehicles/Hardpoints/{tank,spp}_weapons, CMU/military_weapons and Weapons/projectiles.
+- type: entity
+  abstract: true
+  parent: SCMHumveeHardpointBase
+  id: SCMTankMountedGunBase
+  components:
+  - type: Gun
+    cameraRecoilScalar: 0
+    selectedMode: FullAuto
+    availableModes: [ FullAuto ]
+  - type: BallisticAmmoProvider
+    cycleable: false
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+
+- type: entity
+  abstract: true
+  parent: SCMTankMountedGunBase
+  id: SCMLongstreetGunBase
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/weapons.rsi
+  - type: HardpointItem
+    hardpointType: Cannon
+    family: Longstreet
+    visualSprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+    muzzleOffsets:
+      South: 0, -88
+      North: 0, 88
+      East: 88, 0
+      West: -88, 0
+
+- type: entity
+  parent: SCMLongstreetGunBase
+  id: SCMLongstreetMinigun
+  name: LTAAAP minigun
+  description: A rotary gun for the M34A2 and T92M. Holds 500 rounds. Long bursts increase dispersion.
+  components:
+  - type: Sprite
+    state: ltaaap_minigun
+  - type: HardpointItem
+    visualState: minigun
+    ammoType: TankMinigun
+  - type: Gun
+    fireRate: 7.1429
+    projectileSpeed: 53
+    minAngle: 2
+    maxAngle: 9
+    angleIncrease: 1.5
+    soundGunshot: /Audio/Weapons/Guns/Gunshots/minigun.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankMinigun
+    capacity: 500
+
+- type: entity
+  parent: SCMLongstreetGunBase
+  id: SCMLongstreetAce
+  name: ACE autocannon
+  description: An automatic cannon for the M34A2 and T92M. Holds 40 rounds.
+  components:
+  - type: Sprite
+    state: ace_autocannon
+  - type: HardpointItem
+    visualState: ace
+    ammoType: TankAce
+  - type: Gun
+    fireRate: 1.4286
+    projectileSpeed: 50
+    soundGunshot: /Audio/_SCM/Vehicles/Weapons/dual_autocannon_fire.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankAce
+    capacity: 40
+
+- type: entity
+  parent: SCMLongstreetGunBase
+  id: SCMLongstreetDrgn
+  name: DRGN flamethrower
+  description: A flamethrower for the M34A2 and T92M. Its fuel bursts on impact or after about 16 metres. Holds 60 charges.
+  components:
+  - type: Sprite
+    state: drgn_flamer
+  - type: HardpointItem
+    visualState: drgn
+    ammoType: TankDrgn
+  - type: Gun
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    fireRate: 0.5
+    projectileSpeed: 53
+    minAngle: 0
+    maxAngle: 0
+    soundGunshot: /Audio/_SCM/Vehicles/Weapons/gun_flamethrower2.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankDrgn
+    capacity: 60
+
+- type: entity
+  abstract: true
+  parent: SCMTankSupportBase
+  id: SCMTankSupportGunBase
+  components:
+  - type: BallisticAmmoProvider
+    cycleable: false
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: HardpointItem
+    visualSprite: _SCM/Structures/Vehicles/Tank/modules.rsi
+    muzzleOffsets:
+      South: 18, -28
+      North: -18, 28
+      East: 28, 18
+      West: -28, -18
+  - type: Gun
+    cameraRecoilScalar: 0
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    minAngle: 0
+    maxAngle: 0
+
+- type: entity
+  parent: SCMTankSupportGunBase
+  id: SCMTankSmoke
+  name: smoke discharger
+  description: A smoke discharger for the M34A2 and T92M. Each of its six salvos fires three grenades that create a screen on solid ground.
+  components:
+  - type: Sprite
+    state: smoke
+  - type: HardpointItem
+    visualState: smoke
+    ammoType: TankSmoke
+  - type: Gun
+    fireRate: 0.6
+    projectileSpeed: 18
+    soundGunshot: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankSmoke
+    capacity: 6
+
+- type: entity
+  parent: SCMTankSupportGunBase
+  id: SCMTankFlare
+  name: flare launcher
+  description: A flare launcher for the M34A2 and T92M. Holds ten flares that burn for 45 seconds each.
+  components:
+  - type: Sprite
+    state: flare
+  - type: HardpointItem
+    visualState: flare
+    ammoType: TankFlare
+  - type: Gun
+    fireRate: 0.5
+    projectileSpeed: 20
+    soundGunshot: /Audio/Weapons/Guns/Gunshots/flaregun.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankFlare
+    capacity: 10
+
+- type: entity
+  parent: SCMTankMountedGunBase
+  id: SCMFVAutocannon
+  name: L26A2 45 mm autocannon
+  description: A 40-round 45 mm autocannon for the FV150. Refill it with an ACE ammunition crate.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/hardpoints.rsi
+    state: heavy_autocannon
+  - type: HardpointItem
+    hardpointType: Cannon
+    family: Tank
+    visualState: heavy_autocannon_0
+    ammoType: TankAce
+    muzzleOffsets:
+      South: -2, -41
+      North: 0, 39
+      East: 40, 6
+      West: -40, 6
+  - type: Gun
+    fireRate: 1.6
+    projectileSpeed: 50
+    soundGunshot: /Audio/_SCM/Vehicles/Weapons/autocannon_fire.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankFVAutocannon
+    capacity: 40
+
+- type: entity
+  parent: SCMTankMountedGunBase
+  id: SCMFVElectrolaser
+  name: L215A1 heavy electrolaser
+  description: A heavy electrolaser for the FV150. Its 520-charge power bank feeds a slow stream of high-energy bolts.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/fv_weapons.rsi
+    state: heavy_electrolaser
+  - type: HardpointItem
+    hardpointType: Cannon
+    family: Tank
+    visualSprite: _SCM/Structures/Vehicles/Tank/fv_modules.rsi
+    visualState: heavy_electrolaser_0
+    ammoType: TankElectrolaser
+    muzzleOffsets:
+      South: -2, -41
+      North: 0, 39
+      East: 46, 6
+      West: -46, 6
+  - type: Gun
+    fireRate: 0.3
+    projectileSpeed: 60
+    soundGunshot: /Audio/_SCM/Vehicles/Weapons/dual_autocannon_fire.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankElectrolaser
+    capacity: 520
+
+- type: entity
+  parent: SCMTankMountedGunBase
+  id: SCMFVCupola
+  name: L98 machine gun
+  description: An auxiliary machine gun for the FV150. Holds 500 rounds.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/fv_weapons.rsi
+    state: mounted_cupola
+  - type: HardpointItem
+    hardpointType: Launcher
+    family: Tank
+    visualSprite: _SCM/Structures/Vehicles/Tank/fv_modules.rsi
+    visualState: mounted_cupola_0
+    ammoType: TankCupola
+    muzzleOffsets:
+      South: -10, -36
+      North: 11.5, 32
+      East: 38, -10
+      West: -38, 12
+  - type: Gun
+    fireRate: 3.5
+    projectileSpeed: 62
+    minAngle: 2.3
+    maxAngle: 2.3
+    soundGunshot: /Audio/_SCM/Vehicles/Weapons/gun_ml66a_2.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankL98
+    capacity: 500
+
+- type: entity
+  parent: SCMTankSmoke
+  id: SCMFVSmoke
+  name: L-39T smoke discharger
+  description: A six-salvo smoke discharger for the FV150. Deploys smoke on solid ground.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/fv_weapons.rsi
+    state: slauncher_0
+  - type: HardpointItem
+    family: Tank
+    visualSprite: _SCM/Structures/Vehicles/Tank/fv_modules.rsi
+    muzzleOffsets:
+      South: 10, -36
+      North: -10, 31
+      East: 35, 8
+      West: -35, -12
+
+- type: entity
+  parent: SCMLongstreetMinigun
+  id: SCMSSP2Cannon
+  name: P-17702 rotary cannon
+  description: A 500-round SSP2 rotary cannon. Uses LTAAAP ammunition.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/spp_weapons.rsi
+    state: p17702
+  - type: HardpointItem
+    family: SSP2
+    visualState: p17702
+    visualSprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+
+- type: entity
+  parent: SCMLongstreetCannon
+  id: SCMSSP2Railgun
+  name: SSP2 railgun
+  description: An SSP2 tank gun that fires LTB shells at higher velocity with no dispersion.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/spp_weapons.rsi
+    state: railgun
+  - type: HardpointItem
+    family: SSP2
+    visualState: railgun
+    visualSprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+  - type: Gun
+    projectileSpeed: 53
+    minAngle: 0
+    maxAngle: 0
+
+- type: entity
+  abstract: true
+  parent: SCMTankMountedGunBase
+  id: SCMSSP2SecondaryGunBase
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/spp_weapons.rsi
+  - type: HardpointItem
+    hardpointType: Launcher
+    family: SSP2
+    visualSprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+    muzzleOffsets:
+      South: -15, -28
+      North: 15, 28
+      East: 28, -15
+      West: -28, 15
+
+- type: entity
+  parent: SCMSSP2SecondaryGunBase
+  id: SCMSSP2HJ35T
+  name: HJ35T missile launcher
+  description: An SSP2 anti-armour launcher. Holds five 84 mm rockets and takes 15 seconds to cycle.
+  components:
+  - type: Sprite
+    state: hj35tlauncher
+  - type: HardpointItem
+    visualState: hj35t
+    ammoType: TankHJ35T
+  - type: Gun
+    fireRate: 0.0667
+    projectileSpeed: 18
+    minAngle: 4
+    maxAngle: 4
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    soundGunshot: /Audio/_SCM/Vehicles/Weapons/m5_shoot.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankHJ35T
+    capacity: 5
+
+- type: entity
+  parent: SCMSSP2SecondaryGunBase
+  id: SCMSSP2T60P3M
+  name: T60P3M cupola
+  description: A short-range machine gun for SSP2 tanks. Holds 500 rounds.
+  components:
+  - type: Sprite
+    state: t60p3m
+  - type: HardpointItem
+    visualState: t60p3m
+    ammoType: TankCupola
+  - type: Gun
+    fireRate: 3.3333
+    projectileSpeed: 53
+    minAngle: 3
+    maxAngle: 3
+    soundGunshot: /Audio/_SCM/Vehicles/Weapons/gun_ml66a_2.ogg
+  - type: BallisticAmmoProvider
+    proto: SCMCartridgeTankT60P3M
+    capacity: 500
+
+- type: entity
+  parent: SCMTankSmoke
+  id: SCMSSP2Smoke
+  name: SSP2 smoke discharger
+  description: A six-salvo smoke discharger for SSP2 tanks. Deploys smoke on solid ground.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/spp_weapons.rsi
+    state: turret_slauncher
+  - type: HardpointItem
+    family: SSP2
+    visualSprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+
+- type: entity
+  parent: SCMTankFlare
+  id: SCMSSP2Flare
+  name: SSP2 flare launcher
+  description: A launcher for SSP2 tanks. Holds ten flares that burn for 45 seconds each.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/spp_weapons.rsi
+    state: turret_slauncher_e
+  - type: HardpointItem
+    family: SSP2
+    visualSprite: _SCM/Structures/Vehicles/Tank/spp_modules.rsi
+    visualState: smoke
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankMinigun
+  name: 10×20 mm cartridge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankMinigun
+    deleteOnSpawn: true
+
+- type: entity
+  parent: BaseBullet
+  id: SCMBulletTankMinigun
+  name: 10×20 mm bullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 40
+  - type: TimedDespawn
+    lifetime: 0.4151
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankAce
+  name: ACE shell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankAce
+    deleteOnSpawn: true
+
+- type: entity
+  parent: BaseBullet
+  id: SCMBulletTankAce
+  name: ACE shell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 60
+    soundHit: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+  - type: TimedDespawn
+    lifetime: 0.64
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankFVAutocannon
+  name: 45 mm L26A2 shell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankFVAutocannon
+    deleteOnSpawn: true
+
+- type: entity
+  parent: SCMBulletTankAce
+  id: SCMBulletTankFVAutocannon
+  name: 45 mm L26A2 shell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 75
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankL98
+  name: L98 cartridge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankL98
+    deleteOnSpawn: true
+
+- type: entity
+  parent: BaseBullet
+  id: SCMBulletTankL98
+  name: L98 bullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankT60P3M
+  name: T60P3M cartridge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankT60P3M
+    deleteOnSpawn: true
+
+- type: entity
+  parent: BaseBullet
+  id: SCMBulletTankT60P3M
+  name: T60P3M bullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 30
+  - type: TimedDespawn
+    lifetime: 0.2264
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankElectrolaser
+  name: electrolaser charge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankElectrolaser
+    deleteOnSpawn: true
+    muzzleFlash: MuzzleFlashEffectHeavyLaser
+
+- type: entity
+  parent: BulletLaser
+  id: SCMBulletTankElectrolaser
+  name: electrolaser bolt
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Structures/Power/Generation/Tesla/energy_miniball.rsi
+    layers:
+    - state: tesla_projectile
+      shader: unshaded
+  # Electrified reacts to every contact, including the usual 1.5 m fly-by sensor.
+  - type: FlyBySound
+    range: 0.1
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.15,-0.3,0.15,0.3"
+        hard: false
+        mask: [ Opaque ]
+  - type: Electrified
+    requirePower: false
+  - type: StaminaDamageOnCollide
+    damage: 15
+  - type: Projectile
+    impactEffect: BulletImpactEffect
+    damage:
+      types:
+        Piercing: 10
+        Heat: 160
+        Asphyxiation: 15
+    soundHit: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+  - type: TimedDespawn
+    lifetime: 0.5333
+
+- type: explosion
+  id: SCMTankAntiArmor
+  damagePerIntensity:
+    types:
+      Blunt: 5
+      Heat: 5
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankHJ35T
+  name: 84 mm anti-armour rocket
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankHJ35T
+    deleteOnSpawn: true
+
+- type: entity
+  parent: BulletRocket
+  id: SCMBulletTankHJ35T
+  name: 84 mm anti-armour rocket
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/rocket.rsi
+    layers:
+    - state: m5_84mm_ap
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 160
+        Heat: 150
+  - type: Explosive
+    explosionType: SCMTankAntiArmor
+    maxIntensity: 10
+    intensitySlope: 5
+    totalIntensity: 35
+    maxTileBreak: 0
+
+# Burst at first impact (also for raycast hits) or when the fuse runs out.
+- type: entity
+  abstract: true
+  parent: BaseBullet
+  id: SCMTankFusedRoundBase
+  components:
+  - type: Projectile
+    impactEffect: null
+    soundHit: null
+  - type: TriggerOnProjectileHit
+  - type: TriggerOnSpawn
+    timerOnly: true
+
+- type: explosion
+  id: SCMTankFlame
+  damagePerIntensity:
+    types:
+      Heat: 4
+  fireColor: "#ff7a1a"
+  lightColor: Orange
+  fireStates: 6
+  fireStacks: 2
+  temperature: 1500
+  throwEntitiesOnExplosion: false
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankDrgn
+  name: DRGN fuel charge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankDrgn
+    deleteOnSpawn: true
+
+- type: entity
+  parent: SCMTankFusedRoundBase
+  id: SCMBulletTankDrgn
+  name: DRGN flame jet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/flame.rsi
+    drawdepth: Effects
+    layers:
+    - state: pulse0
+      shader: unshaded
+  - type: PointLight
+    color: "#ff7a1a"
+    radius: 2.5
+    energy: 4
+  - type: OnUseTimerTrigger
+    delay: 0.3
+  - type: Projectile
+    damage:
+      types:
+        Heat: 30
+  - type: IgniteOnProjectileHit
+    fireStacks: 3
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: SCMTankFlame
+    canCreateVacuum: false
+    tileBreakScale: 0
+    maxTileBreak: 0
+    maxIntensity: 6
+    intensitySlope: 3
+    totalIntensity: 30
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankSmoke
+  name: 40 mm smoke grenade
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankSmoke
+    deleteOnSpawn: true
+
+- type: entity
+  parent: SCMTankFusedRoundBase
+  id: SCMBulletTankSmoke
+  name: 40 mm smoke grenade
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: grenade
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 30
+  - type: ProjectileSpread
+    proto: SCMBulletTankSmoke
+    count: 3
+    spread: 45
+  - type: OnUseTimerTrigger
+    delay: 0.5
+  - type: SmokeOnTrigger
+    duration: 20
+    spreadAmount: 25
+  - type: SoundOnTrigger
+    sound: /Audio/_Mono/Weapons/Grenades/smoke_bomb.ogg
+  - type: DeleteOnTrigger
+
+- type: entity
+  parent: SCMCartridgeTankBase
+  id: SCMCartridgeTankFlare
+  name: tank flare
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CartridgeAmmo
+    proto: SCMBulletTankFlare
+    deleteOnSpawn: true
+
+- type: entity
+  parent: SCMTankFusedRoundBase
+  id: SCMBulletTankFlare
+  name: tank flare
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - state: flare_base
+    - state: flare_burn
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 0
+  - type: OnUseTimerTrigger
+    delay: 0.75
+  - type: SpawnOnTrigger
+    proto: SCMTankBurningFlare
+  - type: DeleteOnTrigger
+
+- type: entity
+  id: SCMTankBurningFlare
+  name: burning flare
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - state: flare_base
+    - state: flare_burn
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 45
+  - type: PointLight
+    color: "#ff8080"
+    radius: 9
+    energy: 9
+    netsync: false
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxMinigun
+  name: LTAAAP ammunition crate
+  description: Contains 500 rounds for the LTAAAP minigun or P-17702 rotary cannon.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/ammunition.rsi
+    state: ltaa
+  - type: VehicleAmmoBox
+    ammoType: TankMinigun
+    amount: 500
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxAce
+  name: ACE ammunition crate
+  description: Contains 40 rounds for the ACE and L26A2 autocannons.
+  components:
+  - type: Sprite
+    state: ace_autocannon
+  - type: VehicleAmmoBox
+    ammoType: TankAce
+    amount: 40
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxDrgn
+  name: DRGN fuel tank
+  description: Contains enough fuel for 60 shots from a DRGN flamethrower.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/ammunition.rsi
+    state: drgn_flametank
+  - type: VehicleAmmoBox
+    ammoType: TankDrgn
+    amount: 60
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxElectrolaser
+  name: L215A1 power bank
+  description: Provides 520 charges for the L215A1 heavy electrolaser.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/ammunition.rsi
+    state: ltaa
+  - type: VehicleAmmoBox
+    ammoType: TankElectrolaser
+    amount: 520
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxCupola
+  name: cupola ammunition crate
+  description: Contains 500 rounds for the L98 and T60P3M machine guns.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/ammunition.rsi
+    state: cupola_0
+  - type: VehicleAmmoBox
+    ammoType: TankCupola
+    amount: 500
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxHJ35T
+  name: HJ35T rocket crate
+  description: Contains five 84 mm rockets for the HJ35T launcher.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/ammunition.rsi
+    state: quad_rocket
+  - type: VehicleAmmoBox
+    ammoType: TankHJ35T
+    amount: 5
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxSmoke
+  name: smoke grenade crate
+  description: Reloads a tank smoke discharger with six salvos of three grenades each.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/ammunition.rsi
+    state: slauncher_1
+  - type: VehicleAmmoBox
+    ammoType: TankSmoke
+    amount: 6
+
+- type: entity
+  parent: SCMHumveeAmmoBoxBase
+  id: SCMTankAmmoBoxFlare
+  name: tank flare crate
+  description: Contains ten flares for a tank flare launcher.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Vehicles/Tank/ammunition.rsi
+    state: slauncher_1
+  - type: VehicleAmmoBox
+    ammoType: TankFlare
+    amount: 10

@@ -69,12 +69,14 @@ public sealed partial class InteractWithOperator : HTNOperator
         }
 
 
-        if (_entManager.TryGetComponent<UseDelayComponent>(owner, out var useDelay) && _entManager.System<UseDelaySystem>().IsDelayed((owner, useDelay)) ||
-            !blackboard.TryGetValue<EntityUid>(TargetKey, out var moveTarget, _entManager) ||
+        // SCM-start
+        if (!blackboard.TryGetValue<EntityUid>(TargetKey, out var moveTarget, _entManager) ||
             !_entManager.TryGetComponent<TransformComponent>(moveTarget, out var targetXform))
-        {
+            return HTNOperatorStatus.Failed;
+
+        if (_entManager.TryGetComponent<UseDelayComponent>(owner, out var useDelay) && _entManager.System<UseDelaySystem>().IsDelayed((owner, useDelay)))
             return HTNOperatorStatus.Continuing;
-        }
+        // SCM-end
 
         if (_entManager.TryGetComponent<CombatModeComponent>(owner, out var combatMode))
         {

@@ -16,9 +16,26 @@ public sealed partial class FultonSystem : SharedFultonSystem
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<FultonBeaconComponent, ComponentShutdown>(OnBeaconShutdown); // SCM
         SubscribeLocalEvent<FultonedComponent, ComponentStartup>(OnFultonedStartup);
         SubscribeLocalEvent<FultonedComponent, ComponentShutdown>(OnFultonedShutdown);
     }
+
+    // SCM-start
+    private void OnBeaconShutdown(Entity<FultonBeaconComponent> beacon, ref ComponentShutdown args)
+    {
+        // Paused stacks can enter PVS after their beacon has already been deleted.
+        var query = AllEntityQuery<FultonComponent>();
+        while (query.MoveNext(out var uid, out var fulton))
+        {
+            if (fulton.Beacon != beacon.Owner || TerminatingOrDeleted(uid))
+                continue;
+
+            fulton.Beacon = null;
+            Dirty(uid, fulton);
+        }
+    }
+    // SCM-end
 
     private void OnFultonedShutdown(EntityUid uid, FultonedComponent component, ComponentShutdown args)
     {

@@ -33,7 +33,7 @@ public sealed class GuidebookPersonalShieldTests
             Assert.That(stats.Single(s => s.Label == "Максимальный запас поля").Value, Is.EqualTo("250 ед."));
             Assert.That(stats.Single(s => s.Label == "Восстановление поднятого поля").Value, Is.EqualTo("6 ед./с"));
             Assert.That(stats.Single(s => s.Label == "Развёртывание").Value, Is.EqualTo("1 с"));
-            Assert.That(stats.Single(s => s.Label == "Задержка после распада").Value, Is.EqualTo("60 с"));
+            Assert.That(stats.Single(s => s.Label == "Задержка после распада").Value, Is.EqualTo("25 с")); // SCM
             Assert.That(stats.Single(s => s.Label == "Самозаряд батареи").Value, Is.EqualTo("0,1 Дж/с"));
             Assert.That(stats.Single(s => s.Label == "Питание при непрерывной работе").Value, Does.Contain("150 с"));
             Assert.That(stats.Single(s => s.Label == "Бронеплиты").Value, Does.Contain("запрещена"));

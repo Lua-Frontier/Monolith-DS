@@ -1,10 +1,10 @@
-﻿wg-cavern-asclepiu-name = Подкарст
+﻿wg-cavern-verda-name = Подкарст
 wg-cavern-fervidus-name = Пепельные своды
 wg-cavern-merak-name = Песчаниковые галереи
 wg-cavern-aerumna-name = Сумеречные глубины
 wg-cavern-thrascias-name = Инеевые галереи
 wg-cavern-carcinoma-name = Утроба
-wg-cavern-asclepiu-map = Подкарст Верды
+wg-cavern-verda-map = Подкарст Верды
 wg-cavern-fervidus-map = Пепельные своды Фервидуса
 wg-cavern-merak-map = Песчаниковые галереи Мерака
 wg-cavern-aerumna-map = Сумеречные глубины Аэрумны

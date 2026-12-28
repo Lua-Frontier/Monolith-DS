@@ -38,24 +38,28 @@ uniform highp vec2 worldToScreenY;
 
 #include "/Textures/_SCM/Shaders/tartarus.swsl"
 
-// Two angular speeds shear the filaments without winding up over long rounds.
-// Filter radial detail by the projected pixel width, including on the mass scanner.
-highp float plasmaStrands(highp vec2 flow, highp float across, highp float speed, highp float footprint) {
-    highp float turn = TIME * rotationSpeed * speed;
-    highp vec2 inner = wreckRotate(flow, turn);
-    highp vec2 outer = wreckRotate(flow, turn * 0.63);
-    highp float broad = noise(outer * 2.36 + vec2(across * 2.34, across * 0.72));
-    highp float folds = noise(inner * 3.35 + vec2(across * 6.1, across * 1.3) + broad * 0.32);
-    highp float resolved = 1.0 - smoothstep(0.048, 0.125, footprint);
-    highp float body = broad * 0.42 + folds * 0.37 * resolved;
-    highp float fine = 1.0 - smoothstep(0.012, 0.051, footprint);
-    if (fine > 0.0) {
-        highp float strand = noise(outer * 5.3 + vec2(across * 14.0, across * 2.7) + folds * 0.37);
-        body += strand * 0.41 * fine;
-        highp float detail = 1.0 - smoothstep(0.0015, 0.011, footprint);
-        if (detail > 0.0) {
-            highp vec2 threads = inner * 8.6 + vec2(across * 48.0, across * 9.0);
-            body += fbm(threads + strand * 0.74 + folds * 0.38) * 0.61 * detail;
+// SCM-start
+// Keep the radial noise coordinate almost fixed along each orbit. The two
+// moving directions vary emission without stretching the bands over time.
+highp float plasmaStrands(highp vec2 flow, highp float orbit, highp float footprint) {
+    if (footprint >= 0.16) {
+        return 0.0;
+    }
+    highp float turn = TIME * rotationSpeed;
+    highp vec2 drift = wreckRotate(flow, turn * 0.58);
+    highp float broad = noise(vec2(orbit * 3.4 + drift.x * 0.11, drift.y * 1.24 + orbit * 0.67));
+    highp float body = broad * 0.33 * (1.0 - smoothstep(0.048, 0.16, footprint));
+    if (footprint < 0.052) {
+        highp vec2 current = wreckRotate(flow, turn);
+        highp float grain = noise(vec2(orbit * 11.6 + current.y * 0.18, current.x * 2.8 + orbit * 1.7));
+        body += grain * 0.43 * (1.0 - smoothstep(0.014, 0.052, footprint));
+        if (footprint < 0.024) {
+            highp float fiber = noise(vec2(orbit * 24.0 + drift.x * 0.22, drift.y * 5.3 + grain * 0.26));
+            body += fiber * 0.42 * (1.0 - smoothstep(0.007, 0.024, footprint));
+            if (footprint < 0.005) {
+                highp float thread = noise(vec2(orbit * 108.0 + current.y * 0.28, current.x * 10.4 + fiber * 0.33));
+                body += thread * 0.38 * (1.0 - smoothstep(0.0013, 0.005, footprint));
+            }
         }
     }
     return body;
@@ -67,91 +71,138 @@ highp vec3 plasmaLight(highp vec3 light) {
     return min(light, vec3(0.46)) + 0.62 * excess / (0.62 + excess);
 }
 
+// Both images sample the same gas. The hotter inner orbits show a stronger
+// difference in brightness between the approaching and receding sides.
+highp vec3 accretionLight(highp vec2 flow, highp float orbit, highp float footprint,
+    highp float facing, highp vec3 dust, highp vec3 pearl) {
+    highp float heat = 1.0 - smoothstep(1.25, 2.38, orbit);
+    highp float beam = 1.0 / (1.0 - facing * mix(0.11, 0.21, heat));
+    highp float contrast = mix(1.88, 1.52, heat) * (1.0 - 0.48 * smoothstep(2.55, 4.0, orbit));
+    highp float flux = 0.82 * beam * beam * beam * exp(contrast * plasmaStrands(flow, orbit, footprint));
+    return plasmaLight(mix(dust * 0.34, pearl, heat * 0.93) * flux);
+}
+
+// Two samples along the line of sight straddle the inclined disk.
+// The disk masks the far layer, while dust in front absorbs its light.
+highp vec4 accretionMist(highp vec2 plane, highp float tilt, highp float pixel,
+    highp float coverage, highp vec3 dust, highp vec3 pearl) {
+    highp float time = TIME * rotationSpeed;
+    highp float turn = time * 0.58;
+    highp vec2 center = wreckRotate(plane, turn);
+    highp vec2 stepXY = wreckRotate(vec2(0.0, -0.20 * cos(tilt) / sin(tilt)), turn);
+    highp vec3 drift = vec3(sin(time * 0.57), cos(time * 0.63), sin(time * 0.45));
+    highp float fine = 1.0 - smoothstep(0.006, 0.026, pixel);
+    highp vec3 light = vec3(0.0);
+    highp float transmission = 1.0;
+    for (highp int i = 0; i < 2; i++) {
+        highp float side = 1.0 - 2.0 * float(i);
+        highp vec2 pos = center + side * stepXY;
+        highp float radius = length(pos);
+        highp float envelope = smoothstep(0.85, 1.68, radius) * (1.0 - smoothstep(3.12, 4.95, radius));
+        if (i == 1) {
+            envelope *= 1.0 - coverage;
+        }
+        if (envelope <= 0.0) {
+            continue;
+        }
+
+        highp vec3 base = vec3(pos * 1.18, side * 0.74 + radius * 1.42) + vec3(3.2, 1.4, 6.7);
+        highp float mass = gasNoise(base);
+        highp vec3 folds = base.yzx * 2.83 + mass * vec3(1.23, -1.12, 0.86) + drift * 0.36;
+        highp float grain = gasNoise(folds);
+        highp float cloud = 0.62 * mass + 0.38 * grain;
+        if (fine > 0.0) {
+            cloud += (gasNoise(folds.zxy * 4.3 + grain * 1.57 - drift * 0.53) - 0.5) * 0.22 * fine;
+        }
+
+        // Compare density toward the hot center to pick out illuminated faces.
+        highp float inner = gasNoise(base - vec3(pos, radius) * 0.12);
+        highp float exposure = clamp(0.48 + 1.8 * (mass - inner) + 0.45 * (grain - cloud), 0.0, 1.0);
+        highp float alpha = 0.44 * envelope * smoothstep(0.36, 0.77, cloud);
+        highp float heat = exp(-0.74 * max(0.0, radius - 1.25));
+        highp vec3 scatter = mix(dust, pearl, 0.68 * heat);
+        light += transmission * alpha * scatter * (0.036 + heat * (0.11 + 1.48 * exposure * exposure));
+        transmission *= 1.0 - alpha;
+    }
+    return vec4(light / max(0.0001, 1.0 - transmission), 1.0 - transmission);
+}
+
 highp vec4 accretionDisk(highp vec4 composite, highp vec2 disk, highp float r, highp float pixelWidth,
-    highp float tilt, highp vec2 offset, highp float radius) {
-    // Keep the shadow and photon orbit circular, independent of the disk projection.
-    highp float x = abs(disk.x);
-    highp float y = disk.y;
+    highp float tilt) {
     highp float d = r - 1.0;
+    highp float outside = max(0.0, d);
+    highp float fade = 1.0 - smoothstep(1.55, effectRadius, r);
     highp vec3 pearl = mix(diskInnerColor, vec3(1.0), 0.37);
     highp vec3 dust = mix(diskOuterColor, diskInnerColor, 0.04);
-    // The approaching side is brighter, especially near the photon orbit.
-    highp float facing = -disk.x / max(1.0, r);
-    highp float beaming = 0.93 + 0.61 * facing + 0.15 * facing * facing;
-    highp float shadow = 1.0 - smoothstep(1.08, 1.22, r);
-    highp float spill = exp(-abs(d) * 8.0) * 0.066 * beaming;
-    composite = compositeOver(composite, vec4(dust * spill, shadow));
+    highp vec2 direction = disk / max(r, 0.001);
+    highp float facing = -direction.x * cos(tilt);
 
-    // Diffuse gas outside the lensed arc, behind the direct disk.
-    highp float halo = exp(-2.75 * max(0.0, d)) * smoothstep(1.0, 1.32, r);
-    composite = compositeOver(composite, vec4(dust * beaming, 0.58 * halo));
+    // One asymmetric crescent. Light falls off faster inside the shadow
+    // and spreads into the gas on the approaching side of the disk.
+    highp float crest = clamp(0.40 + 0.58 * direction.y + 0.19 * facing, 0.0, 1.0);
+    highp float heat = crest * crest;
+    highp float crown = smoothstep(-0.15, 0.68, direction.y);
+    // Resolve the silhouette separately from the light scattered outside it.
+    highp float edge = max(0.0025, pixelWidth * 0.85);
+    highp float horizon = smoothstep(-edge, edge, d);
+    highp float width = max(0.014, edge);
+    highp float rim = exp(-abs(d) / width) * min(1.0, 0.072 / width);
+    highp float bloom = exp(18.0 * min(d, 0.0) - 1.15 * outside) * mix(0.28, 1.0, horizon);
+    highp vec3 glow = mix(dust, diskInnerColor, 0.68 * heat);
+    highp float limb = min(r * r, 1.0);
+    highp vec3 shadow = dust * (0.0015 + 0.085 * heat * limb * limb * bloom);
+    shadow += glow * bloom * (0.055 + 0.53 * heat + 0.11 * max(0.0, facing));
+    shadow += pearl * rim * (0.04 + 0.78 * heat) * crown;
+    composite = compositeOver(composite, vec4(shadow, exp(-1.85 * outside) * fade));
 
-    // Anchor the bright inner edge to the photon orbit. Flare only the outer gas into the disk.
-    highp float above = smoothstep(-0.50, 0.12, y);
-    highp float spread = smoothstep(0.04, 0.65, d) * (1.0 - smoothstep(0.0, 0.95, y));
-    highp float upperRadius = r + 0.05 - 0.15 * spread;
-    highp float lowerRadius = 1.0 + d * (1.0 + 1.55 * smoothstep(0.0, 1.1, -y));
-    highp float arcRadius = mix(lowerRadius, upperRadius, above);
-    highp float visibility = mix(0.52, 1.0 - smoothstep(1.32, 2.12, x), above);
-    if (arcRadius > 1.05 && arcRadius < 1.82 && visibility > 0.0) {
-        highp vec2 direction = disk / r;
-        highp float u = arcRadius - 1.13;
-        highp float depth = mix(2.55, 1.0, above);
-        highp float strands = plasmaStrands(direction, u * 2.55, 0.86, pixelWidth * 2.55 * depth);
-        highp float inner = smoothstep(-0.08, 0.055, u);
-        highp float body = inner * (1.0 - smoothstep(0.10, 0.69, u));
-        highp float heat = 1.0 - smoothstep(0.015, 0.42, u - 0.045 * strands);
-        highp float energy = exp(1.55 * strands) * beaming * mix(0.62, 1.0, above);
-        highp vec3 arcLight = mix(dust * 0.27, pearl, heat) * energy;
-        composite = compositeOver(composite, vec4(plasmaLight(arcLight), visibility * body));
+    highp float pitch = sin(tilt);
+    highp vec2 plane = vec2(disk.x, disk.y / pitch);
+    highp float flatRadius = length(plane);
+    highp vec2 flow = plane / max(flatRadius, 0.001);
+
+    // The compressed reflection is visible through the foreground gas.
+    if (d > 0.0 && d < 0.45 && disk.y < 0.0) {
+        highp float source = 1.0 + 8.0 * d;
+        highp float visibility = smoothstep(0.0, 0.85, -direction.y) * smoothstep(1.0, 1.24, source);
+        visibility *= 1.0 - smoothstep(1.30, 4.60, source);
+        highp vec3 arc = accretionLight(-flow, source, pixelWidth * 8.0, facing, dust, pearl);
+        composite = compositeOver(composite, vec4(arc, visibility * 0.62));
     }
 
-    // Light scattered from the approaching limb into the surrounding gas.
-    highp float limb = smoothstep(0.35, 0.98, facing) * exp(-abs(d) * 6.0 - max(0.0, -d) * 10.0);
-    composite = compositeOver(composite, vec4(diskInnerColor, limb * 0.34));
-    highp float rimWidth = max(pixelWidth * 0.65, 0.005);
-    highp float rim = d / rimWidth;
-    highp float photon = exp(-rim * rim) * min(1.0, 0.011 / rimWidth);
-    composite = compositeOver(composite, vec4(pearl * beaming, photon * 0.85 + exp(-abs(d) * 36.0) * 0.15));
+    // Lift the far side gently without folding its bright inner orbits
+    // back onto the horizon. The foreground crosses the shadow unimpeded.
+    highp float lift = 0.17 * smoothstep(0.0, 1.0, direction.y) * exp(-1.4 * outside);
+    highp float projected = flatRadius * (1.0 - lift);
+    highp float depth = 0.045 * cos(tilt) * flow.y;
+    highp float perspective = 1.0 / max(0.1, 1.0 - depth * (projected - 1.0));
+    highp float orbit = projected * perspective;
+    highp float front = smoothstep(0.0, 0.80, -plane.y);
+    highp float reveal = mix(smoothstep(-0.020, 0.050 + 0.30 * crown, d), 1.0, front);
+    highp float diskEnd = 4.18;
+    if (orbit > 0.92 && orbit < diskEnd && reveal > 0.0) {
+        highp float footprint = pixelWidth * (1.0 + depth) * perspective * perspective * (1.0 + lift * (1.4 * r - 1.0));
+        highp float radialPixel = footprint * length(vec2(flow.x, flow.y / pitch));
+        highp vec3 gas = accretionLight(flow, orbit, radialPixel, -flow.x * cos(tilt), dust, pearl);
+        highp float blur = min(0.10, radialPixel * 0.5);
+        highp float inner = smoothstep(1.02 - blur, 1.20 + blur, orbit);
+        // Keep the last orbits continuous. Dust settles before the disk fades out.
+        highp float density = inner * (1.0 - smoothstep(2.10, diskEnd, orbit)) * reveal;
+        composite = compositeOver(composite, vec4(gas, density));
 
-    // One perspective projection for the entire disk. Positive pitch places
-    // negative Y in front. Only the secondary lensed arc above is compressed.
-    highp vec3 projected = transformToWorld3DRingSpace(offset, radius, 1.57079633 - tilt, rotationAngle, 0.045);
-    highp vec2 plane = projected.xy / radius;
-    highp float nearSide = 1.0 - smoothstep(-1.45, 1.45, plane.y);
-    highp float orbit = length(plane);
-    // Account for foreshortening in the projected disk, including the far edge.
-    highp float perspective = 1.0 + plane.y * cos(tilt) * 0.045;
-    highp float footprint = pixelWidth * perspective * perspective / sin(tilt);
-    highp float shoulder = exp(-3.2 * (x - 1.48) * (x - 1.48));
-    highp float fade = 1.0 - smoothstep(1.55, effectRadius, r);
-    if (orbit > 1.10 && orbit < 4.65) {
-        highp vec2 flow = plane / orbit;
-        // Only the radial component of the projected pixel blurs a filament.
-        highp float slope = (flow.y + orbit * cos(tilt) * 0.045) / sin(tilt);
-        highp float radialPixel = pixelWidth * perspective * length(vec2(flow.x, slope));
-        highp float threads = plasmaStrands(flow, orbit, 1.0, radialPixel);
-        highp float edge = smoothstep(1.10, 1.40, orbit);
-        highp float density = edge * (1.0 - smoothstep(1.52, 4.65, orbit));
-        // The rear half is hidden behind the shadow and its lensed image.
-        highp float foreground = 1.0 - smoothstep(-0.65, 0.65, plane.y);
-        highp float exposed = mix(smoothstep(1.06, 1.65, r), 1.0, foreground);
-        highp float hot = 1.0 - smoothstep(1.35, 2.30, orbit - threads * 0.14);
-        highp float beam = mix(1.0, beaming, 0.53 + 0.47 * hot);
-        highp vec3 gas = mix(dust * 0.37, pearl, hot * 0.90);
-        highp float energy = exp(threads * 1.76) * beam * (0.50 + 0.32 * nearSide + 0.23 * shoulder);
-        highp float opacity = density * exposed * fade;
-        composite = compositeOver(composite, vec4(plasmaLight(gas * energy), opacity));
-
-        // Proteus dust: 100 world units at specksScale 2.5, normalized to this disk.
-        highp vec2 rotating = wreckRotate(plane, TIME * rotationSpeed);
-        highp float specks = orbitalSpecks(rotating, 250.0 / 4.65, footprint);
-        highp float belt = clamp((orbit - 1.10) / 3.55, 0.0, 1.0);
-        highp float feather = pow(max(0.0, sin(belt * 3.14159265)), 0.6);
-        composite = compositeOver(composite, vec4(pearl, specks * feather * exposed * fade));
+        highp float dustBand = 1.0 - smoothstep(2.30, 3.78, orbit);
+        highp vec2 rotating = wreckRotate(flow * orbit, TIME * rotationSpeed);
+        highp float specks = orbitalSpecks(rotating, 250.0 / 4.65, footprint / pitch);
+        composite = compositeOver(composite, vec4(pearl, specks * density * dustBand));
+        highp float mist = dustBand * reveal * fade * smoothstep(1.05, 1.52, orbit);
+        mist *= 1.0 - smoothstep(0.035, 0.10, pixelWidth);
+        if (mist > 0.0) {
+            highp vec4 cloud = accretionMist(flow * orbit, tilt, pixelWidth, density, dust, pearl);
+            composite = compositeOver(composite, vec4(cloud.rgb, cloud.a * mist));
+        }
     }
     return composite;
 }
+// SCM-end
 
 void fragment() {
     if (useFov) {
@@ -200,7 +251,7 @@ void fragment() {
     if (debrisField) {
         composite = tartarus(composite, disk, r, pixelWidth, tilt);
     } else {
-        composite = accretionDisk(composite, disk, r, pixelWidth, tilt, offset, radius);
+        composite = accretionDisk(composite, disk, r, pixelWidth, tilt); // SCM
     }
     COLOR = composite;
 }

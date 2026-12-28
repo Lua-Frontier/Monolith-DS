@@ -24,4 +24,10 @@ public sealed partial class ShipRepairableComponent : Component
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
     public int RepairCost = 2;
+
+    // SCM-start
+    // Server-only lookup. A moved item can appear in more than one ship's blueprint.
+    public (EntityUid Grid, Vector2i Tile) Blueprint;
+    public Dictionary<EntityUid, Vector2i>? OtherBlueprints;
+    // SCM-end
 }

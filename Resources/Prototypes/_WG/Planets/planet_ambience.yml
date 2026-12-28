@@ -2,12 +2,12 @@
 # The /Audio/_WG/LivingWorld/ambience/ beds and accents are Black Mesa sounds (Tools/_WG/LivingWorld/import_bms.py).
 
 - type: wgPlanetAmbience
-  id: WGPlanetAmbienceAsclepiu
+  id: WGPlanetAmbienceVerda # SCM
   planetType: PlanetTypeHabitable # SCM: Verda
   dayLoops:
-  - path: /Audio/_WG/Planets/Worlds/asclepiu/asclepiu_ambience_day_loop_1.ogg
+  - path: /Audio/_WG/Planets/Worlds/verda/verda_ambience_day_loop_1.ogg # SCM
   nightLoops:
-  - path: /Audio/_WG/Planets/Worlds/asclepiu/asclepiu_ambience_night_loop_1.ogg
+  - path: /Audio/_WG/Planets/Worlds/verda/verda_ambience_night_loop_1.ogg # SCM
   oneShots:
   - path: /Audio/Effects/plant_rustle.ogg
   - path: /Audio/Effects/waterswirl.ogg

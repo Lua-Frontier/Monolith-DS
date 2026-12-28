@@ -5,6 +5,11 @@ namespace Content.Shared._Scp.ScpCCVars;
 [CVarDefs]
 public sealed partial class ScpCCVars
 {
+    // SCM-start
+    public static readonly CVarDef<bool> VignetteEnabled =
+        CVarDef.Create("scp.vignette", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    // SCM-end
+
     /**
      * Shader
      */

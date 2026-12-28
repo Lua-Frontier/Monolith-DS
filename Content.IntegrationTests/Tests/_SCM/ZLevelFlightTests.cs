@@ -15,6 +15,7 @@ using Content.Shared._CE.ZLevels.Flight.Components;
 // SCM-start
 using Content.Server._WG.Planets.Jetpack;
 using Content.Shared._Goobstation.Clothing.Systems;
+using Content.Shared.Clothing;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Inventory;
 using Content.Shared.Wires;
@@ -43,6 +44,35 @@ namespace Content.IntegrationTests.Tests._SCM;
 [TestFixture]
 public sealed class ZLevelFlightTests
 {
+    // SCM-start
+    [Test]
+    public async Task MagbootsToleratePendingJetpackState()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var client = pair.Client;
+        await client.WaitAssertion(() =>
+        {
+            var entities = client.EntMan;
+            var wearer = entities.SpawnEntity(null, MapCoordinates.Nullspace);
+            var boots = entities.SpawnEntity(null, MapCoordinates.Nullspace);
+            var user = entities.AddComponent<JetpackUserComponent>(wearer);
+            var toggled = new MagbootsToggledEvent(boots, true);
+
+            // The component exists before its network fields and the referenced entity are ready.
+            entities.EventBus.RaiseLocalEvent(wearer, ref toggled);
+            user.Jetpack = entities.SpawnEntity(null, MapCoordinates.Nullspace);
+            entities.EventBus.RaiseLocalEvent(wearer, ref toggled);
+            entities.DeleteEntity(user.Jetpack);
+            entities.EventBus.RaiseLocalEvent(wearer, ref toggled);
+            Assert.That(entities.HasComponent<JetpackUserComponent>(wearer), Is.True);
+
+            entities.DeleteEntity(wearer);
+            entities.DeleteEntity(boots);
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     private static async Task<EntityUid> SetUpFlyer(TestPair pair, string prototype)
     {
         await EnableFeature(pair);

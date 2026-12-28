@@ -102,7 +102,7 @@ public sealed class NebulaYieldTest
             PipeNet net = default!;
             await server.WaitAssertion(() =>
             {
-                Assert.That(nodes.TryGetNode(compressor, "outlet", out PipeNode port));
+                Assert.That(nodes.TryGetNode(compressor, "outlet", out PipeNode port)); // SCM
                 net = (PipeNet) port!.NodeGroup!;
                 Assert.That(net.NodeCount, Is.GreaterThan(1));
                 Assert.That(net.Air.TotalMoles, Is.Zero);

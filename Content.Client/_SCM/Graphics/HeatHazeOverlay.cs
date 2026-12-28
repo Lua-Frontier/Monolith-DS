@@ -1,7 +1,6 @@
 using System.Numerics;
 // SCM-start
 using Content.Client._SCM.Vehicles;
-using Content.Client.Shuttles;
 using Content.Shared._SCM.Vehicles.Components;
 using Robust.Client.GameObjects;
 // SCM-end
@@ -30,6 +29,14 @@ public sealed partial class HeatHazeOverlay : Overlay
     private const float HotGasMax = 900f;
     private static readonly ProtoId<ShaderPrototype> SourceShader = "SCMHeatHazeSource";
     private static readonly ProtoId<ShaderPrototype> HazeShader = "SCMHeatHaze";
+    // SCM-start
+    private static readonly Enum ThrusterStateKey = ThrusterVisualState.State;
+    private static readonly Enum ThrustingKey = ThrusterVisualState.Thrusting;
+    private static readonly Enum ReactorStatusKey = ReactorVisuals.Status;
+    private static readonly Enum OnFireKey = FireVisuals.OnFire;
+    private static readonly Enum FireStacksKey = FireVisuals.FireStacks;
+    private static readonly Enum ExplosionProgressKey = ExplosionAppearanceData.Progress;
+    // SCM-end
 
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEyeManager _eye = default!;
@@ -238,23 +245,22 @@ public sealed partial class HeatHazeOverlay : Overlay
             if (_sources.Count >= MaxSources)
                 break;
 
-            if (!_entities.TryGetComponent(uid, out AppearanceComponent? appearance)
-                || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.State, out var on, appearance) || !on
-                || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.Thrusting, out var thrusting, appearance) || !thrusting)
-                continue;
-
-            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
-            if (!bounds.Contains(position))
-                continue;
-
-            // -- Сопло дует в локальный +Y: там же зона ожога из ThrusterComponent.BurnPoly
             // SCM-start
+            if (!_entities.TryGetComponent(uid, out AppearanceComponent? appearance)
+                || !_appearance.TryGetData<bool>(uid, ThrusterStateKey, out var on, appearance) || !on
+                || !_appearance.TryGetData<bool>(uid, ThrustingKey, out var thrusting, appearance) || !thrusting)
+                continue;
+
             if (!_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree || sprite.Color.A <= 0f ||
-                !_sprites.TryGetLayer((uid, sprite), ThrusterVisualLayers.ThrustingUnshaded, out var plume, false) ||
+                !_sprites.TryGetLayer((uid, sprite), EffectSourcesSystem.ThrusterPlumeKey, out var plume, false) ||
                 !plume.Visible || plume.Blank)
                 continue;
 
-            Add(position + rotation.RotateVec(new Vector2(0f, 1.1f)), 1.3f, 0.8f * sprite.Color.A * plume.Color.A);
+            // У крупных двигателей центр факела смещён относительно опорного тайла.
+            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
+            var center = position + rotation.RotateVec((sprite.Offset + plume.Offset) * sprite.Scale);
+            if (bounds.Contains(center))
+                Add(center, 1.3f, 0.8f * sprite.Color.A * plume.Color.A);
             // SCM-end
         }
     }
@@ -266,7 +272,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         while (_sources.Count < MaxSources && query.MoveNext(out var uid, out _, out var appearance, out var xform))
         {
             if (xform.MapID != mapId
-                || !_appearance.TryGetData<ReactorStatusLights>(uid, ReactorVisuals.Status, out var status, appearance))
+                || !_appearance.TryGetData<ReactorStatusLights>(uid, ReactorStatusKey, out var status, appearance)) // SCM
                 continue;
 
             var strength = status switch
@@ -291,14 +297,14 @@ public sealed partial class HeatHazeOverlay : Overlay
         while (_sources.Count < MaxSources && query.MoveNext(out var uid, out _, out var appearance, out var xform))
         {
             if (xform.MapID != mapId
-                || !_appearance.TryGetData<bool>(uid, FireVisuals.OnFire, out var onFire, appearance) || !onFire)
+                || !_appearance.TryGetData<bool>(uid, OnFireKey, out var onFire, appearance) || !onFire) // SCM
                 continue;
 
             var position = _transforms.GetWorldPosition(xform);
             if (!bounds.Contains(position))
                 continue;
 
-            _appearance.TryGetData<float>(uid, FireVisuals.FireStacks, out var stacks, appearance);
+            _appearance.TryGetData<float>(uid, FireStacksKey, out var stacks, appearance); // SCM
             Add(position, 1f, 0.5f + 0.5f * Math.Clamp(stacks / 5f, 0f, 1f));
         }
     }
@@ -309,7 +315,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         while (_sources.Count < MaxSources && query.MoveNext(out var uid, out var visuals, out var appearance))
         {
             if (visuals.Epicenter.MapId != mapId
-                || !_appearance.TryGetData<int>(uid, ExplosionAppearanceData.Progress, out var progress, appearance))
+                || !_appearance.TryGetData<int>(uid, ExplosionProgressKey, out var progress, appearance)) // SCM
                 continue;
 
             // -- По окончании взрыва сервер ставит прогресс в int.MaxValue: без ограничения пятно накрывало всю карту.

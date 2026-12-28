@@ -301,6 +301,11 @@ public sealed partial class BiomeSystem
         // loaded chunks.
         component.ModifiedTiles.TryGetValue(chunk, out var modified);
         modified ??= _tilePool.Get();
+        // SCM-start
+        var planet = HasComp<Content.Shared._WG.Planets.WGPlanetLayerComponent>(gridUid);
+        if (planet)
+            WgOccupiedTiles(gridUid, grid, chunk);
+        // SCM-end
 
         foreach (var (layer, nodes) in layers)
         {
@@ -308,7 +313,7 @@ public sealed partial class BiomeSystem
 
             foreach (var node in nodes)
             {
-                if (modified.Contains(node))
+                if (modified.Contains(node) || planet && _wgOccupied.Contains(node)) // SCM
                     continue;
 
                 // Need to ensure the tile under it has loaded for anchoring.

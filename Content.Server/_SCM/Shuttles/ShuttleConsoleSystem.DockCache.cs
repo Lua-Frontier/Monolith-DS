@@ -16,14 +16,35 @@ public sealed partial class ShuttleConsoleSystem
         return docks != null && _timing.CurTime < _cachedDocksUntil;
     }
 
-    private void CacheDocks(Dictionary<NetEntity, List<DockingPortState>> docks)
+    // SCM-start
+    private Dictionary<NetEntity, List<DockingPortState>> CacheDocks(Dictionary<NetEntity, List<DockingPortState>> docks)
     {
-        _cachedDocks = docks;
         _cachedDocksUntil = _timing.CurTime + DocksCacheLifetime;
+        // Keep the published snapshot stable across rescans. Gunnery consoles replicate it only on change.
+        if (_cachedDocks == null || !SameDocks(_cachedDocks, docks))
+            _cachedDocks = docks;
+
+        return _cachedDocks;
+    }
+
+    private static bool SameDocks(Dictionary<NetEntity, List<DockingPortState>> previous,
+        Dictionary<NetEntity, List<DockingPortState>> incoming)
+    {
+        if (previous.Count != incoming.Count)
+            return false;
+
+        foreach (var (grid, ports) in incoming)
+        {
+            if (!previous.TryGetValue(grid, out var old) || !DockingPortState.SameDocks(old, ports))
+                return false;
+        }
+
+        return true;
     }
 
     public void ForgetCachedDocks()
     {
-        _cachedDocks = null;
+        _cachedDocksUntil = TimeSpan.Zero;
     }
+    // SCM-end
 }

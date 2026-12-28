@@ -198,6 +198,10 @@ ui-options-function-editor-line-place = Размещать в линию
 ui-options-function-editor-rotate-object = Повернуть
 ui-options-function-editor-flip-object = Перевернуть
 ui-options-function-editor-copy-object = Копировать
+# SCM-start
+ui-options-function-editor-next-object = Следующая декаль под курсором
+ui-options-function-editor-previous-object = Предыдущая декаль под курсором
+# SCM-end
 ui-options-function-show-debug-console = Открыть консоль
 ui-options-function-show-debug-monitors = Показать дебаг информацию
 ui-options-function-inspect-entity = Изучить сущность

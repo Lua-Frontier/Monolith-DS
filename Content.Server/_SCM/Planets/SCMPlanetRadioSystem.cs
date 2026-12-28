@@ -5,6 +5,7 @@
  */
 
 using Content.Server.Popups;
+using Content.Server.Power.Components; // SCM
 using Content.Server.Radio;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.Caverns;
@@ -16,8 +17,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._SCM.Planets;
 
-// -- Связь под небом планеты, как на экспедициях: рации слышат сектор, но передать можно только по ближнему каналу,
-// -- и слышат его только на этой же планете (на любом её слое). Масс-трансивер, который это снимет, ещё не доделан
+// SCM-start
+[RegisterComponent]
+public sealed partial class SCMPlanetTransceiverComponent : Component;
+
+// Сектор слышен всегда. Для передачи из атмосферы за пределами ближнего канала нужна рабочая мачта.
+// SCM-end
 public sealed partial class SCMPlanetRadioSystem : EntitySystem
 {
     public static readonly ProtoId<Content.Shared.Radio.RadioChannelPrototype> PlanetChannel = "Traffic";
@@ -36,12 +41,30 @@ public sealed partial class SCMPlanetRadioSystem : EntitySystem
 
     private void OnSendAttempt(ref RadioSendAttemptEvent args)
     {
-        if (args.Cancelled || args.Channel.ID == PlanetChannel.Id || GetPlanet(Transform(args.RadioSource).MapUid) == null)
+        // SCM-start
+        if (args.Cancelled || args.Channel.ID == PlanetChannel.Id ||
+            GetPlanet(Transform(args.RadioSource).MapUid) is not { } planet || HasUplink(planet))
             return;
+        // SCM-end
 
         args.Cancelled = true;
         NotifySpeaker(args.RadioSource);
     }
+
+    // SCM-start
+    private bool HasUplink(EntityUid planet)
+    {
+        var masts = EntityQueryEnumerator<SCMPlanetTransceiverComponent, ApcPowerReceiverComponent, TransformComponent>();
+        while (masts.MoveNext(out var uid, out _, out var power, out var transform))
+        {
+            if (power.Powered && transform.Anchored && !EntityManager.IsQueuedForDeletion(uid) &&
+                GetPlanet(transform.MapUid) == planet)
+                return true;
+        }
+
+        return false;
+    }
+    // SCM-end
 
     /// <summary>Сеть планеты, под небом которой лежит карта; null для космоса, орбиты и обычных карт.</summary>
     public EntityUid? GetPlanet(EntityUid? map)

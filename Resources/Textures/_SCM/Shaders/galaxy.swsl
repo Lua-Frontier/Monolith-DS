@@ -1,0 +1,236 @@
+light_mode unshaded;
+
+#include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
+const highp float g_MinVariance = 0.0;
+#include "/Shaders/Internal/shadow_cast_shared.swsl"
+uniform sampler2D fovDepth;
+uniform sampler2D noise_tex;
+uniform bool useFov;
+uniform highp vec2 fovOrigin;
+uniform highp vec2 starWorldPos;
+uniform highp float starRadius;
+uniform highp vec3 starColor;
+uniform highp float starLuminosity;
+uniform highp float rotationAngle;
+uniform highp vec2 viewportMin;
+uniform highp vec2 viewportSize;
+uniform highp vec2 parallaxCenter;
+uniform highp float parallaxFactor;
+uniform highp float solarRadiusFactor;
+uniform highp float scopePixelWidth;
+const highp float galaxyTilt = 0.79;
+
+highp vec2 galaxyFrame(highp vec2 p, highp float angle) {
+    highp vec2 axis = vec2(cos(angle), sin(angle));
+    return vec2(dot(p, axis), dot(p, vec2(-axis.y, axis.x)));
+}
+
+highp float galaxyFalloff(highp float d, highp float width) {
+    highp float t = d / width;
+    return exp(-t * t);
+}
+
+// Relax the shear inside the bar while keeping the outer arms anchored.
+highp float galaxyPitchRadius(highp float r) {
+    return r + 0.125 * (1.0 - smoothstep(0.0, 0.32, r));
+}
+
+// Sample two different directions of the repeating nebula detail field.
+// A single lookup repeats every few dozen pixels at player zoom.
+// The alpha channel of NebulaRadarDraw.GetNoise has a mean of 0.5275.
+highp float galaxyDust(highp vec2 pos) {
+    highp vec2 skew = vec2(dot(pos, vec2(0.156, 0.197)), dot(pos, vec2(-0.197, 0.156)));
+    highp float a = texture2D(noise_tex, pos * 0.192).a;
+    highp float b = texture2D(noise_tex, skew + vec2(0.31, 0.57)).a;
+    return (a + b - 1.055) * 1.72;
+}
+
+// Blend densities in the overlap. A radial multiplier on TIME would wind the gas
+// into ever thinner rings over a long round.
+highp float galaxyFlowNoise(highp vec2 pos, highp vec2 offset, highp vec2 axis, highp float weight) {
+    if (weight <= 0.0) {
+        return noise(pos + offset);
+    }
+    highp vec2 inner = vec2(dot(pos, axis), dot(pos, vec2(-axis.y, axis.x)));
+    highp float fast = noise(inner + offset);
+    if (weight >= 1.0) {
+        return fast;
+    }
+    return mix(noise(pos + offset), fast, weight);
+}
+
+highp float galaxyDustFlow(highp vec2 pos, highp vec2 offset, highp vec2 axis, highp float weight) {
+    highp vec2 inner = vec2(dot(pos, axis), dot(pos, vec2(-axis.y, axis.x)));
+    highp float slow = texture2D(noise_tex, (pos + offset) * 0.219).a;
+    highp float fast = texture2D(noise_tex, (inner + offset) * 0.219).a;
+    return (mix(slow, fast, weight) - 0.5275) * 2.30;
+}
+
+// Project a round point through the tilted disk. Keep only the soft edge in pixel units.
+highp float galaxyStars(highp vec2 p, highp vec2 minorAxis, highp float scale, highp float pixel, highp float zoom) {
+    highp float span = max(pixel * scale, 0.00001);
+    if (span >= 0.42) {
+        return 0.0;
+    }
+    highp vec2 cell = p * scale;
+    highp vec2 seed = hash(floor(cell) + vec2(7.7, scale));
+    highp vec2 offset = fract(cell) - 0.5 - seed * 0.37;
+    highp float power = fract(dot(seed, vec2(19.7, 45.3)));
+    highp float y = dot(offset, minorAxis);
+    highp float d2 = max(0.0, dot(offset, offset) - (1.0 - galaxyTilt * galaxyTilt) * y * y) / (span * span);
+    highp float size = (0.50 + power * power) * min(zoom, 0.045 / span);
+    highp float edge = size + 0.52;
+    highp float glow = 0.32 + 3.2 * size * size;
+    // Only the brightest stars have a halo. Skip empty pixels before computing shimmer.
+    if (power <= 0.37 || d2 > (power > 0.86 ? 12.0 * glow : edge * edge)) {
+        return 0.0;
+    }
+    highp float point = 1.0 - smoothstep(max(0.0, size - 0.52), edge, sqrt(d2));
+    highp float halo = 0.075 * smoothstep(0.86, 1.0, power) * exp(-d2 / glow);
+    highp float visible = 1.0 - smoothstep(0.09, 0.42, span);
+    // The cell seed follows the star through rotation and zoom.
+    highp float rate = 0.72 + 1.36 * fract(dot(seed, vec2(13.71, 9.83)));
+    highp float phase = 6.283185 * fract(dot(seed, vec2(5.31, 24.17)));
+    highp float shimmer = 1.0 + (0.055 + 0.045 * power) * sin(TIME * rate + phase);
+    return (point + halo) * smoothstep(0.37, 1.0, power) * visible * shimmer;
+}
+
+void fragment() {
+    highp vec2 world = viewportMin + UV * viewportSize;
+    highp vec2 center = mix(parallaxCenter, starWorldPos, parallaxFactor);
+    highp float radius = max(starRadius * solarRadiusFactor, 0.001);
+    highp vec2 plane = galaxyFrame((world - center) / radius, rotationAngle);
+    plane.y /= galaxyTilt;
+    highp float r = length(plane);
+    if (r >= 1.35) {
+        discard;
+    }
+    if (useFov) {
+        if (doesOcclude(world - fovOrigin, fovDepth, 0.25, 0.0)) {
+            discard;
+        }
+    }
+
+    highp float pixel = viewportSize.y * SCREEN_PIXEL_SIZE.y / radius;
+    if (scopePixelWidth > 0.0) {
+        pixel = scopePixelWidth;
+    }
+    highp float medium = 1.0 - smoothstep(0.006, 0.024, pixel);
+    highp float fine = 1.0 - smoothstep(0.00085, 0.0032, pixel);
+    highp float closeDetail = 1.0 - smoothstep(0.00045, 0.0016, pixel);
+    highp float inner = 1.0 - smoothstep(0.13, 0.46, r);
+    highp float turn = TIME * 0.021 + 0.17;
+    highp vec2 p = galaxyFrame(plane, turn);
+    highp vec2 minorAxis = vec2(sin(turn), cos(turn));
+
+    highp float pitchRadius = galaxyPitchRadius(r);
+    highp vec2 spiral = galaxyFrame(p, 3.65 * log(pitchRadius / 0.425));
+    // Both speeds are relative to the stellar frame. Dust trails the warmer gas.
+    highp vec2 gasAxis = vec2(cos(TIME * 0.007), sin(TIME * 0.007));
+    highp vec2 dustAxis = vec2(cos(TIME * 0.005), sin(TIME * 0.005));
+    highp float gasMix = 1.0 - smoothstep(0.25, 0.96, r);
+    highp float dustMix = 1.0 - smoothstep(0.16, 0.83, r);
+    highp float cloud = galaxyFlowNoise(p * 4.7, vec2(4.1), gasAxis, gasMix);
+    highp float gas = galaxyFlowNoise(spiral * 3.8, vec2(cloud * 0.29), gasAxis, gasMix);
+
+    // Two drifting fields bend the dust locally without stretching the spiral over time.
+    highp vec2 drift = vec2(sin(TIME * 0.073), cos(TIME * 0.097));
+    highp vec2 crosswind = vec2(cos(TIME * 0.137), sin(TIME * 0.109));
+    highp float billow = noise(p * 5.2 + drift * 0.76 + cloud * 0.17);
+    highp float eddy = noise(spiral * 3.7 + crosswind * 0.63 + billow * 0.24);
+    highp vec2 dustFlow = vec2(billow, eddy);
+    highp float knots = 0.0;
+    highp float grain = 0.0;
+    highp float relief = inner * closeDetail * smoothstep(0.008, 0.036, r);
+    if (medium > 0.0) {
+        knots = galaxyFlowNoise(p * 20.0, vec2(gas, cloud) * 0.48, gasAxis, gasMix) * medium;
+        // Only the arms stretch dust along the spiral. Clouds in the bar
+        // drift in the disk plane, without a repeated highlight on each crest.
+        if (inner < 1.0) {
+            grain = galaxyFlowNoise(spiral * 14.0, dustFlow * 0.39 + knots * 0.32, dustAxis, dustMix);
+        }
+        if (inner > 0.0) {
+            highp vec2 warp = vec2(billow, cloud) * 0.55 + vec2(knots, eddy) * 0.24;
+            highp float mist = galaxyFlowNoise(p * 29.0, warp, dustAxis, dustMix);
+            grain = mix(grain, mist, inner);
+        }
+        grain *= medium;
+    }
+    highp float filaments = 0.0;
+    highp float detail = 0.0;
+    if (fine > 0.0) {
+        highp vec2 wisps = dustFlow * 0.87 + vec2(knots, grain) * 0.33;
+        if (inner < 1.0) {
+            filaments = galaxyDustFlow(spiral * 34.0, wisps, dustAxis, dustMix) * fine * 0.68 * (1.0 - inner);
+        }
+        // Keep fine texture out of the dust masks and arm positions.
+        detail = galaxyDustFlow(p * 72.0, dustFlow.yx * 0.66 + gas * 0.36, dustAxis, dustMix) * 0.54 * fine;
+        highp float resolved = 1.0 - smoothstep(0.00024, 0.00084, pixel);
+        if (resolved > 0.0) {
+            detail += galaxyDust(p * 215.0 + dustFlow.yx + filaments * 0.29) * 0.33 * resolved;
+        }
+    }
+
+    highp float edge = 1.0 - smoothstep(0.77, 1.32, r + cloud * 0.07);
+    highp float outer = smoothstep(0.32, 0.50, r) * edge;
+    highp float lane = spiral.y + 0.075 * cloud + 0.039 * gas + 0.012 * grain;
+    highp float arm = galaxyFalloff(lane, 0.138 + r * 0.079);
+    highp float spur = galaxyFalloff(lane - spiral.x * 0.52 - gas * 0.10, 0.115);
+    highp float haze = galaxyFalloff(lane, 0.42);
+    // Fainter, broken arms wind between the main pair at a different pitch.
+    highp float fork = spiral.x + spiral.y * (0.91 - 1.24 * r) + 0.13 * cloud + 0.056 * knots;
+    highp float branches = galaxyFalloff(fork, 0.14 + 0.052 * r) * smoothstep(0.21, 0.47, r) * edge;
+    highp float field = edge * exp(-2.2 * r * r);
+    highp float clumps = clamp(0.64 + 0.32 * cloud + 0.27 * knots + 0.23 * (grain + detail) + 0.26 * filaments, 0.0, 1.3);
+    highp float clouds = clamp(0.55 + 0.37 * cloud + 0.47 * gas + 0.34 * knots + 0.26 * grain + 0.12 * detail, 0.0, 1.25);
+    highp float arms = outer * (arm + 0.42 * spur * smoothstep(-0.4, 0.5, cloud))
+        + 0.43 * branches * clumps;
+    highp float young = arms * smoothstep(0.58, 1.12, clouds);
+    highp float pink = smoothstep(0.25, 0.66, knots - gas * 0.35);
+
+    // The old stellar population forms a soft amber bar and a round, hotter nucleus.
+    highp float barY = p.y + 0.018 * cloud;
+    highp float bar = galaxyFalloff(barY, 0.115 + 0.028 * gas)
+        * (1.0 - smoothstep(0.33, 0.53, abs(p.x)));
+    highp float bulge = exp(-r * 8.8);
+    highp float nucleus = galaxyFalloff(r, mix(0.024, 0.010, closeDetail) + 0.56 * pixel);
+    highp vec3 warm = starColor * starColor;
+    highp vec3 light = mix(vec3(0.19, 0.123, 0.104), vec3(0.134, 0.159, 0.223), smoothstep(0.24, 0.78, r))
+        * field * (0.54 + 0.82 * clumps);
+    light += vec3(0.15, 0.18, 0.27) * branches * (0.18 + 0.54 * clumps);
+    light += warm * bar * (0.41 + clouds * 0.30 + clumps * 0.14) * (1.0 - 0.17 * inner);
+    light += vec3(1.0, 0.53, 0.31) * bulge * (1.37 + 0.76 * clumps) * (1.0 - 0.21 * inner);
+    light += vec3(1.0, 0.90, 0.76) * nucleus * 4.2;
+    light += vec3(0.048, 0.10, 0.25) * outer * haze * (0.41 + 0.65 * clouds);
+    light += vec3(0.26, 0.46, 0.90) * arms * clouds * clouds;
+    light += mix(vec3(0.42, 0.60, 0.92), vec3(1.05, 0.31, 0.62), pink) * young;
+
+    // Broken dust lanes on the inner edges of the arms continue across the bar.
+    highp float dustArm = galaxyFalloff(lane - spiral.x * 0.24 + 0.052 * billow + 0.021 * eddy, 0.067 + pixel) * outer;
+    highp float dustBar = galaxyFalloff(barY - p.x * 0.23 + 0.016 * grain + 0.019 * eddy, 0.023 + pixel)
+        * smoothstep(0.045, 0.18, r) * (1.0 - smoothstep(0.37, 0.49, r));
+    highp float rifts = smoothstep(0.08, 0.65, gas + 0.27 * billow + 0.44 * grain + 0.26 * filaments);
+    highp float dust = (dustArm + dustBar) * (0.60 + 0.50 * gas + 0.36 * grain);
+    dust += rifts * (0.18 + 0.31 * clumps) + 0.14 * filaments;
+    dust = clamp(dust, 0.0, 1.0) * smoothstep(0.018, 0.15, r) * (1.0 - 0.45 * inner);
+    light *= 1.0 - vec3(0.54, 0.76, 0.87) * dust;
+
+    highp float billows = 0.13 * grain + 0.08 * knots + 0.045 * billow;
+    light *= 1.0 + relief * clamp(billows, -0.075, 0.14);
+    light += vec3(0.087, 0.063, 0.054) * relief * smoothstep(0.12, 0.73, knots + 0.45 * grain);
+
+    highp float clusters = 0.035 + field * (0.13 + 0.31 * clumps) + 0.31 * bar
+        + arms * (0.32 + clouds) + 0.12 * outer * haze;
+    highp float zoom = sqrt(0.00052 / (pixel + 0.00016));
+    highp float bright = galaxyStars(p, minorAxis, 32.0, pixel, zoom) * 1.85;
+    highp float points = galaxyStars(p, minorAxis, 135.0, pixel, zoom) * 0.91;
+    points += galaxyStars(p, minorAxis, 490.0, pixel, zoom) * 0.47;
+    points += galaxyStars(p, minorAxis, 1190.0, pixel, zoom) * 0.27;
+    highp vec3 stars = mix(vec3(0.75, 0.86, 1.0), warm, pink);
+    light += (stars * bright + mix(warm, stars, outer) * points) * clusters;
+    highp float fade = 1.0 - smoothstep(1.08, 1.35, r);
+    highp vec3 emission = 1.0 - exp(-light);
+    highp float alpha = clamp(max(max(emission.r, emission.g), emission.b) * 1.45 + 0.14 * edge, 0.001, 1.0);
+    COLOR = vec4(emission / alpha, alpha * fade);
+}

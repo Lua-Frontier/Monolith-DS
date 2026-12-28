@@ -22,7 +22,7 @@
   - type: WGCavernShaft
 
 - type: entity
-  id: WGCavernShadeAsclepiu
+  id: WGCavernShadeVerda # SCM
   parent: WGCavernShadeBase
 
 - type: entity
@@ -59,7 +59,7 @@
   - type: WGCavernStairs
 
 - type: entity
-  id: WGCavernStairsAsclepiu
+  id: WGCavernStairsVerda # SCM
   parent: WGCavernStairsCutBase
   components:
   - type: Sprite

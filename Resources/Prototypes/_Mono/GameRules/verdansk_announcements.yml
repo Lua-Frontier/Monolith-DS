@@ -1,0 +1,28 @@
+- type: entity
+  id: VerdanskAnnouncementMinuteRoundStart
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    delay:
+      min: 0
+      max: 60
+  - type: BlankRule
+  - type: StationEvent
+    earliestStart: 0
+    endAnnouncement: gamerule-verdansk-announce-start-announcement
+    announceSender: gamerule-verdansk-announce-sender
+    endAudio:
+      path: /Audio/_Mono/Effects/Alerts/verdansk.ogg
+      params:
+        volume: -2
+
+- type: entity
+  id: VerdanskAnnouncementMinute10m
+  parent: VerdanskAnnouncementMinuteRoundStart
+  components:
+  - type: GameRule
+    delay:
+      min: 600
+      max: 620
+  - type: StationEvent
+    endAnnouncement: gamerule-verdansk-announce-10min-announcement

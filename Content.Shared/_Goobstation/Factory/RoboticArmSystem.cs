@@ -408,6 +408,9 @@ public sealed partial class RoboticArmSystem : EntitySystem
 
     private void StopMoving(Entity<RoboticArmComponent> ent)
     {
+        if (ent.Comp.NextMove == null) // SCM
+            return; // SCM
+
         // SetPowerDraw(ent, ent.Comp.IdlePowerDraw); - ported from Impstation, static power draw to prever seizure inducing power flashes
         ent.Comp.NextMove = null;
         DirtyField(ent, ent.Comp, nameof(RoboticArmComponent.NextMove));

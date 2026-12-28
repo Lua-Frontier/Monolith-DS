@@ -1,0 +1,117 @@
+- type: soundCollection
+  id: MibosiKanaboHit
+  files:
+  - /Audio/_SCM/Mibosi/kanabo-1.ogg
+  - /Audio/_SCM/Mibosi/kanabo-2.ogg
+  - /Audio/_SCM/Mibosi/kanabo-3.ogg
+
+- type: entity
+  parent: Kanabou
+  id: WeaponMibosiKanabo
+  name: Mibosi's kanabo
+  description: A massive studded club that responds only to Oni. Wield it with both hands to charge and sweep.
+  components:
+  - type: MibosiItem
+  - type: MibosiWeapon
+    actions: [ActionMibosiDash, ActionMibosiSweep]
+  - type: MibosiKanabo
+  - type: Sprite
+    sprite: _SCM/Mibosi/kanabo.rsi
+  - type: Item
+    size: Large
+    sprite: _SCM/Mibosi/kanabo.rsi
+  - type: Clothing
+    sprite: _SCM/Mibosi/kanabo.rsi
+  - type: MeleeWeapon
+    attackRate: 1.1
+    range: 2
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 34
+    soundHit:
+      collection: MibosiKanaboHit
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 38
+
+# BaseSword grants Execution independently of wielding and species checks.
+- type: entity
+  parent: BaseItem
+  id: WeaponMibosiKatana
+  name: Mibosi's katana
+  description: A two-handed blade made for Oni. Deep cuts and puncture wounds cause severe bleeding.
+  components:
+  - type: MibosiItem
+  - type: MibosiWeapon
+    actions: [ActionMibosiParry]
+  - type: MibosiKatana
+  - type: Wieldable
+  - type: MeleeRequiresWield
+  - type: Sprite
+    sprite: _SCM/Mibosi/katana.rsi
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _SCM/Mibosi/katana.rsi
+  - type: Clothing
+    sprite: _SCM/Mibosi/katana.rsi
+    quickEquip: false
+    slots:
+    - back
+    - suitStorage
+  - type: DisarmMalus
+  - type: Tag
+    tags:
+    - Katana
+  - type: MeleeWeapon
+    range: 2
+    attackRate: 1.6
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Slash: 48
+        Piercing: 22
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+
+- type: entity
+  id: ActionMibosiDash
+  name: Charging slam
+  description: Dash up to eight tiles toward a target point. Slam the ground on arrival, hitting everyone within three tiles, including allies.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WorldTargetAction
+    checkCanAccess: false
+    range: 0
+    useDelay: 8
+    icon: { sprite: _SCM/Mibosi/actions.rsi, state: dash }
+    itemIconStyle: NoItem
+    event: !type:MibosiDashEvent
+
+- type: entity
+  id: ActionMibosiSweep
+  name: Great sweep
+  description: Swing your kanabo in the chosen direction. Knock back and concuss everyone caught in a wide arc, including allies.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WorldTargetAction
+    checkCanAccess: false
+    range: 0
+    useDelay: 5
+    icon: { sprite: _SCM/Mibosi/actions.rsi, state: sweep }
+    itemIconStyle: NoItem
+    event: !type:MibosiSweepEvent
+
+- type: entity
+  id: ActionMibosiParry
+  name: One against many
+  description: Slow down for two seconds and turn aside all incoming shots in front of you. Each shot has an equal chance to be blocked or reflected back at its source.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 6
+    icon: { sprite: _SCM/Mibosi/actions.rsi, state: parry }
+    itemIconStyle: NoItem
+    event: !type:MibosiParryEvent

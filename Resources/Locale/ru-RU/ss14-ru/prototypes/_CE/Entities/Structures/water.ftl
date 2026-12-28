@@ -1,3 +1,3 @@
-ent-CEWaterCrocus = { ent-CEWater }
+ent-CEWaterVerdansk = { ent-CEWater }
     .desc = { ent-CEWater.desc }
-    .suffix = Кросус
+    .suffix = Верданск

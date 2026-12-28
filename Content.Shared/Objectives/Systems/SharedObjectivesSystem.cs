@@ -112,7 +112,7 @@ public abstract partial class SharedObjectivesSystem : EntitySystem
     /// <param name="mind"/>Mind component of the player's mind</param>
     public ObjectiveInfo? GetInfo(EntityUid uid, EntityUid mindId, MindComponent? mind = null)
     {
-        if (GetProgress(uid) is not {} progress)
+        if (GetProgress(uid, mindId) is not {} progress) // SCM
             return null;
 
         var comp = Comp<ObjectiveComponent>(uid);
@@ -133,9 +133,9 @@ public abstract partial class SharedObjectivesSystem : EntitySystem
     /// Returning null is a programmer error.
     /// MONO NOTE - THIS SYSTEM IS EDITED TO WORK MORE GENERICALLY FOR NUKIE OPERATIONS, AND NOT REQUIRE A MINDCOMPONENT
     /// </summary>
-    public float? GetProgress(EntityUid uid)
+    public float? GetProgress(EntityUid uid, EntityUid? mindId = null) // SCM
     {
-        var ev = new ObjectiveGetProgressEvent(uid);
+        var ev = new ObjectiveGetProgressEvent(mindId ?? uid); // SCM
         RaiseLocalEvent(uid, ref ev);
         if (ev.Progress != null)
             return ev.Progress;

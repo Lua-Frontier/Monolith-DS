@@ -5,7 +5,6 @@ using Content.Shared._WG.Planets; // SCM
 using Content.Client._WG.Roofs; // WOLFGATE(Roofs)
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
-using Content.Shared.Maps;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
@@ -20,7 +19,6 @@ public sealed partial class RoofOverlay : Overlay
     private readonly IEntityManager _entManager;
     [Dependency] private IEntityManager _entManagerForMaps = default!;
     private SharedMapSystem _mapManager => _entManagerForMaps.System<SharedMapSystem>();
-    [Dependency] private ITileDefinitionManager _tileDefs = default!; // WOLFGATE(Planets): the open-grating check below reads tile definitions.
     [Dependency] private IOverlayManager _overlay = default!;
     private readonly SCMDaylightSystem _daylight; // SCM
 
@@ -62,6 +60,7 @@ public sealed partial class RoofOverlay : Overlay
         var viewport = args.Viewport;
         var eye = args.Viewport.Eye;
         var scmMap = args.MapUid; // SCM
+        var ambient = mapLight.AmbientLightColor; // SCM
 
         var worldHandle = args.WorldHandle;
         var lightoverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
@@ -92,20 +91,25 @@ public sealed partial class RoofOverlay : Overlay
 
                     var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds);
                     var color = roof.Color;
+                    var daylight = _daylight.Applies(scmMap, grid.Owner); // SCM
 
                     while (tileEnumerator.MoveNext(out var tileRef))
                     {
                         // WOLFGATE(Planets) START: open grating is no roof.
                         // Lattice is a space tile laid on hulls that keep their implicit roof; painted over, it
                         // blacked out the world below whenever the eye crossed it.
-                        if (_tileDefs[tileRef.Tile.TypeId] is ContentTileDefinition { MapAtmosphere: true })
+                        if (!_daylight.ImplicitlyCovered(tileRef.Tile)) // SCM
                             continue;
                         // WOLFGATE END
                         if (wgGhost) // WOLFGATE(Roofs): a ghost sees ships unshaded
                             continue; // WOLFGATE(Roofs)
 
                         var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
-                        worldHandle.DrawRect(local, color);
+                        // SCM-start
+                        worldHandle.DrawRect(local, daylight
+                            ? _daylight.Shade((grid.Owner, grid.Comp, null), tileRef.GridIndices, color, ambient)
+                            : color);
+                        // SCM-end
                     }
 
                     // Don't need it for the next stage.
@@ -133,11 +137,7 @@ public sealed partial class RoofOverlay : Overlay
                         || _entManager.HasComponent<WGCavernLayerComponent>(scmMap); // SCM
                     var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds, ignoreEmpty: !planet); // SCM
                     var roofEnt = (grid.Owner, grid.Comp, roof);
-                    // SCM-start
-                    var daylight = grid.Owner == scmMap && _entManager.HasComponent<WGPlanetLayerComponent>(scmMap)
-                        && !wgRoofs.Underground(scmMap);
-                    var ambient = mapLight.AmbientLightColor;
-                    // SCM-end
+                    var daylight = _daylight.Applies(scmMap, grid.Owner); // SCM
 
                     // Due to stencilling we essentially draw on unrooved tiles
                     while (tileEnumerator.MoveNext(out var tileRef))
@@ -154,15 +154,8 @@ public sealed partial class RoofOverlay : Overlay
                             continue;
                         }
 
-                        // SCM-start
                         if (daylight)
-                        {
-                            var share = _daylight.Exposure(roofEnt, tileRef.GridIndices);
-                            color = new Color(MathF.Max(color.Value.R, ambient.R * share),
-                                MathF.Max(color.Value.G, ambient.G * share),
-                                MathF.Max(color.Value.B, ambient.B * share), color.Value.A);
-                        }
-                        // SCM-end
+                            color = _daylight.Shade(roofEnt, tileRef.GridIndices, color.Value, ambient); // SCM
 
                         var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
                         worldHandle.DrawRect(local, color.Value);

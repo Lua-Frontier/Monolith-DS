@@ -1,4 +1,4 @@
-﻿ent-WGCavernShadeAsclepiu = карстовая воронка
+﻿ent-WGCavernShadeVerda = карстовая воронка
     .desc = Земля просела в мокрую известняковую шахту. Где-то внизу капает вода.
 ent-WGCavernShadeFervidus = световой колодец
     .desc = Дыра в своде лавовой трубы. Из темноты поднимается дрожащий жар.
@@ -10,7 +10,7 @@ ent-WGCavernShadeThrascias = ледниковый колодец
     .desc = Талая вода проточила во льду круглую шахту.
 ent-WGCavernShadeCarcinoma = глотка
     .desc = Плоть расходится вокруг влажного ребристого отверстия, глотающего свет.
-ent-WGCavernStairsAsclepiu = земляные ступени
+ent-WGCavernStairsVerda = земляные ступени
     .desc = Корни и утоптанная земля образуют грубую лестницу наверх.
 ent-WGCavernStairsFervidus = базальтовые ступени
     .desc = Застывшая лава легла грубой лестницей вдоль стены шахты.

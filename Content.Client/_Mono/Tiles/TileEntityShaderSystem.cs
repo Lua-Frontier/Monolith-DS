@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.Graphics; // SCM
+using Content.Client._SCM.Liquids; // SCM
 using Content.Shared._WG.Liquids; // SCM
 using Content.Shared.Maps;
 using Content.Shared._Mono.Tiles;
@@ -23,6 +24,9 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
 
     // SCM-start: support ocean and flooded decks (Wolfgate #1207).
     [Dependency] private WGLiquidSystem _liquids = default!;
+    [Dependency] private WGLiquidVisualsSystem _visuals = default!;
+    private const int MaskSize = 12;
+    private readonly int[] _wetRows = new int[MaskSize];
     private const string OceanShader = "SCMOceanSubmerged";
     private const string TileShaderId = "TileEntityShader";
     // SCM-end
@@ -38,6 +42,7 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        UpdatesAfter.Add(typeof(WGLiquidVisualsSystem)); // SCM: resolve contact once before assigning child shaders.
 
         SubscribeLocalEvent<TileShaderTargetComponent, BeforePostShaderRenderEvent>(OnBeforeRender);
         SubscribeLocalEvent<TileShaderTargetComponent, ComponentShutdown>(OnWaterExit); // SCM
@@ -56,6 +61,29 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
             return;
 
         var tileSize = grid.TileSize;
+
+        // SCM-start
+        if (owned.Id == OceanShader)
+        {
+            var source = WaterlineOwner(ent, xform);
+            var layer = _visuals.VehicleLayer(source, ent.Owner);
+            shader.SetParameter("WG_VEHICLE", layer);
+            if (layer > 0f)
+            {
+                shader.SetParameter("WG_RAIN", _visuals.Rain(gridUid));
+                shader.SetParameter("WG_FOAM", source == ent.Owner ? _visuals.HullFoam(source) : 0f);
+            }
+            var anchor = _xform.GetWorldPosition(source);
+            var (position, rotation) = _xform.GetWorldPositionRotation(xform);
+            SetOceanMask(shader, (ent.Owner, args.Sprite), args.Viewport, (gridUid, grid), position, rotation, anchor,
+                vehicle: layer > 0f);
+            var cell = (Vector2.Transform(anchor, _xform.GetInvWorldMatrix(gridUid)) / tileSize).Floored();
+            _map.TryGetTile(grid, cell, out var surface);
+            var parameters = new TileShaderParametersEvent(shader, _turf.GetContentTileDefinition(surface));
+            RaiseLocalEvent(source, ref parameters);
+            return;
+        }
+        // SCM-end
 
         var local = Vector2.Transform(_xform.GetWorldPosition(xform), _xform.GetInvWorldMatrix(gridUid));
         var tile = new Vector2i(
@@ -117,12 +145,72 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
         if (!_map.TryGetTile(grid, indices, out var tile))
             return false;
 
-        // SCM-start
-        if (shaderId == OceanShader)
-            return _liquids.At(gridUid, indices, tile) is { Depth: > 0f, Frozen: false };
         return _turf.GetContentTileDefinition(tile).EntityShader == shaderId;
-        // SCM-end
     }
+
+    // SCM-start
+    private EntityUid WaterlineOwner(EntityUid uid, TransformComponent xf) =>
+        xf.ParentUid != xf.GridUid && _visuals.IsVehiclePart(xf.ParentUid, uid, xf) ? xf.ParentUid : uid;
+
+    /// <summary>Two bits per cell. Each 12-cell row fits in the exact integer range of a highp float.</summary>
+    internal bool SetOceanMask(ShaderInstance shader, Entity<SpriteComponent> sprite, IClydeViewport viewport,
+        Entity<MapGridComponent> grid, Vector2 position, Angle rotation, Vector2 anchor, MapGridComponent? seabed = null,
+        bool vehicle = false)
+    {
+        var view = viewport.GetWorldToLocalMatrix();
+        var eye = viewport.Eye?.Rotation ?? Angle.Zero;
+        var screen = view.TransformBox(_sprite.CalculateBounds(sprite, position, rotation, eye));
+        var gridToScreen = _xform.GetWorldMatrix(grid.Owner) * view;
+        if (!Matrix3x2.Invert(gridToScreen, out var inverse))
+            return false;
+
+        var size = grid.Comp.TileSize;
+        var pixels = Vector2.TransformNormal(Vector2.UnitY, gridToScreen).Length() * size;
+        if (!float.IsFinite(pixels) || pixels <= 0f)
+            return false;
+
+        // Clyde centres the pooled render target on the integer pixel at the centre of the rotated bounds.
+        var centre = (Vector2) (Vector2i) screen.Center;
+        var local = Vector2.Transform(centre, inverse) / size;
+        var first = local.Floored() - new Vector2i(MaskSize / 2, MaskSize / 2);
+        // Vehicle surf reads neighbouring depths even when those cells lie just outside the artwork.
+        var limits = inverse.TransformBox(screen.Enlarged(vehicle ? pixels * 0.6f + 1f : 1f));
+        var min = (limits.BottomLeft / size).Floored() - first;
+        var max = (limits.TopRight / size).Floored() - first;
+        Array.Clear(_wetRows);
+        var any = false;
+        for (var y = Math.Max(0, min.Y); y <= Math.Min(MaskSize - 1, max.Y); y++)
+        for (var x = Math.Max(0, min.X); x <= Math.Min(MaskSize - 1, max.X); x++)
+        {
+            var cell = first + new Vector2i(x, y);
+            var depth = seabed == null
+                ? _liquids.WaterAt(grid.Owner, cell).Depth
+                : _liquids.SubmergedRoof(seabed, cell) ? 0f : _liquids.SeabedViewDepth(grid, cell);
+            if (depth <= 0f)
+                continue;
+
+            var band = depth < 0.35f ? 1 : depth < WGSwimming.MinimumDepth ? 2 : 3;
+            _wetRows[y] |= band << (x * 2);
+            any = true;
+        }
+
+        var shift = (centre - Vector2.Transform(anchor, view)) / pixels;
+        var origin = local - (Vector2) first;
+        var axes = new Vector4(inverse.M11, inverse.M12, -inverse.M21, -inverse.M22) * (pixels / size);
+        shader.SetParameter("PIXELS_PER_TILE", pixels);
+        shader.SetParameter("WG_ORIGIN", new Vector4(origin, shift.X, -shift.Y));
+        if (vehicle)
+            shader.SetParameter("WG_MASK_BASE", (Vector2) first);
+        shader.SetParameter("WG_AXES", axes);
+        shader.SetParameter("WG_SEABED", seabed == null ? 0f : 1f);
+        shader.SetParameter("WG_ROWS_A", Rows(0));
+        shader.SetParameter("WG_ROWS_B", Rows(4));
+        shader.SetParameter("WG_ROWS_C", Rows(8));
+        return any;
+
+        Vector4 Rows(int i) => new(_wetRows[i], _wetRows[i + 1], _wetRows[i + 2], _wetRows[i + 3]);
+    }
+    // SCM-end
 
     public override void FrameUpdate(float frameTime)
     {
@@ -199,6 +287,12 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
     private string? GetTileShader(EntityUid uid, TransformComponent xform) // SCM
     {
         // SCM-start: sample the actual deck, including under overlapping hulls.
+        var source = WaterlineOwner(uid, xform);
+        if (_visuals.TryVehicleWater(source, out _))
+            return OceanShader;
+        if (source != uid)
+            return null;
+
         if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp) ||
             !_map.TryGetTileRef(grid, gridComp, xform.Coordinates, out var tile))
             return null;

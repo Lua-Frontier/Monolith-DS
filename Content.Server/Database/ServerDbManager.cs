@@ -42,6 +42,7 @@ namespace Content.Server.Database
         Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index);
 
         Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot);
+        Task<bool> TryChangeBankBalanceAsync(NetUserId userId, int slot, string name, int delta); // SCM
 
         Task SaveAdminOOCColorAsync(NetUserId userId, Color color);
 
@@ -54,6 +55,7 @@ namespace Content.Server.Database
         Task<long> GetMonoCoinsAsync(NetUserId userId, CancellationToken cancel = default);
         Task SetMonoCoinsAsync(NetUserId userId, long balance, CancellationToken cancel = default);
         Task<long> AddMonoCoinsAsync(NetUserId userId, long amount, CancellationToken cancel = default);
+        Task<(long Sender, long Target)?> TryTransferMonoCoinsAsync(NetUserId sender, NetUserId target, long amount, CancellationToken cancel = default); // SCM
         #endregion
 
         #region User Ids
@@ -564,6 +566,14 @@ namespace Content.Server.Database
             return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot))); // SCM
         }
 
+        // SCM-start
+        public Task<bool> TryChangeBankBalanceAsync(NetUserId userId, int slot, string name, int delta)
+        {
+            DbWriteOpsMetric.Inc();
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.TryChangeBankBalanceAsync(userId, slot, name, delta)));
+        }
+        // SCM-end
+
         public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
         {
             DbWriteOpsMetric.Inc();
@@ -599,6 +609,15 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.AddMonoCoinsAsync(userId, amount, cancel));
         }
+
+        // SCM-start
+        public Task<(long Sender, long Target)?> TryTransferMonoCoinsAsync(NetUserId sender, NetUserId target,
+            long amount, CancellationToken cancel = default)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.TryTransferMonoCoinsAsync(sender, target, amount, cancel));
+        }
+        // SCM-end
 
         public Task AssignUserIdAsync(string name, NetUserId userId)
         {

@@ -52,6 +52,8 @@
   kind: source
   path: "/Textures/_FarHorizons/Shaders/StarSystem/rocky_planet.swsl"
   params:
+    cityLights: 0.0 # SCM
+    closeSharpness: 0.0 # SCM
     parallaxFactor: 0.1
     planetaryRadiusFactor: 5.0
     hueShiftMultiplier: 0.1

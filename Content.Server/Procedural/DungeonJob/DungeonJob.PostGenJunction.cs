@@ -27,6 +27,11 @@ public sealed partial class DungeonJob
         // N-wide junctions
         foreach (var tile in dungeon.CorridorTiles)
         {
+            // SCM-start
+            if (_expeditionPaths?.Contains(tile) == true)
+                continue;
+            // SCM-end
+
             if (!_anchorable.TileFree((_gridUid, _grid), tile, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask))
                 continue;
 
@@ -49,6 +54,13 @@ public sealed partial class DungeonJob
                         continue;
 
                     var neighbor = tile + neighborVec * j;
+                    // SCM-start
+                    if (_expeditionPaths?.Contains(neighbor) == true)
+                    {
+                        isValid = false;
+                        break;
+                    }
+                    // SCM-end
 
                     // If it's an end tile then check it's occupied.
                     if (j == -width ||

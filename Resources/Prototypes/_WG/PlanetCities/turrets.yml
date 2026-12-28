@@ -1,4 +1,4 @@
-# Crocus's PDV base laser turret as a fixed city maps it: Mono's godmoded one without the godmode.
+# Verdansk's PDV base laser turret as a fixed city maps it: Mono's godmoded one without the godmode.
 - type: entity
   id: WGWeaponTurretLaserPDV
   parent: WeaponTurretLaserTSFMC

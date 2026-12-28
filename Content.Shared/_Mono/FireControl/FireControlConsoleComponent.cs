@@ -1,11 +1,22 @@
+// SCM-start
+using Content.Shared.Shuttles.BUIStates;
+using Robust.Shared.GameStates;
+// SCM-end
+
 namespace Content.Shared._Mono.FireControl;
 
 /// <summary>
 /// These are for the consoles that provide the user interface for fire control servers.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // SCM
 public sealed partial class FireControlConsoleComponent : Component
 {
+    // SCM-start
+    // Kept separate from the frequently refreshed weapon and shield UI state.
+    [AutoNetworkedField]
+    public DockingInterfaceState? DockState;
+    // SCM-end
+
     [ViewVariables]
     public EntityUid? ConnectedServer = null;
 

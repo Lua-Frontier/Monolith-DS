@@ -1,4 +1,4 @@
-// LuaCorp - This file is licensed under AGPLv3
+// This file is licensed under AGPLv3
 // Copyright (c) 2026 LuaCorp Contributors
 // See AGPLv3.txt for details.
 
@@ -29,6 +29,7 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
     public SoundSpecifier ActionSound = new SoundPathSpecifier("/Audio/_Mono/Weapons/Guns/autoloader.ogg");
     public SoundSpecifier UnloadSound = new SoundPathSpecifier("/Audio/_Mono/Weapons/Guns/hydraulics_1.ogg");
     public AudioParams SoundParams = AudioParams.Default.WithMaxDistance(6).WithVolume(-1f);
+    private readonly HashSet<EntityUid> _changedLoaders = new(); // SCM
 
     public override void Initialize()
     {
@@ -77,7 +78,7 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
         if (AmmoLoaderCapacity.IsEmptyAmmoContainer(EntityManager, args.Entity))
             _ammoLoader.EjectEmptyContainers(ent);
 
-        UpdateUi(ent);
+        QueueUi(ent.Owner); // SCM
     }
 
     private void OnEntRemoved(Entity<AmmoLoaderComponent> ent, ref EntRemovedFromContainerMessage args)
@@ -85,8 +86,30 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
         if (args.Container.ID != AmmoLoaderComponent.ContainerId)
             return;
 
-        UpdateUi(ent);
+        QueueUi(ent.Owner); // SCM
     }
+
+    // SCM-start
+    private void QueueUi(EntityUid uid)
+    {
+        if (_ui.IsUiOpen(uid, AmmoLoaderUiKey.Key))
+            _changedLoaders.Add(uid);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (_changedLoaders.Count == 0)
+            return;
+
+        foreach (var uid in _changedLoaders)
+        {
+            if (TryComp<AmmoLoaderComponent>(uid, out var loader) && _ui.IsUiOpen(uid, AmmoLoaderUiKey.Key))
+                SendUi((uid, loader));
+        }
+        _changedLoaders.Clear();
+    }
+    // SCM-end
 
     private void OnInsertAttempt(Entity<AmmoLoaderComponent> ent, ref ContainerIsInsertingAttemptEvent args)
     {
@@ -184,6 +207,14 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
 
     private void UpdateUi(Entity<AmmoLoaderComponent> ent)
     {
+        // SCM-start
+        _changedLoaders.Remove(ent.Owner);
+        SendUi(ent);
+    }
+
+    private void SendUi(Entity<AmmoLoaderComponent> ent)
+    {
+        // SCM-end
         var filledGroups = new Dictionary<string, int>();
         var emptyGroups = new Dictionary<string, int>();
         var currentCount = 0;

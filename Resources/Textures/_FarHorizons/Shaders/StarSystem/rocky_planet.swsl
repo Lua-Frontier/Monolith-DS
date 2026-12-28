@@ -15,6 +15,8 @@ uniform highp float ridgeFrequency;
 uniform highp float ridgeAmplitude;
 uniform highp float detailFrequency;
 uniform highp float detailAmplitude;
+uniform highp float cityLights; // SCM
+uniform highp float closeSharpness; // SCM
 
 highp vec2 getTerrainUV(highp vec2 sphereCoord) {
     highp float r2 = dot(sphereCoord, sphereCoord);
@@ -34,23 +36,28 @@ highp vec2 getTerrainUV(highp vec2 sphereCoord) {
 }
 
 // SCM-start
-// x: height, y: distance from drainage, z: exposed rock.
+// x: height, y: distance from drainage, z: exposed rock, w: strata tone.
 // Bend the smaller formations along the large folds, not a uniform grain.
-highp vec3 rockyTerrain(highp vec2 p, highp float distant, highp float fineDetail) {
-    highp float continent = fbm(p * macroFrequency * 0.39);
+highp vec4 rockyTerrain(highp vec2 p, highp float cragWeight, highp float fineDetail, highp float continent) {
     highp float fold = noise(p * ridgeFrequency * 3.1);
     highp vec2 q = p * detailFrequency;
     highp float hills = noise(q);
     highp vec2 strata = q + vec2(fold, hills) * 0.19;
-    highp float crags = noise(strata * 3.4) * (1.0 - 0.62 * distant);
-    highp float chips = noise(strata * 10.2) * fineDetail;
+    highp float crags = noise(strata * 3.4) * cragWeight;
+    highp float chips = 0.0;
+    if (fineDetail > 0.0)
+        chips = noise(strata * 10.2) * fineDetail;
 
     highp float land = 0.44 + continent * macroAmplitude;
     highp float rangeMask = smoothstep(0.39, 0.75, land);
-    highp float ridge = max(0.0, 1.0 - abs(fold + hills * 0.43 + crags * 0.16 + chips * 0.059) * 2.2);
+    // Round the crest where the two height samples would straddle a sharp peak.
+    highp float crest = fold + hills * 0.43 + crags * 0.13 + chips * 0.059;
+    highp float ridge = max(0.0, 1.0 - sqrt(crest * crest + (0.0025 - 0.0023 * fineDetail)) * 2.2);
     highp float rock = ridge * rangeMask;
-    highp float mountains = rock * ridge * ridgeAmplitude * 0.032;
-    highp float detail = hills * 0.45 + crags * 0.17 + chips * (0.046 + 0.045 * rock);
+    highp float mountains = rock * ridge * ridgeAmplitude * 0.038;
+    // Concentrate the middle octave in highlands. Plains gain texture up close.
+    highp float strataWeight = 0.5 + rangeMask + 0.3 * fineDetail;
+    highp float detail = hills * 0.45 + crags * 0.17 * strataWeight + chips * (0.026 + 0.065 * rock);
     highp float height = land + mountains + detail * detailAmplitude;
     highp float valley = 1.0;
     if (riverFrequency > 0.0 && riverThreshold > 0.0 && liquidLevel > 0.0) {
@@ -58,27 +65,106 @@ highp vec3 rockyTerrain(highp vec2 p, highp float distant, highp float fineDetai
         valley = abs(basin + hills * 0.23 + crags * 0.075 + chips * 0.016);
         height -= (1.0 - smoothstep(0.0, 0.19, valley)) * 0.065;
     }
-    return vec3(height, valley, rock);
+    // Keep the material pattern anchored to the folds, including on flat ground.
+    highp float strataTone = fold * 0.45 + hills * 0.28 + (crags * 0.40 + chips * 0.21) * strataWeight;
+    return vec4(height, valley, rock, strataTone);
 }
 
-// The shadow and the visible layer share the same banks and billows.
+// Fade to the town glow once a light cell spans fewer than two pixels.
+highp float rockyWindows(highp vec2 p, highp float span) {
+    if (span >= 0.5)
+        return 0.006;
+
+    highp vec2 seed = hash22(floor(p));
+    // Let the filter grow with the pixel footprint without clipping at cell borders.
+    highp float radius = min(0.48, 0.097 + span * 1.28);
+    highp vec2 center = clamp(0.24 + seed * 0.52, vec2(radius), vec2(1.0 - radius));
+    highp vec2 delta = fract(p) - center;
+    highp float radiusSq = radius * radius;
+    highp float spot = max(0.0, 1.0 - dot(delta, delta) / radiusSq);
+    spot *= spot;
+    highp float power = fract(dot(seed, vec2(5.2, 8.3)));
+    highp float light = spot * spot * power * power * (0.5 + 0.5 * power) * (0.078 / radiusSq);
+    return mix(light, 0.006, smoothstep(0.14, 0.5, span));
+}
+
+// Piecewise linear contours join at the same crossings on adjacent triangles.
+highp float rockyRoads(highp vec2 p, highp float span) {
+    highp vec2 cell = floor(p);
+    highp vec2 uv = fract(p);
+    highp vec2 corner = uv.x > uv.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+    highp float lo = min(uv.x, uv.y);
+    highp float hi = max(uv.x, uv.y);
+    highp vec2 a = hash22(cell);
+    highp vec2 b = hash22(cell + corner);
+    highp vec2 c = hash22(cell + 1.0);
+    highp vec2 path = a * (1.0 - hi) + b * (hi - lo) + c * lo;
+    highp vec2 rate = sqrt((b - a) * (b - a) + (c - b) * (c - b) + 0.01);
+    highp float width = 0.0035 + span * 1.3;
+    highp vec2 d = abs(path - 0.5) / rate;
+    return (1.0 - smoothstep(0.0, width, min(d.x, d.y))) * (0.0035 / width);
+}
+
+highp vec3 rockySettlements(highp vec2 p, highp vec4 surface, highp float span) {
+    highp float altitude = surface.x - liquidLevel;
+    highp float plains = (1.0 - smoothstep(0.06, 0.25, altitude)) * (1.0 - surface.z);
+    if (plains <= 0.0)
+        return vec3(0.0);
+
+    highp float ports = 1.0 - smoothstep(0.04, 0.14, altitude);
+    highp float valley = 1.0 - smoothstep(0.045, 0.21, surface.y);
+    highp vec2 town = mat2(0.8, 0.6, -0.6, 0.8) * p;
+    highp float region = noise(town * 6.4) + ports * 0.21 + valley * 0.16;
+    highp float built = smoothstep(0.06, 0.8, region) * plains;
+    highp vec2 blocks = town * 28.0 + vec2(surface.w, surface.x) * 0.43;
+    highp float density = noise(blocks) * (1.0 - smoothstep(0.002, 0.011, span));
+    highp float hubs = smoothstep(-0.24, 0.72, density + region * 0.27);
+    highp float routes = rockyRoads(town * 15.0 + surface.w * 0.026, span * 15.0);
+    highp float district = 0.0;
+    if (span < 0.0019)
+        district = noise(blocks * 3.9) * (1.0 - smoothstep(0.0007, 0.0019, span));
+    // Introduce the larger lights only after individual windows have faded.
+    highp float windowSpan = span * 321.0;
+    highp float towers = 0.0;
+    if (windowSpan > 0.5)
+        towers = rockyWindows(town * 34.0, span * 34.0) * smoothstep(0.5, 1.0, windowSpan);
+    highp float streets = rockyWindows(town * 133.0 + vec2(density, district * 0.39) * 0.21, span * 133.0);
+    highp float windows = rockyWindows(p * 321.0 + vec2(district, -density) * 0.19, windowSpan);
+    highp vec3 gold = vec3(1.0, 0.58, 0.25);
+    highp vec3 white = vec3(0.9, 0.94, 1.0);
+    highp vec3 centers = gold * (0.002 + streets * 2.2 + hubs * 0.006)
+        + white * (streets * 0.28 * hubs + windows * 3.0 + towers * 2.1);
+    return built * (hubs * centers * (1.9 + 1.74 * district) + gold * routes * (1.36 + district * 1.14))
+        + plains * routes * white * (0.055 + windows * 0.58);
+}
+
+// The cloud and its shadow share the same local wind and large billows.
 highp float rockyCloudBank(highp vec2 p, highp float span) {
-    highp vec2 flow = vec2(noise(p), noise(p + vec2(5.1, 2.3)));
-    highp vec2 q = p + flow * 0.105;
-    highp float billows = noise(q * 5.3) * 0.27;
-    // Filter each octave by its own projected frequency in cycles per pixel.
-    billows += noise(q * 10.6) * 0.135 * (1.0 - smoothstep(0.19, 0.52, span * 10.6));
-    highp float tufts = noise(q * 23.0 + flow * 0.6);
-    return fbm(q) + billows + tufts * 0.105 * (1.0 - smoothstep(0.16, 0.54, span * 23.0));
+    return noise(p * 5.3) * 0.24 * (1.0 - smoothstep(0.18, 0.48, span * 5.3));
 }
 
-// Erode the visible edges only. Fade each frequency before it aliases.
-highp float rockyCloudEdge(highp vec2 p, highp float bank, highp float span) {
-    highp vec2 q = p + vec2(0.008, -0.005) * bank;
-    highp float curls = noise(q * 68.0) * (1.0 - smoothstep(0.002, 0.007, span));
-    highp float mist = noise(q * 179.0) * (1.0 - smoothstep(0.0008, 0.003, span));
-    highp float fringe = noise(q * 392.0 + vec2(curls, mist) * 0.42);
-    return curls * 0.083 + mist * 0.051 + fringe * 0.028 * (1.0 - smoothstep(0.0004, 0.0014, span));
+// Erode only the visible side. Skip octaves once their contribution is zero.
+highp float rockyCloudEdge(highp vec2 p, highp float bank, highp float span, highp float sharp) {
+    // Clear sky beyond the reach of the small billows.
+    if (bank < -0.46)
+        return 0.0;
+
+    highp vec2 q = p + vec2(0.015, -0.009) * bank;
+    highp float edge = noise(q * 10.6) * 0.15 * (1.0 - smoothstep(0.016, 0.046, span));
+    if (span < 0.017)
+        edge += noise(q * 23.0) * 0.105 * (1.0 - smoothstep(0.0035, 0.017, span));
+    // The remaining octaves cannot bring clear sky up to the visible threshold.
+    if (bank + edge < -0.26)
+        return edge;
+    if (span < 0.005) {
+        q += vec2(edge, -edge) * (0.009 - 0.003 * sharp);
+        edge += noise(q * 68.0) * 0.078 * (1.0 - smoothstep(0.0015, 0.005, span));
+    }
+    if (span < 0.0026)
+        edge += noise(q * 179.0) * (0.05 - 0.011 * sharp) * (1.0 - smoothstep(0.0007, 0.0026, span));
+    if (span < 0.00088)
+        edge += noise(q * 392.0) * 0.027 * (1.0 - smoothstep(0.0003, 0.00088, span));
+    return edge;
 }
 // SCM-end
 
@@ -87,6 +173,10 @@ void fragment() {
     highp float dist;
     highp float coreRadius;
     calculatePlanetParallax(UV, offset, dist, coreRadius);
+    // SCM-start
+    if (!hasRings && dist > coreRadius * (hasAtmosphere ? 1.0 + atmosphereThickness : 1.0))
+        discard;
+    // SCM-end
 
     // setup lighting
     highp vec2 lightDir2D;
@@ -113,7 +203,7 @@ void fragment() {
         highp vec4 halo = renderAtmosphereHalo(
             sphereCoord, dist / coreRadius, lightDir3D, incomingLight,
             atmosphereColor, atmosphereThickness, atmosphereDensity, 
-            atmosphereHeightFalloff, atmosphereSunScattering
+            atmosphereHeightFalloff * 1.85, atmosphereSunScattering // SCM
         );
 
         finalComposite = compositeOver(bgRing, halo);
@@ -137,17 +227,28 @@ void fragment() {
         highp float pixelSpan = abs(viewportSize.x * SCREEN_PIXEL_SIZE.x) / max(coreRadius, 0.0001);
         highp float footprint = pixelSpan / max(z, 0.22);
         highp float texelSpan = footprint * terrainScale * detailFrequency;
+        // At orbital scale the middle octave still spans several pixels. Fade it at the limb.
+        highp float orbitalDetail = smoothstep(0.0024, 0.0032, pixelSpan)
+            * (1.0 - smoothstep(0.044, 0.10, texelSpan));
         highp float distant = smoothstep(0.012, 0.082, texelSpan);
-        highp float fineDetail = 1.0 - smoothstep(0.009, 0.045, texelSpan);
-        highp vec3 surface = rockyTerrain(p, distant, fineDetail);
+        // The warped ridges and their lighting cross a pixel faster than the base noise.
+        highp float fineDetail = 1.0 - smoothstep(0.004, 0.015, texelSpan);
+        highp float cragWeight = (1.0 - 0.67 * smoothstep(0.006, 0.036, texelSpan)) * (1.0 - smoothstep(0.042, 0.145, texelSpan));
+        // Reserve the orbital boost for dry terrain.
+        if (liquidLevel <= 0.0)
+            cragWeight += 0.16 * orbitalDetail;
+        highp float continent = fbm(p * macroFrequency * 0.39);
+        highp vec4 surface = rockyTerrain(p, cragWeight, fineDetail, continent);
         // Break up the coastline and exposed faces without adding grain to the normals.
-        highp float closeDetail = 1.0 - smoothstep(0.002, 0.016, texelSpan);
-        highp float fractures = noise(p * detailFrequency * 32.0 + vec2(surface.x, surface.z) * 4.0) * closeDetail;
-        highp float coastHeight = max(0.0, surface.x + fractures * 0.019);
+        highp float sharpness = clamp(closeSharpness, 0.0, 1.0);
+        highp float sharp = fineDetail * sharpness;
+        highp float closeDetail = 1.0 - smoothstep(0.003, 0.009, texelSpan - 0.00045 * sharpness);
+        highp float fractures = 0.0;
+        if (closeDetail > 0.0)
+            fractures = noise(p * detailFrequency * vec2(47.0, 39.0) + vec2(surface.w, surface.x) * 2.8) * closeDetail;
+        highp float coastHeight = max(0.0, surface.x + fractures * 0.006);
         highp vec2 rivers = getRiverMasks(surface.y, surface.x, texelSpan);
-        highp float shore = 0.009 - 0.004 * closeDetail;
-        if (isLiquidEmissive)
-            shore = max(shore, min(0.76 * texelSpan, 0.085));
+        highp float shore = max(0.011 - 0.0075 * closeDetail, min((isLiquidEmissive ? 1.12 : 0.69) * texelSpan, 0.092));
         highp float ocean = 1.0 - smoothstep(-shore, shore, coastHeight - liquidLevel);
         highp float liquidMask = max(ocean, rivers.x);
         highp float carvedH = clamp(mix(surface.x, min(surface.x, liquidLevel - 0.045), rivers.x), 0.0, 1.0);
@@ -156,89 +257,143 @@ void fragment() {
         highp float c = cos(rotationAngle);
         highp float s = sin(rotationAngle);
         highp vec2 sun = mat2(c, -s, s, c) * lightDir2D;
-        highp float nearby = rockyTerrain(p + sun * 0.0024, distant, fineDetail).x;
-        highp float relief = clamp((surface.x - nearby) * (4.0 + 5.0 * roughness), -0.46, 0.4);
         highp float baseNdotL = dot(baseNormal, lightDir3D);
-        highp float shadowFactor = smoothstep(-shadowSoftness - 0.05, shadowSoftness + 0.16, baseNdotL);
+        highp float twilight = shadowSoftness * (hasAtmosphere ? 1.0 : 0.55);
+        highp float shadowFactor = smoothstep(-twilight, twilight + 0.16, baseNdotL);
+        highp float relief = 0.0;
+        if (shadowFactor > 0.0 && liquidMask < 1.0) {
+            // A wider baseline brings out the sunlit slopes on a small disc.
+            highp float baseStep = 0.0024;
+            highp float stepSize = baseStep + 0.0062 * orbitalDetail;
+            // Aim for one pixel between samples up close and compensate for the shorter step.
+            highp float stepRatio = mix(1.0, clamp(footprint * terrainScale / baseStep, 0.15, 1.0), sharpness);
+            highp vec2 neighbor = p + sun * (stepSize * stepRatio);
+            // At close range the two samples share the broad continental elevation.
+            highp float share = sharpness * (1.0 - smoothstep(0.001, baseStep, pixelSpan));
+            highp float offsetLand = continent;
+            if (share < 1.0)
+                offsetLand = mix(fbm(neighbor * macroFrequency * 0.39), continent, share);
+            highp float nearby = rockyTerrain(neighbor, cragWeight, fineDetail, offsetLand).x;
+            relief = (surface.x - nearby) * ((4.0 + 5.0 * roughness) / stepRatio) * smoothstep(0.0, 0.25, shadowFactor);
+        }
         highp float elevation = max(0.0, surface.x - max(0.0, liquidLevel));
         highp float exposure = max(surface.z, smoothstep(0.035, 0.21, abs(relief)));
-        highp float mineral = surface.z * 0.085 + exposure * fractures * 0.18;
-        highp float paletteIndex = 0.19 + elevation * 0.94 + mineral;
-        highp vec3 landColor = samplePlanetPalette(clamp(paletteIndex, 0.0, 0.94));
-        landColor *= (1.14 + relief + mineral * 0.45) * (0.72 + 0.38 * max(0.0, baseNdotL));
+        highp float mineral = surface.z * (0.12 + 0.21 * orbitalDetail) + exposure * fractures * 0.07;
+        mineral += surface.z * surface.z * (0.08 - 0.03 * sharp + 0.12 * orbitalDetail);
+        highp float paletteIndex = 0.17 + elevation * 1.03 + mineral + surface.w * (0.18 + 0.18 * orbitalDetail);
+        if (isLiquidEmissive)
+            paletteIndex += 0.22 * (1.0 - smoothstep(0.0, 0.42, elevation));
+        highp vec3 landColor = samplePlanetPalette(clamp(paletteIndex, 0.0, 1.0));
+        // Sheltered shoals have a strip of sediment. Steep shores stay rocky.
+        if (liquidLevel > 0.0 && !isLiquidEmissive) {
+            highp float beach = 1.0 - smoothstep(0.0, 0.024 - 0.008 * sharp + shore * 0.55, coastHeight - liquidLevel);
+            highp vec3 sand = mix(color3, color4, 0.43) * vec3(1.12, 0.97, 0.72);
+            landColor = mix(landColor, sand, beach * (1.0 - exposure) * (0.68 - 0.32 * distant));
+        }
+        // Reveal ledges only on steep faces and ridges at close range.
+        highp float seam = abs(surface.w + fractures * 0.046);
+        // Widen narrow ledges as they approach a pixel.
+        highp float ledge = 1.0 - smoothstep(0.0, 0.063 + 11.0 * texelSpan, seam);
+        highp float slope = relief * (0.78 + 0.64 * exposure + 0.82 * fineDetail + 0.46 * orbitalDetail);
+        // Shift contrast from the shadow to the exposed rock on steep faces.
+        slope *= 1.0 - (0.04 + 0.19 * exposure) * sharp;
+        highp float grainStrength = 0.16 + sharp * (0.24 * exposure * closeDetail - 0.11);
+        slope += (0.07 + 0.93 * exposure) * (grainStrength * fractures
+            + (ledge - 0.1) * closeDetail * (0.33 - 0.12 * sharp));
+        slope *= smoothstep(0.15, 0.64, z) * (1.0 - 0.72 * distant);
+        landColor *= (1.0 + clamp(slope, -0.68, 0.68) + mineral * 0.38) * (0.46 + 0.86 * max(0.0, baseNdotL));
+        highp float latitudeY = abs(dot(vec2(-s, c), sphereCoord));
+        if (latitudeY > 0.60 - polarCapCoverage && liquidMask < 1.0) {
+            highp vec3 capColor = samplePlanetPalette(polarCapColor);
+            landColor = applyPolarCaps(landColor, capColor, sphereCoord, z, carvedH);
+        }
         // SCM-end
-        highp vec3 capColor = samplePlanetPalette(polarCapColor);
-        landColor = applyPolarCaps(landColor, capColor, sphereCoord, z, carvedH);
 
         landColor = applyColorShifts(
             landColor, hueShift, saturationShift, 
             hueShiftMultiplier, saturationShiftMultiplier
         );
 
-        highp float limbDarkening = pow(z, 0.5);
-        highp vec3 ambientLight = vec3(0.03, 0.03, 0.05);
+        // SCM-start
+        highp float limbDarkening = sqrt(z);
+        highp vec3 ambientLight = vec3(0.017, 0.022, 0.037);
         highp vec3 litLand = (landColor * limbDarkening) * mix(ambientLight, incomingLight, shadowFactor);
+        if (cityLights > 0.0 && baseNdotL < 0.0 && liquidMask < 0.5) {
+            highp float night = 1.0 - smoothstep(-0.25, 0.0, baseNdotL);
+            highp float settled = (1.0 - smoothstep(0.62, 0.86, latitudeY)) * smoothstep(0.08, 0.44, z);
+            settled *= smoothstep(0.0, 0.012 + 2.2 * shore, coastHeight - liquidLevel);
+            settled *= 1.0 - smoothstep(0.0, 0.5, rivers.x);
+            if (settled > 0.0)
+                litLand += rockySettlements(p, surface, footprint * terrainScale) * (cityLights * night * settled);
+        }
 
         highp float rim = 1.0 - z;
-        highp float rimLightMask = smoothstep(-0.2, 0.5, baseNdotL); 
-        highp float rimGlow = pow(rim, 4.0) * rimLightMask * rimGlowStrength;
-        litLand += color3 * rimGlow * incomingLight;
+        highp vec3 litColor = litLand;
+        if (liquidMask > 0.0 && liquidLevel > 0.0) {
+            highp float liquidDepth = clamp((liquidLevel - carvedH - fractures * 0.003) / max(0.01, liquidLevel), 0.0, 1.0);
+            highp vec3 litLiquid = shadeLiquid(
+                liquidDepth, shore, surface.w, baseNormal, viewDir, lightDir3D, incomingLight, shadowFactor
+            );
+            highp float waterline = 1.0 - smoothstep(0.0, 0.014, abs(coastHeight - liquidLevel));
+            litLiquid += liquidShallowColor * waterline * closeDetail * (isLiquidEmissive ? 0.3 * liquidEmission : 0.15 * shadowFactor);
+            litColor = mix(litLand, litLiquid, liquidMask);
+        }
 
-        highp float liquidDepth = clamp((liquidLevel - carvedH) / max(0.01, liquidLevel), 0.0, 1.0);
-        highp vec3 litLiquid = shadeLiquid(
-            liquidDepth, baseNormal, viewDir, // SCM
-            lightDir3D, incomingLight, shadowFactor
-        );
-
-        highp vec3 litColor = mix(litLand, litLiquid, liquidMask);
-
-        // SCM-start: approximate light spill from the same basin and coast
-        // fields as the liquid. No extra terrain samples or blur pass.
+        // Taper the spill on the day side.
         if (isLiquidEmissive && liquidLevel > 0.0) {
             highp float bank = max(0.0, surface.x - liquidLevel);
             highp float lakeGlow = 1.0 - smoothstep(0.0, 0.11 - distant * 0.04, bank);
             highp float spill = max(lakeGlow, rivers.y) * (1.0 - liquidMask);
             highp vec3 tint = mix(liquidColor, liquidShallowColor, 0.66);
-            litColor += tint * liquidEmission * spill * (0.51 - 0.19 * distant);
+            litColor += tint * liquidEmission * spill * (0.42 - 0.15 * distant) * (1.0 - 0.65 * shadowFactor);
         }
         // SCM-end
 
         if (hasAtmosphere) {
             // SCM-start
             if (cloudCoverage > 0.01) {
-                highp vec2 scale = cloudScale * vec2(2.4, 1.45);
+                highp vec2 scale = cloudScale * vec2(2.15, 1.74);
                 highp vec2 cloudUV = (getCloudUV(sphereCoord, z) + planetPos / 1000.0 + vec2(6.7, 2.8)) * scale;
-                highp float span = footprint * scale.x;
-                highp float bank = rockyCloudBank(cloudUV, span) + cloudCoverage - 1.04;
-                highp float towardSun = rockyCloudBank(cloudUV + sun * scale * cloudHeight * 0.55, span) + cloudCoverage - 1.04;
-                highp float edge = rockyCloudEdge(cloudUV, bank, span);
+                highp float span = footprint * scale.y * 1.48;
+                highp vec2 weather = cloudUV * vec2(0.7, 0.54) - vec2(TIME * cloudSpeed * scale.x * 0.22, 0.0);
+                highp vec2 wind = vec2(noise(weather), noise(weather + vec2(5.1, 2.3)));
+                highp vec2 front = cloudUV + wind * vec2(0.14, 0.21);
+                highp float threshold = 0.84 * (1.0 - cloudCoverage) + 0.01 - noise(front) * 0.5
+                    - noise(front * 2.0) * 0.25 - noise(front * 4.0) * 0.125;
+                highp float bank = rockyCloudBank(front, span) - threshold;
+                highp float towardSun = rockyCloudBank(front + sun * scale * cloudHeight * 0.72, span) - threshold;
+                highp float edge = rockyCloudEdge(front, bank, span, sharp);
                 highp float thickness = bank + edge;
                 highp float farCloud = smoothstep(0.003, 0.024, span);
                 highp float midCloud = smoothstep(0.0015, 0.008, span);
-                highp float feather = 0.0725 - 0.012 * midCloud + 0.035 * farCloud;
+                highp float storm = smoothstep(0.8, 1.0, cloudCoverage);
+                highp float feather = 0.067 - 0.010 * midCloud + 0.057 * farCloud - 0.013 * sharp;
                 highp float cover = smoothstep(0.0375 - feather, 0.0375 + feather, thickness);
                 highp float core = smoothstep(0.075, 0.33, thickness);
-                highp float density = cover * (0.65 + 0.35 * core);
+                highp float density = cover * (0.72 + 0.28 * core);
                 // Broad shadows under dense decks; keep the visible silhouette crisp.
-                highp float overcast = smoothstep(0.8, 1.0, cloudCoverage) * smoothstep(0.002, 0.011, span);
+                highp float overcast = storm * smoothstep(0.002, 0.011, span);
                 highp float shade = smoothstep(-0.06 - 0.10 * overcast, 0.22 + 0.10 * overcast, towardSun);
-                highp float contrast = (bank - towardSun) * 2.45 + edge * 3.2;
+                highp float contrast = (bank - towardSun) * (3.74 + 2.65 * orbitalDetail + 1.08 * sharp)
+                    + edge * (1.55 + 0.76 * sharp);
                 // Keep broad cloud volumes readable as the small wisps fade.
-                highp float volume = (core - 0.5) * 0.20 * midCloud;
-                highp float light = clamp(1.02 + volume + contrast * (1.0 - 0.4 * farCloud) * (1.0 - 0.55 * overcast), 0.54, 1.54);
-                litColor *= 1.0 - shade * cloudShadowStrength * cloudDensity * 0.54;
-                highp vec3 sunlight = incomingLight * smoothstep(-0.15, 0.65, baseNdotL);
-                highp vec3 litCloud = cloudColor * (sunlight * light + vec3(0.035));
-                litColor = mix(litColor, litCloud, min(1.0, density * cloudDensity * 0.96));
+                highp float volume = (core - 0.5) * (0.32 + 0.12 * midCloud + 0.15 * sharp + 0.14 * orbitalDetail);
+                highp float light = clamp(1.0 + volume + contrast * (1.0 - 0.42 * farCloud) * (1.0 - 0.48 * overcast), 0.48, 1.62);
+                litColor *= 1.0 - shade * cloudShadowStrength * cloudDensity * (0.84 + 0.39 * orbitalDetail) * shadowFactor;
+                highp vec3 sunlight = incomingLight * smoothstep(-0.17, 0.7, baseNdotL);
+                highp vec3 litCloud = cloudColor * (sunlight * light + vec3(0.014, 0.018, 0.027));
+                litColor = mix(litColor, litCloud, min(1.0, density * cloudDensity * 1.08));
             }
             litColor = applySurfaceAtmosphere(
                 litColor, z, carvedH, lightDir3D, incomingLight,
-                baseNormal, atmosphereColor, atmosphereDensity * (0.24 + 0.55 * rim), atmosphereSunScattering
+                baseNormal, atmosphereColor, atmosphereDensity * (0.12 + 0.61 * rim), atmosphereSunScattering
             );
+            highp float limb = rim * rim * rim * rim * smoothstep(-0.23, 0.52, baseNdotL);
+            litColor += mix(atmosphereColor, vec3(1.0), 0.34) * incomingLight * limb * rimGlowStrength;
             // SCM-end
         }
 
-        finalComposite.rgb = mix(finalComposite.rgb, litColor, 1.0 - finalComposite.a * 0.0);
+        finalComposite.rgb = litColor; // SCM
         finalComposite.a = 1.0;
     }
 

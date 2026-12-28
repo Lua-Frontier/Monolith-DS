@@ -20,6 +20,10 @@
   # SCM-end
   - type: SCMWaterVehicle
   # SCM-start
+  - type: GridVehicleMover
+    waterDrag: 0.55
+  # SCM-end
+  # SCM-start
   - type: Icon
     sprite: _SCM/Structures/Vehicles/Humvee/humvee.rsi
     state: humvee_base
@@ -32,7 +36,7 @@
     - map: [ windows ]
       sprite: _SCM/Structures/Vehicles/Humvee/humvee.rsi
       state: window_0
-    - map: [ base ]
+    - map: [ base, baked-shadow ]
       state: humvee_chassis
     - map: [ cabin-cover ]
       state: humvee_cover
@@ -116,6 +120,8 @@
       front: !type:ContainerSlot
       wheel: !type:ContainerSlot
   # SCM-start
+      storagebase: !type:Container
+      music_chip: !type:ContainerSlot
   - type: VehicleInterior
     sprite: _SCM/Structures/Vehicles/Humvee/interior.rsi
     state: humvee

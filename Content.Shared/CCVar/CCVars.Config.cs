@@ -18,6 +18,16 @@ public sealed partial class CCVars
     public static readonly CVarDef<string> ConfigPresets =
         CVarDef.Create("config.presets", "", CVar.SERVERONLY);
 
+    // SCM-start
+#if FULL_RELEASE && !DEBUG && !TOOLS
+    private const bool ProductionDefaults = true;
+#else
+    private const bool ProductionDefaults = false;
+#endif
+    public static readonly CVarDef<bool> ConfigPresetProduction =
+        CVarDef.Create("config.preset_production", ProductionDefaults, CVar.SERVERONLY);
+    // SCM-end
+
     /// <summary>
     ///     Whether to load the preset development CVars.
     ///     This disables some things like lobby to make development easier.

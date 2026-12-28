@@ -153,49 +153,26 @@ public sealed partial class MedicalBountySystem : EntitySystem
 
     private void RedeemMedicalBounty(EntityUid uid, MedicalBountyRedemptionComponent component, RedeemMedicalBountyMessage ev)
     {
-        // Check that the medical redeemer has a valid medical bounty inside
-        if (!_container.TryGetContainer(uid, component.BodyContainer, out var container) ||
-            container.ContainedEntities.Count <= 0)
+        // SCM-start
+        var state = GetUserInterfaceState(uid, component, out var bountyUid);
+        if (state.BountyStatus != MedicalBountyRedemptionStatus.Valid)
         {
-            _popup.PopupEntity(Loc.GetString("medical-bounty-redemption-fail-no-items"), uid);
-            _audio.PlayPvs(component.DenySound, uid);
-            return;
-        }
-
-        // Assumption: only one object can be in the MedicalBountyRedemption
-        EntityUid bountyUid = container.ContainedEntities[0];
-
-        if (!TryComp<MedicalBountyComponent>(bountyUid, out var medicalBounty) ||
-            medicalBounty.Bounty == null ||
-            !TryComp<DamageableComponent>(bountyUid, out var damageable))
-        {
-            _popup.PopupEntity(Loc.GetString("medical-bounty-redemption-fail-no-bounty"), uid);
-            _audio.PlayPvs(component.DenySound, uid);
-            return;
-        }
-
-        // Check that the entity inside is alive.
-        var bounty = medicalBounty.Bounty;
-        if (damageable.TotalDamage > bounty.MaximumDamageToRedeem)
-        {
-            _popup.PopupEntity(Loc.GetString("medical-bounty-redemption-fail-too-much-damage"), uid);
-            _audio.PlayPvs(component.DenySound, uid);
-            return;
-        }
-
-        // Calculate amount of reward to pay out.
-        var bountyPayout = medicalBounty.MaxBountyValue;
-        foreach (var (damageType, damageVal) in damageable.Damage.DamageDict)
-        {
-            if (bounty.DamageSets.ContainsKey(damageType))
+            var message = state.BountyStatus switch
             {
-                bountyPayout -= (int)(bounty.DamageSets[damageType].PenaltyPerPoint * damageVal);
-            }
-            else
-            {
-                bountyPayout -= (int)(bounty.PenaltyPerOtherPoint * damageVal);
-            }
+                MedicalBountyRedemptionStatus.NoBody => "medical-bounty-redemption-fail-no-items",
+                MedicalBountyRedemptionStatus.TooDamaged => "medical-bounty-redemption-fail-too-much-damage",
+                MedicalBountyRedemptionStatus.NotAlive => "medical-bounty-redemption-fail-not-alive",
+                _ => "medical-bounty-redemption-fail-no-bounty",
+            };
+            _popup.PopupEntity(Loc.GetString(message), uid);
+            _audio.PlayPvs(component.DenySound, uid);
+            return;
         }
+
+        // Consume before spawning cash. QueueDel leaves the patient in the pod until the end of the tick.
+        Comp<MedicalBountyComponent>(bountyUid).Bounty = null;
+        var bountyPayout = state.BountyValue;
+        // SCM-end
 
         // Spawn cash on the machine
         if (bountyPayout > 0)
@@ -250,23 +227,25 @@ public sealed partial class MedicalBountySystem : EntitySystem
             return;
         }
 
-        _ui.SetUiState(uid, MedicalBountyRedemptionUiKey.Key, GetUserInterfaceState(uid, component));
+        _ui.SetUiState(uid, MedicalBountyRedemptionUiKey.Key, GetUserInterfaceState(uid, component, out _)); // SCM
     }
 
-    private MedicalBountyRedemptionUIState GetUserInterfaceState(EntityUid uid, MedicalBountyRedemptionComponent component)
+    private MedicalBountyRedemptionUIState GetUserInterfaceState(EntityUid uid, MedicalBountyRedemptionComponent component, out EntityUid bountyUid) // SCM
     {
         // Check that the medical redeemer has a valid medical bounty inside
         if (!_container.TryGetContainer(uid, component.BodyContainer, out var container) ||
             container.ContainedEntities.Count <= 0)
         {
+            bountyUid = default; // SCM
             return new MedicalBountyRedemptionUIState(MedicalBountyRedemptionStatus.NoBody, 0);
         }
 
         // Assumption: only one object can be stored in the MedicalBountyRedemption entity
-        EntityUid bountyUid = container.ContainedEntities[0];
+        bountyUid = container.ContainedEntities[0]; // SCM
 
         // We either have no value or no way to accurately calculate the value of the bounty.
-        if (!TryComp<MedicalBountyComponent>(bountyUid, out var medicalBounty) ||
+        if (EntityManager.IsQueuedForDeletion(bountyUid) || // SCM
+            !TryComp<MedicalBountyComponent>(bountyUid, out var medicalBounty) || // SCM
             medicalBounty.Bounty == null ||
             !TryComp<DamageableComponent>(bountyUid, out var damageable) ||
             !TryComp<MobStateComponent>(bountyUid, out var mobState))

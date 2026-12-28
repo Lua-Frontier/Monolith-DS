@@ -6,6 +6,11 @@ uniform highp float time;
 uniform highp float epoch;
 uniform sampler2D backgroundTexture;
 uniform highp vec2 backgroundScale;
+// SCM-start
+uniform highp float metalPass;
+uniform highp float scatter;
+uniform highp float motes;
+// SCM-end
 
 const highp float Tau = 6.2831853;
 // -- Все периоды делят 600 с (период времени из оверлея), а сдвиг поля за 600 с кратен клетке — шва при переполнении нет
@@ -44,20 +49,59 @@ highp float dustLayer(highp vec2 world, highp float cell, highp vec2 drift, high
     return spot * fade * min(1.0, radius * pixelsPerMeter / 0.7);
 }
 
+// SCM-start
+// The viewport blends with an 8-bit alpha. Keep the fractional light in RGB instead of losing it at the blend step.
+highp vec4 softLight(highp vec3 tint, highp float alpha, highp vec2 pixel) {
+    highp float noise = fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715)))) - 0.5;
+#ifdef HAS_SRGB
+    // Dither at about one display level on dark surfaces. The pattern stays still between frames.
+    highp float a = alpha + noise * min(2.0 * alpha, (2.0 / 255.0) * sqrt(alpha));
+    highp float coverage = ceil(a * 255.0) / 255.0;
+    return vec4(tint * (a / max(coverage, 1.0 / 255.0)), coverage);
+#else
+    // With emulated sRGB, Clyde encodes the colour before blending.
+    return vec4(tint, alpha + noise * min(2.0 * alpha, 1.0 / 255.0));
+#endif
+}
+// SCM-end
+
 // Use the local background so daylight suppresses dust outside but not under a roof.
 void fragment() {
     highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
     highp vec2 baseUv = (uv - 0.5) * backgroundScale + 0.5;
-    highp float ambient = zGrayscale(texture2D(backgroundTexture, baseUv).rgb);
+    // SCM-start
+    highp vec3 sky = texture2D(backgroundTexture, baseUv).rgb;
+#ifndef HAS_SRGB
+    sky = zFromSrgb(vec4(sky, 1.0)).rgb;
+#endif
+    highp float ambient = zGrayscale(sky);
     highp vec3 light = texture2D(lightTexture, uv).rgb;
-    highp float contrast = max(0.0, zGrayscale(light) - ambient);
-    highp float lit = smoothstep(0.045, 0.50, contrast) * (1.0 - smoothstep(0.045, 0.42, ambient));
-    highp float alpha = 0.0;
-    if (lit > 0.0) {
-        highp float fine = dustLayer(UV, 0.6, vec2(-30.0, 40.0), 0.15, 0.014, 3.0);
-        highp float near = dustLayer(UV, 1.0, vec2(30.0, 20.0), 0.07, 0.03, 11.0);
-        alpha = (fine * 0.16 + near * 0.26) * lit;
+    highp vec3 direct = max(light - sky, vec3(0.0));
+    highp float peak = max(direct.r, max(direct.g, direct.b));
+    highp float localLight = smoothstep(0.045, 0.85, peak) * (1.0 - smoothstep(0.12, 0.60, ambient));
+    if (metalPass > 0.5) {
+        // Keep the original panel texture. Only the local lamp colour and footprint affect the sheen.
+        highp vec3 hue = direct / max(peak, 0.001);
+        highp float lobe = MODULATE.a * MODULATE.a * (0.5 + 0.5 * MODULATE.a);
+        COLOR = softLight(hue * hue, 0.042 * localLight * lobe, FRAGCOORD.yx);
+        MODULATE.a = 1.0;
+    } else {
+        highp float contrast = max(0.0, zGrayscale(light) - ambient);
+        highp float lit = smoothstep(0.045, 0.50, contrast) * (1.0 - smoothstep(0.045, 0.42, ambient));
+        highp float alpha = 0.0;
+        if (motes > 0.5 && lit > 0.0) {
+            highp float fine = dustLayer(UV, 0.6, vec2(-30.0, 40.0), 0.15, 0.014, 3.0);
+            highp float near = dustLayer(UV, 1.0, vec2(30.0, 20.0), 0.07, 0.03, 11.0);
+            alpha = (fine * 0.16 + near * 0.26) * lit;
+        }
+        highp vec3 tint = light / max(max(light.r, max(light.g, light.b)), 0.001);
+        if (scatter > 0.5) {
+            alpha += (1.0 - alpha) * localLight * 0.018;
+            COLOR = softLight(tint, alpha * MODULATE.a, FRAGCOORD.xy);
+            MODULATE.a = 1.0;
+        } else {
+            COLOR = vec4(tint, alpha);
+        }
     }
-    highp vec3 tint = light / max(max(light.r, max(light.g, light.b)), 0.001);
-    COLOR = vec4(tint, alpha);
+    // SCM-end
 }

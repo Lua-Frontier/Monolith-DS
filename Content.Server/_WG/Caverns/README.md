@@ -67,7 +67,7 @@ that becomes a real hole, dug, blown, pried, cut or taken by an RCD, is fitted o
 pinned, the world's landing tile under it in a cleared 3x3 of cavern floor (floor someone laid there is left as it
 is), a shade, and cut stairs under it, coming out on a solid neighbour, unless
 stairs are a walk of 8 steps or less away; tiles a chunk unload empties are told apart by the pin and left alone. A shovel digs a 15 s
-shaft through natural ground it can't otherwise dig (Fervidus basalt, the Asclepiu plains, Thrascias ice, Aerumna
+shaft through natural ground it can't otherwise dig (Fervidus basalt, the Verda plains, Thrascias ice, Aerumna
 chromite, Carcinoma flesh, the bedrock under dug snow). Acid no longer opens ground over a cavern that no tool can dig,
 and nothing opens the cavern floor: it has no base turf, and a cavern tile emptied some other way is filled again.
 Only someone standing on the ground sees down a hole; from the air it shows dark. A floored room built in a cavern
@@ -206,7 +206,7 @@ and leaves anything airborne to the server. The design, including what is still 
 - [`Resources/Prototypes/_WG/Caverns/Ambience/carcinoma.yml`](../../../Resources/Prototypes/_WG/Caverns/Ambience/carcinoma.yml)
 - [`Resources/Prototypes/_WG/Caverns/Ambience/thrascias.yml`](../../../Resources/Prototypes/_WG/Caverns/Ambience/thrascias.yml)
 - [`Resources/Prototypes/_WG/Caverns/Biomes/aerumna.yml`](../../../Resources/Prototypes/_WG/Caverns/Biomes/aerumna.yml)
-- [`Resources/Prototypes/_WG/Caverns/Biomes/asclepiu.yml`](../../../Resources/Prototypes/_WG/Caverns/Biomes/asclepiu.yml)
+- [`Resources/Prototypes/_WG/Caverns/Biomes/verda.yml`](../../../Resources/Prototypes/_WG/Caverns/Biomes/verda.yml)
 - [`Resources/Prototypes/_WG/Caverns/Biomes/carcinoma.yml`](../../../Resources/Prototypes/_WG/Caverns/Biomes/carcinoma.yml)
 - [`Resources/Prototypes/_WG/Caverns/Biomes/fervidus.yml`](../../../Resources/Prototypes/_WG/Caverns/Biomes/fervidus.yml)
 - [`Resources/Prototypes/_WG/Caverns/Biomes/merak.yml`](../../../Resources/Prototypes/_WG/Caverns/Biomes/merak.yml)
@@ -223,13 +223,13 @@ and leaves anything airborne to the server. The design, including what is still 
 - [`Resources/Prototypes/_WG/Caverns/Entities/stairs.yml`](../../../Resources/Prototypes/_WG/Caverns/Entities/stairs.yml)
 - [`Resources/Prototypes/_WG/Caverns/levels.yml`](../../../Resources/Prototypes/_WG/Caverns/levels.yml)
 - [`Resources/Prototypes/_WG/Caverns/Life/ambience_karst_cinder_sandstone.yml`](../../../Resources/Prototypes/_WG/Caverns/Life/ambience_karst_cinder_sandstone.yml)
-- [`Resources/Prototypes/_WG/Caverns/Life/asclepiu.yml`](../../../Resources/Prototypes/_WG/Caverns/Life/asclepiu.yml)
+- [`Resources/Prototypes/_WG/Caverns/Life/verda.yml`](../../../Resources/Prototypes/_WG/Caverns/Life/verda.yml)
 - [`Resources/Prototypes/_WG/Caverns/Life/fervidus.yml`](../../../Resources/Prototypes/_WG/Caverns/Life/fervidus.yml)
 - [`Resources/Prototypes/_WG/Caverns/Life/merak.yml`](../../../Resources/Prototypes/_WG/Caverns/Life/merak.yml)
 - [`Resources/Prototypes/_WG/Caverns/Recipes/stairs.yml`](../../../Resources/Prototypes/_WG/Caverns/Recipes/stairs.yml)
 - [`Resources/Prototypes/_WG/Caverns/tiles.yml`](../../../Resources/Prototypes/_WG/Caverns/tiles.yml)
 - [`Resources/Prototypes/_WG/Caverns/Tiles/aerumna.yml`](../../../Resources/Prototypes/_WG/Caverns/Tiles/aerumna.yml)
-- [`Resources/Prototypes/_WG/Caverns/Tiles/asclepiu.yml`](../../../Resources/Prototypes/_WG/Caverns/Tiles/asclepiu.yml)
+- [`Resources/Prototypes/_WG/Caverns/Tiles/verda.yml`](../../../Resources/Prototypes/_WG/Caverns/Tiles/verda.yml)
 - [`Resources/Prototypes/_WG/Caverns/Tiles/carcinoma.yml`](../../../Resources/Prototypes/_WG/Caverns/Tiles/carcinoma.yml)
 - [`Resources/Prototypes/_WG/Caverns/Tiles/fervidus.yml`](../../../Resources/Prototypes/_WG/Caverns/Tiles/fervidus.yml)
 - [`Resources/Prototypes/_WG/Caverns/Tiles/merak.yml`](../../../Resources/Prototypes/_WG/Caverns/Tiles/merak.yml)
@@ -241,7 +241,7 @@ and leaves anything airborne to the server. The design, including what is still 
 - [`Resources/Locale/en-US/_WG/Caverns/commands.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/commands.ftl)
 - [`Resources/Locale/en-US/_WG/Caverns/entities.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/entities.ftl)
 - [`Resources/Locale/en-US/_WG/Caverns/life_aerumna.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/life_aerumna.ftl)
-- [`Resources/Locale/en-US/_WG/Caverns/life_asclepiu.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/life_asclepiu.ftl)
+- [`Resources/Locale/en-US/_WG/Caverns/life_verda.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/life_verda.ftl)
 - [`Resources/Locale/en-US/_WG/Caverns/life_carcinoma.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/life_carcinoma.ftl)
 - [`Resources/Locale/en-US/_WG/Caverns/life_fervidus.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/life_fervidus.ftl)
 - [`Resources/Locale/en-US/_WG/Caverns/life_merak.ftl`](../../../Resources/Locale/en-US/_WG/Caverns/life_merak.ftl)
@@ -252,10 +252,10 @@ and leaves anything airborne to the server. The design, including what is still 
 - [`Resources/Textures/_WG/Caverns/digestive_acid.rsi/`](../../../Resources/Textures/_WG/Caverns/digestive_acid.rsi/)
 - [`Resources/Textures/_WG/Caverns/glow_flora.rsi/`](../../../Resources/Textures/_WG/Caverns/glow_flora.rsi/)
 - [`Resources/Textures/_WG/Caverns/Life/antibody.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/antibody.rsi/)
-- [`Resources/Textures/_WG/Caverns/Life/asclepiu/cave_crab.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/asclepiu/cave_crab.rsi/)
-- [`Resources/Textures/_WG/Caverns/Life/asclepiu/cave_frog.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/asclepiu/cave_frog.rsi/)
-- [`Resources/Textures/_WG/Caverns/Life/asclepiu/cave_spider.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/asclepiu/cave_spider.rsi/)
-- [`Resources/Textures/_WG/Caverns/Life/asclepiu/pale_bat.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/asclepiu/pale_bat.rsi/)
+- [`Resources/Textures/_WG/Caverns/Life/verda/cave_crab.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/verda/cave_crab.rsi/)
+- [`Resources/Textures/_WG/Caverns/Life/verda/cave_frog.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/verda/cave_frog.rsi/)
+- [`Resources/Textures/_WG/Caverns/Life/verda/cave_spider.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/verda/cave_spider.rsi/)
+- [`Resources/Textures/_WG/Caverns/Life/verda/pale_bat.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/verda/pale_bat.rsi/)
 - [`Resources/Textures/_WG/Caverns/Life/bile_slug.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/bile_slug.rsi/)
 - [`Resources/Textures/_WG/Caverns/Life/deep_bat.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/deep_bat.rsi/)
 - [`Resources/Textures/_WG/Caverns/Life/fervidus/cinder_spider.rsi/`](../../../Resources/Textures/_WG/Caverns/Life/fervidus/cinder_spider.rsi/)

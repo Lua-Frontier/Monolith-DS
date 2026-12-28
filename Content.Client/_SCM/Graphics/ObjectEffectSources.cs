@@ -12,6 +12,7 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.Climbing.Components;
 using Content.Shared.Foldable;
 using Content.Shared.Item;
+using Content.Shared.Maps; // SCM
 using Content.Shared.Mobs.Components;
 using Content.Shared.Placeable;
 using Content.Shared.Projectiles;
@@ -34,7 +35,7 @@ namespace Content.Client._SCM.Graphics;
 // Both overlays use the same candidates and the same poses for this frame.
 internal sealed partial class ObjectEffectSources
 {
-    private enum Kind : byte { Item, Seat, Furniture, Vehicle, Cover, StackedItem } // SCM
+    private enum Kind : byte { Item, Seat, Furniture, Vehicle, Cover } // SCM
 
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IEyeManager _eyes = default!;
@@ -49,13 +50,13 @@ internal sealed partial class ObjectEffectSources
     private readonly SpriteTreeSystem _spriteTree;
     private readonly SharedTransformSystem _transforms;
     private readonly SharedMapSystem _maps;
+    private readonly TurfSystem _turf; // SCM
     private readonly OccluderSystem _occluders;
     private readonly SpriteSystem _sprites;
     private readonly List<Entity<SpriteComponent, TransformComponent>> _nearby = new();
     private readonly List<Candidate> _objects = new();
     private readonly Dictionary<(EntityUid Parent, Vector2i Cell), (int Index, Vector2 Anchor)> _stacks = new();
-    private readonly Dictionary<(Texture Frame, bool Mounted), (Box2 Bounds, Box2 Support, Vector2[] Outline, bool Diagonal)> _bounds = new();
-    private static readonly Matrix3x2 DiagonalBasis = Matrix3x2.CreateRotation(-MathF.PI / 4f);
+    private readonly Dictionary<(Texture Frame, bool Mounted), (Box2 Bounds, Box2 Support, Vector2[] Outline)> _bounds = new(); // SCM
     private const int MaxFrameSize = 128;
     private const int MaxMountSize = 256;
     private readonly int[] _rowCoverage = new int[MaxMountSize];
@@ -74,7 +75,10 @@ internal sealed partial class ObjectEffectSources
     private bool _glow;
 
     public readonly List<(Box2 Quad, float Alpha, Matrix3x2 ToWorld)> Contacts = new();
-    public readonly List<(Box2 Quad, float Alpha, Matrix3x2 ToWorld)> VehicleContacts = new();
+    // SCM-start
+    public readonly List<(Texture Texture, Matrix3x2 Local, float Alpha)> ShadowLayers = new();
+    public readonly List<(int Start, int End, Box2 Bounds, Matrix3x2 ToWorld, float Alpha)> Silhouettes = new();
+    // SCM-end
     public readonly List<(Texture Texture, Matrix3x2 Transform, Color Tint)> Emitters = new();
 
     public ObjectEffectSources()
@@ -84,6 +88,7 @@ internal sealed partial class ObjectEffectSources
         _spriteTree = _entities.System<SpriteTreeSystem>();
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
+        _turf = _entities.System<TurfSystem>(); // SCM
         _occluders = _entities.System<OccluderSystem>();
         _sprites = _entities.System<SpriteSystem>();
     }
@@ -93,8 +98,14 @@ internal sealed partial class ObjectEffectSources
         _frame = null;
         _shadows = shadows;
         _glow = glow;
-        if (!shadows && !glow)
-            _bounds.Clear();
+        // SCM-start
+        if (!shadows)
+        {
+            ShadowLayers.Clear();
+            Silhouettes.Clear();
+            Contacts.Clear();
+        }
+        // SCM-end
         if (!glow)
         {
             Emitters.Clear();
@@ -141,6 +152,7 @@ internal sealed partial class ObjectEffectSources
         // Query the same tree as Clyde after the frame's container and transform updates.
         _stacks.Clear();
         _pileLights.Clear();
+        var stacked = false;
         _spriteTree.QueryAabb(_nearby, map, area);
         foreach (var (uid, sprite, xform) in _nearby)
         {
@@ -166,17 +178,25 @@ internal sealed partial class ObjectEffectSources
             var source = new Candidate(uid, sprite, xform, kind, position, rotation,
                 Vector2.DistanceSquared(position, area.Center), bottom);
             if (kind == Kind.Item && TryStack(source))
+            {
+                stacked = true;
                 continue;
+            }
 
             _objects.Add(source);
         }
 
         _nearby.Clear();
-        if (_glow)
+        if (_glow || stacked)
         {
-            _objects.Sort(static (a, b) => a.Distance != b.Distance
-                ? a.Distance.CompareTo(b.Distance)
-                : CompareFront(a, b));
+            // A pile must stay contiguous even when several piles are equidistant from the eye.
+            _objects.Sort(static (a, b) =>
+            {
+                var distance = a.Distance.CompareTo(b.Distance);
+                if (distance != 0)
+                    return distance;
+                return a.Pile != b.Pile ? a.Pile.CompareTo(b.Pile) : CompareFront(a, b);
+            });
         }
     }
 
@@ -198,14 +218,10 @@ internal sealed partial class ObjectEffectSources
             if ((x != 0 && delta.X >= reach) || (y != 0 && delta.Y >= reach))
                 continue;
 
-            // A pile casts one shadow, but a small top item can leave the bottom light visible.
+            // Merge silhouettes later, without dropping the visible ends of a larger bottom item.
             var previous = _objects[stack.Index];
-            var next = item with { Distance = previous.Distance, Pile = stack.Index };
-            previous = previous with { Pile = stack.Index };
-            var above = CompareFront(next, previous) < 0;
-            _objects[stack.Index] = above ? next : previous;
-            if (_glow)
-                _objects.Add((above ? previous : next) with { Kind = Kind.StackedItem });
+            _objects[stack.Index] = previous with { Pile = stack.Index };
+            _objects.Add(item with { Distance = previous.Distance, Pile = stack.Index });
             return true;
         }
 
@@ -241,22 +257,29 @@ internal sealed partial class ObjectEffectSources
         _frame = _timing.CurFrame;
         _map = args.MapId;
         Contacts.Clear();
-        VehicleContacts.Clear();
+        ShadowLayers.Clear(); // SCM
+        Silhouettes.Clear(); // SCM
         Emitters.Clear();
         Masks.Clear();
         Collect(args.MapId, args.WorldAABB.Enlarged(1f), eye.Rotation);
 
+        var lastPile = -1;
+        var pileBasis = Matrix3x2.Identity;
         for (var owner = 0; owner < _objects.Count; owner++)
         {
             var (uid, sprite, xform, kind, position, rotation, _, _, pile) = _objects[owner];
-            var cast = _shadows && kind is not (Kind.Cover or Kind.StackedItem) &&
+            var cast = _shadows && kind != Kind.Cover &&
                        xform.GridUid is { } gridId &&
                        _entities.TryGetComponent(gridId, out MapGridComponent? grid) &&
-                       _maps.TryGetTileRef(gridId, grid, position, out var tile) && !tile.Tile.IsEmpty;
+                       _maps.TryGetTileRef(gridId, grid, position, out var tile) && !tile.Tile.IsEmpty && !_turf.IsSpace(tile); // SCM
+            // A hover chassis already has a separate shadow which follows the suspension.
+            if (cast && kind == Kind.Vehicle && _sprites.TryGetLayer((uid, sprite), "shadow", out var shadow, false) && shadow.Visible)
+                cast = false;
             var regular = ObjectLayer(sprite.DrawDepth);
             var pileLights = !_glow || pile < 0 ? 0 : _pileLights.GetValueOrDefault(pile);
+            // Apply the budget between objects, never halfway through a multi-layer emitter.
             var emit = _glow && kind != Kind.Cover && regular && pileLights < MaxPileLights &&
-                       Emitters.Count < ItemGlowOverlay.Capacity;
+                       Emitters.Count < ItemGlowOverlay.MaxEmitters;
             var mask = CanCover(sprite.DrawDepth);
             if (!cast && !mask)
                 continue;
@@ -264,11 +287,11 @@ internal sealed partial class ObjectEffectSources
             var angle = (rotation + eye.Rotation).Reduced().FlipPositive();
             var transform = sprite.LocalMatrix * Matrix3Helpers.CreateTransform(position,
                 sprite.NoRotation ? -eye.Rotation : sprite.SnapCardinals ? rotation - angle.RoundToCardinalAngle() : rotation);
-            var contactKind = kind == Kind.Item && (sprite.NoRotation || sprite.SnapCardinals)
-                ? Kind.Furniture
-                : kind;
+            var silhouette = cast && kind is Kind.Item or Kind.Vehicle;
+            var firstLayer = ShadowLayers.Count;
+            var merge = pile >= 0 && pile == lastPile;
             var mounted = cast && kind == Kind.Furniture && (!regular || _entities.HasComponent<ShipGunTypeComponent>(uid));
-            var basis = Matrix3x2.Identity;
+            var basis = merge ? pileBasis : Matrix3x2.Identity;
             var toWorld = Matrix3x2.Identity;
             var bounds = default(Box2);
             var alpha = 0f;
@@ -308,7 +331,7 @@ internal sealed partial class ObjectEffectSources
                 var mountFrame = mounted && !unshaded;
                 var hullFrame = kind == Kind.Vehicle && !unshaded;
                 var limit = mountFrame || hullFrame ? MaxMountSize : MaxFrameSize;
-                var referenceFrame = (mountFrame || hullFrame) && state != null && dir != RsiDirection.South &&
+                var referenceFrame = mountFrame && state != null && dir != RsiDirection.South &&
                                      !sprite.NoRotation && !sprite.SnapCardinals && !sprite.EnableDirectionOverride &&
                                      layer.DirOffset == default && layer.RenderingStrategy == LayerRenderingStrategy.UseSpriteStrategy;
                 if (mask && (referenceFrame || texture.Width > limit || texture.Height > limit))
@@ -334,8 +357,34 @@ internal sealed partial class ObjectEffectSources
                 matrix = local * matrix;
                 var tint = layer.Color * sprite.Color;
                 // Stacks are visited front first. Identical opaque copies need one mask and atlas slot.
-                if (mask && pile >= 0 && tint.A >= 1f && !_itemFrames.Add((pile, i, texture, matrix)))
+                if (pile >= 0 && tint.A >= 1f && !_itemFrames.Add((pile, i, texture, matrix)))
                     continue;
+
+                // Compose the actual visible layers once, including stocks, barrels and attachments.
+                // Keep rotation out of the atlas so a turn cannot change the rasterized silhouette.
+                if (silhouette && !unshaded)
+                {
+                    if (!merge && firstLayer == ShadowLayers.Count)
+                    {
+                        var axis = Vector2.TransformNormal(Vector2.UnitX, matrix);
+                        if (axis.LengthSquared() < 0.000001f)
+                            continue;
+
+                        axis = Vector2.Normalize(axis);
+                        toWorld = new Matrix3x2(axis.X, axis.Y, -axis.Y, axis.X, position.X, position.Y);
+                        Matrix3x2.Invert(toWorld, out basis);
+                        var drop = kind == Kind.Vehicle ? 3f : 1.45f;
+                        toWorld.Translation += (rotation - xform.LocalRotation).RotateVec(new Vector2(0f, -drop / EyeManager.PixelsPerMeter));
+                    }
+
+                    var localFrame = matrix * basis;
+                    var size = (Vector2) texture.Size / EyeManager.PixelsPerMeter;
+                    var area = localFrame.TransformBox(Box2.CenteredAround(Vector2.Zero, size));
+                    bounds = firstLayer == ShadowLayers.Count ? area : bounds.Union(area);
+                    ShadowLayers.Add((texture, localFrame, pile >= 0 ? tint.A : layer.Color.A));
+                    if (!mask)
+                        continue;
+                }
 
                 if (!_bounds.TryGetValue((texture, mountFrame), out var pixels))
                 {
@@ -343,10 +392,7 @@ internal sealed partial class ObjectEffectSources
                         _bounds.Clear();
                     var rows = _rowCoverage.AsSpan(0, texture.Height);
                     var frame = _clickMaps.GetOpaqueFrame(texture, layer.ActualRsi, layer.State, dir, layer.AnimationFrame, rows);
-                    // Tools are often drawn diagonally within a square RSI. Pick the tighter box once.
-                    var diagonal = frame.Outline.Length > 0 ? Project(frame.Bounds, frame.Outline, DiagonalBasis) : default;
-                    pixels = (frame.Bounds, SupportBounds(frame.Bounds, frame.Outline, rows, mountFrame), frame.Outline,
-                        diagonal.Width * diagonal.Height < frame.Bounds.Width * frame.Bounds.Height * 0.85f);
+                    pixels = (frame.Bounds, SupportBounds(frame.Bounds, frame.Outline, rows, mountFrame), frame.Outline);
                     _bounds.Add((texture, mountFrame), pixels);
                 }
 
@@ -363,78 +409,64 @@ internal sealed partial class ObjectEffectSources
                     {
                         if (!checkedSource && eye.DrawFov &&
                             !_occluders.InRangeUnoccluded(eye.Position, new MapCoordinates(position, args.MapId), 0f, true))
-                        {
                             emit = false;
-                            continue;
+                        else
+                        {
+                            if (pile >= 0 && !checkedSource)
+                                _pileLights[pile] = pileLights + 1;
+                            checkedSource = true;
+                            var pad = ItemGlowOverlay.GlowPadding(texture);
+                            var halo = pixelToWorld.TransformBox(new Box2(frameBounds.BottomLeft - pad, frameBounds.TopRight + pad));
+                            _lights.Add((owner, i, Emitters.Count, halo));
+                            Emitters.Add((texture, matrix, tint));
                         }
-
-                        // Preserve all visible layers of the selected items, and all covers past the limit.
-                        if (pile >= 0 && !checkedSource)
-                            _pileLights[pile] = pileLights + 1;
-                        checkedSource = true;
-                        var pad = ItemGlowOverlay.GlowPadding(texture);
-                        var halo = pixelToWorld.TransformBox(new Box2(frameBounds.BottomLeft - pad, frameBounds.TopRight + pad));
-                        _lights.Add((owner, i, Emitters.Count, halo));
-                        Emitters.Add((texture, matrix, tint));
-                        emit = Emitters.Count < ItemGlowOverlay.Capacity;
                     }
                 }
 
-                if (unshaded || !cast || pixels.Outline.Length == 0)
+                if (unshaded || !cast || silhouette || pixels.Outline.Length == 0)
                     continue;
 
                 if (alpha == 0f)
                 {
                     // Measure every layer in the first solid layer's frame. For an upright machine
                     // this includes the residual rotation after the engine snaps to a cardinal.
-                    var flat = contactKind == Kind.Item;
-                    var axis = Vector2.TransformNormal(flat && pixels.Diagonal ? Vector2.One : Vector2.UnitX, matrix);
+                    var axis = Vector2.TransformNormal(Vector2.UnitX, matrix);
                     if (axis.LengthSquared() < 0.000001f)
                         continue;
 
                     // A horizontal flip must not move the base to the top of the sprite.
-                    if (!flat && matrix.GetDeterminant() < 0f)
+                    if (matrix.GetDeterminant() < 0f)
                         axis = -axis;
 
                     axis = Vector2.Normalize(axis);
-                    var shift = flat ? (rotation - xform.LocalRotation).RotateVec(new Vector2(0f, -0.045f)) : Vector2.Zero;
                     basis = new Matrix3x2(axis.X, -axis.Y, axis.Y, axis.X, 0f, 0f);
-                    toWorld = new Matrix3x2(axis.X, axis.Y, -axis.Y, axis.X, shift.X, shift.Y);
+                    toWorld = new Matrix3x2(axis.X, axis.Y, -axis.Y, axis.X, 0f, 0f);
                 }
 
                 var projection = pixelToWorld * basis;
-                var footprint = contactKind == Kind.Furniture && pixels.Support != pixels.Bounds
+                var footprint = kind == Kind.Furniture && pixels.Support != pixels.Bounds
                     ? projection.TransformBox(pixels.Support)
                     : Project(pixels.Bounds, pixels.Outline, projection);
                 bounds = alpha == 0f ? footprint : bounds.Union(footprint);
                 alpha = MathF.Max(alpha, layer.Color.A);
             }
 
-            if (alpha <= 0f)
-                continue;
-
-            alpha *= sprite.Color.A;
-            if (kind != Kind.Vehicle)
+            if (merge && firstLayer < ShadowLayers.Count)
             {
-                AddContact(bounds, contactKind, alpha, toWorld);
-                continue;
+                var previous = Silhouettes[^1];
+                Silhouettes[^1] = (previous.Start, ShadowLayers.Count, previous.Bounds.Union(bounds), previous.ToWorld, previous.Alpha);
             }
-
-            // Steering rotates the footprint, but the drop stays in world space.
-            if (sprite.NoRotation || sprite.SnapCardinals)
+            else if (firstLayer < ShadowLayers.Count)
             {
-                // Screen-aligned bikes use a small oval under the visible frame.
-                toWorld.Translation = new Vector2(0f, -2f / EyeManager.PixelsPerMeter);
-                var oval = Box2.CenteredAround(bounds.Center, bounds.Size * new Vector2(1.34f, 1.06f));
-                Contacts.Add((oval, alpha * 0.58f, toWorld));
-                continue;
+                var opacity = kind == Kind.Vehicle ? 0.46f : 0.49f;
+                Silhouettes.Add((firstLayer, ShadowLayers.Count, bounds, toWorld, pile >= 0 ? opacity : opacity * sprite.Color.A));
+                lastPile = pile;
+                pileBasis = basis;
             }
-
-            toWorld.Translation = new Vector2(0f, -4f / EyeManager.PixelsPerMeter);
-            var pivot = Vector2.Transform(transform.Translation, basis);
-            var margin = Math.Clamp(MathF.Min(bounds.Width, bounds.Height) * 0.12f, 0.08f, 0.22f);
-            var quad = Box2.CenteredAround(pivot, bounds.Size + new Vector2(2f * margin));
-            VehicleContacts.Add((quad, alpha * 0.52f, toWorld));
+            else if (alpha > 0f)
+            {
+                AddContact(bounds, kind, alpha * sprite.Color.A, toWorld);
+            }
         }
 
         // Only overlapping foreground layers need a draw into the source atlas.
@@ -552,14 +584,6 @@ internal sealed partial class ObjectEffectSources
 
     private void AddContact(Box2 bounds, Kind kind, float alpha, Matrix3x2 toWorld)
     {
-        if (kind == Kind.Item)
-        {
-            var extent = Vector2.Clamp(bounds.Size, new Vector2(0.06f), new Vector2(3f));
-            var oval = Box2.CenteredAround(bounds.Center, extent * 1.24f + new Vector2(0.16f));
-            Contacts.Add((oval, alpha * 0.58f, toWorld));
-            return;
-        }
-
         // Upright furniture still needs a narrow shadow at the visible base.
         var width = Math.Clamp(bounds.Width, 0.1f, 3f);
         var center = new Vector2(bounds.Center.X, bounds.Bottom);

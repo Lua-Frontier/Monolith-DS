@@ -79,7 +79,7 @@ void fragment() {
     highp vec2 uvq = UV;
     if (pixel_grid > 1.0)
         uvq = (floor(UV * pixel_grid) + vec2(0.5)) / pixel_grid;
-    highp float t = floor(TIME * 8.0) / 8.0;
+    highp float t = pixel_grid > 1.0 ? floor(TIME * 8.0) / 8.0 : TIME; // SCM
 
     highp vec2 p = (uvq - vec2(0.5)) * 2.0;
     highp float r = length(p);
@@ -108,16 +108,34 @@ void fragment() {
     highp float shimmer = 0.75 + 0.25 * sin(t * 1.7 + id * 6.2832);
 
     highp float limb = 1.0 - z;
+    // SCM-start
     highp float edgeWeight = mix(1.0, limb * limb, clamp(core_fade, 0.0, 1.0));
-
     highp float border = smoothstep(0.42, 0.5, edge);
+    highp float rim = pow(limb, 3.0) * rim_level;
+    highp float flashWeight = 1.0;
+    highp float formWeight = 0.6;
+    if (pixel_grid <= 1.0) {
+        // Keep the grid at the edge of large shields, with a clear view of the vehicle.
+        highp float aa = 0.035;
+#ifdef FRAGMENT_SHADER
+#ifdef HAS_DFDX
+        aa = clamp(0.5 * fwidth(r) * hex_density / max(z, 0.2), 0.012, 0.095);
+#endif
+#endif
+        border = smoothstep(0.465 - aa, 0.465 + aa, edge);
+        edgeWeight = mix(1.0, smoothstep(0.53, 0.97, r), core_fade);
+        mask = 1.0 - smoothstep(0.975, 1.0, r);
+        rim = rim_level * (0.46 * limb * limb + 0.54 * smoothstep(0.91, 0.988, r));
+        flashWeight = 0.13 + 0.87 * edgeWeight;
+        formWeight = 0.08 + 0.48 * edgeWeight;
+    }
+
     highp float fill = fill_level * shimmer * edgeWeight;
     highp float lines = line_level * border * edgeWeight;
-    highp float rim = pow(limb, 3.0) * rim_level;
-
     highp float flare = smoothstep(0.0, 1.0, damage_flare);
     highp float flareShell = flare * (0.18 * edgeWeight + 0.35 * border + 0.5 * limb * limb);
-    highp float a = (fill + lines + fresh * 0.6 + rim + flareShell) * appear * mask;
+    highp float a = (fill + lines + fresh * formWeight + rim + flareShell * flashWeight) * appear * mask;
+    // SCM-end
 
     if (shatter > 0.0) {
         highp vec2 fractureUv = q * shard_scale;
@@ -138,8 +156,13 @@ void fragment() {
 
     a *= (1.0 - breath_depth) + breath_depth * sin(t * 0.9);
 
-    highp float bands = max(alpha_bands, 1.0);
-    a = floor(clamp(a, 0.0, 1.0) * bands + 0.5) / bands;
+    // SCM-start
+    a = clamp(a, 0.0, 1.0);
+    if (alpha_bands > 0.0) {
+        highp float bands = max(alpha_bands, 1.0);
+        a = floor(a * bands + 0.5) / bands;
+    }
+    // SCM-end
 
     COLOR = vec4(skin_color.rgb * brightness * (1.0 + flare * 1.5), skin_color.a * a);
 }

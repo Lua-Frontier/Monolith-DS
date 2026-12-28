@@ -1,7 +1,8 @@
 - type: entity
   parent: SCMVehicleBase
-  id: SCMVehicleTank
-  name: FV150 Hobelar light tank
+  id: SCMVehicleTankBase # SCM
+  abstract: true # SCM
+  name: FV150 "Hobelar" light tank
   description: A light cavalry tank with a fully traversable turret. The gunner aims the turret, the driver keeps it moving.
   components:
   # SCM-start
@@ -27,6 +28,14 @@
     - map: [ wheels ]
       state: wheels_0 # SCM
     # SCM-start
+    - map: [ extraSupport ]
+      sprite: _SCM/Structures/Vehicles/Tank/fv_modules.rsi
+      state: twe-plow
+      visible: false
+    - map: [ reinforced ]
+      sprite: _SCM/Structures/Vehicles/Tank/fv_modules.rsi
+      state: reinforced
+      visible: false
     - map: [ headlights ]
       sprite: _SCM/Structures/Vehicles/Tank/tank.rsi
       state: headlights
@@ -78,7 +87,9 @@
     - ActionSCMVehicleSpotlight
     gunnerActions:
     - ActionSCMVehicleSwitchShell
+    - ActionSCMVehicleSwitchWeapon # SCM
   - type: GridVehicleMover
+    waterDrag: 0.35 # SCM
     maxSpeed: 8
     weightClass: Heavy
     crushMinSpeedScale: 0.1
@@ -106,16 +117,7 @@
     damageContainer: StructuralInorganic
     damageModifierSet: SCMVehicleFrameTank
   - type: VehicleSound
-    hornSound: /Audio/_SCM/Vehicles/Tank/HonkTruck.ogg
-    collisionSound:
-      collection: SCMTankCrash
-      params:
-        volume: 0
-    collisionSoundCooldown: 1
-    mobCollisionSound:
-      path: /Audio/Effects/hit_kick.ogg
-      params:
-        volume: 4
+    hornSound: /Audio/_SCM/Vehicles/Tank/HonkTruck.ogg # SCM
   - type: VehicleEngine
     startSound: /Audio/_SCM/Vehicles/Tank/TankStart.ogg
     stopSound: /Audio/_SCM/Vehicles/Misc/vehicle_turned_off.ogg
@@ -156,6 +158,15 @@
     totalIntensity: 120
     intensitySlope: 5
     maxIntensity: 12
+  # SCM-start
+  - type: StaticPrice
+    price: 60000
+
+- type: entity
+  parent: SCMVehicleTankBase
+  id: SCMVehicleTank
+  components:
+  # SCM-end
   - type: HardpointSlots
     family: Tank
     slots:
@@ -167,10 +178,20 @@
       hardpointType: Wheel
       startingItem: SCMTankTreads
       insertDelay: 2
+      # SCM-start
+      visualLayer: reinforced
+    - id: support
+      hardpointType: Support
+      visualLayer: extraSupport
+      # SCM-end
+  # SCM-start
   - type: ContainerContainer
     containers:
+      storagebase: !type:Container
       turret: !type:ContainerSlot
       wheel: !type:ContainerSlot
+      support: !type:ContainerSlot
+  # SCM-end
   - type: VehicleTurret
     rotationSpeedDegrees: 95
     muzzleLength: 1.3
@@ -206,13 +227,117 @@
       - 3.5, -5.5
       - 23.5, 2.5
     # SCM-end
-  - type: StaticPrice
-    price: 60000
+
+# SCM-start
+- type: entity
+  parent: SCMVehicleTank
+  id: SCMVehicleTankFV150H
+  name: FV150H "Hoverlarp" light tank
+  description: A four-seat FV150 on hover drives. Retains the standard turret and support mount for service on the ground and in space.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ shadow ]
+      sprite: _SCM/Structures/Vehicles/Tank/fv_hover.rsi
+      state: shadow
+    - map: [ exhaust ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust2 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust3 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ exhaust4 ]
+      sprite: Structures/Shuttles/thruster.rsi
+      state: thrust_burn_unshaded
+      shader: unshaded
+      visible: false
+    - map: [ farDrives ]
+      sprite: _SCM/Structures/Vehicles/Tank/fv_hover.rsi
+      state: far_drives
+    - map: [ base, baked-shadow ]
+      state: tank_base
+    - map: [ damaged ]
+      state: damaged_frame
+      visible: false
+    - map: [ drives ]
+      sprite: _SCM/Structures/Vehicles/Tank/fv_hover.rsi
+      state: drives
+    - map: [ indicators ]
+      sprite: _SCM/Structures/Vehicles/Tank/fv_hover.rsi
+      state: indicators
+      shader: unshaded
+      visible: false
+    - map: [ extraSupport ]
+      sprite: _SCM/Structures/Vehicles/Tank/fv_modules.rsi
+      state: twe-plow
+      visible: false
+    - map: [ headlights ]
+      state: headlights
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: icon_hover
+  - type: InteractionOutline
+    ignoreIsolatedPixels: true
+  - type: VehicleInterior
+    sprite: _SCM/Structures/Vehicles/Tank/fv_hover.rsi
+    state: interior
+    fadeLayers: [ shadow, base, damaged, extraSupport ]
+  - type: HardpointSlots
+    slots:
+    - id: turret
+      hardpointType: Turret
+      startingItem: SCMTankTurretArmed
+      insertDelay: 3
+    - id: support
+      hardpointType: Support
+      visualLayer: extraSupport
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      turret: !type:ContainerSlot
+      support: !type:ContainerSlot
+  - type: CEZPhysics
+    gravityMultiplier: 0
+  - type: GridVehicleMover
+    maxSpeed: 6.944444 # 25 км/ч
+  - type: HoverVehicle
+    maxSpeed: 19.444445 # 70 км/ч
+    coastDeceleration: 16
+    brakeDuration: 0.55
+    inertialSteering: true
+    liftHeight: 0.25
+    exhaustWidth: 0.27
+    exhaustSideWidth: 0.55
+    exhaustPixels:
+      South: ["-33.5,10", "33.5,10", "-33.5,-35", "33.5,-35"]
+      North: ["-33.5,10", "33.5,10", "-33.5,-35", "33.5,-35"]
+      East: ["-22.5,-33", "22.5,-33"]
+      West: ["-22.5,-33", "22.5,-33"]
+  - type: VehicleEngine
+    startSound: /Audio/_SCM/Vehicles/Longstreet/start.ogg
+    stopSound: /Audio/_SCM/Vehicles/Longstreet/stop.ogg
+    idleSound: /Audio/_SCM/Vehicles/Longstreet/idle.ogg
+    slowSound: /Audio/_SCM/Vehicles/Longstreet/slow.ogg
+    mediumSound: /Audio/_SCM/Vehicles/Longstreet/medium.ogg
+    fastSound: /Audio/_SCM/Vehicles/Longstreet/fast.ogg
+    basePitch: 1
+    pitchRange: 0.2
+# SCM-end
 
 - type: entity
   parent: SCMVehicleTank
   id: SCMVehicleTankSyndicate
-  name: Syndicate FV150 Hobelar light tank
+  name: Syndicate FV150 "Hobelar" light tank
   description: A captured light cavalry tank repainted in Syndicate black and red. The gunner aims the turret, the driver keeps it moving.
   components:
   - type: Sprite
@@ -250,7 +375,7 @@
   parent: SCMHumveeHardpointBase
   id: SCMTankTurret
   name: FV150 turret
-  description: A fully traversable tank turret. Fits a main gun.
+  description: A fully traversable tank turret. Fits a main gun and a secondary machine gun. # SCM
   components:
   - type: Sprite
     sprite: _SCM/Structures/Vehicles/Tank/hardpoints.rsi
@@ -265,9 +390,14 @@
     - id: turret-cannon
       hardpointType: Cannon
       insertDelay: 3
+    # SCM-start
+    - id: turret-launcher
+      hardpointType: Launcher
+    # SCM-end
   - type: ContainerContainer
     containers:
       turret-cannon: !type:ContainerSlot
+      turret-launcher: !type:ContainerSlot # SCM
 
 - type: entity
   parent: SCMTankTurret
@@ -281,6 +411,10 @@
       hardpointType: Cannon
       startingItem: SCMTankCannon
       insertDelay: 3
+    # SCM-start
+    - id: turret-launcher
+      hardpointType: Launcher
+    # SCM-end
 
 - type: entity
   parent: SCMHumveeHardpointBase
@@ -521,7 +655,7 @@
   parent: SCMHumveeAmmoBoxBase
   id: SCMTankAmmoBoxHE
   name: HE tank shell crate
-  description: High-explosive shells for the FV150 and M34A2 cannons. Use it on the tank to load.
+  description: High-explosive shells for the original FV150 cannon, the LTB and the SSP2 railgun. Use on a tank to load. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/magazines.rsi
@@ -535,7 +669,7 @@
   parent: SCMHumveeAmmoBoxBase
   id: SCMTankAmmoBoxFlechette
   name: flechette tank shell crate
-  description: Flechette shells for the FV150 and M34A2 cannons. Use it on the tank to load.
+  description: Flechette shells for the original FV150 cannon, the LTB and the SSP2 railgun. Use on a tank to load. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/magazines.rsi
@@ -549,7 +683,7 @@
   parent: SCMHumveeAmmoBoxBase
   id: SCMTankAmmoBoxHEAT
   name: HEAT tank shell crate
-  description: HEAT shells for the FV150 and M34A2 cannons. Use it on the tank to load.
+  description: HEAT shells for the original FV150 cannon, the LTB and the SSP2 railgun. Use on a tank to load. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/magazines.rsi
@@ -569,10 +703,3 @@
     useDelay: 1
     icon: { sprite: _Mono/Objects/SpaceArtillery/shells.rsi, state: 90mmHE }
     event: !type:VehicleSwitchShellActionEvent
-
-- type: soundCollection
-  id: SCMTankCrash
-  files:
-  - /Audio/Effects/metal_slam1.ogg
-  - /Audio/Effects/metal_slam3.ogg
-  - /Audio/Effects/metal_slam5.ogg

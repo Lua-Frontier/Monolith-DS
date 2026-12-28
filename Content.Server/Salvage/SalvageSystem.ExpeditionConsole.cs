@@ -14,6 +14,7 @@ using Content.Shared.IdentityManagement; // Frontier
 using Content.Shared.NPC; // Frontier
 using Content.Server._NF.Salvage; // Frontier
 using Content.Server.Shuttles.Components;
+using Content.Server.Shuttles.Systems; // SCM
 
 namespace Content.Server.Salvage;
 
@@ -24,20 +25,28 @@ public sealed partial class SalvageSystem
     private const float ShuttleFTLMassThreshold = 100f;
 
     [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private DockingSystem _docking = default!; // SCM
 
     private void OnSalvageClaimMessage(EntityUid uid, SalvageExpeditionConsoleComponent component, ClaimSalvageMessage args)
     {
         var station = _station.GetOwningStation(uid);
 
-        // Frontier
-        if (!TryComp<SalvageExpeditionDataComponent>(station, out var data) || data.Claimed) // Moved up before the active expedition count
+        // SCM-start
+        if (!TryComp<SalvageExpeditionDataComponent>(station, out var data) || data.Claimed || data.Cooldown ||
+            !data.Missions.TryGetValue(args.Index, out var missionparams) ||
+            !TryComp<StationDataComponent>(station, out var stationData) ||
+            _station.GetLargestGrid((station.Value, stationData)) is not { Valid: true } grid ||
+            !TryComp<MapGridComponent>(grid, out var gridComp) || !HasComp<ShuttleComponent>(grid))
             return;
 
         var activeExpeditionCount = 0;
-        var expeditionQuery = AllEntityQuery<SalvageExpeditionDataComponent, MetaDataComponent>();
-        while (expeditionQuery.MoveNext(out var expeditionUid, out _, out _))
-            if (TryComp<SalvageExpeditionDataComponent>(expeditionUid, out var expeditionData) && expeditionData.Claimed)
+        var expeditionQuery = AllEntityQuery<SalvageExpeditionDataComponent>();
+        while (expeditionQuery.MoveNext(out var expeditionData))
+        {
+            if (expeditionData.Claimed)
                 activeExpeditionCount++;
+        }
+        // SCM-end
 
         if (activeExpeditionCount >= _cfgManager.GetCVar(NFCCVars.SalvageExpeditionMaxActive))
         {
@@ -46,73 +55,43 @@ public sealed partial class SalvageSystem
             UpdateConsoles(station.Value, data);
             return;
         }
-        // End Frontier
-
-        if (!data.Missions.TryGetValue(args.Index, out var missionparams))
-            return;
-
-        // Frontier: FTL travel is currently restricted to expeditions and such, and so we need to put this here
-        // until FTL changes for us in some way.
-        if (!component.Debug) // Skip the test
+        // SCM-start
+        var recharging = HasComp<FTLComponent>(grid);
+        if (recharging || _shuttle.WgRefusesFtlDeparture(grid))
         {
-            if (!TryComp<StationDataComponent>(station, out var stationData))
-                return;
-            if (_station.GetLargestGrid((station!.Value, stationData)) is not { Valid: true } grid)
-                return;
-            if (!TryComp<MapGridComponent>(grid, out var gridComp))
-                return;
+            PlayDenySound(uid, component);
+            var reason = recharging ? Loc.GetString("shuttle-ftl-recharge") : Loc.GetString("shuttle-ftl-invalid");
+            _popupSystem.PopupEntity(reason, uid, PopupType.MediumCaution);
+            UpdateConsoles(station.Value, data);
+            return;
+        }
+        // SCM-end
 
-            // Frontier: check for FTL component - if one exists, the station won't be taken into FTL.
-            if (HasComp<FTLComponent>(grid))
-            {
-                PlayDenySound(uid, component);
-                _popupSystem.PopupEntity(Loc.GetString("shuttle-ftl-recharge"), uid, PopupType.MediumCaution);
-                UpdateConsoles(station.Value, data); // Sure, why not?
-                return;
-            }
-
+        if (!component.Debug)
+        {
             var xform = Transform(grid);
             var bounds = _transform.GetWorldMatrix(xform).TransformBox(gridComp.LocalAABB).Enlarged(ShuttleFTLRange);
             var bodyQuery = GetEntityQuery<PhysicsComponent>();
             // Keep track of docked grids to exclude them from the proximity check
             var dockedGrids = new HashSet<EntityUid>();
 
-            // Find all docked grids by looking for DockingComponents on the shuttle
-            var dockQuery = EntityQueryEnumerator<DockingComponent, TransformComponent>();
-            while (dockQuery.MoveNext(out var dockUid, out var dock, out var dockXform))
+            // SCM-start: only our docking neighbours and their other ships are exempt.
+            foreach (var dock in _docking.GetDocks(grid))
             {
-                // Only consider docks on our grid
-                if (dockXform.GridUid != grid || !dock.Docked || dock.DockedWith == null)
+                if (dock.Comp.DockedWith is not { } otherDock ||
+                    !_xformQuery.TryComp(otherDock, out var otherXform) || otherXform.GridUid is not { } parent)
                     continue;
 
-                // If we have a docked entity, get its grid
-                if (TryComp(dock.DockedWith.Value, out TransformComponent? dockedXform) && dockedXform.GridUid != null)
+                dockedGrids.Add(parent);
+                foreach (var sibling in _docking.GetDocks(parent))
                 {
-                    dockedGrids.Add(dockedXform.GridUid.Value);
-
-                    // Check if we're docked to another grid
-                    var parentGridUid = dockedXform.GridUid.Value;
-
-                    // Find all other grids docked to this parent grid
-                    // These should also be excluded from the proximity check so we can
-                    // still FTL even when other ships are docked to the same station/grid
-                    var parentDockQuery = EntityQueryEnumerator<DockingComponent, TransformComponent>();
-                    while (parentDockQuery.MoveNext(out var parentDockUid, out var parentDock, out var parentDockXform))
-                    {
-                        // Only consider docks on the parent grid
-                        if (parentDockXform.GridUid != parentGridUid || !parentDock.Docked || parentDock.DockedWith == null)
-                            continue;
-
-                        // If we have a docked entity and it's not our grid, add its grid to the exclusion list
-                        if (TryComp(parentDock.DockedWith.Value, out TransformComponent? siblingDockedXform) &&
-                            siblingDockedXform.GridUid != null &&
-                            siblingDockedXform.GridUid != grid)
-                        {
-                            dockedGrids.Add(siblingDockedXform.GridUid.Value);
-                        }
-                    }
+                    if (sibling.Comp.DockedWith is { } siblingDock &&
+                        _xformQuery.TryComp(siblingDock, out var siblingXform) &&
+                        siblingXform.GridUid is { } siblingGrid)
+                        dockedGrids.Add(siblingGrid);
                 }
             }
+            // SCM-end
 
             var otherGrids = new List<Entity<MapGridComponent>>();
             _mapSystem.FindGridsIntersecting(xform.MapID, bounds, ref otherGrids);
@@ -134,17 +113,13 @@ public sealed partial class SalvageSystem
         }
         // End Frontier
 
-        // Frontier  change - disable coordinate disks for expedition missions
-        //var cdUid = Spawn(CoordinatesDisk, Transform(uid).Coordinates);
-        SpawnMission(missionparams, station.Value, null);
-
-        data.ActiveMission = args.Index;
+        // SCM-start
         var mission = GetMission(missionparams.MissionType, missionparams.Difficulty, missionparams.Seed);
+        SpawnMission(missionparams, mission, station.Value, grid, null);
+        data.ActiveMission = args.Index;
+        data.CanFinish = false;
         data.NextOffer = _timing.CurTime + mission.Duration + TimeSpan.FromSeconds(1);
-
-        // Frontier  change - disable coordinate disks for expedition missions
-        //_labelSystem.Label(cdUid, GetFTLName(_prototypeManager.Index<LocalizedDatasetPrototype>("NamesBorer"), missionparams.Seed));
-        //_audio.PlayPvs(component.PrintSound, uid);
+        // SCM-end
 
         UpdateConsoles(station.Value, data); // Frontier: add station
     }
@@ -156,9 +131,14 @@ public sealed partial class SalvageSystem
         if (!TryComp<SalvageExpeditionDataComponent>(station, out var data) || !data.CanFinish)
             return;
 
-        // Based on SalvageSystem.Runner:OnConsoleFTLAttempt
-        if (!TryComp(entity, out TransformComponent? xform)) // Get the console's grid (if you move it, rip you)
+        // SCM-start
+        var xform = Transform(entity);
+        if (ExpeditionSurface(xform.MapUid) is not { } map || !TryComp<SalvageExpeditionComponent>(map, out var expedition) ||
+            !expedition.ContainsMap(map, xform.MapUid) || expedition.Closing || expedition.Aborted ||
+            expedition.Station != station || expedition.Shuttle != xform.GridUid ||
+            !data.Claimed || data.ActiveMission != expedition.MissionParams.Index)
         {
+            // SCM-end
             PlayDenySound(entity, component);
             _popupSystem.PopupEntity(Loc.GetString("salvage-expedition-shuttle-not-found"), entity, PopupType.MediumCaution);
             UpdateConsoles(station.Value, data);
@@ -169,7 +149,7 @@ public sealed partial class SalvageSystem
         var query = EntityQueryEnumerator<MindContainerComponent, MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mindContainer, out var _, out var mobXform))
         {
-            if (mobXform.MapUid != xform.MapUid)
+            if (!expedition.ContainsMap(map, mobXform.MapUid)) // SCM
                 continue;
 
             // Not player controlled (ghosted)
@@ -199,25 +179,22 @@ public sealed partial class SalvageSystem
         }
         // End SalvageSystem.Runner:OnConsoleFTLAttempt
 
-        data.CanFinish = false;
-        UpdateConsoles(station.Value, data);
-
-        var map = Transform(entity).MapUid;
-
-        if (!TryComp<SalvageExpeditionComponent>(map, out var expedition))
-            return;
-
+        // SCM-start
         const int departTime = 20;
         var newEndTime = _timing.CurTime + TimeSpan.FromSeconds(departTime);
-
         if (expedition.EndTime <= newEndTime)
             return;
 
+        data.CanFinish = false;
+        UpdateConsoles(station.Value, data);
+        // SCM-end
+
         expedition.EndTime = newEndTime;
         expedition.Stage = ExpeditionStage.FinalCountdown;
-        _expeditionHud.SetEndTime(map.Value, newEndTime); // SCM: expedition HUD
+        Dirty(map, expedition); // SCM
+        _expeditionHud.SetEndTime(map, newEndTime); // SCM: expedition HUD
 
-        Announce(map.Value, Loc.GetString("salvage-expedition-announcement-early-finish", ("departTime", departTime)));
+        Announce(map, Loc.GetString("salvage-expedition-announcement-early-finish", ("departTime", departTime))); // SCM
     }
     // End Frontier: early expedition end
 
@@ -233,7 +210,7 @@ public sealed partial class SalvageSystem
 
     private void UpdateConsoles(EntityUid stationUid, SalvageExpeditionDataComponent component)
     {
-        var state = GetState(component);
+        var state = GetState(stationUid, component); // SCM
 
         var query = AllEntityQuery<SalvageExpeditionConsoleComponent, UserInterfaceComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var uiComp, out var xform))
@@ -242,15 +219,6 @@ public sealed partial class SalvageSystem
 
             if (station != stationUid)
                 continue;
-
-            // Frontier: if we have a lingering FTL component, we cannot start a new mission
-            if (!TryComp<StationDataComponent>(station, out var stationData) ||
-                    _station.GetLargestGrid((station!.Value, stationData)) is not { Valid: true } grid ||
-                    HasComp<FTLComponent>(grid))
-            {
-                state.Cooldown = true; //Hack: disable buttons
-            }
-            // End Frontier
 
             _ui.SetUiState((uid, uiComp), SalvageConsoleUiKey.Expedition, state);
         }
@@ -263,21 +231,12 @@ public sealed partial class SalvageSystem
 
         if (TryComp<SalvageExpeditionDataComponent>(station, out var dataComponent))
         {
-            state = GetState(dataComponent);
+            state = GetState(station.Value, dataComponent); // SCM
         }
         else
         {
             state = new SalvageExpeditionConsoleState(TimeSpan.Zero, false, true, false, 0, new List<SalvageMissionParams>()); // Frontier: add false as 4th param
         }
-
-        // Frontier: if we have a lingering FTL component, we cannot start a new mission
-        if (!TryComp<StationDataComponent>(station, out var stationData) ||
-                _station.GetLargestGrid((station!.Value, stationData)) is not { Valid: true } grid ||
-                HasComp<FTLComponent>(grid))
-        {
-            state.Cooldown = true; //Hack: disable buttons
-        }
-        // End Frontier
 
         _ui.SetUiState(component.Owner, SalvageConsoleUiKey.Expedition, state);
     }

@@ -6,16 +6,16 @@
 
 # CC
 - type: latheRecipe
-  id: ClothingHeadHardsuitM92
+  id: ClothingHeadHardsuitM102 # SCM
   parent: MonoHardsuitT2Recipe
-  result: ClothingHeadHardsuitM92
+  result: ClothingHeadHardsuitM102 # SCM
 
 - type: latheRecipe
-  id: ClothingHeadHardsuitM92x
+  id: ClothingHeadHardsuitM102x # SCM
   parent: MonoHardsuitT2Recipe
-  result: ClothingHeadHardsuitM92x
+  result: ClothingHeadHardsuitM102x # SCM
 
 - type: latheRecipe
-  id: ClothingOuterHardsuitM93
+  id: ClothingOuterHardsuitM103 # SCM
   parent: MonoHardsuitT3TsfRecipe
-  result: ClothingOuterHardsuitM93
+  result: ClothingOuterHardsuitM103 # SCM

@@ -8,9 +8,9 @@
   equipment:
     jumpsuit: ClothingUniformPDVInfantry
 
-# Crocus (insulated)
+# Verdansk (insulated)
 
 - type: loadout
-  id: PDVClothingJumpsuitInfantryCrocus
+  id: PDVClothingJumpsuitInfantryVerdansk # SCM
   equipment:
-    jumpsuit: ClothingUniformPDVInfantryCrocus
+    jumpsuit: ClothingUniformPDVInfantryVerdansk # SCM

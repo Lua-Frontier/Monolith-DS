@@ -1,5 +1,4 @@
 using System.Numerics;
-using Content.Client.Shuttles;
 using Content.Shared.Projectiles;
 using Robust.Client.ComponentTrees; // SCM
 using Robust.Client.GameObjects;
@@ -61,6 +60,10 @@ public sealed partial class GlowOverlay : Overlay
     private bool _streaks = true;
 
     public float Intensity = 1f;
+    // SCM-start
+    public bool ColorBleed;
+    public bool SoftHighlights;
+    // SCM-end
     public bool Streaks
     {
         get => _streaks;
@@ -140,6 +143,10 @@ public sealed partial class GlowOverlay : Overlay
         _composite.SetParameter("glowTexture", _levels[0].Texture);
         _composite.SetParameter("streakTexture", streak ?? _levels[0].Texture);
         _composite.SetParameter("intensity", Intensity * BaseIntensity);
+        // SCM-start
+        _composite.SetParameter("colorBleed", ColorBleed ? 1f : 0f);
+        _composite.SetParameter("softHighlights", SoftHighlights ? 1f : 0f);
+        // SCM-end
         _composite.SetParameter("streakIntensity", streak == null ? 0f : Intensity * StreakIntensity);
         _composite.SetParameter("streakTint", StreakTint);
         world.UseShader(_composite);
@@ -195,7 +202,7 @@ public sealed partial class GlowOverlay : Overlay
                     break;
 
                 if (!entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.Visible || sprite.ContainerOccluded
-                    || !sprites.LayerMapTryGet((uid, sprite), ThrusterVisualLayers.ThrustingUnshaded, out var plumeIndex, false)
+                    || !sprites.LayerMapTryGet((uid, sprite), EffectSourcesSystem.ThrusterPlumeKey, out var plumeIndex, false) // SCM
                     || sprite[plumeIndex] is not SpriteComponent.Layer { Visible: true } plume)
                 {
                     continue;

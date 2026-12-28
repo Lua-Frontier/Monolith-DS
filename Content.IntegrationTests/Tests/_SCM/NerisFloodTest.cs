@@ -16,6 +16,10 @@ using Content.Server.Power.Components;
 using Content.Shared._SCM.CCVar;
 using Content.Shared._WG.Liquids;
 using Content.Shared._WG.Planets;
+// SCM-start
+using Content.Shared.Buckle;
+using Content.Shared.Gravity;
+// SCM-end
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -32,6 +36,70 @@ namespace Content.IntegrationTests.Tests._SCM;
 public sealed class NerisFloodTest
 {
     private static readonly ProtoId<WGPlanetSurfacePrototype> Surface = "WGSurfaceNeris";
+
+    // SCM-start
+    [Test]
+    public async Task PassengerFollowsSeatAcrossWaterAndDryCompartment()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var em = server.EntMan;
+        var grid = (await pair.CreateTestMap()).Grid;
+        var water = server.System<WGLiquidSystem>();
+        var spills = server.System<WGSeaSpillSystem>();
+        var transform = server.System<SharedTransformSystem>();
+        var rider = EntityUid.Invalid;
+        var chair = EntityUid.Invalid;
+        await PlanetFixture.LayTiles(pair, grid.Owner, Vector2i.Zero, Vector2i.Up);
+        await server.WaitAssertion(() =>
+        {
+            var gravity = em.EnsureComponent<GravityComponent>(grid);
+            gravity.Enabled = gravity.Inherent = true;
+            em.Dirty(grid, gravity);
+            water.SetColumn(grid, Vector2i.Zero, new WGLiquidColumn(0.75f, 0.75f, Color.Blue, false));
+            water.SetColumn(grid, Vector2i.Up, new WGLiquidColumn(0f, 0f, Color.Blue, false, Compartment: true));
+            var dry = server.System<SharedMapSystem>().GridTileToLocal(grid, grid.Comp, Vector2i.Up);
+            chair = em.SpawnEntity("ChairOfficeLight", dry);
+            rider = em.SpawnEntity("MobHuman", dry);
+            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(rider, rider, chair), Is.True);
+        });
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(water.IsWet(rider), Is.False);
+            // The chair stays in the same tile. Its seat is offset 0.05 m south.
+            transform.SetLocalPosition(chair, new Vector2(0.5f, 1.02f));
+        });
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(water.IsWet(rider), Is.True);
+            Assert.That(spills.Immersion(rider, out var fraction), Is.Not.Null);
+            Assert.That(fraction, Is.EqualTo(0.75f));
+            transform.SetLocalRotation(chair, Angle.FromDegrees(180));
+        });
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(water.IsWet(rider), Is.False);
+            Assert.That(spills.Immersion(rider, out _), Is.Null);
+            em.EnsureComponent<WGSwimBelowComponent>(grid);
+            Assert.That(water.InOpenSea(rider, em.GetComponent<TransformComponent>(rider), out _), Is.False);
+            transform.SetLocalRotation(chair, Angle.Zero);
+        });
+        await server.WaitRunTicks(2);
+        await server.WaitAssertion(() =>
+        {
+            var xf = em.GetComponent<TransformComponent>(rider);
+            Assert.That(xf.ParentUid, Is.EqualTo(chair));
+            Assert.That(water.InOpenSea(rider, xf, out var cell), Is.True);
+            Assert.That(cell, Is.EqualTo(Vector2i.Zero));
+            Assert.That(spills.Immersion(rider, out var fraction), Is.Not.Null);
+            Assert.That(fraction, Is.EqualTo(1f));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task FloorDrainRespectsClosingAndReopeningBulkhead()

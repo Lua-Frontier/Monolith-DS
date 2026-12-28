@@ -92,7 +92,10 @@ public abstract partial class SharedLatheSystem : EntitySystem
             foreach (var (material, needed) in recipe.Materials)
             {
                 var adjustedAmount = AdjustMaterial(needed, recipe.MaterialDiscountScale, ent.Comp.FinalMaterialUseMultiplier);
-                currentMaterial[material] = currentMaterial.GetValueOrDefault(material) - adjustedAmount * (batch.ItemsRequested - batch.ItemsPrinted); // SCM
+                // SCM-start
+                var reserved = (long) adjustedAmount * (batch.ItemsRequested - batch.ItemsPrinted);
+                currentMaterial[material] = (int) Math.Clamp(currentMaterial.GetValueOrDefault(material) - reserved, int.MinValue, int.MaxValue);
+                // SCM-end
             }
         }
         return currentMaterial;
@@ -115,7 +118,7 @@ public abstract partial class SharedLatheSystem : EntitySystem
         {
             var adjustedAmount = AdjustMaterial(needed, recipe.MaterialDiscountScale, ent.Comp.FinalMaterialUseMultiplier);
 
-            if (endAmts.GetValueOrDefault(material) < adjustedAmount * amount)
+            if (endAmts.GetValueOrDefault(material) < (long) adjustedAmount * amount) // SCM
                 return false;
         }
         return true;

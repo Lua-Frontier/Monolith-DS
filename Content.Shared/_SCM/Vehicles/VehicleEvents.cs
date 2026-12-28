@@ -113,9 +113,10 @@ public sealed partial class VehicleAmmoLoadDoAfterEvent : DoAfterEvent
 }
 
 [Serializable, NetSerializable]
-public sealed class VehicleTurretAimEvent(NetEntity vehicle, Vector2 offset) : EntityEventArgs
+public sealed class VehicleTurretAimEvent(NetEntity vehicle, NetEntity parent, Vector2 offset) : EntityEventArgs // SCM
 {
     public readonly NetEntity Vehicle = vehicle;
+    public readonly NetEntity Parent = parent; // SCM
     public readonly Vector2 Offset = offset;
 }
 
@@ -135,8 +136,18 @@ public readonly record struct VehicleCrashEvent(float Speed, System.Numerics.Vec
 [ByRefEvent]
 public record struct VehicleEngineStartAttemptEvent(EntityUid Driver, bool Cancelled = false);
 
+// SCM-start
+[ByRefEvent]
+public readonly record struct VehicleWaterLiftChangedEvent;
+// SCM-end
+
 [ByRefEvent]
 public record struct VehicleSeatsChangedEvent(EntityUid Occupant, VehicleSeatRole Role, bool Seated);
+
+// SCM-start
+[ByRefEvent]
+public readonly record struct VehicleTurretControlChangedEvent(EntityUid User, bool Manned);
+// SCM-end
 
 [ByRefEvent]
 public readonly record struct HardpointsChangedEvent;

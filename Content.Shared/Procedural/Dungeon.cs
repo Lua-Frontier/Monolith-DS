@@ -24,6 +24,9 @@ public sealed class Dungeon
     public readonly HashSet<Vector2i> CorridorExteriorTiles = new();
 
     public readonly HashSet<Vector2i> Entrances = new();
+    public readonly List<Vector2i> ExternalEntrances = new(); // SCM
+    public readonly List<Vector2i> StairLandings = new(); // SCM
+    public HashSet<Vector2i>? ExpeditionFurniture; // SCM - also reserve non-blocking seats for mission placement.
 
     public IReadOnlySet<Vector2i> AllTiles => _allTiles;
 
@@ -38,7 +41,7 @@ public sealed class Dungeon
 
         foreach (var room in _rooms)
         {
-            InternalAddRoom(room);
+            InternalAddRoom(room, false); // SCM
         }
 
         RefreshAllTiles();

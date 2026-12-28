@@ -27,10 +27,13 @@ public sealed partial class PlanetLightSystem : EntitySystem
             {
                 _overlayMan.AddOverlay(new AmbientOcclusionOverlay());
             }
-            else
+            // SCM-start
+            else if (_overlayMan.TryGetOverlay<AmbientOcclusionOverlay>(out var overlay))
             {
-                _overlayMan.RemoveOverlay<AmbientOcclusionOverlay>();
+                _overlayMan.RemoveOverlay(overlay);
+                overlay.Dispose();
             }
+            // SCM-end
         }
     }
 
@@ -42,10 +45,7 @@ public sealed partial class PlanetLightSystem : EntitySystem
 
         SubscribeLocalEvent<GetClearColorEvent>(OnClearColor);
 
-        _cfgManager.OnValueChanged(CCVars.AmbientOcclusion, val =>
-        {
-            AmbientOcclusion = val;
-        }, true);
+        Subs.CVar(_cfgManager, CCVars.AmbientOcclusion, val => AmbientOcclusion = val, true); // SCM
 
         _overlayMan.AddOverlay(new BeforeLightTargetOverlay());
         _overlayMan.AddOverlay(new FovSeamOverlay()); // SCM
@@ -64,6 +64,7 @@ public sealed partial class PlanetLightSystem : EntitySystem
     public override void Shutdown()
     {
         base.Shutdown();
+        AmbientOcclusion = false; // SCM
         _overlayMan.RemoveOverlay<BeforeLightTargetOverlay>();
         _overlayMan.RemoveOverlay<FovSeamOverlay>(); // SCM
         _overlayMan.RemoveOverlay<RoofOverlay>();

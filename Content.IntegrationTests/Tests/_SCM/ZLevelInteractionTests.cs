@@ -53,7 +53,7 @@ public sealed class ZLevelInteractionTests
                 maps.SetTile(map, grid, new Vector2i(x, y), floor);
         }
 
-        entities.EnsureComponent<WGPlanetCityGridComponent>(upper).City = "WGCityCrocus";
+        entities.EnsureComponent<WGPlanetCityGridComponent>(upper).City = "WGCityVerdansk"; // SCM
         return (lower, upper, floor);
     }
 

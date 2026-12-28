@@ -202,7 +202,7 @@
   - SocksUnderwear # SCM
   canCustomizeName: true
 
-# Commented by SCM: infantry roles and Crocus mode are disabled
+# Commented by SCM: infantry roles and Verdansk mode are disabled
 #- type: roleLoadout
 #  id: JobPdvInfantry
 #  groups:

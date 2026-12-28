@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
+using Content.Server.Lathe; // SCM
+using Content.Server.Power.Components; // SCM
 using Content.Shared.Lathe;
 using Content.Shared.Materials;
 using Content.Shared.Prototypes;
 using Content.Shared.Research.Prototypes;
+using Content.Shared.UserInterface; // SCM
 using Content.Shared.Whitelist;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
@@ -13,6 +16,56 @@ namespace Content.IntegrationTests.Tests.Lathe;
 [TestFixture]
 public sealed class LatheTest
 {
+    // SCM-start
+    [Test]
+    public async Task RejectedMaterialDebitKeepsQueuedRecipeAndStock()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var machines = server.System<LatheSystem>();
+        var materials = server.System<SharedMaterialStorageSystem>();
+        var ui = server.System<SharedUserInterfaceSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var uid = server.EntMan.SpawnEntity("Autolathe", map.GridCoords);
+            server.EntMan.RemoveComponent<ApcPowerReceiverComponent>(uid);
+            var lathe = server.EntMan.GetComponent<LatheComponent>(uid);
+            const string recipeId = "Wirecutter";
+            var recipe = server.ProtoMan.Index<LatheRecipePrototype>(recipeId);
+            foreach (var (material, cost) in recipe.Materials)
+                Assert.That(materials.TrySetMaterialAmount(uid, material, cost), Is.True);
+
+            Assert.That(machines.TryAddToQueue(uid, recipe, int.MaxValue), Is.False);
+            Assert.That(machines.TryAddToQueue(uid, recipe, 1), Is.True);
+
+            // The stock is still there, but the storage now rejects one ingredient.
+            var whitelist = server.EntMan.GetComponent<MaterialStorageComponent>(uid).MaterialWhiteList!;
+            Assert.That(whitelist.Remove("Plastic"), Is.True);
+            Assert.That(machines.TryStartProducing(uid), Is.False);
+            Assert.That(lathe.CurrentRecipe, Is.Null);
+            Assert.That(lathe.Queue.Single().ItemsPrinted, Is.Zero);
+            foreach (var (material, cost) in recipe.Materials)
+                Assert.That(materials.GetMaterialAmount(uid, material), Is.EqualTo(cost));
+
+            materials.UpdateMaterialWhitelist(uid);
+            Assert.That(machines.TryStartProducing(uid), Is.True);
+            Assert.That(lathe.CurrentRecipe, Is.SameAs(recipe));
+            Assert.That(lathe.Queue, Is.Empty);
+            foreach (var material in recipe.Materials.Keys)
+                Assert.That(materials.GetMaterialAmount(uid, material), Is.Zero);
+
+            Assert.That(ui.TryGetUiState<LatheUpdateState>(uid, LatheUiKey.Key, out _), Is.False);
+            server.EntMan.EventBus.RaiseLocalEvent(uid, new BeforeActivatableUIOpenEvent(uid));
+            Assert.That(ui.TryGetUiState<LatheUpdateState>(uid, LatheUiKey.Key, out var state), Is.True);
+            Assert.That(state!.CurrentlyProducing, Is.SameAs(recipe));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task TestLatheRecipeIngredientsFitLathe()
     {
