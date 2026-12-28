@@ -14,7 +14,7 @@ using Robust.Shared.Player;
 namespace Content.Client.UserInterface.Systems.DamageOverlays;
 
 [UsedImplicitly]
-public sealed partial class DamageOverlayUiController : UIController
+public sealed partial class DamageOverlayUiController : UIController, IOnSystemLoaded<MobThresholdSystem> // SCM
 {
     [Dependency] private IOverlayManager _overlayManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
@@ -25,11 +25,18 @@ public sealed partial class DamageOverlayUiController : UIController
     public override void Initialize()
     {
         _overlay = new Overlays.DamageOverlay();
+    }
+
+    // SCM-start
+    // The controller survives disconnects, but the event bus clears its subscriptions.
+    public void OnSystemLoaded(MobThresholdSystem system)
+    {
         SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnPlayerAttach);
         SubscribeLocalEvent<LocalPlayerDetachedEvent>(OnPlayerDetached);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<MobThresholdChecked>(OnThresholdCheck);
     }
+    // SCM-end
 
     private void OnPlayerAttach(LocalPlayerAttachedEvent args)
     {

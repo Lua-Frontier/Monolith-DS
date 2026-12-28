@@ -39,7 +39,7 @@ public sealed class ZLevelSupportTests
         entities.EnsureComponent<WGPlanetLayerComponent>(map);
         entities.EnsureComponent<RoofComponent>(map);
         if (city)
-            entities.EnsureComponent<WGPlanetCityGridComponent>(map).City = "WGCityCrocus";
+            entities.EnsureComponent<WGPlanetCityGridComponent>(map).City = "WGCityVerdansk"; // SCM
         return (map, grid);
     }
 

@@ -32,6 +32,11 @@ public sealed partial class DungeonJob
 
         foreach (var neighbor in allExterior)
         {
+            // SCM-start
+            if (IsBasementBoundary(dungeon, neighbor) || _expeditionPaths?.Contains(neighbor) == true)
+                continue;
+            // SCM-end
+
             // Occupado
             if (dungeon.RoomTiles.Contains(neighbor) || checkedTiles.Contains(neighbor) || !_anchorable.TileFree((_gridUid, _grid), neighbor, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask))
                 continue;

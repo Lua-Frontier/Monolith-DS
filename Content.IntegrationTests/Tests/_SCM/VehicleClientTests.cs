@@ -10,6 +10,7 @@ using Content.Shared._SCM.Buckle;
 using Content.Shared._Mono.PersonalShield; // SCM
 using Content.Shared._SCM.Vehicles;
 using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared._WG.Liquids; // SCM
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components; // SCM
 using Robust.Client.Graphics; // SCM
@@ -971,6 +972,67 @@ public sealed class VehicleClientTests
         await pair.CleanReturnAsync();
     }
 
+    // SCM-start
+    [Test]
+    public async Task DriverPredictsOceanStallBeforeServerResponse()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var driver = await PlaceRiderOnTestGrid(pair);
+        var map = pair.TestMap!;
+        var entities = server.EntMan;
+        EntityUid car = default;
+        await server.WaitAssertion(() =>
+        {
+            entities.EnsureComponent<WGSwimSurfaceComponent>(map.Grid);
+            var sea = new Tile(server.ResolveDependency<ITileDefinitionManager>()["WGSea"].TileId);
+            for (var x = -3; x <= 3; x++)
+            for (var y = -8; y < 0; y++)
+                server.System<SharedMapSystem>().SetTile(map.Grid, new Vector2i(x, y), sea);
+            car = entities.SpawnEntity("SCMVehicleBuggy", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(driver, driver, car));
+        });
+        await pair.RunTicksSync(12);
+        var netCar = entities.GetNetEntity(car);
+        await server.WaitPost(() =>
+        {
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
+            mover.CurrentSpeed = 14f;
+            entities.Dirty(car, mover);
+        });
+
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() => Assert.That(entities.GetComponent<VehicleEngineComponent>(car).EngineOn));
+        // Keep the server on the beach while the client crosses the last support under its own prediction.
+        await client.WaitRunTicks(6);
+        var predicted = Vector2.Zero;
+        await client.WaitAssertion(() =>
+        {
+            var local = client.EntMan.GetEntity(netCar);
+            Assert.That(client.EntMan.GetComponent<GridVehicleMoverComponent>(local).CurrentSpeed, Is.Zero);
+            Assert.That(client.EntMan.GetComponent<VehicleEngineComponent>(local).EngineOn, Is.False);
+            predicted = client.EntMan.GetComponent<TransformComponent>(local).LocalPosition;
+            Assert.That(predicted.Y, Is.LessThan(-1f));
+        });
+        await server.WaitRunTicks(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.GetComponent<GridVehicleMoverComponent>(car).CurrentSpeed, Is.Zero);
+            Assert.That(entities.GetComponent<VehicleEngineComponent>(car).EngineOn, Is.False);
+            Assert.That(Vector2.Distance(entities.GetComponent<TransformComponent>(car).LocalPosition, predicted),
+                Is.LessThan(0.01f));
+        });
+        await pair.RunTicksSync(5);
+        await client.WaitAssertion(() =>
+        {
+            var local = client.EntMan.GetEntity(netCar);
+            Assert.That(Vector2.Distance(client.EntMan.GetComponent<TransformComponent>(local).LocalPosition, predicted),
+                Is.LessThan(0.01f));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task HoverVehicleIsPredictedForLocalDriver()
     {
@@ -1017,6 +1079,8 @@ public sealed class VehicleClientTests
     }
 
     // SCM-start
+    // У всех тестовых клиентов один DummyAudioSource, поэтому параллельные удары меняют общую Occlusion.
+    [NonParallelizable]
     [TestCase("driver", -6.5f)]
     [TestCase("driver", -2.5f)]
     [TestCase("passenger", -6.5f)]

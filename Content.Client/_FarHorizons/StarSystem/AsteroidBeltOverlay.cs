@@ -58,11 +58,8 @@ public sealed class AsteroidBeltOverlay : Overlay
         if (_shaderInstance == null)
             return;
         
-        var handle = args.WorldHandle;
-        var viewportBounds = args.WorldAABB;
         var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // SCM
         _shaderInstance.SetParameter("viewportMin", view.Min); // SCM
-        _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
 
         // SCM-start: match the star's camera position and wall-edge occlusion.
         _shaderInstance.SetParameter("parallaxCenter", view.Center); // SCM
@@ -76,9 +73,7 @@ public sealed class AsteroidBeltOverlay : Overlay
             _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
         }
         // SCM-end
-        handle.UseShader(_shaderInstance);
-        handle.DrawRect(viewportBounds, Color.White);
-        handle.UseShader(null);
+        StarOverlay.DrawSky(args, _shaderInstance); // SCM
     }
 
     // SCM: shared by the sector and navigation displays.

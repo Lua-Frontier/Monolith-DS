@@ -225,6 +225,10 @@ ui-options-function-editor-line-place = Place line
 ui-options-function-editor-rotate-object = Rotate
 ui-options-function-editor-flip-object = Flip
 ui-options-function-editor-copy-object = Copy
+# SCM-start
+ui-options-function-editor-next-object = Next decal under cursor
+ui-options-function-editor-previous-object = Previous decal under cursor
+# SCM-end
 
 ui-options-function-show-debug-console = Open Console
 ui-options-function-show-debug-monitors = Show Debug Monitors

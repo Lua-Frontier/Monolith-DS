@@ -59,7 +59,7 @@ public static class PlanetFixture
 ";
 
     /// <summary>The world every fixture builds its stack from.</summary>
-    public const string SurfaceProto = "WGSurfaceAsclepiu";
+    public const string SurfaceProto = "WGSurfaceVerda"; // SCM
 
     /// <summary>The sector body every owned stack hangs off.</summary>
     public const string PlanetBodyProto = "PlanetEntity";
@@ -86,12 +86,12 @@ public static class PlanetFixture
             pair.Server.CfgMan.SetCVar(PlanetCVars.Bounds, false);
             pair.Server.CfgMan.SetCVar(PlanetCVars.Preload, false);
 
-            // Crocus on Asclepiu is a minute of loading; only the tests about fixed cities build it.
+            // SCM: only fixed-city tests need to spend time loading Verdansk.
             pair.Server.CfgMan.SetCVar(PlanetCVars.FixedCities, false);
         });
     }
 
-    /// <summary>Builds an unowned Asclepiu stack at the origin and returns its layers, ground first.</summary>
+    /// <summary>Builds an unowned Verda stack at the origin and returns its layers, ground first.</summary>
     public static async Task<List<EntityUid>> BuildStandalone(TestPair pair)
     {
         var server = pair.Server;
@@ -103,7 +103,7 @@ public static class PlanetFixture
         await server.WaitPost(() =>
         {
             var surface = proto.Index<WGPlanetSurfacePrototype>(SurfaceProto);
-            var built = networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null);
+            var built = networks.BuildNetwork(surface, Vector2.Zero, "Верда", null); // SCM
 
             Assert.That(built, Is.Not.Null, "The planet network failed to build.");
             layers.AddRange(entMan.GetComponent<WGPlanetNetworkComponent>(built!.Value).Layers);
@@ -113,7 +113,7 @@ public static class PlanetFixture
         return layers;
     }
 
-    /// <summary>Builds an Asclepiu stack owned by a sector body on its own map.</summary>
+    /// <summary>Builds a Verda stack owned by a sector body on its own map.</summary>
     public static async Task<(List<EntityUid> Layers, EntityUid Body, EntityUid BodyMap)> BuildOwnedStack(TestPair pair)
     {
         var server = pair.Server;

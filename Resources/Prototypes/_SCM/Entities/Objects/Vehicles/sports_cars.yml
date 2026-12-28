@@ -97,6 +97,10 @@
     - ActionSCMVehicleOvercharge
     - ActionSCMVehicleSpotlight
   - type: GridVehicleMover
+    # SCM-start
+    stallDepth: 0.6
+    waterDrag: 1.2
+    # SCM-end
     maxReverseSpeed: 6
     reverseAcceleration: 5
     deceleration: 14

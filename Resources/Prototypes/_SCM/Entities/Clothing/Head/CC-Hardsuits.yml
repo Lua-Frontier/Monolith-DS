@@ -1,14 +1,18 @@
 - type: entity
   parent: [NFClothingHeadHardsuitWithLightBaseNfsd, ShowMedicalIcons, ShowSecurityIcons]
-  id: ClothingHeadHelmetHardsuitM92
-  name: Colonia M92 tacsuit helmet
+  id: ClothingHeadHelmetHardsuitM102 # SCM
+  name: Colonia M102 tacsuit helmet # SCM
   description: An armored tacsuit helmet used by the TSFMC.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _Lua/Clothing/Head/SDHardsuits/M92-helmet.rsi
+    sprite: _SCM/Clothing/Head/SBKC/M102-helmet.rsi # SCM
   - type: Clothing
-    sprite: _Lua/Clothing/Head/SDHardsuits/M92-helmet.rsi
+    sprite: _SCM/Clothing/Head/SBKC/M102-helmet.rsi # SCM
+  # SCM-start
+  - type: PointLight
+    color: "#BCFFD4"
+  # SCM-end
   - type: PressureProtection
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000
@@ -27,15 +31,19 @@
 
 - type: entity
   parent: [NFClothingHeadHardsuitWithLightBaseNfsd, ShowMedicalIcons, ShowSecurityIcons]
-  id: ClothingHeadHelmetHardsuitM92x
-  name: Colonia M92 tacsuit helmet
+  id: ClothingHeadHelmetHardsuitM102x # SCM
+  name: Colonia M102x tacsuit helmet # SCM
   description: An armored tacsuit helmet used by the TSFMC.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _Lua/Clothing/Head/SDHardsuits/M92x-helmet.rsi
+    sprite: _SCM/Clothing/Head/SBKC/M102x-helmet.rsi # SCM
   - type: Clothing
-    sprite: _Lua/Clothing/Head/SDHardsuits/M92x-helmet.rsi
+    sprite: _SCM/Clothing/Head/SBKC/M102x-helmet.rsi # SCM
+  # SCM-start
+  - type: PointLight
+    color: "#B7EEFF"
+  # SCM-end
   - type: PressureProtection
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000
@@ -55,15 +63,19 @@
 
 - type: entity
   parent: [NFClothingHeadHardsuitWithLightBaseNfsd, ShowMedicalIcons, ShowSecurityIcons]
-  id: ClothingHeadHelmetHardsuitM93
-  name: Colonia M93 tacsuit helmet
+  id: ClothingHeadHelmetHardsuitM103 # SCM
+  name: Colonia M103 tacsuit helmet # SCM
   description: An armored tacsuit helmet used by the TSFMC.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _Lua/Clothing/Head/SDHardsuits/M92-helmet.rsi
+    sprite: _SCM/Clothing/Head/SBKC/M103-helmet.rsi # SCM
   - type: Clothing
-    sprite: _Lua/Clothing/Head/SDHardsuits/M93-helmet.rsi
+    sprite: _SCM/Clothing/Head/SBKC/M103-helmet.rsi # SCM
+  # SCM-start
+  - type: PointLight
+    color: "#D4FFA6"
+  # SCM-end
   - type: PressureProtection
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000

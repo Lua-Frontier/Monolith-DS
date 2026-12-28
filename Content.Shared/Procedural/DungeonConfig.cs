@@ -1,3 +1,7 @@
+// SCM-start
+using Content.Shared.Decals;
+using Content.Shared.Maps;
+// SCM-end
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Procedural;
@@ -10,6 +14,12 @@ public partial class DungeonConfig
     /// </summary>
     [DataField]
     public DungeonData Data = DungeonData.Empty;
+
+    // SCM-start
+    // A mission can share its loot atlas with another dungeon but furnish it differently.
+    [DataField]
+    public ExpeditionInterior? ExpeditionInterior;
+    // SCM-end
 
     /// <summary>
     /// The secret sauce, procedural generation layers that get run.
@@ -54,3 +64,24 @@ public sealed partial class DungeonConfigPrototype : DungeonConfig, IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 }
+
+// SCM-start
+[DataDefinition]
+public sealed partial class ExpeditionInterior
+{
+    [DataField(required: true)] public Color Accent;
+    [DataField(required: true)] public ProtoId<DecalPrototype> Emblem;
+    [DataField(required: true)] public EntProtoId Sign;
+    [DataField] public ProtoId<ContentTileDefinition>? Floor;
+    [DataField(required: true)] public List<ExpeditionFurnishing> Furnishings = new();
+}
+
+[DataDefinition]
+public sealed partial class ExpeditionFurnishing
+{
+    [DataField(required: true)] public EntProtoId Feature;
+    [DataField] public EntProtoId? Beside;
+    [DataField] public EntProtoId? Seat;
+    [DataField] public ProtoId<DecalPrototype>? Detail;
+}
+// SCM-end

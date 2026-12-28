@@ -1,4 +1,4 @@
-# Lua: ported from sector-frontier-14-ds.
+# Lua: ported from sector-frontier-14.
 
 - type: entity
   id: BulletShuttleGrapplingHook

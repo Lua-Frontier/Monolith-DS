@@ -5,6 +5,7 @@ using Content.Shared.Mobs;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Popups;
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Shared.Database;
 using Content.Shared.Popups;
 using Robust.Shared.Player;
@@ -61,7 +62,7 @@ public sealed partial class SalvageMobRestrictionsSystem : EntitySystem
         foreach (EntityUid target in component.MobsToKill)
         {
             // Don't destroy yourself, don't destroy things being destroyed.
-            if (uid == target || MetaData(target).EntityLifeStage >= EntityLifeStage.Terminating)
+            if (uid == target || Terminating(target)) // SCM
                 continue;
 
             // Mono - fix
@@ -102,6 +103,14 @@ public sealed partial class SalvageMobRestrictionsSystem : EntitySystem
         }
     }
 
+    // SCM-start
+    private bool IsExpeditionPair(EntityUid surface, EntityUid basement)
+    {
+        return TryComp<SalvageExpeditionComponent>(surface, out var expedition) && expedition.Basement == basement &&
+               TryComp<SalvageExpeditionBasementComponent>(basement, out var lower) && lower.Surface == surface;
+    }
+    // SCM-end
+
     private void OnParentChanged(EntityUid uid, NFSalvageMobRestrictionsComponent component, ref EntParentChangedMessage args)
     {
         // If this entity is being destroyed, no need to fiddle with components
@@ -109,7 +118,17 @@ public sealed partial class SalvageMobRestrictionsSystem : EntitySystem
             return;
 
         var gridUid = Transform(uid).GridUid;
-        var popupMessage = Loc.GetString(component.LeaveGridPopup);
+        // SCM-start: transfer cleanup ownership with the mob, only within its own two map-grids.
+        var linked = component.LinkedGridEntity;
+        if (gridUid is { } next && next != linked &&
+            (IsExpeditionPair(linked, next) || IsExpeditionPair(next, linked)) &&
+            TryComp<SalvageMobRestrictionsGridComponent>(linked, out var previous) && !Terminating(next))
+        {
+            previous.MobsToKill.Remove(uid);
+            EnsureComp<SalvageMobRestrictionsGridComponent>(next).MobsToKill.Add(uid);
+            component.LinkedGridEntity = next;
+        }
+        // SCM-end
 
         if (component.LinkedGridEntity == gridUid && HasComp<SalvageMobRestrictionsGridComponent>(gridUid))
         {
@@ -139,7 +158,7 @@ public sealed partial class SalvageMobRestrictionsSystem : EntitySystem
             if (component.DespawnIfOffLinkedGrid)
             {
                 _adminLogger.Add(LogType.AdminMessage, LogImpact.Low, $"{ToPrettyString(actor.PlayerSession.AttachedEntity.Value):player} left the dungeon grid");
-                _popupSystem.PopupEntity(popupMessage, actor.PlayerSession.AttachedEntity.Value, actor.PlayerSession, PopupType.MediumCaution);
+                _popupSystem.PopupEntity(Loc.GetString(component.LeaveGridPopup), actor.PlayerSession.AttachedEntity.Value, actor.PlayerSession, PopupType.MediumCaution); // SCM
             }
         }
     }

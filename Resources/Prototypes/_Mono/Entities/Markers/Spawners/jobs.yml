@@ -261,16 +261,16 @@
     layers:
     - state: green
 
-# Crocus
+# Verdansk
 
 - type: entity
-  id: SpawnPointCrocusDockworker
+  id: SpawnPointVerdanskDockworker # SCM
   parent: SpawnPointJobBase
-  name: Jianghui Dockworker
-  suffix: Crocus
+  name: Verdansk Dockworker # SCM
+  suffix: Verdansk # SCM
   components:
   - type: SpawnPoint
-    job_id: CrocusDockworker
+    job_id: VerdanskDockworker # SCM
   - type: Sprite
     sprite: _NF/Markers/jobs.rsi
     layers:

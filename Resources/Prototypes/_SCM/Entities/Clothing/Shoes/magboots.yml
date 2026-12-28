@@ -81,7 +81,7 @@
   - type: Clothing
     sprite: _SCM/Clothing/Shoes/Boots/magboots-vg-adv.rsi
 
-# Colossus security magboots in the colours of the M92 and M93 tacsuits. The usual ones match the security magboots.
+# Colossus security magboots in the colours of the M102 and M103 tacsuits. The usual ones match the security magboots.
 - type: entity
   parent: [ BaseFactionGearTSFT1, ClothingShoesBootsMagSecurity ]
   id: ClothingShoesBootsMagColossus

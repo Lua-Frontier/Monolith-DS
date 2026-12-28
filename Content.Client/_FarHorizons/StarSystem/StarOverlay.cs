@@ -89,12 +89,8 @@ public sealed class StarOverlay : Overlay
     {
         if (_shaderInstance == null) return;
 
-        var handle = args.WorldHandle;
-        var viewportBounds = args.WorldAABB;
-
         var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // SCM
         _shaderInstance.SetParameter("viewportMin", view.Min); // SCM
-        _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
         _shaderInstance.SetParameter("parallaxCenter", view.Center); // SCM
         
         // SCM-start: the depth map is current only when Clyde drew FOV for this eye.
@@ -110,10 +106,27 @@ public sealed class StarOverlay : Overlay
         // SCM-end
 
         PrepareRefractionShader(args); // SCM
-        handle.UseShader(_shaderInstance);
-        handle.DrawRect(viewportBounds, Color.White);
+        DrawSky(args, _shaderInstance); // SCM
+    }
+
+    // SCM-start
+    internal static void DrawSky(in OverlayDrawArgs args, ShaderInstance shader)
+    {
+        // Keep exposure and pixel size independent of eye rotation. Scale UV so
+        // viewportMin + UV * viewportSize still spans the entire world AABB.
+        var size = args.WorldBounds.Box.Size;
+        if (size.X <= 0f || size.Y <= 0f)
+            return;
+
+        var uv = args.WorldAABB.Size / size;
+        var region = new UIBox2(0f, 1f - uv.Y, uv.X, 1f);
+        shader.SetParameter("viewportSize", size);
+        var handle = args.WorldHandle;
+        handle.UseShader(shader);
+        handle.DrawTextureRectRegion(Texture.White, args.WorldAABB, Color.White, region);
         handle.UseShader(null);
     }
+    // SCM-end
 
     // SCM-start: adapted from Wolfgate BlackHole, without Lattice state.
     private void PrepareRefractionShader(in OverlayDrawArgs args)

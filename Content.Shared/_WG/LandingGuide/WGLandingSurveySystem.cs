@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.Caverns;
+using Content.Shared._WG.Liquids; // SCM
 using Content.Shared._WG.PlanetCities; // SCM
 using Content.Shared._WG.Planets;
 using Content.Shared.Doors.Components;
@@ -26,6 +27,7 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private CESharedZLevelsSystem _zLevels = default!;
     [Dependency] private TagSystem _tags = default!;
+    [Dependency] private WGLiquidSystem _liquids = default!; // SCM
 
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
@@ -221,11 +223,22 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
         if (!_map.TryGetTileRef(ground, ground.Comp, index, out var tile) || tile.Tile.IsEmpty)
             return WGLandingTile.NoGround;
 
+        // SCM-start: use the same depth and threshold as hull buoyancy, after obstructions.
+        if (HasComp<WGSwimSurfaceComponent>(ground))
+        {
+            var depth = _liquids.SeabedViewDepth(ground, index);
+            if (depth >= WGSwimming.MinimumDepth)
+                return WGLandingTile.DeepWater;
+            if (depth > 0f)
+                return WGLandingTile.Shallows;
+        }
+        // SCM-end
+
         return WGLandingTile.Clear;
     }
 
     /// <summary>Whether the obstacle box round a point on the ground reaches one of the hull's real tiles.</summary>
-    private bool UnderHull(Entity<MapGridComponent> hull, Vector2 position, float groundTileSize)
+    public bool UnderHull(Entity<MapGridComponent> hull, Vector2 position, float groundTileSize) // SCM
     {
         var half = new Vector2(groundTileSize * ObstacleHalfExtent);
         foreach (var tile in _map.GetTilesIntersecting(hull, hull.Comp, new Box2(position - half, position + half)))

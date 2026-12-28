@@ -1,5 +1,6 @@
 // SCM-start
 using System.Numerics;
+using Content.Server.Salvage.Expeditions;
 using Content.Shared._WG.PlanetCities;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Hands.EntitySystems;
@@ -54,7 +55,8 @@ public sealed partial class WGCavernStairsSystem
     {
         var lower = stair.Offset > 0 ? stair.From : stair.To;
         var upper = stair.Offset > 0 ? stair.To : stair.From;
-        if (!HasComp<WGPlanetCityGridComponent>(upper) ||
+        if (!HasComp<WGPlanetCityGridComponent>(upper) &&
+            (!TryComp<SalvageExpeditionBasementComponent>(lower, out var basement) || basement.Surface != upper) ||
             !_zLevels.TryMapUp(lower, out var above) || above.Owner != upper ||
             _zLevels.HasTileAbove(stair.Position, lower) ||
             !_map.TryFindGridAt(lower, stair.Position, out var gridUid, out var grid) || gridUid != lower)

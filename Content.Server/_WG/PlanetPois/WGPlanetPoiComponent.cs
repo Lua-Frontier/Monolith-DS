@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared.Procedural;
 using Content.Shared._WG.PlanetPois;
+using Content.Shared._WG.PlanetMap; // SCM
 using Content.Shared.Salvage;
 using Robust.Shared.Prototypes;
 
@@ -107,6 +108,11 @@ public sealed class WGPlanetPoiSite
 
     /// <summary>Whether this is a fixed city, whose levels span the world's layers.</summary>
     public bool City;
+
+    // SCM-start
+    public List<Box2i> StreetBlocks = new();
+    public List<WGPlanetMapBuildingBlock> Buildings = new();
+    // SCM-end
 
     /// <summary>Whether the roads must reach it (see <see cref="WGPlanetPoiEntry.Priority"/>).</summary>
     public bool Priority;

@@ -61,6 +61,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         SubscribeLocalEvent<VehicleOccupantComponent, SCMGetGunEvent>(OnGetGun);
         SubscribeLocalEvent<VehicleOccupantComponent, ShotAttemptedEvent>(OnShotAttempted); // SCM
         SubscribeLocalEvent<VehicleOccupantComponent, SCMGetShootOriginEvent>(OnOccupantShootOrigin);
+        SubscribeLocalEvent<VehicleAutopilotComponent, SCMGetShootOriginEvent>(OnAutopilotShootOrigin); // SCM
         SubscribeLocalEvent<HardpointItemComponent, AttemptShootEvent>(OnAttemptShoot);
         SubscribeLocalEvent<HardpointItemComponent, GunShotEvent>(OnGunShot); // SCM
         SubscribeLocalEvent<HardpointItemComponent, SCMGetMuzzleFlashOriginEvent>(OnMuzzleFlashOrigin);
@@ -329,7 +330,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     }
     // SCM-end
 
-    private EntityCoordinates GetMuzzle(Entity<VehicleTurretComponent> ent, EntityUid weapon)
+    public EntityCoordinates GetMuzzle(Entity<VehicleTurretComponent> ent, EntityUid weapon) // SCM
     {
         var (pos, rot) = _transform.GetWorldPositionRotation(ent);
         var local = GetMuzzleLocal(ent, weapon);
@@ -344,6 +345,22 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         args.Origin = new EntityCoordinates(turret, GetMuzzleLocal(turret, ent));
     }
 
+    // SCM-start
+    private void OnAutopilotShootOrigin(Entity<VehicleAutopilotComponent> ent, ref SCMGetShootOriginEvent args)
+    {
+        if (args.Origin == null && TryComp<VehicleTurretComponent>(ent, out var turret) &&
+            turret.Mode == VehicleTurretMode.Autonomous && turret.ActiveGun == args.Gun)
+            SetBarrelOrigin((ent.Owner, turret), ref args);
+    }
+
+    private void SetBarrelOrigin(Entity<VehicleTurretComponent> turret, ref SCMGetShootOriginEvent args)
+    {
+        var muzzle = GetMuzzle(turret, args.Gun);
+        args.Origin = muzzle;
+        args.Target = GetBarrelTarget(turret, muzzle, args.Target, Comp<HardpointItemComponent>(args.Gun));
+    }
+    // SCM-end
+
     private void OnOccupantShootOrigin(Entity<VehicleOccupantComponent> ent, ref SCMGetShootOriginEvent args)
     {
         if (args.Origin != null)
@@ -353,9 +370,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         if (IsManning(vehicle, ent.Owner) && // SCM
             TryGetTurretVehicle(args.Gun, out var turret) && turret.Owner == vehicle)
         {
-            var muzzle = GetMuzzle(turret, args.Gun);
-            args.Origin = muzzle;
-            args.Target = GetBarrelTarget(turret, muzzle, args.Target, Comp<HardpointItemComponent>(args.Gun)); // SCM
+            SetBarrelOrigin(turret, ref args); // SCM
             return;
         }
 
@@ -557,6 +572,10 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         if (TerminatingOrDeleted(shooter) || !TryComp<VehicleSeatsComponent>(vehicle, out var seats) ||
             !TryGetSelectedWeapon(vehicle, vehicle.Comp, out var selected, out _) || selected != weapon)
             return false;
+
+        if (vehicle.Comp.Mode == VehicleTurretMode.Autonomous)
+            return _net.IsServer && shooter == vehicle.Owner && vehicle.Comp.ActiveGun == weapon &&
+                   seats.Gunner == null && HasComp<VehicleAutopilotComponent>(vehicle);
 
         return vehicle.Comp.Manned && seats.Gunner == shooter && _actionBlocker.CanConsciouslyPerformAction(shooter);
     }

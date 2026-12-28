@@ -7,6 +7,7 @@
 using System.Numerics;
 using Content.Client.Gameplay;
 // SCM-start
+using Content.Shared._Mono.Tiles;
 using Content.Client.Movement.Components;
 using Content.Client.Movement.Systems;
 // SCM-end
@@ -206,6 +207,26 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     }
     // SCM-end
 
+    // SCM-start: only these client-side sprites share their vehicle's waterline.
+    internal bool IsTurretPart(EntityUid vehicle, EntityUid child) =>
+        _states.TryGetValue(vehicle, out var state) && state.Turret == child ||
+        _riderStates.TryGetValue(vehicle, out var rider) && rider.Turret == child;
+
+    internal bool IsVisualPart(EntityUid vehicle, EntityUid child) =>
+        _states.TryGetValue(vehicle, out var state) && Matches(state, child) ||
+        _riderStates.TryGetValue(vehicle, out var rider) && Matches(rider, child);
+
+    private static bool Matches(VisualState state, EntityUid child) =>
+        state.Overlay == child || state.Interior == child || state.Turret == child;
+
+    private EntityUid SpawnVisual(EntProtoId prototype, EntityCoordinates coordinates)
+    {
+        var part = Spawn(prototype, coordinates);
+        EnsureComp<TileShaderTargetComponent>(part);
+        return part;
+    }
+    // SCM-end
+
     private void OnInteriorStartup(Entity<VehicleInteriorComponent> ent, ref ComponentStartup args)
     {
         var state = new VisualState();
@@ -216,7 +237,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         // SCM-end
 
         var coords = new EntityCoordinates(ent, Vector2.Zero);
-        var interior = Spawn(InteriorVisual, coords);
+        var interior = SpawnVisual(InteriorVisual, coords); // SCM
         if (TryComp<SpriteComponent>(interior, out var interiorSprite))
         {
             if (TryComp<SpriteComponent>(ent, out var hull))
@@ -229,7 +250,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         state.Interior = interior;
 
         if (HasComp<VehicleTurretComponent>(ent))
-            state.Turret = Spawn(TurretVisual, coords);
+            state.Turret = SpawnVisual(TurretVisual, coords); // SCM
     }
 
     // -- При удалении машины дочерние визуалы уже удалены вместе с ней, повторно их не трогаем
@@ -259,7 +280,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         // SCM-start
         if (ent.Comp.OverlayVisual is { } overlayProto)
         {
-            var overlay = Spawn(overlayProto, coords);
+            var overlay = SpawnVisual(overlayProto, coords);
             state.Overlay = overlay;
             FindLights(overlay, state);
         }
@@ -267,7 +288,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         if (ent.Comp.InteriorVisual is { } interiorProto)
         {
-            var interior = Spawn(interiorProto, coords);
+            var interior = SpawnVisual(interiorProto, coords); // SCM
             if (TryComp<SpriteComponent>(interior, out var interiorSprite))
                 _sprite.SetVisible((interior, interiorSprite), false);
 
@@ -275,7 +296,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         }
 
         if (hasTurret)
-            state.Turret = Spawn(TurretVisual, coords);
+            state.Turret = SpawnVisual(TurretVisual, coords); // SCM
     }
 
     private void OnRiderShutdown(Entity<VehicleRiderVisualsComponent> ent, ref ComponentShutdown args)

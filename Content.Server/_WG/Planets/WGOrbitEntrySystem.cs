@@ -3,6 +3,7 @@ using Content.Server.Shuttles.Components;
 using Content.Server._WG.Planets.Flight;
 using Content.Server._WG.Planets.Hop;
 using Content.Shared._CE.ZLevels.Core.Components;
+using Content.Shared._SCM.Salvage; // SCM
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.Planets.Flight;
 using Content.Shared._WG.Planets;
@@ -133,6 +134,14 @@ public sealed partial class WGOrbitEntrySystem : EntitySystem
                 planet = GetNetEntity(liftoffPlanet);
                 planetName = Name(liftoffPlanet);
             }
+            // SCM-start: an expedition has a surface name but no orbit to enter.
+            else if (TryComp<ExpeditionHudComponent>(mapUid, out var expedition))
+            {
+                var surface = expedition.Surface ?? mapUid;
+                if (!TerminatingOrDeleted(surface))
+                    planetName = Name(surface);
+            }
+            // SCM-end
             else if (TryGetNearestBody(grid, mapUid, out var nearest))
             {
                 planet = GetNetEntity(nearest.Value);

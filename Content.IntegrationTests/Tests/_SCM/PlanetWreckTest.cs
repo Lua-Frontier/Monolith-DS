@@ -30,7 +30,7 @@ namespace Content.IntegrationTests.Tests._SCM;
 [TestFixture]
 public sealed class PlanetWreckTest
 {
-    private static readonly ProtoId<WGPlanetPoiTablePrototype> VerdaTable = "WGPoisAsclepiu";
+    private static readonly ProtoId<WGPlanetPoiTablePrototype> VerdaTable = "WGPoisVerda"; // SCM
 
     [Test]
     public void FailedAttemptsDoNotSpendTheThreeDropLimit()

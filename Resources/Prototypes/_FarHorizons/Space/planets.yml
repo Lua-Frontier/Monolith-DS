@@ -50,6 +50,8 @@
   liquid: LiquidWater
   customData:
     floats:
+      cityLights: 1.0 # SCM
+      closeSharpness: 1.0 # SCM
       terrainScale: 1.0
       macroFrequency: 3.75
       macroAmplitude: 0.75

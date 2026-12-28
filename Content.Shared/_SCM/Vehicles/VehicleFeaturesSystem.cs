@@ -8,6 +8,7 @@ using Content.Shared._SCM.Vehicles.Components;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
+using Content.Shared.Repairable; // SCM
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
@@ -141,6 +142,12 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
             return;
 
         var percent = (int) MathF.Round(Math.Clamp(1f - damageable.TotalDamage.Float() / ent.Comp.MaxIntegrity, 0f, 1f) * 100f);
-        args.PushMarkup(Loc.GetString(ent.Comp.Wrecked ? "scm-vehicle-examine-wrecked" : "scm-vehicle-examine-integrity", ("percent", percent)));
+        // SCM-start
+        var message = "scm-vehicle-examine-integrity";
+        if (ent.Comp.Wrecked)
+            message = HasComp<RepairableComponent>(ent) ? "scm-vehicle-examine-wrecked" : "scm-vehicle-examine-wrecked-no-repair";
+
+        args.PushMarkup(Loc.GetString(message, ("percent", percent)));
+        // SCM-end
     }
 }

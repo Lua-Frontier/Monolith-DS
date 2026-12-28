@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "SCM. New pixel art by c_quarian (discord). Previous design by inspector_jeleshka (discord).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "sawdust"
+    },
+    {
+      "name": "bowl"
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 using System.Linq;
 using System.Numerics;
+using System.Threading; // SCM
 using System.Threading.Tasks;
 using Content.Server._WG.Performance;
+using Content.Server.Power.Components; // SCM
 using Robust.Shared.ContentPack;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.Map;
@@ -65,14 +67,19 @@ public sealed partial class WGPlanetPoiSystem
     }
 
     /// <summary>An entity left out of a map load, to spawn after it: one saved with nothing but where it stands.</summary>
-    private readonly record struct DeferredSpawn(string Proto, Vector2 Position, Angle Rotation);
+    // SCM-start
+    private readonly record struct DeferredSpawn(string Proto, Vector2 Position, Angle Rotation)
+    {
+        public bool ZeroLoad { get; init; }
+    }
+    // SCM-end
 
     /// <summary>
     /// Takes out of a parsed map file the entities saved with nothing but their place on the root grid, and that no other
     /// entity names, so the load itself stays short; <see cref="SpawnDeferredAsync"/> puts them back a slice a tick.
     /// Walls, rock, cables and water are most of a big map. Touches only the data, so it can run off the main thread.
     /// </summary>
-    private List<DeferredSpawn> TakePlainEntities(MappingDataNode data, string root)
+    private List<DeferredSpawn> TakePlainEntities(MappingDataNode data, string root, bool atlas = false) // SCM
     {
         var taken = new List<DeferredSpawn>();
         if (!data.TryGet<SequenceDataNode>("entities", out var groups))
@@ -127,7 +134,7 @@ public sealed partial class WGPlanetPoiSystem
             var kept = new SequenceDataNode();
             foreach (var entity in entities)
             {
-                if (Plain((MappingDataNode) entity, root, named) is { } spawn)
+                if (Plain((MappingDataNode) entity, root, named, atlas) is { } spawn) // SCM
                     taken.Add(spawn with { Proto = proto.Value });
                 else
                     kept.Add(entity);
@@ -150,11 +157,20 @@ public sealed partial class WGPlanetPoiSystem
     }
 
     /// <summary>Where an entity stands, if all that is saved of it is its place on the root grid and nothing names it.</summary>
-    private static DeferredSpawn? Plain(MappingDataNode entity, string root, HashSet<string> named)
+    // SCM-start
+    private static DeferredSpawn? Plain(MappingDataNode entity, string root, HashSet<string> named, bool atlas)
     {
         if (!entity.TryGet<ValueDataNode>("uid", out var uid) || named.Contains(uid.Value)
-            || !entity.TryGet<SequenceDataNode>("components", out var components) || components.Count != 1)
+            || !entity.TryGet<SequenceDataNode>("components", out var components))
             return null;
+
+        // Old room atlases saved many lights with just one additional field. Restore it before startup.
+        if (components.Count != 1 && (!atlas || entity.Count != 2 || components.Count != 2 ||
+            components[1] is not MappingDataNode { Count: 2 } receiver ||
+            receiver.Get<ValueDataNode>("type").Value != "ApcPowerReceiver" ||
+            !receiver.TryGet<ValueDataNode>("powerLoad", out var power) || power.Value != "0"))
+            return null;
+        // SCM-end
 
         var transform = (MappingDataNode) components[0];
         if (transform.Get<ValueDataNode>("type").Value != "Transform"
@@ -180,7 +196,7 @@ public sealed partial class WGPlanetPoiSystem
             rotation = new Angle(radians);
         }
 
-        return new DeferredSpawn(string.Empty, new Vector2(x, y), rotation);
+        return new DeferredSpawn(string.Empty, new Vector2(x, y), rotation) { ZeroLoad = components.Count == 2 }; // SCM
     }
 
     /// <summary>Adds every scalar and key under a node.</summary>
@@ -208,15 +224,28 @@ public sealed partial class WGPlanetPoiSystem
     }
 
     /// <summary>Spawns what <see cref="TakePlainEntities"/> left out of a grid's load, within the generation budget.</summary>
-    private async Task SpawnDeferredAsync(EntityUid grid, List<DeferredSpawn> deferred)
+    private async Task SpawnDeferredAsync(EntityUid grid, List<DeferredSpawn> deferred, CancellationToken cancellation = default) // SCM
     {
-        foreach (var (proto, position, rotation) in deferred)
+        foreach (var entry in deferred) // SCM
         {
             await _preload.Breathe();
+            cancellation.ThrowIfCancellationRequested(); // SCM
             if (TerminatingOrDeleted(grid))
                 return;
 
-            var spawned = Spawn(proto, new EntityCoordinates(grid, position));
+            // SCM-start
+            var (proto, position, rotation) = entry;
+            var coordinates = new EntityCoordinates(grid, position);
+            if (entry.ZeroLoad)
+            {
+                var light = EntityManager.CreateEntityUninitialized(proto, coordinates, rotation: rotation);
+                EnsureComp<ApcPowerReceiverComponent>(light).Load = 0f;
+                EntityManager.InitializeAndStartEntity(light);
+                continue;
+            }
+
+            var spawned = Spawn(proto, coordinates);
+            // SCM-end
             if (rotation != Angle.Zero)
                 _transform.SetLocalRotation(spawned, rotation);
         }

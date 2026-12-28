@@ -1023,134 +1023,144 @@
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/Security/warden/women/pants.rsi
 
-# source: _DeadSpace/Entities/Clothing/Underwear/bottom.yml
+# SCM-start
 - type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomBoxersHeadofPersonnel
-  suffix: USSP
-  name: боксеры начальника отдела кадров
-  description: Боксеры из комплекта начальника отдела кадров.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/man.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
   id: USSPSFClothingUnderwearBottomBoxersCaptain
-  suffix: USSP
+  parent: ClothingUnderwearBottomBase
   name: боксеры капитана
-  description: Хлопковые боксеры в цвет формы капитана.
+  suffix: USSP
+  description: Красный трикотаж собран на широком золотистом поясе. Посередине вышита маленькая звезда.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Command/captain/man.rsi
+
 - type: entity
+  id: USSPSFClothingUnderwearBottomPantiesCaptain
   parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomBoxersBlueShieldOfficer
+  name: стринги капитана
   suffix: USSP
+  description: По верхнему краю красной ткани проходит золотистая лента. Спереди она чуть шире, чем по бокам.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Command/captain/women/pants.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomBoxersHeadofPersonnel
+  parent: ClothingUnderwearBottomBase
+  name: боксеры начальника отдела кадров
+  suffix: USSP
+  description: Бордовые боксеры с тёмным поясом и короткими боковыми вставками.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/man.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomPantiesHeadofPersonnel
+  parent: ClothingUnderwearBottomBase
+  name: стринги начальника отдела кадров
+  suffix: USSP
+  description: Тонкий графитовый пояс с бордовой вставкой спереди. С изнанки швы закрыты мягкой тесьмой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/women/pants.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomBoxersHeadofSecurity
+  parent: ClothingUnderwearBottomBase
+  name: боксеры начальника милиции
+  suffix: USSP
+  description: Чёрные боксеры с ярко-красным поясом. По бокам пришиты две золотистые петли.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/head_of_security/man.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomPantiesHeadofSecurity
+  parent: ClothingUnderwearBottomBase
+  name: стринги начальника милиции
+  suffix: USSP
+  description: Алый пояс и две золотистые метки по краям чёрной вставки.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/head_of_security/women/pants.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomBoxersSecurityOfficer
+  parent: ClothingUnderwearBottomBase
+  name: боксеры милиционера
+  suffix: USSP
+  description: Тёмные боксеры с бордовой резинкой. По бокам идут короткие полосы той же расцветки.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/security_officer/man.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomPantiesSecurityOfficer
+  parent: ClothingUnderwearBottomBase
+  name: стринги милиционера
+  suffix: USSP
+  description: На тёмном трикотаже выделяется тонкий бордовый пояс с красной строчкой по центру.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/security_officer/women/pants.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomBoxersCadet
+  parent: ClothingUnderwearBottomBase
+  name: боксеры младшего милиционера
+  suffix: USSP
+  description: Серые боксеры с контрастным красным поясом и плоскими боковыми швами.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/man.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomPantiesCadet
+  parent: ClothingUnderwearBottomBase
+  name: стринги младшего милиционера
+  suffix: USSP
+  description: Серая вставка с красной окантовкой плавно сужается к тонким боковым лентам.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/women/pants.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomBoxersBrigmedic
+  parent: ClothingUnderwearBottomBase
+  name: боксеры дежурного врача
+  suffix: USSP
+  description: Бордовые боксеры с широким поясом из коричневой тесьмы. Вставки по бокам тянутся вместе с поясом.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/man.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomPantiesBrigmedic
+  parent: ClothingUnderwearBottomBase
+  name: стринги дежурного врача
+  suffix: USSP
+  description: Узкая коричневая резинка обрамляет вставку из тёмно-красной ткани.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/women/pants.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearBottomBoxersBlueShieldOfficer
+  parent: ClothingUnderwearBottomBase
   name: боксеры оперативника КГБ
-  description: Боксеры с широким поясом из комплекта оперативника КГБ.
+  suffix: USSP
+  description: Тёмно-красные боксеры с чёрным поясом и боковыми вставками в тон поясу.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Command/blueshield/man.rsi
 
-# Engineering
 - type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomBoxersBrigmedic
-  suffix: USSP
-  name: боксеры дежурного врача
-  description: Трикотажные боксеры под форму дежурного врача.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/man.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomBoxersCadet
-  suffix: USSP
-  name: боксеры младшего милиционера
-  description: Боксеры из комплекта младшего милиционера.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/man.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomBoxersHeadofSecurity
-  suffix: USSP
-  name: боксеры начальника милиции
-  description: Хлопковые боксеры в цвет формы начальника милиции.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/head_of_security/man.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomBoxersSecurityOfficer
-  suffix: USSP
-  name: боксеры милиционера
-  description: Боксеры с широким поясом из комплекта милиционера.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/security_officer/man.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomPantiesHeadofPersonnel
-  suffix: USSP
-  name: стринги начальника отдела кадров
-  description: Стринги с тонким поясом в цвет формы начальника отдела кадров.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/women/pants.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomPantiesCaptain
-  suffix: USSP
-  name: стринги капитана
-  description: Гладкие стринги из комплекта капитана. Швы спрятаны с изнанки.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Command/captain/women/pants.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
   id: USSPSFClothingUnderwearBottomPantiesBlueShieldOfficer
-  suffix: USSP
+  parent: ClothingUnderwearBottomBase
   name: стринги оперативника КГБ
-  description: Стринги из мягкой ткани под форму оперативника КГБ. По краю идёт эластичная строчка.
+  suffix: USSP
+  description: Гладкая тёмно-красная ткань на узкой чёрной резинке. Спереди виден небольшой серый стежок.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Command/blueshield/women/pants.rsi
-
-# Engineering
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomPantiesBrigmedic
-  suffix: USSP
-  name: стринги дежурного врача
-  description: Лёгкие стринги из комплекта дежурного врача с узкими боковыми лентами.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/women/pants.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomPantiesCadet
-  suffix: USSP
-  name: стринги младшего милиционера
-  description: Стринги с плоскими швами и отделкой в цвет формы младшего милиционера.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/women/pants.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomPantiesHeadofSecurity
-  suffix: USSP
-  name: стринги начальника милиции
-  description: Стринги с тонким поясом в цвет формы начальника милиции.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/head_of_security/women/pants.rsi
-- type: entity
-  parent: ClothingUnderwearBottomBase
-  id: USSPSFClothingUnderwearBottomPantiesSecurityOfficer
-  suffix: USSP
-  name: стринги милиционера
-  description: Гладкие стринги из комплекта милиционера. Швы спрятаны с изнанки.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/security_officer/women/pants.rsi
+# SCM-end

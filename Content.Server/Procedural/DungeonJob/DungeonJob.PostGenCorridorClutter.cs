@@ -18,9 +18,14 @@ public sealed partial class DungeonJob
         var physicsQuery = _entManager.GetEntityQuery<PhysicsComponent>();
         var count = (int) Math.Ceiling(dungeon.CorridorTiles.Count * gen.Chance);
 
-        while (count > 0)
+        // SCM-start
+        var attempts = dungeon.CorridorTiles.Count;
+        while (count > 0 && (_expeditionPaths == null || attempts-- > 0))
         {
             var tile = SeededRandom.Pick(random, dungeon.CorridorTiles); // SCM
+            if (_expeditionPaths?.Contains(tile) == true || dungeon.Entrances.Contains(tile) && _expeditionDepth != null)
+                continue;
+            // SCM-end
 
             var enumerator = _maps.GetAnchoredEntities(_gridUid, _grid, tile);
             var blocked = false;

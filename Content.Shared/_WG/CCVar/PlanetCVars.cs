@@ -145,7 +145,7 @@ public sealed class PlanetCVars
     public static readonly CVarDef<float> RoundHoldMax =
         CVarDef.Create("wg.planet_round_hold_max", 180f, CVar.SERVERONLY);
 
-    /// <summary>Whether worlds get their fixed cities (wgFixedCity), such as Crocus on Asclepiu.</summary>
+    /// <summary>Whether worlds get their fixed cities (wgFixedCity), such as Verdansk on Verda.</summary>
     public static readonly CVarDef<bool> FixedCities =
         CVarDef.Create("wg.planet_fixed_cities", true, CVar.SERVERONLY);
 

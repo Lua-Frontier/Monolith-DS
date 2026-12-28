@@ -4,9 +4,9 @@
 # point along any road. Vehicles stand in the lane against the kerb; a wreck across a road takes the outer two.
 # `per100` is per hundred tiles of straight road; pieces that block are kept apart, so a road is never shut.
 
-# Asclepiu: a lived-in colony, a little run down.
+# Verda: a lived-in colony, a little run down.
 - type: wgRoadDressing
-  id: WGRoadDressingAsclepiu
+  id: WGRoadDressingVerda # SCM
   kerbs:
     North: RMCPlanetHybrisaSidewalkNorth
     South: RMCPlanetHybrisaSidewalkSouth

@@ -27,33 +27,41 @@ highp vec2 getRiverMasks(highp float valley, highp float height, highp float tex
 
 highp vec3 shadeLiquid(
     highp float liquidDepth,
+    // SCM-start
+    highp float shore,
+    highp float strataTone,
+    // SCM-end
     highp vec3 surfaceNormal,
     highp vec3 viewDir,
     highp vec3 lightDir3D,
     highp vec3 incomingLight,
     highp float shadowFactor
 ) {
-    highp vec3 baseCol = mix(liquidShallowColor, liquidColor, smoothstep(0.0, 0.4, liquidDepth));
-
-    highp vec3 halfVector = normalize(lightDir3D + viewDir);
-    highp float NdotH = clamp(dot(surfaceNormal, halfVector), 0.0, 1.0);
-    highp float specExponent = max(1.0, liquidSpecularity);
-    highp float spec = pow(NdotH, specExponent) * shadowFactor;
-    
-    highp float NdotV = clamp(dot(surfaceNormal, viewDir), 0.0, 1.0);
-    highp float fresnel = pow(1.0 - NdotV, 3.0);
-    highp vec3 specColor = incomingLight * spec * (0.3 + 0.7 * fresnel);
-
+    // SCM-start
+    // The depth transition must cover the filtered shoreline even in shallow basins.
+    highp float blur = min(0.64, shore / max(0.01, liquidLevel));
+    highp float shelf = 1.0 - smoothstep(-blur, 0.24 + blur, liquidDepth);
+    highp vec3 shallow = liquidShallowColor;
+    highp vec3 deep = liquidColor;
+    if (!isLiquidEmissive) {
+        shallow *= vec3(0.72, 1.33, 1.04);
+        deep *= mix(vec3(0.56, 0.67, 0.86), vec3(0.19, 0.28, 0.50), smoothstep(0.08, 0.92, liquidDepth));
+    }
+    highp vec3 baseCol = mix(deep, shallow, shelf);
     highp float NdotL = clamp(dot(surfaceNormal, lightDir3D), 0.0, 1.0);
-    highp vec3 litLiquid = baseCol * (NdotL * shadowFactor * incomingLight + vec3(0.02));
+    highp vec3 litLiquid = baseCol * (NdotL * shadowFactor * incomingLight + vec3(0.018));
+    if (liquidSpecularity > 0.0) {
+        highp vec3 halfVector = normalize(lightDir3D + viewDir);
+        highp float NdotH = clamp(dot(surfaceNormal, halfVector), 0.0, 1.0);
+        highp float spec = pow(NdotH, liquidSpecularity) * shadowFactor;
+        highp float grazing = 1.0 - clamp(dot(surfaceNormal, viewDir), 0.0, 1.0);
+        litLiquid += incomingLight * spec * (0.23 + 0.77 * grazing * grazing * grazing);
+    }
 
-    litLiquid += specColor;
-
-    // SCM-start: retain the liquid hue on the night side without a neon rim.
     if (isLiquidEmissive) {
-        highp vec3 molten = mix(liquidColor, liquidShallowColor, 0.68 - 0.48 * liquidDepth);
-        highp vec3 glow = mix(molten, vec3(1.0), 0.105) * liquidEmission;
-        litLiquid = litLiquid * 0.57 + glow * (1.22 - 0.32 * liquidDepth);
+        highp float current = smoothstep(-0.45 - blur, 0.48 + blur, strataTone + 0.35 - liquidDepth);
+        highp vec3 glow = mix(deep, shallow, 0.16 + 0.48 * current + 0.24 * shelf);
+        litLiquid = litLiquid * 0.68 + glow * liquidEmission * (0.82 + 0.58 * current + 0.16 * shelf - 0.19 * shadowFactor);
     }
     // SCM-end
 

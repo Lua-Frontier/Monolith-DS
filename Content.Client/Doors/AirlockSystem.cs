@@ -117,6 +117,11 @@ public sealed partial class AirlockSystem : SharedAirlockSystem
             );
         }
 
+        // SCM-start: DoorSystem sets the idle light states registered in OnComponentStartup.
+        if (comp.OpenUnlitVisible)
+            return;
+        // SCM-end
+
         switch (state)
         {
             case DoorState.Open:

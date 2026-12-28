@@ -11,6 +11,14 @@
         "name": "full"
       },
       {
+        "name": "torso_f",
+        "directions": 4
+      },
+      {
+        "name": "torso_m",
+        "directions": 4
+      },
+      {
         "name": "head_f",
         "directions": 4
       },
@@ -19,31 +27,11 @@
         "directions": 4
       },
       {
-        "name": "l_arm",
-        "directions": 4
-      },
-      {
-        "name": "l_foot",
-        "directions": 4
-      },
-      {
-        "name": "l_hand",
-        "directions": 4
-      },
-      {
-        "name": "l_leg",
-        "directions": 4
-      },
-      {
         "name": "r_arm",
         "directions": 4
       },
       {
-        "name": "r_foot",
-        "directions": 4
-      },
-      {
-        "name": "r_hand",
+        "name": "l_arm",
         "directions": 4
       },
       {
@@ -51,11 +39,23 @@
         "directions": 4
       },
       {
-        "name": "torso_f",
+        "name": "l_leg",
         "directions": 4
       },
       {
-        "name": "torso_m",
+        "name": "l_foot",
+        "directions": 4
+      },
+      {
+        "name": "r_foot",
+        "directions": 4
+      },
+      {
+        "name": "l_hand",
+        "directions": 4
+      },
+      {
+        "name": "r_hand",
         "directions": 4
       }
     ]

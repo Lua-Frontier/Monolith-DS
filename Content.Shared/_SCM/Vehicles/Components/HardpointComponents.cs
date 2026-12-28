@@ -137,6 +137,7 @@ public enum VehicleTurretMode : byte
 {
     Locked,
     Manual,
+    Autonomous, // SCM
 }
 // SCM-end
 

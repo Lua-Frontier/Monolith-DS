@@ -62,6 +62,7 @@ public sealed partial class HardpointSystem : EntitySystem
         SubscribeLocalEvent<HardpointSlotsComponent, EntInsertedIntoContainerMessage>(OnContainerChanged);
         SubscribeLocalEvent<HardpointSlotsComponent, EntRemovedFromContainerMessage>(OnContainerChanged);
         // SCM-start
+        SubscribeLocalEvent<HardpointSlotsComponent, ContainerIsRemovingAttemptEvent>(OnRemoveAttempt);
         SubscribeLocalEvent<HardpointSlotsComponent, DamageModifyEvent>(OnHullDamageModify);
         SubscribeLocalEvent<HardpointSlotsComponent, GetExplosionResistanceEvent>(OnExplosion);
         SubscribeLocalEvent<HardpointSlotsComponent, DamageChangedEvent>(OnHullDamage);
@@ -391,9 +392,29 @@ public sealed partial class HardpointSystem : EntitySystem
         return false;
     }
 
+    // SCM-start
+    private bool AccessDisabled(EntityUid holder)
+    {
+        // У пушки держатель - башня. Идём к корпусу только через крепления, минуя багажник.
+        while (_container.TryGetContainingContainer(holder, out var mount) &&
+               TryComp<HardpointSlotsComponent>(mount.Owner, out var parent) && HasSlot(parent, mount.ID))
+        {
+            holder = mount.Owner;
+        }
+
+        return TryComp<VehicleSeatsComponent>(holder, out var seats) && seats.AccessDisabled;
+    }
+
+    private void OnRemoveAttempt(Entity<HardpointSlotsComponent> ent, ref ContainerIsRemovingAttemptEvent args)
+    {
+        if (HasSlot(ent.Comp, args.Container.ID) && AccessDisabled(ent))
+            args.Cancel();
+    }
+    // SCM-end
+
     private void OnInteractUsing(Entity<HardpointSlotsComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || AccessDisabled(ent)) // SCM
             return;
 
         if (TryComp<VehicleAmmoBoxComponent>(args.Used, out var box))
@@ -446,7 +467,7 @@ public sealed partial class HardpointSystem : EntitySystem
     // A turret can be removed or replaced while the mechanic is working.
     private ContainerSlot? ResolveMount(EntityUid target, NetEntity holder, string slotId)
     {
-        if (!TryGetEntity(holder, out var owner))
+        if (AccessDisabled(target) || !TryGetEntity(holder, out var owner))
             return null;
 
         foreach (var (current, slot, _) in EnumerateSlots(target))
@@ -478,7 +499,7 @@ public sealed partial class HardpointSystem : EntitySystem
         if (!args.CanAccess || !args.CanInteract || args.Using is not { } tool || !_tool.HasQuality(tool, PryingQuality))
             return;
 
-        if (TryComp<VehicleOccupantComponent>(args.User, out var occupant) && occupant.Vehicle == ent.Owner)
+        if (AccessDisabled(ent) || TryComp<VehicleOccupantComponent>(args.User, out var occupant) && occupant.Vehicle == ent.Owner) // SCM
             return;
 
         var user = args.User;
@@ -550,7 +571,7 @@ public sealed partial class HardpointSystem : EntitySystem
 
     private void OnAmmoDoAfter(Entity<HardpointSlotsComponent> ent, ref VehicleAmmoLoadDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled || args.Used is not { } used ||
+        if (args.Handled || args.Cancelled || args.Used is not { } used || AccessDisabled(ent) || // SCM
             !TryComp<VehicleAmmoBoxComponent>(used, out var box) || box.Amount <= 0 ||
             !TryGetEntity(args.Weapon, out var weapon) || EntityManager.IsQueuedForDeletion(weapon.Value)) // SCM
         {

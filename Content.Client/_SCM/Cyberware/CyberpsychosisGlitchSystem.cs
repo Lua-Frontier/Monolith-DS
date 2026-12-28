@@ -4,6 +4,7 @@
  * See AGPLv3.txt for details.
  */
 using Content.Shared._Goobstation.Sandevistan;
+using Content.Shared._SCM.Mibosi; // SCM
 using Robust.Client.Graphics;
 
 namespace Content.Client._SCM.Cyberware;
@@ -23,7 +24,15 @@ public sealed partial class CyberpsychosisGlitchSystem : EntitySystem
         _overlays.AddOverlay(_screen);
         _overlays.AddOverlay(_trail);
         SubscribeLocalEvent<SandevistanGlitchComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<MibosiRageComponent, ComponentRemove>(OnRageRemoved); // SCM
     }
+
+    // SCM-start
+    private void OnRageRemoved(Entity<MibosiRageComponent> ent, ref ComponentRemove args)
+    {
+        _trail.Remove(ent.Owner);
+    }
+    // SCM-end
 
     private void OnShutdown(Entity<SandevistanGlitchComponent> ent, ref ComponentShutdown args)
     {

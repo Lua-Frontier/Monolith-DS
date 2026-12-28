@@ -254,19 +254,19 @@
 #  - PortstrikeAnnounceRuleHour2 # SCM: auto portstrike removed, manual only (faction heads)
   - StarSystemKyphrus
 
-# Commented by SCM: infantry roles and Crocus mode are disabled
+# Commented by SCM: infantry roles and Verdansk mode are disabled
 #- type: gamePreset
-#  id: MonoCrocus
+#  id: MonoVerdansk
 #  alias:
-#  - crocus
-#  - monocrocus
-#  name: mono-crocus-title
-#  description: mono-crocus-description
+#  - verdansk
+#  - monoverdansk
+#  name: mono-verdansk-title
+#  description: mono-verdansk-description
 #  showInVote: false
 #  weight: 0.2 # Giant majority needed
-#  supportedMaps: CrocusMapPool
+#  supportedMaps: VerdanskMapPool
 #  rules:
-#  - PDVObjectivesCrocus
+#  - PDVObjectivesVerdansk
 #  - RoundEndRuleHour2
-#  - CrocusAnnouncementMinuteRoundStart
-#  - CrocusAnnouncementMinute10m
+#  - VerdanskAnnouncementMinuteRoundStart
+#  - VerdanskAnnouncementMinute10m

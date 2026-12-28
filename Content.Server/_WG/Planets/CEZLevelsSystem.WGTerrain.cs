@@ -1,3 +1,4 @@
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Shared._WG.Planets;
 using Content.Shared.Parallax.Biomes;
 
@@ -10,6 +11,14 @@ public sealed partial class CEZLevelsSystem
     // hole queue has yet to pin. Anything else is ground whose chunk nobody has loaded, or that was unloaded.
     protected override bool WgUnloadedGround(EntityUid grid, Vector2i tile)
     {
+        // SCM-start: only the two shafts pierce the expedition's bedrock.
+        if (TryComp<SalvageExpeditionComponent>(grid, out var expedition) && expedition.Basement is { } lower)
+            return !TryComp<SalvageExpeditionBasementComponent>(lower, out var basement) || !basement.StairOpenings.Contains(tile);
+
+        if (HasComp<SalvageExpeditionBasementComponent>(grid))
+            return true;
+        // SCM-end
+
         if (!HasComp<WGPlanetLayerComponent>(grid) || !TryComp<BiomeComponent>(grid, out var biome))
             return false;
 

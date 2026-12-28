@@ -17,6 +17,7 @@
   - MercenaryClothingHandsGlovesCombat
   - MercenaryClothingHandsGlovesTacticalCombatBlack
   - ContractorClothingHandsGlovesFingerless
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: VGBelt

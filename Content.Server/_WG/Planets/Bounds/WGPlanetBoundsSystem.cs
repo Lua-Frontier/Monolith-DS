@@ -6,6 +6,7 @@ using Content.Server.Shuttles.Systems;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.Planets;
+using Content.Shared._SCM.Salvage; // SCM
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -116,6 +117,15 @@ public sealed partial class WGPlanetBoundsSystem : EntitySystem
                 return true;
         }
 
+        // SCM-start
+        if (TryComp<ExpeditionFlightZoneComponent>(map, out var zone))
+        {
+            centre = zone.Center;
+            radius = ExpeditionFlightZoneComponent.Radius;
+            return true;
+        }
+        // SCM-end
+
         if (TryComp<WGPlanetBoundsComponent>(map, out var bounds))
         {
             centre = bounds.Centre;
@@ -154,6 +164,49 @@ public sealed partial class WGPlanetBoundsSystem : EntitySystem
             : _transform.GetWorldPosition(xform);
     }
 
+    // SCM-start
+    public bool IsExpeditionLayer(EntityUid map)
+    {
+        if (TryComp<CEZTransitMapComponent>(map, out var gap))
+            return HasComp<ExpeditionFlightZoneComponent>(gap.LowerMap) ||
+                   HasComp<ExpeditionFlightZoneComponent>(gap.UpperMap);
+
+        return HasComp<ExpeditionFlightZoneComponent>(map);
+    }
+
+    // In ship coordinates the corner furthest from the pad is abs(offset) + halfSize.
+    // A long hull can move broadside further than a circle around its diagonal would allow.
+    private Vector2 InsidePad(EntityUid hull, Vector2 position, Vector2 centre, float radius)
+    {
+        var box = Comp<MapGridComponent>(hull).LocalAABB;
+        var rotation = _transform.GetWorldRotation(hull);
+        var offset = position + rotation.RotateVec(box.Center) - centre;
+        var half = box.Size * 0.5f;
+        var remaining = radius * radius - half.LengthSquared();
+        if (remaining <= 0f)
+            return offset.LengthSquared() < 0.000001f ? position : position - offset;
+
+        var local = Vector2.Abs((-rotation).RotateVec(offset));
+        if ((local + half).LengthSquared() <= radius * radius)
+            return position;
+
+        // Intersect the ray from the centre with the limiting corner's circle.
+        var distance = offset.Length();
+        var projection = Vector2.Dot(local, half) / distance;
+        var allowed = MathF.Sqrt(projection * projection + remaining) - projection;
+        return position - offset + offset * (MathF.Max(0f, allowed - 0.01f) / distance);
+    }
+
+    public bool AllowsExpeditionTransition(EntityUid grid, EntityUid layer)
+    {
+        if (!TryComp<ExpeditionFlightZoneComponent>(layer, out var zone))
+            return true;
+
+        var pos = _transform.GetWorldPosition(grid);
+        return pos == InsidePad(grid, pos, zone.Center, ExpeditionFlightZoneComponent.Radius);
+    }
+    // SCM-end
+
     /// <summary>Whether a hull, with its margin, lies wholly inside its map's circle; true on an unbounded map.</summary>
     public bool IsHullInside(EntityUid grid)
     {
@@ -162,6 +215,13 @@ public sealed partial class WGPlanetBoundsSystem : EntitySystem
         if (xform.MapUid is not { } map || !TryGetBounds(map, out var centre, out var radius))
             return true;
 
+        // SCM-start
+        if (IsExpeditionLayer(map))
+        {
+            var position = _transform.GetWorldPosition(grid);
+            return position == InsidePad(grid, position, centre, radius);
+        }
+        // SCM-end
         var reach = HullReach(grid) + HullMargin;
         return Vector2.Distance(HullCentre(grid), centre) + reach <= radius;
     }
@@ -198,6 +258,9 @@ public sealed partial class WGPlanetBoundsSystem : EntitySystem
     {
         if (!TryGetBounds(map, out var centre, out var radius))
             return position;
+
+        if (IsExpeditionLayer(map)) // SCM
+            return InsidePad(grid, position, centre, radius); // SCM
 
         var reach = HullReach(grid) + HullMargin;
         var middle = position + HullCentre(grid) - _transform.GetWorldPosition(grid);

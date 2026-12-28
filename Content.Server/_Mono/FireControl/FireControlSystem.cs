@@ -406,8 +406,11 @@ public sealed partial class FireControlSystem : EntitySystem
 
         var gridXform = Transform(grid);
         // Check if the weapon is an expedition
-        if (gridXform.MapUid != null && HasComp<SalvageExpeditionComponent>(gridXform.MapUid.Value))
+        // SCM-start
+        if (gridXform.MapUid is { } map &&
+            (HasComp<SalvageExpeditionComponent>(map) || HasComp<SalvageExpeditionBasementComponent>(map)))
             return false;
+        // SCM-end
 
         return true;
     }

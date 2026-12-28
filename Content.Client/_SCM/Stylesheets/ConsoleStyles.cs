@@ -95,41 +95,12 @@ public static class ConsoleStyles
                 .Prop("font-color", HudPalette.TextDim),
         };
 
-        var shell = HudThemeStyles.WindowFrame(null);
-        shell.SetContentMarginOverride(StyleBox.Margin.All, 10);
-        var titleHeader = HudThemeStyles.Header(null, true);
-        titleHeader.SetContentMarginOverride(StyleBox.Margin.Vertical, 6);
-        var textArea = HudThemeStyles.Flat(HudPalette.Background, HudPalette.Border);
-        textArea.SetContentMarginOverride(StyleBox.Margin.Vertical, 6);
-        textArea.SetContentMarginOverride(StyleBox.Margin.Horizontal, 7);
-        var inputDisabled = HudThemeStyles.Flat(HudPalette.Panel, HudPalette.LineDim);
-        inputDisabled.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
-        inputDisabled.SetContentMarginOverride(StyleBox.Margin.Horizontal, 7);
-
-        rules.AddRange(new StyleRule[]
-        {
-            Element<PanelContainer>().Class(DeadSpaceAHelpStyles.Shell)
-                .Prop(PanelContainer.StylePropertyPanel, shell),
-            Element<PanelContainer>().Class(DeadSpaceAHelpStyles.Header)
-                .Prop(PanelContainer.StylePropertyPanel, titleHeader),
-            Element<Label>().Class(DeadSpaceAHelpStyles.Title)
-                .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoMediumFont(resCache, 12))
-                .Prop(Label.StylePropertyFontColor, HudPalette.Fg),
-            Element<OutputPanel>().Class(DeadSpaceAHelpStyles.TextArea)
-                .Prop(OutputPanel.StylePropertyStyleBox, textArea),
-            Element<LineEdit>().Class(DeadSpaceAHelpStyles.Input)
-                .Prop(LineEdit.StylePropertyStyleBox, input)
-                .Prop("font-color", HudPalette.Text),
-            Element<LineEdit>().Class(DeadSpaceAHelpStyles.Input).Class(LineEdit.StyleClassLineEditNotEditable)
-                .Prop(LineEdit.StylePropertyStyleBox, inputDisabled)
-                .Prop("font-color", HudPalette.TextDim),
-            Element<LineEdit>().Class(DeadSpaceAHelpStyles.Input).Pseudo(LineEdit.StylePseudoClassPlaceholder)
-                .Prop("font-color", HudPalette.TextDim),
-        });
-
+        // SCM-start
+        AHelpStyles.AddRules(rules, resCache, input);
         AddLamp(rules, Button, HudPalette.Fg, legend, font, 1);
-        AddLamp(rules, DeadSpaceAHelpStyles.ProfileControl, HudPalette.Fg, legend, font, 1);
-        AddLamp(rules, DeadSpaceAHelpStyles.ProfileControlDanger, HudPalette.Bad, StyleBoxLamp.Mix(HudPalette.Bad, HudPalette.Text, 0.6f), font, 1);
+        AddLamp(rules, AHelpStyles.ProfileControl, HudPalette.Fg, legend, font, 1);
+        AddLamp(rules, AHelpStyles.ProfileControlDanger, HudPalette.Bad, StyleBoxLamp.Mix(HudPalette.Bad, HudPalette.Text, 0.6f), font, 1);
+        // SCM-end
         foreach (var (cls, color) in Lamps)
         {
             AddLamp(rules, cls, color, StyleBoxLamp.Mix(color, HudPalette.Text, 0.6f), font, 2);

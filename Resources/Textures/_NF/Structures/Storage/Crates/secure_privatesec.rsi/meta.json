@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/pull/79665 | Recolored and adjusted sprite size by erhardsteinhauer (discord/github)",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/pull/79665 | Recolored and adjusted sprite size by erhardsteinhauer (discord/github) | SCM inner lid shading by c_quarian (discord).",
   "size": {
     "x": 32,
     "y": 36

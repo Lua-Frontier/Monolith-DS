@@ -196,6 +196,84 @@
   fallbacks:
   - TsfmcGaiter
 
+# SCM-start
+- type: loadoutGroup
+  id: SCMArmWarmers
+  name: loadout-category-gloves-arm-warmers
+  minLimit: 0
+  loadouts:
+  - SCMArmWarmersWhite
+  - SCMArmWarmersGreen
+  - SCMArmWarmersLightBlue
+  - SCMArmWarmersViolet
+  - SCMArmWarmersOrange
+  - SCMArmWarmersRed
+  - SCMArmWarmersYellow
+  - SCMArmWarmersBlackRed
+  - SCMArmWarmersPink
+  - SCMArmWarmersBlackGreen
+
+- type: loadout
+  id: SCMArmWarmersWhite
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmers
+
+- type: loadout
+  id: SCMArmWarmersGreen
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersGreen
+
+- type: loadout
+  id: SCMArmWarmersLightBlue
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersLightBlue
+
+- type: loadout
+  id: SCMArmWarmersViolet
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersViolet
+
+- type: loadout
+  id: SCMArmWarmersOrange
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersOrange
+
+- type: loadout
+  id: SCMArmWarmersRed
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersRed
+
+- type: loadout
+  id: SCMArmWarmersYellow
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersYellow
+
+- type: loadout
+  id: SCMArmWarmersBlackRed
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersBlackRed
+
+- type: loadout
+  id: SCMArmWarmersPink
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersPink
+
+- type: loadout
+  id: SCMArmWarmersBlackGreen
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesSCMArmWarmersBlackGreen
+# SCM-end
+
 # Paramedic and director of care: their own medical choices plus everything the contractor can take.
 # Subgroups are not nested, so the mercenary leaf groups are listed one by one.
 - type: loadoutGroup
@@ -227,6 +305,7 @@
   - MonoMercenaryGloves
   - PilotGloves
   - ContractorGloves
+  - SCMArmWarmers # SCM
 
 - type: loadoutGroup
   id: SCMMdMedicBackpack
@@ -291,6 +370,7 @@
   - MonoMercenaryGloves
   - PilotGloves
   - ContractorGloves
+  - SCMArmWarmers # SCM
 
 # The Director of Care starts in the T-53 hardsuit and the advanced ATU boots, nothing else to pick.
 - type: loadoutGroup

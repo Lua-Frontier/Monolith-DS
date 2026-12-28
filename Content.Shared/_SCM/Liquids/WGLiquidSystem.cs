@@ -7,6 +7,10 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Nutrition.EntitySystems;
 using Robust.Shared.GameStates;
 using Content.Shared._WG.GroundCover;
+// SCM-start
+using Content.Shared._SCM.Vehicles;
+using Content.Shared._SCM.Vehicles.Components;
+// SCM-end
 using Content.Shared.Buckle.Components;
 using Content.Shared.Gravity;
 using Content.Shared.Armor;
@@ -61,12 +65,25 @@ public readonly record struct WGLiquidColumn(float Depth, float Surface, Color T
     };
 }
 
+// SCM-start
+/// <summary>A recessed shallow pool on an existing floor.</summary>
+[RegisterComponent]
+public sealed partial class SCMShallowPoolComponent : Component
+{
+    internal (EntityUid Grid, Vector2i Cell)? Position;
+}
+// SCM-end
+
 /// <summary>Only finite or disturbed columns are stored on a grid.</summary>
 [RegisterComponent]
 public sealed partial class WGLiquidSurfaceComponent : Component
 {
     /// <summary>Columns that differ from their terrain.</summary>
     public readonly Dictionary<Vector2i, WGLiquidColumn> Columns = new();
+
+    // SCM-start: entity-backed pools are independent of flood snapshots.
+    public readonly Dictionary<Vector2i, Dictionary<Vector2i, int>> Pools = new();
+    // SCM-end
 }
 
 /// <summary>One local liquid column changed or was cleared.</summary>
@@ -91,12 +108,14 @@ public sealed partial class WGLiquidSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     private readonly HashSet<Entity<InputMoverComponent>> _occupants = new();
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!; // SCM
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private TagSystem _tags = default!;
 
     private static readonly ProtoId<TagPrototype> Catwalk = "Catwalk";
+    private static readonly ProtoId<ContentTileDefinition> Shallows = "WGSeaShallows"; // SCM
     private readonly HashSet<EntityUid> _diving = new();
     private readonly Dictionary<EntityUid, WGLiquidColumn> _wet = new();
     private static readonly SoundSpecifier Stroke = new SoundPathSpecifier("/Audio/_SCM/Liquids/stroke.ogg",
@@ -115,14 +134,71 @@ public sealed partial class WGLiquidSystem : EntitySystem
         SubscribeLocalEvent<DidUnequipEvent>(ev => GearChanged(ev.Equipee));
         SubscribeLocalEvent<TileChangedEvent>(OnTiles);
         SubscribeLocalEvent<TagComponent, AnchorStateChangedEvent>(OnBridgeChanged);
+        // SCM-start
+        SubscribeLocalEvent<SCMShallowPoolComponent, ComponentStartup>(OnPoolStartup);
+        SubscribeLocalEvent<SCMShallowPoolComponent, AnchorStateChangedEvent>(OnPoolAnchor);
+        SubscribeLocalEvent<SCMShallowPoolComponent, MoveEvent>(OnPoolMove);
+        SubscribeLocalEvent<SCMShallowPoolComponent, ComponentShutdown>(OnPoolShutdown);
+        // SCM-end
         SubscribeLocalEvent<WGSnowFootstepEvent>(OnFootstep);
         SubscribeLocalEvent<InputMoverComponent, PhysicsBodyStatusChangedEvent>(OnAir);
         SubscribeLocalEvent<InputMoverComponent, WeightlessnessChangedEvent>(OnGravity);
         SubscribeLocalEvent<InputMoverComponent, MoveEvent>(OnMove);
+        SubscribeLocalEvent<GridVehicleMoverComponent, VehicleWaterLiftChangedEvent>(OnLiftChanged); // SCM
         SubscribeLocalEvent<InputMoverComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<InputMoverComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<InputMoverComponent, RefreshMovementSpeedModifiersEvent>(OnSpeed);
     }
+
+    // SCM-start
+    private void OnPoolStartup(Entity<SCMShallowPoolComponent> ent, ref ComponentStartup args)
+        => UpdatePool(ent.Comp, Transform(ent));
+
+    private void OnPoolAnchor(Entity<SCMShallowPoolComponent> ent, ref AnchorStateChangedEvent args)
+        => UpdatePool(ent.Comp, args.Transform);
+
+    private void OnPoolMove(Entity<SCMShallowPoolComponent> ent, ref MoveEvent args)
+        => UpdatePool(ent.Comp, args.Component);
+
+    private void OnPoolShutdown(Entity<SCMShallowPoolComponent> ent, ref ComponentShutdown args)
+        => UpdatePool(ent.Comp, null);
+
+    private void UpdatePool(SCMShallowPoolComponent pool, TransformComponent? xf)
+    {
+        (EntityUid Grid, Vector2i Cell)? next = null;
+        if (xf is { Anchored: true, GridUid: { } grid } && !TerminatingOrDeleted(grid) &&
+            TryComp<MapGridComponent>(grid, out var map))
+            next = (grid, _map.TileIndicesFor(grid, map, xf.Coordinates));
+
+        if (pool.Position == next)
+            return;
+
+        if (pool.Position is { } old && !TerminatingOrDeleted(old.Grid) &&
+            TryComp<WGLiquidSurfaceComponent>(old.Grid, out var surface) &&
+            TryComp<MapGridComponent>(old.Grid, out var oldMap))
+        {
+            var chunk = WGSnowCover.ChunkOf(old.Cell);
+            if (surface.Pools.TryGetValue(chunk, out var cells) && --cells[old.Cell] == 0)
+            {
+                cells.Remove(old.Cell);
+                if (cells.Count == 0)
+                    surface.Pools.Remove(chunk);
+                RefreshTile((old.Grid, oldMap), old.Cell);
+            }
+        }
+
+        pool.Position = next;
+        if (next is not { } target)
+            return;
+
+        var pools = EnsureComp<WGLiquidSurfaceComponent>(target.Grid).Pools;
+        var index = WGSnowCover.ChunkOf(target.Cell);
+        if (!pools.TryGetValue(index, out var counts))
+            pools[index] = counts = new();
+        counts[target.Cell] = counts.GetValueOrDefault(target.Cell) + 1;
+        RefreshTile((target.Grid, Comp<MapGridComponent>(target.Grid)), target.Cell);
+    }
+    // SCM-end
 
     /// <summary>Keep only changed columns and wake occupants of the changed cell.</summary>
     public void SetColumn(Entity<MapGridComponent> grid, Vector2i cell, WGLiquidColumn column)
@@ -163,6 +239,21 @@ public sealed partial class WGLiquidSystem : EntitySystem
     /// <summary>Whether a body is directly on the submerged terrain outside a compartment.</summary>
     public bool OpenSea(TransformComponent xf) => OpenSea(xf.ParentUid, xf.LocalPosition.Floored());
 
+    // SCM-start
+    /// <summary>Exposed passengers occupy the seabed cell under their seat offset.</summary>
+    public bool InOpenSea(EntityUid uid, TransformComponent xf, out Vector2i cell)
+    {
+        cell = default;
+        if (xf.GridUid is not { } grid || !HasComp<WGSwimBelowComponent>(grid) || !Exposed(uid, xf, grid))
+            return false;
+
+        if (!TryComp<MapGridComponent>(grid, out var map))
+            return true;
+        cell = _map.TileIndicesFor(grid, map, xf.Coordinates);
+        return OpenSea(grid, cell);
+    }
+    // SCM-end
+
     /// <summary>Returns the current surface without allocating state for ordinary terrain.</summary>
     public WGLiquidColumn At(EntityUid grid, Vector2i index, Tile tile)
     {
@@ -171,6 +262,14 @@ public sealed partial class WGLiquidSystem : EntitySystem
             return changed;
 
         var def = _turf.GetContentTileDefinition(tile);
+        // SCM-start
+        if (!tile.IsEmpty && def.WGLiquidDepth <= 0f && surface is { Pools.Count: > 0 } &&
+            surface.Pools.TryGetValue(WGSnowCover.ChunkOf(index), out var cells) && cells.ContainsKey(index))
+        {
+            var shallows = _prototypes.Index(Shallows);
+            return new WGLiquidColumn(shallows.WGLiquidDepth, 0, shallows.WGWaterColor, false);
+        }
+        // SCM-end
         return def.WGLiquidDepth > 0
             ? new WGLiquidColumn(def.WGLiquidDepth, 0, def.WGWaterColor, true)
             : default;
@@ -182,8 +281,38 @@ public sealed partial class WGLiquidSystem : EntitySystem
         if (!_map.TryGetTile(surface.Comp, cell, out var tile) || tile.IsEmpty)
             return 0f;
         var def = _turf.GetContentTileDefinition(tile);
-        return def.WGSeabedTile != null ? def.WGLiquidDepth : 0f;
+        // SCM-start
+        if (def.WGSeabedTile == null)
+            return 0f;
+        var column = Uncovered(surface, cell, tile);
+        return column.Infinite ? column.Depth : 0f;
     }
+
+    /// <summary>Surface contact at a hull or sprite sample, independent of the entity centre.</summary>
+    public WGLiquidColumn WaterAt(EntityUid grid, Vector2i cell)
+    {
+        if (!TryComp<MapGridComponent>(grid, out var map) || !_map.TryGetTile(map, cell, out var tile) || tile.IsEmpty)
+            return default;
+        return Uncovered((grid, map), cell, tile);
+    }
+
+    private WGLiquidColumn Uncovered(Entity<MapGridComponent> grid, Vector2i cell, Tile tile)
+    {
+        var column = At(grid, cell, tile);
+        return column is { Frozen: false, Depth: > 0f } && !Bridged(grid, grid.Comp, cell) ? column : default;
+    }
+
+    /// <summary>A pier or a ship overlapping the ocean still supports wheels on its tiles.</summary>
+    public WGLiquidColumn VehicleWaterAt(EntityUid grid, Vector2i cell)
+    {
+        var water = WaterAt(grid, cell);
+        if (water.Depth <= 0f || !HasComp<MapComponent>(grid))
+            return water;
+
+        var point = _map.GridTileToWorldPos(grid, Comp<MapGridComponent>(grid), cell);
+        return _map.TryFindGridAt(grid, point, out var support, out _) && support == grid ? water : default;
+    }
+    // SCM-end
 
     /// <summary>Solid constructed floors cover their contents when viewed through the sea.</summary>
     public bool SubmergedRoof(Tile tile) =>
@@ -251,8 +380,17 @@ public sealed partial class WGLiquidSystem : EntitySystem
             _bottles.TryGetSolution(uid, name, out _, out var mix) && mix.Volume < mix.MaxVolume * 0.5f;
     }
 
-    /// <summary>Frontier hover vehicles keep their riders clear of the surface even while parked.</summary>
-    public bool Hovers(EntityUid uid) => HasComp<CanMoveInAirComponent>(uid) && HasComp<VehicleComponent>(uid);
+    // SCM-start
+    /// <summary>A powered SCM hover can hold station. Once sunk, the motor cannot lift it through the seabed.</summary>
+    public bool Hovers(EntityUid uid)
+    {
+        if (HasComp<HoverVehicleComponent>(uid))
+            return TryComp<VehicleEngineComponent>(uid, out var engine) && engine.EngineOn &&
+                   !HasComp<WGSwimBelowComponent>(Transform(uid).GridUid);
+
+        return HasComp<CanMoveInAirComponent>(uid) && HasComp<VehicleComponent>(uid);
+    }
+    // SCM-end
 
     /// <summary>A worn flotation vest supports the head even after incapacitation.</summary>
     public bool Supported(EntityUid uid) => HasComp<InventoryComponent>(uid) &&
@@ -276,9 +414,7 @@ public sealed partial class WGLiquidSystem : EntitySystem
     /// <summary>One breathing and rendering rule for swimmers, flooded decks and the lower map.</summary>
     public bool HeadUnder(EntityUid uid, WGLiquidColumn water)
     {
-        var xform = Transform(uid);
-        if (xform.GridUid is { } grid && HasComp<WGSwimBelowComponent>(grid) && Exposed(uid, xform, grid) &&
-            (!TryComp<MapGridComponent>(grid, out var map) || OpenSea(grid, _map.TileIndicesFor(grid, map, xform.Coordinates))))
+        if (InOpenSea(uid, Transform(uid), out _)) // SCM
             return true;
         if (water.Flood && water.Depth >= 0.9f)
             return true;
@@ -293,7 +429,8 @@ public sealed partial class WGLiquidSystem : EntitySystem
     private void OnBridgeChanged(Entity<TagComponent> ent, ref AnchorStateChangedEvent args)
     {
         var xf = args.Transform;
-        if (!_tags.HasTag(ent.Comp, Catwalk) || xf.GridUid is not { } grid ||
+        // SCM: map teardown detaches the pier after the spatial index has been removed.
+        if (!_tags.HasTag(ent.Comp, Catwalk) || xf.GridUid is not { } grid || TerminatingOrDeleted(grid) ||
             !TryComp<MapGridComponent>(grid, out var map))
             return;
 
@@ -377,9 +514,33 @@ public sealed partial class WGLiquidSystem : EntitySystem
     private void OnMove(Entity<InputMoverComponent> ent, ref MoveEvent args)
     {
         if (args.OldPosition.EntityId != args.NewPosition.EntityId ||
-            args.OldPosition.Position.Floored() != args.NewPosition.Position.Floored())
+            args.OldPosition.Position.Floored() != args.NewPosition.Position.Floored() ||
+            args.Component.ParentUid != args.Component.GridUid && args.OldPosition.Position != args.NewPosition.Position &&
+            HasComp<StrapComponent>(args.NewPosition.EntityId)) // SCM
             _changed.Add(ent);
     }
+
+    // SCM-start
+    private bool LiquidGrid(EntityUid? grid) => HasComp<WGSwimSurfaceComponent>(grid) ||
+        HasComp<WGSwimBelowComponent>(grid) || HasComp<WGLiquidSurfaceComponent>(grid);
+
+    // A turn or a sub-tile move can carry an offset seat across a shoreline without moving its rider locally.
+    public void RefreshRiders(EntityUid vehicle, TransformComponent xf)
+    {
+        if (!TryComp<StrapComponent>(vehicle, out var strap) || strap.BuckledEntities.Count == 0)
+            return;
+
+        var liquid = LiquidGrid(xf.GridUid);
+        foreach (var rider in strap.BuckledEntities)
+        {
+            if (liquid || _wet.ContainsKey(rider) || _diving.Contains(rider))
+                Refresh(rider);
+        }
+    }
+
+    private void OnLiftChanged(Entity<GridVehicleMoverComponent> ent, ref VehicleWaterLiftChangedEvent args) =>
+        RefreshRiders(ent, Transform(ent));
+    // SCM-end
 
     private void OnMapInit(Entity<InputMoverComponent> ent, ref MapInitEvent args)
     {
@@ -434,18 +595,18 @@ public sealed partial class WGLiquidSystem : EntitySystem
                 continue;
 
             var xf = Transform(uid);
-            if (!_wet.ContainsKey(uid) && !_diving.Contains(uid) &&
-                !HasComp<WGSwimSurfaceComponent>(xf.GridUid) && !HasComp<WGSwimBelowComponent>(xf.GridUid) &&
-                !HasComp<WGLiquidSurfaceComponent>(xf.GridUid))
+            if (!_wet.ContainsKey(uid) && !_diving.Contains(uid) && !LiquidGrid(xf.GridUid)) // SCM
                 continue;
 
-            var column = Contact(uid);
-            var diving = OpenSea(xf) && HasComp<StaminaComponent>(uid);
+            // SCM-start
+            var column = Contact(uid, out var tile);
+            var diving = InOpenSea(uid, xf, out _) && HasComp<StaminaComponent>(uid);
+            // SCM-end
             var layerChanged = diving ? _diving.Add(uid) : _diving.Remove(uid);
             var previous = _wet.GetValueOrDefault(uid);
             // Equal-looking reservoirs can have different touch reactions.
             if (!layerChanged && previous == column && (column.Depth <= 0 || column.Infinite &&
-                Transform(uid).GridUid is { } grid && !HasColumn(grid, Transform(uid).LocalPosition.Floored())))
+                !HasColumn(tile.GridUid, tile.GridIndices))) // SCM
                 continue;
             if (column.Depth > 0)
                 _wet[uid] = column;

@@ -5,6 +5,7 @@
 
 using System.Numerics;
 using Content.Server._CE.ZLevels.Core.Components;
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.Maps;
 using Content.Shared.Movement.Events;
@@ -205,6 +206,7 @@ public sealed partial class CEZLevelsSystem
 
         var gridMatrix = _transform.GetWorldMatrix(grid);
         var tileSize = gridComp.TileSize;
+        TryComp<SalvageExpeditionComponent>(map, out var expedition); // SCM
 
         var grip = 0f;
         var total = 0;
@@ -221,7 +223,7 @@ public sealed partial class CEZLevelsSystem
                 (shipTile.Value.GridIndices.Y + 0.5f) * tileSize);
             var worldPos = Vector2.Transform(localCentre, gridMatrix);
 
-            grip += SampleGrip(map, mapGrid, worldPos, ref contact);
+            grip += SampleGrip(map, mapGrid, worldPos, ref contact, expedition); // SCM
         }
 
         return (total == 0 ? 0f : grip / total, contact);
@@ -236,7 +238,8 @@ public sealed partial class CEZLevelsSystem
     /// ship glide across a lake and still be caught the moment it reaches the bank, and ice, decking
     /// and dirt all fall out of the same number without any of them being special-cased here.
     /// </summary>
-    private float SampleGrip(EntityUid map, MapGridComponent mapGrid, Vector2 worldPos, ref bool contact)
+    private float SampleGrip(EntityUid map, MapGridComponent mapGrid, Vector2 worldPos, ref bool contact,
+        SalvageExpeditionComponent? expedition) // SCM
     {
         // Tile-space position, shifted so integer coordinates land on tile CENTRES — those are the
         // points whose grip we actually know.
@@ -249,14 +252,16 @@ public sealed partial class CEZLevelsSystem
         var fracX = sampleX - x0;
         var fracY = sampleY - y0;
 
+        // SCM-start
         var bottom = MathHelper.Lerp(
-            TileGrip(map, mapGrid, x0, y0, ref contact),
-            TileGrip(map, mapGrid, x0 + 1, y0, ref contact),
+            TileGrip(mapGrid, x0, y0, ref contact, expedition),
+            TileGrip(mapGrid, x0 + 1, y0, ref contact, expedition),
             fracX);
         var top = MathHelper.Lerp(
-            TileGrip(map, mapGrid, x0, y0 + 1, ref contact),
-            TileGrip(map, mapGrid, x0 + 1, y0 + 1, ref contact),
+            TileGrip(mapGrid, x0, y0 + 1, ref contact, expedition),
+            TileGrip(mapGrid, x0 + 1, y0 + 1, ref contact, expedition),
             fracX);
+        // SCM-end
 
         return MathHelper.Lerp(bottom, top, fracY);
     }
@@ -266,12 +271,17 @@ public sealed partial class CEZLevelsSystem
     /// same rule entity falling and <see cref="HasGroundUnderFootprint"/> use, so nothing disagrees
     /// about which tiles are holes.
     /// </summary>
-    private float TileGrip(EntityUid map, MapGridComponent mapGrid, int x, int y, ref bool contact)
+    // SCM-start
+    private float TileGrip(MapGridComponent mapGrid, int x, int y, ref bool contact,
+        SalvageExpeditionComponent? expedition)
     {
-        if (!_map.TryGetTileRef(map, mapGrid, new Vector2i(x, y), out var tileRef) || tileRef.Tile.IsEmpty)
+        var index = new Vector2i(x, y);
+        if ((!_map.TryGetTile(mapGrid, index, out var tile) || tile.IsEmpty) &&
+            (expedition == null || !expedition.CoveredGround.TryGetValue(index, out tile)))
             return 0f;
 
         contact = true;
-        return ((ContentTileDefinition) TilDefMan[tileRef.Tile.TypeId]).Friction;
+        return ((ContentTileDefinition) TilDefMan[tile.TypeId]).Friction;
     }
+    // SCM-end
 }

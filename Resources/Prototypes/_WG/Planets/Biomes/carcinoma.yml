@@ -55,7 +55,7 @@
 - type: tile
   id: WGFloorFleshMarshMud
   vehicleSpeedFactor: 0.9 # SCM
-  parent: FloorPlanetDirtCrocus
+  parent: FloorPlanetDirtVerdansk # SCM
   sprite: /Textures/_WG/Planets/BoneField/marsh_mud.png
   weather: true
 

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-4.0",
-  "copyright": "Made by pyfya (discord) for Space Station 14 server Dead Space. Recolored by c_quarian (discord)",
+  "copyright": "SCM uniform set. New pixel art by c_quarian (discord). Previous design by pyfya (discord), c_quarian (discord).",
   "size": {
     "x": 32,
     "y": 32
@@ -12,6 +12,22 @@
     },
     {
       "name": "equipped-SOCKS",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-arachnid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-chitinid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-ipc",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SOCKS-moth",
       "directions": 4
     }
   ]

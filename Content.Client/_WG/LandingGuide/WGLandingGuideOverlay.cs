@@ -29,6 +29,10 @@ public sealed partial class WGLandingGuideOverlay : Overlay
     public static readonly Color ClearColor = new(0.25f, 0.85f, 0.35f, 0.12f);
     public static readonly Color BlockedColor = new(0.95f, 0.2f, 0.2f, 0.23f);
     public static readonly Color UnknownColor = new(1f, 0.7f, 0.1f, 0.17f);
+    // SCM-start
+    private static readonly Color ShallowsColor = new(0.18f, 0.92f, 0.85f, 0.19f);
+    private static readonly Color DeepWaterColor = new(0.30f, 0.66f, 1f, 0.32f);
+    // SCM-end
     public static readonly Color OutlineColor = new(0.85f, 0.95f, 1f, 0.62f);
     private static readonly Color ShadowColor = new(0f, 0f, 0f, 0.8f);
 
@@ -112,6 +116,13 @@ public sealed partial class WGLandingGuideOverlay : Overlay
             text = Loc.GetString("wg-landing-guide-unknown", ("count", _guide.Unknown));
             color = UnknownColor;
         }
+        // SCM-start
+        else if (_guide.Water is { } water)
+        {
+            text = Loc.GetString(water == WGLandingTile.DeepWater ? "wg-landing-guide-deep-water" : "wg-landing-guide-shallows");
+            color = TileColor(water);
+        }
+        // SCM-end
         else
         {
             text = Loc.GetString("wg-landing-guide-clear");
@@ -145,6 +156,10 @@ public sealed partial class WGLandingGuideOverlay : Overlay
         {
             WGLandingTile.Clear => ClearColor,
             WGLandingTile.NoGround => UnknownColor,
+            // SCM-start
+            WGLandingTile.Shallows => ShallowsColor,
+            WGLandingTile.DeepWater => DeepWaterColor,
+            // SCM-end
             _ => BlockedColor,
         };
     }

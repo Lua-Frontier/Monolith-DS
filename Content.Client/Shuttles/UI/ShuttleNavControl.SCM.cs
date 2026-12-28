@@ -1,4 +1,8 @@
 using System.Numerics;
+// SCM-start
+using Content.Shared._CE.ZLevels.Core.Components;
+using Content.Shared._SCM.Salvage;
+// SCM-end
 using Content.Shared._SCM.Shuttles;
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
@@ -21,6 +25,21 @@ public partial class ShuttleNavControl
         var indicators = EntManager.System<MapRadiusIndicatorSystem>();
         var viewScale = MathF.Sqrt((worldToView.M11 * worldToView.M11) + (worldToView.M12 * worldToView.M12));
         var radarRange = MaxRadarRangeVector.Length();
+
+        // SCM-start
+        EntManager.TryGetComponent<ExpeditionFlightZoneComponent>(mapUid, out var flightZone);
+        if (flightZone == null && EntManager.TryGetComponent<CEZTransitMapComponent>(mapUid, out var transit))
+        {
+            if (!EntManager.TryGetComponent(transit.LowerMap, out flightZone))
+                EntManager.TryGetComponent(transit.UpperMap, out flightZone);
+        }
+
+        if (flightZone != null)
+        {
+            handle.DrawCircle(Vector2.Transform(flightZone.Center, worldToView),
+                ExpeditionFlightZoneComponent.Radius * viewScale, WgMapEdgeColour, false);
+        }
+        // SCM-end
 
         var query = EntManager.EntityQueryEnumerator<MapRadiusIndicatorComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var indicator, out var xform))

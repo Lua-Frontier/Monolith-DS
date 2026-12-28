@@ -1,0 +1,112 @@
+- type: weightedRandom
+  id: PDVOperationsVerdansk
+  weights:
+    PDVVerdanskNanitesOperation: 1
+    PDVVerdanskKillsOperation: 1
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseFactionalObjectives
+  components:
+  - type: GameRule
+    minPlayers: 0
+    cancelPresetOnTooFewPlayers: false
+
+- type: entity
+  parent: BaseFactionalObjectives
+  id: PDVObjectivesVerdansk
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - operationPrefixPDVVerdansk
+    - operationSuffixPDVVerdansk
+  - type: NukieOperation
+    operations: PDVOperationsVerdansk
+    participatingCompany: PDV
+  - type: Company
+    companyName: PDV
+
+- type: nukieOperation
+  id: PDVVerdanskNanitesOperation
+  operationObjectives:
+  - PDVVerdanskObjectiveNanites
+
+- type: entity
+  parent: BaseStealObjective
+  id: PDVVerdanskObjectiveBase
+  abstract: true
+  components:
+  - type: Objective
+    difficulty: 1.0
+    unique: false
+    issuer: objective-issuer-pdv
+  - type: StealCondition
+    owner: objective-condition-steal-tsf
+    verifyMapExistence: false
+    checkStealAreas: true
+    stealAreaTagProto: PDVStealArea
+    checkCompanyMembers: true
+    objectiveText: objective-condition-steal-title-faction
+    objectiveNoOwnerText: objective-condition-steal-title-faction-no-owner
+    descriptionText: objective-condition-steal-description-faction-beacon-verdansk
+    descriptionMultiplyText: objective-condition-steal-multiply-description-faction-verdansk
+  - type: Company
+    companyName: PDV
+
+- type: entity
+  parent: PDVVerdanskObjectiveBase
+  id: PDVVerdanskObjectiveNanites
+  components:
+  - type: Objective
+    icon:
+      sprite: _Mono/Objects/TradeGoods/factiongoods.rsi
+      state: nanitecanister
+  - type: StealCondition
+    minCollectionSize: 40
+    maxCollectionSize: 100 # The map has 115 across all levels.
+    stealGroup: FederalNanites
+
+- type: stealTargetGroup
+  id: FederalNanites
+  name: steal-target-groups-federal-nanites
+  sprite:
+    sprite: _Mono/Objects/TradeGoods/factiongoods.rsi
+    state: nanitecanister
+
+# Basically the Kill People objective
+
+- type: nukieOperation
+  id: PDVVerdanskKillsOperation
+  operationObjectives:
+  - PDVVerdanskObjectivePDAs
+
+- type: entity
+  parent: PDVVerdanskObjectiveBase
+  id: PDVVerdanskObjectivePDAs
+  components:
+  - type: Objective
+    icon:
+      sprite: _NF/Objects/Devices/pda.rsi
+      state: pda-security
+  - type: StealCondition
+    minCollectionSize: 15
+    maxCollectionSize: 50
+    stealGroup: TSFPDAs
+
+- type: stealTargetGroup
+  id: TSFPDAs
+  name: steal-target-groups-federal-pdas
+  sprite:
+    sprite: _NF/Objects/Devices/pda.rsi
+    state: pda-security
+
+- type: dataset
+  id: operationPrefixPDVVerdansk
+  values:
+  - Blue
+
+- type: dataset
+  id: operationSuffixPDVVerdansk
+  values:
+  - Winter

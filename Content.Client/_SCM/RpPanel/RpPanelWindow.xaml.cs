@@ -410,7 +410,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             HorizontalExpand = true,
             MinHeight = 52,
             ToolTip = interactionName,
-            StyleClasses = { harmful ? DeadSpaceAHelpStyles.ProfileControlDanger : DeadSpaceAHelpStyles.ProfileControl },
+            StyleClasses = { harmful ? AHelpStyles.ProfileControlDanger : AHelpStyles.ProfileControl }, // SCM
         };
 
         var content = new BoxContainer
@@ -487,7 +487,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             SetSize = new Vector2(26, 26),
             VerticalAlignment = VAlignment.Center,
             ToolTip = tooltip,
-            StyleClasses = { DeadSpaceAHelpStyles.ProfileControl },
+            StyleClasses = { AHelpStyles.ProfileControl }, // SCM
         };
         button.AddChild(new TextureRect
         {

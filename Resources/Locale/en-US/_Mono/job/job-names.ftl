@@ -32,5 +32,5 @@ job-name-mmc-employee = MMC Employee
 job-supervisors-mmc-highcomm = the Mieyo Corporate Board
 job-supervisors-mmc-liason = the Corporate Liason
 
-# MARK: CROCUS
-job-name-crocus-dockworker = Jianghui Dockworker
+# MARK: VERDANSK
+job-name-verdansk-dockworker = Verdansk Dockworker

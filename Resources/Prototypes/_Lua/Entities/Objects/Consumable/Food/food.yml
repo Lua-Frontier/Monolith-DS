@@ -118,7 +118,7 @@
     flavors:
       - sawdust
   - type: Sprite
-    sprite: /Textures/_Lua/Objects/Consumable/Food/sawdustsoup.rsi
+    sprite: /Textures/_SCM/Objects/Consumable/Food/sawdustsoup.rsi # SCM
     layers:
     - state: bowl
     - state: sawdust
@@ -145,7 +145,7 @@
     flavors:
       - caviar
   - type: Sprite
-    sprite: /Textures/_Lua/Objects/Consumable/Food/caviar.rsi
+    sprite: /Textures/_SCM/Objects/Consumable/Food/caviar.rsi # SCM
     state: icon
 
 - type: entity
@@ -159,7 +159,7 @@
       - caviar
       - bread
   - type: Sprite
-    sprite: /Textures/_Lua/Objects/Consumable/Food/caviar.rsi
+    sprite: /Textures/_SCM/Objects/Consumable/Food/caviar.rsi # SCM
     state: on-bread
 
 - type: entity
@@ -174,7 +174,7 @@
     flavors:
       - sweetdough
   - type: Sprite
-    sprite: /Textures/_Lua/Objects/Consumable/Food/honeycake.rsi
+    sprite: /Textures/_SCM/Objects/Consumable/Food/honeycake.rsi # SCM
     state: icon
 
 - type: entity
@@ -184,7 +184,7 @@
   description: Сладкий вкус коржей, которые хорошо пропитаны мёдом.
   components:
   - type: Sprite
-    sprite: /Textures/_Lua/Objects/Consumable/Food/honeycake.rsi
+    sprite: /Textures/_SCM/Objects/Consumable/Food/honeycake.rsi # SCM
     state: icon-slice
   - type: FlavorProfile
     flavors:

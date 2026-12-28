@@ -5,7 +5,7 @@ meta:
   forkId: wolfgate-mapping
   forkVersion: 20261020-040257-874e52c-tm294-a26dc02e
   time: 10/20/2026 23:08:58
-  entityCount: 122
+  entityCount: 126
 maps: []
 grids:
 - 1
@@ -754,6 +754,38 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 2.7044706,4.566662
+# SCM-start
+- proto: SpawnMobVoidTSFMC
+  entities:
+  - uid: 131
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,5.5
+    - type: RandomSpawner
+      offset: 0
+  - uid: 132
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,5.5
+    - type: RandomSpawner
+      offset: 0
+  - uid: 133
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,2.5
+    - type: RandomSpawner
+      offset: 0
+  - uid: 134
+    components:
+    - type: Transform
+      parent: 1
+      pos: 7.5,3.5
+    - type: RandomSpawner
+      offset: 0
+# SCM-end
 - proto: TableCounterWood
   entities:
   - uid: 68

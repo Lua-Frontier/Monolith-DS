@@ -1,15 +1,23 @@
 - type: entity
   parent: [ClothingOuterHardsuitBase, BaseFactionGearTSFT3]
-  id: ClothingHeadHardsuitM92
-  name: M92 colonia tacsuit
+  id: ClothingHeadHardsuitM102 # SCM
+  name: M102 colonia tacsuit # SCM
   description: A light, gilded tacsuit issued to commanding officers of TSF flagships. Fast and agile, with reinforced plating in vital areas, but it carries no shield.
   components:
   - type: Sprite
-    sprite: _Lua/Clothing/OuterClothing/SDHardsuits/M92-outer.rsi
+    sprite: _SCM/Clothing/OuterClothing/SBKC/M102-outer.rsi # SCM
   - type: Item
     size: Huge
   - type: Clothing
-    sprite: _Lua/Clothing/OuterClothing/SDHardsuits/M92-outer.rsi
+    sprite: _SCM/Clothing/OuterClothing/SBKC/M102-outer.rsi # SCM
+    # SCM-start
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: glow-OUTERCLOTHING
+        shader: unshaded
+        map: [outerClothing-glow]
+    # SCM-end
   - type: PressureProtection
     highPressureMultiplier: 0.05
     lowPressureMultiplier: 1000
@@ -18,7 +26,7 @@
     blockUnequipWhenAttached: false
     replaceCurrentClothing: true
     clothingPrototypes:
-      head:  ClothingHeadHelmetHardsuitM92
+      head:  ClothingHeadHelmetHardsuitM102 # SCM
       helmetcover: ClothingHeadHelmetCoverBlock
       helmetattachment: ClothingHeadHelmetAttachmentBlock
   - type: FireProtection
@@ -43,16 +51,24 @@
 
 - type: entity
   parent: [ ClothingOuterHardsuitBaseNoPlateholder, MonoEnergyShieldClothing, BaseFactionGearTSFT3 ]
-  id: ClothingHeadHardsuitM92x
-  name: Colonia M92x tacsuit
+  id: ClothingHeadHardsuitM102x # SCM
+  name: Colonia M102x tacsuit # SCM
   description: A gilded tacsuit for TSF flagship command staff. Trades conventional armor plating for environmental protection and a rechargeable hard-shield.
   components:
   - type: Sprite
-    sprite: _Lua/Clothing/OuterClothing/SDHardsuits/M92x-outer.rsi
+    sprite: _SCM/Clothing/OuterClothing/SBKC/M102x-outer.rsi # SCM
   - type: Item
     size: Huge
   - type: Clothing
-    sprite: _Lua/Clothing/OuterClothing/SDHardsuits/M92x-outer.rsi
+    sprite: _SCM/Clothing/OuterClothing/SBKC/M102x-outer.rsi # SCM
+    # SCM-start
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: glow-OUTERCLOTHING
+        shader: unshaded
+        map: [outerClothing-glow]
+    # SCM-end
   - type: PressureProtection
     highPressureMultiplier: 0.03
     lowPressureMultiplier: 1000
@@ -65,7 +81,7 @@
     blockUnequipWhenAttached: false
     replaceCurrentClothing: true
     clothingPrototypes:
-      head:  ClothingHeadHelmetHardsuitM92x
+      head:  ClothingHeadHelmetHardsuitM102x # SCM
       helmetcover: ClothingHeadHelmetCoverBlock
       helmetattachment: ClothingHeadHelmetAttachmentBlock
   - type: ExplosionResistance
@@ -116,28 +132,36 @@
     - description: extend-desc-toggle-shielding # SCM
       color: "#4f94ad"
       requireDetailRange: true
-    - description: extend-desc-shield-m92x # SCM
+    - description: extend-desc-shield-m102x # SCM
       color: "#94768c"
       requireDetailRange: true
 
 - type: entity
   parent: [ ClothingOuterHardsuitBase, BaseFactionGearTSFT3 ]
-  id: ClothingOuterHardsuitM93
-  name: Colonia M93 tacsuit
-  description: A heavy modification of the M92 tacsuit for spec-ops units of the TSFMC. General-purpose, with reinforced ballistic plating at the cost of other protection. The integrated shield was removed in favor of armor.
+  id: ClothingOuterHardsuitM103 # SCM
+  name: Colonia M103 tacsuit # SCM
+  description: A heavy modification of the M102 tacsuit for spec-ops units of the TSFMC. General-purpose, with reinforced ballistic plating at the cost of other protection. The integrated shield was removed in favor of armor. # SCM
   components:
   - type: Sprite
-    sprite: _Lua/Clothing/OuterClothing/SDHardsuits/M93-outer.rsi
+    sprite: _SCM/Clothing/OuterClothing/SBKC/M103-outer.rsi # SCM
   - type: Item
     size: Huge
   - type: Clothing
-    sprite: _Lua/Clothing/OuterClothing/SDHardsuits/M93-outer.rsi
+    sprite: _SCM/Clothing/OuterClothing/SBKC/M103-outer.rsi # SCM
+    # SCM-start
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: glow-OUTERCLOTHING
+        shader: unshaded
+        map: [outerClothing-glow]
+    # SCM-end
   - type: ToggleableClothing
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
     replaceCurrentClothing: true
     clothingPrototypes:
-      head: ClothingHeadHelmetHardsuitM93
+      head: ClothingHeadHelmetHardsuitM103 # SCM
       helmetcover: ClothingHeadHelmetCoverBlock
       helmetattachment: ClothingHeadHelmetAttachmentBlock
   - type: PressureProtection

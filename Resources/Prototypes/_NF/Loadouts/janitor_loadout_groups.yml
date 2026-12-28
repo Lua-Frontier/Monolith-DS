@@ -26,6 +26,7 @@
   - JanitorNFClothingHandsGlovesJanitor
   - JanitorNFClothingHandsGlovesColorOrange
   - JanitorNFClothingHandsGlovesColorPurple
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: JanitorNFOuterClothing

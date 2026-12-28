@@ -7,7 +7,7 @@ itself away before you see it.
 - Placement (`WGCavernEncounterSystem`): when a world's network is built, each cavern draws its encounters from its
   `wgCavernEncounterTable` and a spot for each from its seed, in the ring between 40 tiles from the centre and 32 in
   from the edge, 45 tiles apart. The count follows the ring's area (`perArea`, 1.4 per 10,000 square tiles, clamped to
-  `minCount`-`maxCount`): Asclepiu 54, Merak 36, Fervidus and Thrascias 21, Aerumna and Carcinoma 11 at their own
+  `minCount`-`maxCount`): Verda 54, Merak 36, Fervidus and Thrascias 21, Aerumna and Carcinoma 11 at their own
   radii. The first `nearGate` (2) spots go within 70 tiles past the centre's clearance, where the gate comes down.
   Kinds are picked by weight up to their `limits` (the miner camp, the Echo and the Lamplighter one each, surveyors
   and trapped miners four each). Nothing spawns until a player comes within 48 tiles on the cavern; then the spot, or the nearest of 24 shifts of it up to 30 tiles away, is checked (`Fits`): clear of

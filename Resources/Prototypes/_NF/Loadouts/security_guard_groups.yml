@@ -6,6 +6,7 @@
   - ColorBlackGloves
   - FingerlessGloves
   - SecurityCombatGlovesBlack # Mono
+  subgroups: [ SCMArmWarmers ] # SCM
   fallbacks:
   - SecurityCombatGlovesBlack # Mono
 

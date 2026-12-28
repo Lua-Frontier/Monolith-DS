@@ -161,36 +161,42 @@ public sealed partial class NPCSteeringSystem
             // Try smashing obstacles.
             else if ((component.Flags & PathFlags.Smashing) != 0x0)
             {
-                if (_melee.TryGetWeapon(uid, out _, out var meleeWeapon) && meleeWeapon.NextAttack <= _timing.CurTime && TryComp<CombatModeComponent>(uid, out var combatMode))
-                {
-                    _combat.SetInCombatMode(uid, true, combatMode);
-                    var destructibleQuery = GetEntityQuery<DestructibleComponent>();
+                // SCM-start
+                if (obstacleEnts.Count == 0)
+                    return SteeringObstacleStatus.Completed;
 
-                    // TODO: This is a hack around grilles and windows.
-                    _random.Shuffle(obstacleEnts);
-                    var attackResult = false;
+                if (!_melee.TryGetWeapon(uid, out var weaponUid, out var meleeWeapon) ||
+                    !TryComp<CombatModeComponent>(uid, out var combatMode))
+                    return SteeringObstacleStatus.Failed;
 
-                    foreach (var ent in obstacleEnts)
-                    {
-                        // TODO: Validate we can damage it
-                        if (destructibleQuery.HasComponent(ent))
-                        {
-                            attackResult = _melee.AttemptLightAttack(uid, uid, meleeWeapon, ent);
-                            break;
-                        }
-                    }
-
-                    _combat.SetInCombatMode(uid, false, combatMode);
-
-                    // Blocked or the likes?
-                    if (!attackResult)
-                        return SteeringObstacleStatus.Failed;
-
-                    if (obstacleEnts.Count == 0)
-                        return SteeringObstacleStatus.Completed;
-
+                if (meleeWeapon.NextAttack > _timing.CurTime)
                     return SteeringObstacleStatus.Continuing;
+
+                var destructibleQuery = GetEntityQuery<DestructibleComponent>();
+                // TODO: This is a hack around grilles and windows.
+                _random.Shuffle(obstacleEnts);
+                foreach (var ent in obstacleEnts)
+                {
+                    if (!destructibleQuery.HasComponent(ent))
+                        continue;
+
+                    var wasInCombat = combatMode.IsInCombatMode;
+                    if (!wasInCombat)
+                        _combat.SetInCombatMode(uid, true, combatMode);
+
+                    try
+                    {
+                        return _melee.AttemptLightAttack(uid, weaponUid, meleeWeapon, ent)
+                            ? SteeringObstacleStatus.Continuing
+                            : SteeringObstacleStatus.Failed;
+                    }
+                    finally
+                    {
+                        if (!wasInCombat)
+                            _combat.SetInCombatMode(uid, false, combatMode);
+                    }
                 }
+                // SCM-end
             }
 
             return SteeringObstacleStatus.Failed;

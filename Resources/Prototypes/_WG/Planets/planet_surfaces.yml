@@ -1,10 +1,10 @@
-# The ground layer of the Asclepiu planet network.
+# The ground layer of the Verda planet network.
 # No addedComponents: an FTLDestination on a mapgrid map makes arriving hulls disable themselves.
 
 - type: planet
-  id: WGAsclepiuSurface
-  biome: WGBiomeAsclepiu
-  mapName: wg-planet-asclepiu-surface
+  id: WGVerdaSurface # SCM
+  biome: WGBiomeVerda # SCM
+  mapName: wg-planet-verda-surface # SCM
   mapLight: "#c8fdff"
   atmosphere:
     volume: 2500

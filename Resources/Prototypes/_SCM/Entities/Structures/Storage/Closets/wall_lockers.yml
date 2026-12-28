@@ -4,8 +4,7 @@
   name: emergency shuttle emergency wall locker
   description: It's emergencies all the way down.
   components:
-  - type: Sprite
-    sprite: _SCM/Structures/Storage/wall_locker_evac.rsi
+  - type: Sprite # SCM: inherit the shared RSI from BaseWallLocker
     layers:
     - state: eng
       map: ["enum.StorageVisualLayers.Base"]

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "SCM. Original pixel art by c_quarian (discord).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-arachnid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-avali",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-chitinid",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-diona",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-harpy",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-hydrakin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-ipc",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-moth",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-slimeperson",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-tajaran",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HAND-vox",
+      "directions": 4
+    }
+  ]
+}

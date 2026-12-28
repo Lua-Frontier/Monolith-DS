@@ -267,24 +267,30 @@ public static class WGPlanetRoadPlanner
                 nodes.Add(new Node(door, -1, NearbyOwner, null, true));
         }
 
-        WGPlanetRoadPlan? network = null;
-        // Two gates whose roads can't be joined fall back to one, then none.
-        for (var gates = Math.Max(0, shape.Gates); network == null; gates = gates > 1 ? 1 : gates - 1)
+        // SCM-start: a landing-zone branch can strand a site even before the branches are joined.
+        WGPlanetRoadPlan network;
+        WGPlanetRoadPlan? firstFailure = null;
+        for (var gates = centreClear > 0 ? Math.Max(0, shape.Gates) : 0; ; gates = gates > 1 ? 1 : 0)
         {
             try
             {
-                network = Network(centre, radius, centreClear, clearance, sites, nodes, shape with { Gates = Math.Max(0, gates) }, seed, Allowed);
+                network = Network(centre, radius, centreClear, clearance, sites, nodes, shape with { Gates = gates }, seed, Allowed);
+                if (network.Success)
+                    break;
+                if (network.FailedEntrance == null || gates == 0)
+                    return firstFailure ?? network;
+
+                firstFailure ??= network;
             }
             catch (JoinFailed) when (gates > 0)
             {
             }
             catch (JoinFailed)
             {
-                return Fail("The roads could not be joined into one network.");
+                return firstFailure ?? Fail("The roads could not be joined into one network.");
             }
         }
-        if (!network.Success)
-            return network;
+        // SCM-end
 
         var roads = new HashSet<Vector2i>();
         var shoulders = new HashSet<Vector2i>();

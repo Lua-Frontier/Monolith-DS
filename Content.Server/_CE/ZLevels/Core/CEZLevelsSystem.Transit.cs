@@ -6,6 +6,7 @@
 using System.Numerics;
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Server._WG.Planets.Bounds; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.LandingGuide; // SCM
@@ -23,6 +24,7 @@ namespace Content.Server._CE.ZLevels.Core;
 public sealed partial class CEZLevelsSystem
 {
     [Dependency] private ShuttleSystem _shuttle = default!;
+    [Dependency] private WGPlanetBoundsSystem _flightBounds = default!; // SCM
     [Dependency] private DockingSystem _dockSystem = default!;
     [Dependency] private ShuttleConsoleSystem _console = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -111,6 +113,13 @@ public sealed partial class CEZLevelsSystem
             return false;
 
         var movedGrids = CollectGridSet(grid);
+        // SCM-start
+        foreach (var member in movedGrids)
+        {
+            if (!_flightBounds.AllowsExpeditionTransition(member, targetMap.Owner))
+                return false;
+        }
+        // SCM-end
         MoveGridSetToMap(movedGrids, targetMap.Owner, offset, targetMap.Comp1.Depth);
 
         return true;
@@ -449,7 +458,7 @@ public sealed partial class CEZLevelsSystem
         {
             foreach (var member in layer.Grids)
             {
-                if (!WgIsFlyableGrid(member))
+                if (!WgIsFlyableGrid(member) || !_flightBounds.AllowsExpeditionTransition(member, layer.SourceMap)) // SCM
                     return false;
             }
         }
@@ -912,6 +921,16 @@ public sealed partial class CEZLevelsSystem
                 return false;
             }
 
+            // SCM-start
+            if (_flightBounds.IsExpeditionLayer(destination))
+            {
+                foreach (var member in CollectGridsOnMap(convoyMap))
+                {
+                    if (!_flightBounds.AllowsExpeditionTransition(member, destination))
+                        return false;
+                }
+            }
+            // SCM-end
             plans.Add((convoyMap, destination, destZMap.Depth));
         }
 

@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
+using Content.Shared._SCM.Mibosi; // SCM
 using Content.Shared._SCM.Throwing; // SCM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
@@ -45,6 +46,7 @@ namespace Content.Shared.Projectiles;
 public abstract partial class SharedProjectileSystem : EntitySystem
 {
     public const string ProjectileFixture = "projectile";
+    [Dependency] protected MibosiParrySystem Parry = default!; // SCM
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedColorFlashEffectSystem _color = default!;
@@ -131,6 +133,11 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     public virtual DamageSpecifier? ProjectileCollide(Entity<ProjectileComponent, PhysicsComponent> projectile, EntityUid target, MapCoordinates? collisionCoordinates, bool predicted = false)
     {
         var (uid, component, ourBody) = projectile;
+
+        // SCM-start
+        if (_net.IsClient && Parry.TryParryProjectile(projectile, target))
+            return null;
+        // SCM-end
 
         // it's here so this check is only done once before possible hit
         var attemptEv = new ProjectileReflectAttemptEvent(uid, component, false);

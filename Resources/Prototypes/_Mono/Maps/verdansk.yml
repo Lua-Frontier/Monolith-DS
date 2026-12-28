@@ -1,0 +1,47 @@
+# SCM: infantry roles and the Verdansk mode stay disabled; the map is kept only as the source of the planet city
+# (WGPlanetCityPrototype "gameMap") and is in no map pool.
+- type: gameMap
+  id: Verdansk
+  mapName: Верданск
+  minPlayers: 0
+  maxPlayers: 650 # Mango
+  mapPath: /Maps/_Mono/Verdansk/verdansk_1.yml
+  stations:
+    Verdansk:
+      stationProto: RecordsFrontierOutpost
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: "Верданск"
+      - type: StationJobs
+        availableJobs:
+          VerdanskDockworker: [ 0, 12 ]
+      - type: ExtraStationInformation
+        icon: /Textures/_Mono/Logo/icon/icon-256x256.png
+        stationSubtext: 'frontier-lobby-verdansk-subtext'
+        stationDescription: 'frontier-lobby-verdansk-description'
+      - type: CEStationZLevels
+        mapsBelow: # SCM
+        - /Maps/_Mono/Verdansk/verdansk_0.yml
+        mapsAbove:
+        - /Maps/_Mono/Verdansk/verdansk_2.yml
+        - /Maps/_Mono/Verdansk/verdansk_3.yml
+        - /Maps/_Mono/Verdansk/verdansk_4.yml
+        - /Maps/_Mono/Verdansk/verdansk_5.yml
+        zLevelsComponentOverrides:
+        - type: MapAtmosphere
+          space: False
+          mixture:
+            volume: 2500
+            immutable: True
+            temperature: 274.6 # May have to change later if it's too impossible for lizards.
+            moles:
+              Oxygen: 21.824879
+              Nitrogen: 82.10312
+        - type: Parallax
+          parallax: bedrock
+        - type: MapLight #BEFORE Light Cycle
+          ambientLightColor: "#adcfd8"
+        - type: LightCycle #BEFORE Sun shadow cycle!
+        - type: SunShadowCycle
+        - type: CEZLevelRoof
+        - type: SunShadow

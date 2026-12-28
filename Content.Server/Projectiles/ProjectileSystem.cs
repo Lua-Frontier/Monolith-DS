@@ -73,6 +73,10 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
                                    target == component.SecondPiercedMob))
             return null;
 
+        // Parry before NoDamageDelete can consume a reflected projectile.
+        if (Parry.TryParryProjectile(projectile, target))
+            return null;
+
         var isMob = limitedPenetration && HasComp<MobStateComponent>(target);
         // SCM-end
         // Get damage required for destructible before base applies damage

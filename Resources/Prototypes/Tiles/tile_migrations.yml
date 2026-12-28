@@ -76,3 +76,45 @@
   id: VoreFloorWoodHardwood
   target: FloorWoodHardwood
 # SCM end
+
+# SCM-start
+- type: tileAlias
+  id: FloorPlanetGrassCrocus
+  target: FloorPlanetGrassVerdansk
+
+- type: tileAlias
+  id: FloorPlanetGrassCrocusNoEdge
+  target: FloorPlanetGrassVerdanskNoEdge
+
+- type: tileAlias
+  id: FloorPlanetRedGrassCrocus
+  target: FloorPlanetRedGrassVerdansk
+
+- type: tileAlias
+  id: FloorPlanetRedGrassCrocusNoEdge
+  target: FloorPlanetRedGrassVerdanskNoEdge
+
+- type: tileAlias
+  id: FloorPlanetDirtCrocus
+  target: FloorPlanetDirtVerdansk
+
+- type: tileAlias
+  id: FloorPlanetDirtCrocusNoEdge
+  target: FloorPlanetDirtVerdanskNoEdge
+
+- type: tileAlias
+  id: FloorPlanetCrocusBedrock
+  target: FloorPlanetVerdanskBedrock
+
+- type: tileAlias
+  id: FloorConcreteCrocus
+  target: FloorConcreteVerdansk
+
+- type: tileAlias
+  id: FloorConcreteMonoCrocus
+  target: FloorConcreteMonoVerdansk
+
+- type: tileAlias
+  id: FloorConcreteSmoothCrocus
+  target: FloorConcreteSmoothVerdansk
+# SCM-end

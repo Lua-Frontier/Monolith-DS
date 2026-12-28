@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server._WG.Caverns;
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.Caverns;
 using Content.Shared.Parallax.Biomes;
@@ -18,6 +19,14 @@ public sealed partial class CEZLevelsSystem
     {
         var xform = Transform(body);
 
+        // SCM-start
+        if (TryComp<SalvageExpeditionBasementComponent>(xform.MapUid, out var basement))
+        {
+            return !TryComp<MapGridComponent>(basement.Surface, out var surface) ||
+                   !basement.StairOpenings.Contains(_map.WorldToTile(basement.Surface, surface, _transform.GetWorldPosition(xform)));
+        }
+        // SCM-end
+
         if (!TryComp<WGCavernLayerComponent>(xform.MapUid, out var layer)
             || !TryComp<BiomeComponent>(layer.Ground, out var biome)
             || !TryComp<MapGridComponent>(layer.Ground, out var grid))
@@ -29,6 +38,12 @@ public sealed partial class CEZLevelsSystem
         return !_wgLandingBiome.WgIsPinned(ground, index) && !_wgLandingBiome.WgIsChunkLoaded(ground, index);
     }
 
+    // SCM-start
+    private bool WgLimitsViewBelow(EntityUid level) =>
+        HasComp<CEZGroundLayerComponent>(level) ||
+        TryComp<SalvageExpeditionComponent>(level, out var expedition) && expedition.Basement != null;
+    // SCM-end
+
     /// <summary>Whether the downward eye walk stops under a level: a ground with no hole in view or a cavern.</summary>
     // Only the one cavern under the ground opens, never what lies below it.
     private bool WgEyesStopUnder(EntityUid viewer, EntityUid viewerMap, EntityUid level, Vector2 position, float pvsScale)
@@ -36,7 +51,7 @@ public sealed partial class CEZLevelsSystem
         if (HasComp<WGCavernLayerComponent>(level))
             return level != viewerMap;
 
-        return HasComp<CEZGroundLayerComponent>(level)
+        return WgLimitsViewBelow(level) // SCM
                && !_wgCavernEyes.SeesCavern(viewer, level, position, GetZEyePvsScale(viewerMap, level, pvsScale));
     }
 
@@ -52,7 +67,7 @@ public sealed partial class CEZLevelsSystem
         // The same walk as UpdateViewer's.
         for (var i = 1; i <= MaxZLevelsBelowRendering; i++)
         {
-            if (HasComp<CEZGroundLayerComponent>(level))
+            if (WgLimitsViewBelow(level)) // SCM
                 return (level, GetZEyePvsScale(map, level, pvsScale));
 
             if (!TryMapOffset(map, -i, out var below))

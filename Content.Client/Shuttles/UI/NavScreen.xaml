@@ -8,7 +8,7 @@
               xmlns:shields="clr-namespace:Content.Client._Crescent.ShipShields.UI"
               xmlns:hud="clr-namespace:Content.Client._SCM.UserInterface.Hud">
                 <!-- SCM: Align="Center" on the root, nothing in this row stretches anymore -->
-                <!-- SCM: Dead Space 14 menu colors (SCMConsole* style classes) -->
+                <!-- SCM -->
                 <!-- Lua-start: NAV layout from sector-frontier; gunnery and shield on the left, flat settings column on the right -->
                 <controls:BoxContainer Name="WeaponsPanel"
                                        Visible="False"

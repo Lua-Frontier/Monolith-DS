@@ -5,7 +5,7 @@
        xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
        xmlns:lua="clr-namespace:Content.Client._Lua.Shuttles.UI">
     <!-- Lua-start: map screen layout -->
-    <!-- SCM: Dead Space 14 menu colors (SCMConsole* style classes) -->
+    <!-- SCM -->
     <controls:PanelContainer HorizontalExpand="True" VerticalExpand="True"> <!-- SCM: no own background, the window shell shows through -->
         <controls:BoxContainer Orientation="Vertical" SeparationOverride="7" VerticalExpand="True">
             <controls:BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="9">

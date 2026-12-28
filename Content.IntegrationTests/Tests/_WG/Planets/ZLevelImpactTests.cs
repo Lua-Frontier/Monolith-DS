@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using Content.Server._CE.ZLevels.Core;
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
+using Content.Server.Parallax; // SCM
 using Content.Server._SCM.Planets; // SCM
 using Content.Server._WG.PlanetCities; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
@@ -14,6 +15,7 @@ using Content.Shared._WG.Planets;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Movement.Systems; // SCM
+using Content.Shared.Parallax.Biomes; // SCM
 using Content.Shared.Shuttles.Components; // SCM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -21,6 +23,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics; // SCM
 using Robust.Shared.Physics.Systems; // SCM
+using Robust.Shared.Prototypes; // SCM
 using static Content.IntegrationTests.Tests._WG.Planets.PlanetFixture;
 
 namespace Content.IntegrationTests.Tests._WG.Planets;
@@ -143,7 +146,7 @@ public sealed class ZLevelImpactTests
 
             var floor = new Tile(tileDefs[FloorTile].TileId);
             var platform = entities.EnsureComponent<MapGridComponent>(lower);
-            entities.EnsureComponent<WGPlanetCityGridComponent>(lower).City = "WGCityCrocus";
+            entities.EnsureComponent<WGPlanetCityGridComponent>(lower).City = "WGCityVerdansk";
             maps.SetTile(lower, platform, Vector2i.Zero, floor);
             var ship = maps.CreateGridEntity(upperId);
             maps.SetTile(ship, ship.Comp, Vector2i.Zero, floor);
@@ -162,6 +165,77 @@ public sealed class ZLevelImpactTests
 
         await pair.CleanReturnAsync();
     }
+
+    // SCM-start
+    private const string LandingGroveId = "SCMTestLandingGrove";
+
+    [TestPrototypes]
+    private const string LandingGrove = @"
+- type: biomeTemplate
+  id: SCMTestLandingGrove
+  layers:
+  - !type:BiomeTileLayer
+    tile: FloorPlanetGrass
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [FloorPlanetGrass]
+    entities: [CoyoteFloraTreeMedPine, GoonStone]
+    threshold: -1
+    noise: { seed: 218, noiseType: OpenSimplex2, frequency: 2 }
+";
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task LandingGroveDoesNotRegrowThroughADeck(bool stashed)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var em = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var biomes = server.System<BiomeSystem>();
+        await server.WaitAssertion(() =>
+        {
+            var map = maps.CreateMap(out var id);
+            var terrain = em.EnsureComponent<MapGridComponent>(map);
+            em.EnsureComponent<WGPlanetLayerComponent>(map);
+            var biome = em.EnsureComponent<BiomeComponent>(map);
+            biomes.SetSeed(map, biome, 73015);
+            biomes.SetTemplate(map, biome, server.ResolveDependency<IPrototypeManager>()
+                .Index<BiomeTemplatePrototype>(LandingGroveId));
+            Entity<BiomeComponent, MapGridComponent> ground = (map, biome, terrain);
+            var chunk = Vector2i.Zero;
+            if (stashed)
+            {
+                Assert.That(biomes.WgLoadChunk(ground, chunk));
+                Assert.That(biomes.WgStashIfIdle(ground, chunk));
+            }
+
+            // A rotated U leaves the middle open. The grid origin is not on either wing.
+            var ship = maps.CreateGridEntity(id);
+            var deck = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
+            for (var y = 0; y < 5; y++)
+            for (var x = 0; x < 5; x++)
+            {
+                if (y == 0 || x == 0 || x == 4)
+                    maps.SetTile(ship, ship.Comp, new Vector2i(x, y), deck);
+            }
+            server.System<SharedTransformSystem>().SetCoordinates(ship, em.GetComponent<TransformComponent>(ship),
+                new EntityCoordinates(map, 6, 1), rotation: Angle.FromDegrees(90));
+            var wing = new Vector2i(2, 5);
+            var gap = new Vector2i(2, 3);
+            var pinned = new Vector2i(5, 2);
+            biomes.WgPinTiles((map, biome), [pinned]);
+            biomes.WgLoadChunk(ground, chunk);
+            Assert.That(biomes.WgIsStashed(map, chunk), Is.False);
+            Assert.That(maps.GetAnchoredEntities(map, terrain, gap).MoveNext(out _), Is.True, "Gap between wings");
+            Assert.That(maps.GetAnchoredEntities(map, terrain, wing).MoveNext(out _), Is.False, "Inside the wing");
+            Assert.That(biomes.WgIsPinned((map, biome), pinned), Is.True);
+            Assert.That(biomes.WgIsPinned((map, biome), wing), Is.False, "Temporary cover should not pin terrain");
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task HullSettingDownOnATreeCrushesItAndDropsTheLogBeside()
@@ -195,6 +269,8 @@ public sealed class ZLevelImpactTests
                 maps.SetTile(hull, hull.Comp, new Vector2i(x, y), floor);
 
             var tree = entities.SpawnEntity("CoyoteFloraTreeMedPine", new EntityCoordinates(lower, new Vector2(1.5f)));
+            var rock = entities.SpawnEntity("GoonStone", new EntityCoordinates(lower, 2.5f, 1.5f)); // SCM
+            var boulder = entities.SpawnEntity("FloraSmallbould", new EntityCoordinates(lower, 0.5f, 0.5f)); // SCM
             standing = entities.SpawnEntity("CoyoteFloraTreeMedPine", new EntityCoordinates(lower, new Vector2(6.5f, 1.5f)));
             Assert.That(entities.GetComponent<TransformComponent>(tree).Anchored, Is.False, "Trees stand loose.");
 
@@ -204,6 +280,8 @@ public sealed class ZLevelImpactTests
             Assert.That(entities.GetComponent<TransformComponent>(ship).MapUid, Is.EqualTo(lower));
 
             Assert.That(entities.Deleted(tree) || entities.IsQueuedForDeletion(tree), Is.True, "The tree under the hull stands.");
+            Assert.That(entities.Deleted(rock) || entities.IsQueuedForDeletion(rock), Is.True, "The rock under the hull stands."); // SCM
+            Assert.That(entities.Deleted(boulder) || entities.IsQueuedForDeletion(boulder), Is.True, "The untagged boulder is on deck."); // SCM
             var logs = 0;
             var query = entities.EntityQueryEnumerator<MetaDataComponent, TransformComponent>();
             while (query.MoveNext(out var uid, out var meta, out var xform))
@@ -292,7 +370,7 @@ public sealed class ZLevelImpactTests
             // A building: its wall on the lower level, the next floor over it on the level above.
             var street = entities.EnsureComponent<MapGridComponent>(lower);
             var storeyFloor = entities.EnsureComponent<MapGridComponent>(upper);
-            entities.EnsureComponent<WGPlanetCityGridComponent>(upper).City = "WGCityCrocus";
+            entities.EnsureComponent<WGPlanetCityGridComponent>(upper).City = "WGCityVerdansk";
             for (var x = -2; x < 8; x++)
             for (var y = -3; y < 4; y++)
                 maps.SetTile(lower, street, new Vector2i(x, y), floor);
@@ -348,7 +426,7 @@ public sealed class ZLevelImpactTests
                 below = LayerAt(2);
                 // The roof is the layer's own floor, merged into its map the way the city builds it.
                 var roof = entities.EnsureComponent<MapGridComponent>(roofLevel);
-                entities.EnsureComponent<WGPlanetCityGridComponent>(roofLevel).City = "WGCityCrocus";
+                entities.EnsureComponent<WGPlanetCityGridComponent>(roofLevel).City = "WGCityVerdansk";
                 var floor = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
                 var tiles = new List<(Vector2i, Tile)>();
                 for (var x = -4; x < 30; x++)
@@ -637,7 +715,7 @@ public sealed class ZLevelImpactTests
             foreach (var grid in new[] { lower, upper })
             {
                 grid.Comp.CanSplit = false;
-                entMan.AddComponent<WGPlanetCityGridComponent>(grid).City = "WGCityCrocus";
+                entMan.AddComponent<WGPlanetCityGridComponent>(grid).City = "WGCityVerdansk";
                 entMan.EnsureComponent<RoofComponent>(grid);
                 maps.SetTiles(grid, grid.Comp, row);
             }

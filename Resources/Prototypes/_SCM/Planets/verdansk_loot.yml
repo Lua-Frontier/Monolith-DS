@@ -1,0 +1,100 @@
+# Monolith-DS - This file is licensed under AGPLv3
+# Copyright (c) 2026 Monolith-DS Contributors
+# See AGPLv3.txt for details.
+
+# The expedition tables also roll ship weapons and can chain into T3.
+# Verdansk keeps only their small arms, without changing expedition loot.
+- type: entity
+  parent: SpawnDungeonLootGunT1
+  id: SCMVerdanskGunT1
+  components:
+  - type: RandomSpawner
+    chance: 0.8
+    prototypes:
+    - WeaponCaseShortMk58Expedition
+    - WeaponCaseShortUniversalExpedition
+    - WeaponCaseShortPollockExpedition
+    - WeaponCaseShortArgentiExpedition
+    - WeaponCaseShortLaserGunExpedition
+    - WeaponCaseShortMercLaserPistolExpedition
+    - WeaponCaseShortSawnExpedition
+    - WeaponCaseLongMosinExpedition
+    - WeaponCaseLongSniperCeremonialExpedition
+    rarePrototypes: []
+
+- type: entity
+  parent: SpawnDungeonLootGunT2
+  id: SCMVerdanskGunT2
+  components:
+  - type: RandomSpawner
+    chance: 0.8
+    prototypes:
+    - WeaponCaseShortViper
+    - WeaponCaseShortPython
+    - WeaponCaseLongKammererExpedition
+    - WeaponCaseLongRepeaterExpedition
+    - WeaponCaseLongAK220
+    - WeaponCaseLongTypewriterExpedition
+    rarePrototypes: []
+
+- type: entity
+  parent: SpawnDungeonLootMeleeT2
+  id: SCMVerdanskMeleeT2
+  components:
+  - type: RandomSpawner
+    rarePrototypes: []
+
+# The many maintenance spots should rarely yield a firearm.
+- type: entity
+  parent: SpawnDungeonLootMeleeT1
+  id: SCMVerdanskMaintenanceWeapons
+  components:
+  - type: RandomSpawner
+    chance: 0.35
+    rarePrototypes: [ SCMVerdanskGunT1 ]
+    rareChance: 0.05
+
+- type: entity
+  parent: SpawnDungeonLootArmoryClutter
+  id: SCMVerdanskArmoryClutter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - SpawnDungeonLootClothesMercenary
+    - SpawnDungeonLootArmorMercenary
+    - SpawnDungeonLootShieldsMercenary
+    - SCMVerdanskMeleeT2
+    - ClothingMaskGasMercenary
+    - ClothingOuterCoatBHTrench
+    - ClothingHeadHatBH
+    - ClothingHeadHelmetMercenary
+    - Zipties
+    - Handcuffs
+    - SpawnLootTechDisksT1
+    rarePrototypes:
+    - SpawnDungeonLootHardsuitsMercenary
+    - SCMVerdanskGunT2
+
+# SCM-start
+# Nested RandomSpawner lists on old maps bypass entity migration.
+- type: entity
+  id: LuaMCrocusGunT2
+  parent: SCMVerdanskGunT2
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SCMCrocusGunT2
+  parent: SCMVerdanskGunT2
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: LuaMCrocusMeleeT2
+  parent: SCMVerdanskMeleeT2
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SCMCrocusMeleeT2
+  parent: SCMVerdanskMeleeT2
+  categories: [ HideSpawnMenu ]
+# SCM-end

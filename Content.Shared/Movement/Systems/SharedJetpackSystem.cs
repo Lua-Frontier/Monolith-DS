@@ -1,4 +1,5 @@
 using Content.Shared._SCM.Movement; // SCM
+using Content.Shared._SCM.Mibosi; // SCM
 using Content.Shared.Actions;
 using Content.Shared._CE.ZLevels.Flight; // SCM
 using Content.Shared._CE.ZLevels.Core.Components; // Mono/CE: planet (z-level map) detection
@@ -131,7 +132,8 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
     private void OnJetpackMoved(Entity<JetpackComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
-        if (args.Container.Owner != ent.Comp.JetpackUser)
+        if (args.Container.Owner != ent.Comp.JetpackUser ||
+            HasComp<MibosiItemComponent>(ent.Owner) && args.Container.ID != "outerClothing") // SCM
             SetEnabled(ent, ent.Comp, false, ent.Comp.JetpackUser);
     }
 
@@ -382,6 +384,11 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     protected virtual bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
         // SCM-start
+        if (HasComp<MibosiItemComponent>(uid) &&
+            (!MibosiSystem.IsOni(EntityManager, user) ||
+             !Container.TryGetContainingContainer((uid, null, null), out var slot) || slot.ID != "outerClothing"))
+            return false;
+
         return !TryComp<WGAtmosphericJetpackComponent>(uid, out var atmospheric) ||
                _wgAtmosphericJetpack.CanFly((uid, atmospheric), user);
         // SCM-end

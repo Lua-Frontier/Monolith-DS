@@ -159,7 +159,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     private void OnStrapAttempt(Entity<VehicleSeatsComponent> ent, ref StrapAttemptEvent args)
     {
         // SCM-start
-        if (_net.IsClient || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
+        if (_net.IsClient || ent.Comp.AccessDisabled || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
             args.Strap.Comp.BuckledEntities.Count >= slots.Offsets.Count ||
             slots.Requested.TryGetValue(args.Buckle.Owner, out var seat) && !IsSeatFree(ent, seat))
         {
@@ -265,7 +265,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     }
 
     public bool CanAccessTrunk(EntityUid vehicle, EntityUid user)
-        => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || !seats.Locked || IsAboard(vehicle, user);
+        => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) ||
+           !seats.AccessDisabled && (!seats.Locked || IsAboard(vehicle, user));
 
     private void OnSeatUiAttempt(EntityUid uid, VehicleSeatsComponent component, BoundUserInterfaceMessageAttempt args)
     {

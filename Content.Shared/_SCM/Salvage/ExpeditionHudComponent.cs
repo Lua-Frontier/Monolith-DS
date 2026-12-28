@@ -10,6 +10,12 @@ namespace Content.Shared._SCM.Salvage;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class ExpeditionHudComponent : Component
 {
+    // SCM-start
+    /// <summary>On the lower floor, points to the map that owns the expedition.</summary>
+    [ViewVariables, AutoNetworkedField]
+    public EntityUid? Surface;
+    // SCM-end
+
     /// <summary>
     /// When the expedition ends. Shifted while the map is paused, like the expedition's own end time.
     /// </summary>

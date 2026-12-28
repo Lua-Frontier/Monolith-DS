@@ -103,6 +103,18 @@ public sealed partial class DoorSystem : SharedDoorSystem
             case DoorState.Open:
                 foreach (var (layer, layerState) in entity.Comp.OpenSpriteStates)
                 {
+                    // SCM-start: older airlocks use the first closing frame for the open lights.
+                    if (layer == DoorVisualLayers.BaseUnlit &&
+                        _sprite.TryGetLayer((entity.Owner, sprite), layer, out var lights, false) &&
+                        lights.ActualRsi is { } rsi && !rsi.TryGetState(layerState, out _) &&
+                        TryComp<AirlockComponent>(entity.Owner, out var airlock))
+                    {
+                        _sprite.LayerSetRsiState(lights, airlock.ClosingSpriteState);
+                        _sprite.LayerSetAutoAnimated(lights, false);
+                        _sprite.LayerSetAnimationTime(lights, 0f);
+                        continue;
+                    }
+                    // SCM-end
                     _sprite.LayerSetRsiState((entity.Owner, sprite), layer, layerState);
                 }
 

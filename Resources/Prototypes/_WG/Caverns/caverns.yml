@@ -3,14 +3,14 @@
 # Avoid also lists each world's rock-outcrop spawner, so no mouth is walled in by an outcrop.
 
 - type: wgCavern
-  id: WGCavernAsclepiu
-  surface: WGSurfaceAsclepiu
-  name: wg-cavern-asclepiu-name
-  level: WGCavernAsclepiuLevel
+  id: WGCavernVerda # SCM
+  surface: WGSurfaceVerda # SCM
+  name: wg-cavern-verda-name # SCM
+  level: WGCavernVerdaLevel # SCM
   seedOffset: 7901
   roofColor: "#070a08"
   shaftLight: 0.5
-  ambience: WGCavernAmbienceAsclepiu
+  ambience: WGCavernAmbienceVerda # SCM
   mouths:
     style: Blob
     minTiles: 14
@@ -22,8 +22,8 @@
     avoid: [CEWater, MonoPlanetmapOreBase, MonoPlanetmapOreSnow] # SCM: CE water on every world
     landingTile: WGCavernFloorPoolbed
     landingEntity: CEWater # SCM: CE water on every world
-    shade: WGCavernShadeAsclepiu
-    stairs: WGCavernStairsAsclepiu
+    shade: WGCavernShadeVerda # SCM
+    stairs: WGCavernStairsVerda # SCM
     rim: [FloraRockSolid]
     rimCount: 2
 

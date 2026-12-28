@@ -6,8 +6,11 @@ using Content.Shared._SCM.Buckle;
 using Content.Shared._SCM.Throwing; // SCM
 using Content.Shared._SCM.Vehicles;
 using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared._WG.Liquids; // SCM
 using Content.Shared._SCM.Weapons;
 // SCM-start
+using Content.Server._WG.Planets;
+using Content.Server.Atmos.EntitySystems;
 using Content.Shared._Mono.ShipRepair;
 using Content.Shared._Mono.ShipRepair.Components;
 using Content.Shared.Charges.Components;
@@ -1997,6 +2000,8 @@ public sealed class HumveeTests
         float X(EntityUid uid) => entities.GetComponent<TransformComponent>(uid).LocalPosition.X;
         await server.WaitAssertion(() =>
         {
+            // До первого обновления плиток человек дышит атмосферой карты. Вакуум замедляет его от холода.
+            server.System<AtmosphereSystem>().SetMapAtmosphere(map.MapUid, false, WGPlanetNetworkSystem.SCMStandardAir());
             PrepareFloor(entities, map);
             var pos = new EntityCoordinates(map.Grid, 0.5f, 0.5f);
             vehicle = entities.SpawnEntity(prototype, pos);
@@ -3505,6 +3510,108 @@ public sealed class HumveeTests
     // SCM-end
 
     // SCM-start
+    [TestCase("SCMVehicleBuggy", "WGSeaShallows", 0.8f)]
+    [TestCase("SCMVehicleHumvee", "WGSeaReef", 0.5325f)]
+    [TestCase("SCMVehicleTank", "WGSeaReef", 0.7025f)]
+    [TestCase("VehicleSCMMotorcycle", "WGSeaReef", 0f)]
+    [TestCase("SCMVehicleSport", "WGSeaReef", 0f)]
+    [TestCase("SCMVehicleBuggy", "WGSea", 0f)]
+    [TestCase("SCMVehicleTank", "WGSeaTrench", 0f)]
+    [TestCase("VehicleSCMHoverbike", "WGSea", 1f)]
+    [TestCase("SCMVehicleTankLongstreet", "WGSeaTrench", 1f)]
+    public async Task OceanDriveUsesHullAndEngine(string prototype, string floor, float factor)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var em = server.EntMan;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            PrepareFloor(em, map);
+            em.EnsureComponent<WGSwimSurfaceComponent>(map.Grid);
+            var tile = new Tile(server.ResolveDependency<ITileDefinitionManager>()[floor].TileId);
+            for (var x = -3; x <= 3; x++)
+            for (var y = -3; y <= 3; y++)
+                server.System<SharedMapSystem>().SetTile(map.Grid, new Vector2i(x, y), tile);
+
+            var vehicle = em.SpawnEntity(prototype, new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            var driver = Seat(em, server.System<SharedBuckleSystem>(), vehicle, 0);
+            StartEngine(em, server.Timing, vehicle);
+            var engine = em.GetComponent<VehicleEngineComponent>(vehicle);
+            var mover = em.GetComponent<GridVehicleMoverComponent>(vehicle);
+            var movement = server.System<GridVehicleMoverSystem>();
+            var input = em.GetComponent<InputMoverComponent>(driver);
+            input.HeldMoveButtons = MoveButtons.Up;
+            var max = mover.EffectiveMaxSpeed * factor;
+            mover.CurrentSpeed = max + 0.02f;
+            movement.Update(1f / 60f);
+            Assert.That(mover.CurrentSpeed, Is.EqualTo(max).Within(0.001f));
+            Assert.That(engine.EngineOn, Is.EqualTo(factor > 0));
+            if (factor == 0)
+            {
+                var start = new VehicleEngineStartAttemptEvent(driver);
+                em.EventBus.RaiseLocalEvent(vehicle, ref start);
+                Assert.That(start.Cancelled, Is.True);
+                input.HeldMoveButtons = MoveButtons.Down;
+                movement.Update(1f / 60f);
+                Assert.That(mover.CurrentSpeed, Is.Zero);
+            }
+            if (!em.HasComponent<HoverVehicleComponent>(vehicle))
+                return;
+
+            mover.CurrentSpeed = 0f;
+            input.HeldMoveButtons = default;
+            movement.Update(1f / 60f);
+            Assert.That(server.System<WGLiquidSystem>().Hovers(vehicle), Is.True);
+            var hit = new DamageSpecifier();
+            hit.DamageDict["Blunt"] = 1;
+            server.System<DamageableSystem>().TryChangeDamage(vehicle, hit, ignoreResistances: true);
+            Assert.That(engine.EngineOn, Is.False);
+            Assert.That(server.System<WGLiquidSystem>().Hovers(vehicle), Is.False);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task HoverKeepsLiftUntilDriverLeaves()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var em = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var buckle = server.System<SharedBuckleSystem>();
+        EntityUid bike = default, player = default;
+        TimeSpan exitDelay = default;
+        await server.WaitAssertion(() =>
+        {
+            PrepareFloor(em, map);
+            em.EnsureComponent<WGSwimSurfaceComponent>(map.Grid);
+            bike = em.SpawnEntity("VehicleSCMHoverbike", map.GridCoords);
+            player = Seat(em, buckle, bike, 0);
+        });
+
+        // Let the buckle cooldown expire before requesting a driver exit.
+        await pair.RunTicksSync(server.Timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            StartEngine(em, server.Timing, bike);
+            var engine = em.GetComponent<VehicleEngineComponent>(bike);
+            exitDelay = engine.ExitDelay;
+            Assert.That(buckle.TryUnbuckle(player, player), Is.False);
+            Assert.That(engine.Exiting, Is.EqualTo(player));
+            Assert.That(server.System<WGLiquidSystem>().Hovers(bike), Is.True);
+        });
+
+        await pair.RunTicksSync((int) (server.Timing.TickRate * exitDelay.TotalSeconds) + 2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(em.GetComponent<BuckleComponent>(player).Buckled, Is.False);
+            Assert.That(em.GetComponent<VehicleEngineComponent>(bike).EngineOn, Is.False);
+            Assert.That(server.System<WGLiquidSystem>().Hovers(bike), Is.False);
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [TestCase("SCMVehicleSport", "Plating", false, false, 1f)]
     [TestCase("SCMVehicleSport", "WGFloorVerdaMarshMud", false, false, 0.9f)]
     [TestCase("SCMVehicleSport", "WGFloorFleshMarshMud", true, false, 0.25f)]

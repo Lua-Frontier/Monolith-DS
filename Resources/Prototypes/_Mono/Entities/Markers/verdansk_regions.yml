@@ -1,0 +1,58 @@
+- type: entity
+  id: BiomeSourceFallbackVerdansk
+  parent: BaseBiomeSource
+  name: verdansk fallback biome source
+  components:
+  - type: SpaceBiomeSource
+    id: VerdanskBiome
+    swapDistance: null #infinite
+    priority: 1
+
+- type: ambientSpaceBiome
+  id: VerdanskBiome
+  name: Verdansk
+
+- type: entity
+  id: BiomeSourceFallbackVerdanskIndustrial
+  parent: BaseBiomeSource
+  name: verdansk industrial biome source
+  components:
+  - type: SpaceBiomeSource
+    id: VerdanskBiomeIndustrial
+    swapDistance: null #infinite
+    priority: 2
+
+- type: ambientSpaceBiome
+  id: VerdanskBiomeIndustrial
+  name: Verdansk Industrial Zone
+  description: "An industrial district of Verdansk on Verda."
+
+- type: entity
+  id: BiomeSourceFallbackVerdanskCity
+  parent: BaseBiomeSource
+  name: verdansk city biome source
+  components:
+  - type: SpaceBiomeSource
+    id: VerdanskBiomeCity
+    swapDistance: 40
+    priority: 5
+
+- type: ambientSpaceBiome
+  id: VerdanskBiomeCity
+  name: Verdansk Outskirts
+  description: "Freshly-built infrastructure already evacuated and ruined."
+
+- type: entity
+  id: BiomeSourceFallbackVerdanskPort
+  parent: BaseBiomeSource
+  name: verdansk port biome source
+  components:
+  - type: SpaceBiomeSource
+    id: VerdanskBiomePort
+    swapDistance: 30
+    priority: 3
+
+- type: ambientSpaceBiome
+  id: VerdanskBiomePort
+  name: Verdansk Industrial Port
+  description: "One of the most important stops in regional supply chains."

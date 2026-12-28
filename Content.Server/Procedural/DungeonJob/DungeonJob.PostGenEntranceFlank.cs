@@ -41,11 +41,34 @@ public sealed partial class DungeonJob
                     if (reservedTiles.Contains(neighbor))
                         continue;
 
+                    // SCM-start
+                    if (IsBasementBoundary(dungeon, neighbor) || _expeditionPaths?.Contains(neighbor) == true)
+                        continue;
+                    // SCM-end
+
                     tiles.Add((neighbor, _tile.GetVariantTile((ContentTileDefinition) tileDef, random)));
                     spawnPositions.Add(neighbor);
                 }
             }
         }
+
+        // SCM-start
+        if (OpenMinePassages && _expeditionDepth == 0)
+        {
+            foreach (var opening in dungeon.ExternalEntrances)
+            {
+                for (var i = 0; i < 4; i++)
+                {
+                    var side = opening + ((Direction) (2 * i)).ToIntVec();
+                    if (!dungeon.CorridorExteriorTiles.Contains(side))
+                        continue;
+
+                    tiles.Add((side, _tile.GetVariantTile((ContentTileDefinition) tileDef, random)));
+                    spawnPositions.Add(side);
+                }
+            }
+        }
+        // SCM-end
 
         _maps.SetTiles(_gridUid, _grid, tiles);
         var entGroup = _prototype.Index(flankProto);

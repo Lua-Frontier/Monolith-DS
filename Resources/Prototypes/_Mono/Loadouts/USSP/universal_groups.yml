@@ -223,6 +223,7 @@
   - MonoMercenaryGloves
   - PilotGloves
   - ContractorGloves
+  - SCMArmWarmers # SCM
   fallbacks:
   - MercenaryClothingHandsGlovesTacticalCombatBlack # it was the first item, so the default
 # SCM-end
@@ -239,6 +240,7 @@
   - MonoMercenaryGloves
   - PilotGloves
   - ContractorGloves
+  - SCMArmWarmers # SCM
 # SCM-end
   fallbacks:
   - MercenaryClothingHandsGlovesTacticalCombatWhite

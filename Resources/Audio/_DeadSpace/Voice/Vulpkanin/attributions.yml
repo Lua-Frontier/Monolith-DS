@@ -1,0 +1,23 @@
+# Monolith imported these recordings from Dead Space in PRs #770 and #786.
+- files:
+    - "female_fox_growl.ogg"
+    - "female_fox_scream1.ogg"
+    - "female_fox_scream2.ogg"
+    - "female_wolf_howl.ogg"
+    - "fox_cry1.ogg"
+    - "fox_cry2.ogg"
+    - "fox_laugh1.ogg"
+    - "fox_laugh2.ogg"
+    - "male_fox_scream1.ogg"
+    - "male_fox_scream2.ogg"
+    - "male_wolf_growl.ogg"
+    - "male_wolf_howl.ogg"
+  license: "CC-BY-SA-3.0"
+  copyright: "Arcane Station credits dead-space-14 for these identical recordings."
+  source: "https://github.com/ArcaneSS14/arcane/blob/02997911d800dac62fdf3ac86a9ed8597c5612a5/Resources/Audio/_Arcane/Voice/Vulpkanin/attributions.yml"
+
+# Arcane's attribution does not cover this file. No individual license was found.
+- files: ["fox_sneeze.ogg"]
+  license: "Custom"
+  copyright: "From dead-space-14 via Monolith. Original recording artist unknown."
+  source: "https://github.com/dead-space-server/dead-space-14/blob/682d66bc94d2965cb6417ac42093c1158f04e6ab/Resources/Audio/_DeadSpace/Voice/Vulpkanin/fox_sneeze.ogg"

@@ -107,6 +107,7 @@
   - MercenaryClothingHandsGlovesTacticalCombatOlive
   - MercenaryClothingHandsGlovesTacticalCombatRangerGreen
   - MercenaryClothingHandsGlovesTacticalCombatWhite
+  subgroups: [ SCMArmWarmers ] # SCM
   fallbacks:
   - MercenaryClothingHandsGlovesTacticalCombatBlack
 

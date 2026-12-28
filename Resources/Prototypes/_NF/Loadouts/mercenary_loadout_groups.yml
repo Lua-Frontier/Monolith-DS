@@ -122,6 +122,7 @@
   - MonoMercenaryGloves # Mono
   - PilotGloves
   - ContractorGloves
+  - SCMArmWarmers # SCM
 
 - type: loadoutGroup
   id: MercenaryPDA

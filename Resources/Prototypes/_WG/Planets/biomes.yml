@@ -1,7 +1,7 @@
-# Asclepiu (Verda): temperate meadow and woodland dotted with lakes and their shores, irradiated scars, and polar snow.
+# Verda: temperate meadow and woodland dotted with lakes and their shores, irradiated scars, and polar snow.
 
 - type: biomeTemplate
-  id: WGBiomeAsclepiu
+  id: WGBiomeVerda # SCM
   layers:
   - !type:BiomeMetaLayer
     template: WGTemperatePlains

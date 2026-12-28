@@ -38,56 +38,43 @@ public static class RpPanelStyles
     public static readonly Color AccentColor = Color.FromHex("#4EC6E8");
     public static readonly Color DangerColor = Color.FromHex("#F85149");
 
+    // SCM-start
     public static StyleRule[] GetRules(IResourceCache resCache)
     {
+        var inset = HudThemeStyles.Flat(InputBg, ControlBorder);
         var category = new StyleBoxFlat
         {
             BackgroundColor = HeaderBg,
             BorderColor = HeaderBorder,
             BorderThickness = new Thickness(0, 0, 0, 1),
-            ContentMarginTopOverride = 6,
-            ContentMarginBottomOverride = 6,
             ContentMarginLeftOverride = 4,
             ContentMarginRightOverride = 8,
         };
+        category.SetContentMarginOverride(StyleBox.Margin.Vertical, 6);
 
-        var option = new StyleBoxFlat
-        {
-            BackgroundColor = ControlBg,
-            BorderColor = ControlBorder,
-            BorderThickness = new Thickness(1),
-            ContentMarginTopOverride = 4,
-            ContentMarginBottomOverride = 4,
-            ContentMarginLeftOverride = 9,
-            ContentMarginRightOverride = 9,
-        };
+        var option = HudThemeStyles.Flat(ControlBg, ControlBorder);
+        option.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
+        option.SetContentMarginOverride(StyleBox.Margin.Horizontal, 9);
+
+        var pressedToggle = ButtonState<Button>(Toggle, ContainerButton.StylePseudoClassPressed,
+            option, HoverBorder.WithAlpha(0.55f), AccentColor);
 
         return
         [
-            Element<PanelContainer>().Class(Section)
-                .Prop(PanelContainer.StylePropertyPanel, Box(ControlBg, ControlBorder)),
-            Element<PanelContainer>().Class(List)
-                .Prop(PanelContainer.StylePropertyPanel, Box(InputBg, ControlBorder)),
-            Element<PanelContainer>().Class(IconFrame)
-                .Prop(PanelContainer.StylePropertyPanel, Box(InputBg, ControlBorder)),
-            Element<PanelContainer>().Class(Accent)
-                .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = AccentColor }),
-            Element<PanelContainer>().Class(AccentDanger)
-                .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = DangerColor }),
+            Panel(Section, HudThemeStyles.Flat(ControlBg, ControlBorder)),
+            Panel(List, inset),
+            Panel(IconFrame, inset),
+            Panel(Accent, new StyleBoxFlat(AccentColor)),
+            Panel(AccentDanger, new StyleBoxFlat(DangerColor)),
 
-            ContainerRule<ContainerButton>(Category, null, category),
-            ContainerRule<ContainerButton>(Category, ContainerButton.StylePseudoClassHover,
-                new StyleBoxFlat(category) { BackgroundColor = HoverBg, BorderColor = HoverBorder }),
-            ContainerRule<ContainerButton>(Category, ContainerButton.StylePseudoClassPressed,
-                new StyleBoxFlat(category) { BackgroundColor = PressedBg, BorderColor = PressedBorder }),
+            Element<ContainerButton>().Class(Category).Prop(ContainerButton.StylePropertyStyleBox, category),
+            ButtonState<ContainerButton>(Category, ContainerButton.StylePseudoClassHover, category, HoverBg, HoverBorder),
+            ButtonState<ContainerButton>(Category, ContainerButton.StylePseudoClassPressed, category, PressedBg, PressedBorder),
 
-            ContainerRule<OptionButton>(Option, null, option),
-            ContainerRule<OptionButton>(Option, ContainerButton.StylePseudoClassHover,
-                new StyleBoxFlat(option) { BackgroundColor = HoverBg, BorderColor = HoverBorder }),
-            ContainerRule<OptionButton>(Option, ContainerButton.StylePseudoClassPressed,
-                new StyleBoxFlat(option) { BackgroundColor = PressedBg, BorderColor = PressedBorder }),
-            ContainerRule<OptionButton>(Option, ContainerButton.StylePseudoClassDisabled,
-                new StyleBoxFlat(option) { BackgroundColor = DisabledBg, BorderColor = DisabledBorder }),
+            Element<OptionButton>().Class(Option).Prop(ContainerButton.StylePropertyStyleBox, option),
+            ButtonState<OptionButton>(Option, ContainerButton.StylePseudoClassHover, option, HoverBg, HoverBorder),
+            ButtonState<OptionButton>(Option, ContainerButton.StylePseudoClassPressed, option, PressedBg, PressedBorder),
+            ButtonState<OptionButton>(Option, ContainerButton.StylePseudoClassDisabled, option, DisabledBg, DisabledBorder),
 
             Element<Label>().Class(Text)
                 .Prop(Label.StylePropertyFontColor, TextColor),
@@ -97,35 +84,22 @@ public static class RpPanelStyles
                 .Prop(Label.StylePropertyFont, resCache.NotoStack(variation: "Bold", size: 12))
                 .Prop(Label.StylePropertyFontColor, TextColor),
 
-            Element<Button>().Class(Toggle).Pseudo(ContainerButton.StylePseudoClassPressed)
-                .Prop(ContainerButton.StylePropertyStyleBox, new StyleBoxFlat(option)
-                {
-                    BackgroundColor = HoverBorder.WithAlpha(0.55f),
-                    BorderColor = AccentColor,
-                }),
-            Child().Parent(Element<Button>().Class(Toggle).Pseudo(ContainerButton.StylePseudoClassPressed))
-                .Child(Element<Label>())
+            pressedToggle,
+            Child().Parent(pressedToggle.Selector).Child(Element<Label>())
                 .Prop(Label.StylePropertyFont, resCache.NotoStack(variation: "Bold"))
                 .Prop(Label.StylePropertyFontColor, TextColor),
         ];
     }
 
-    private static StyleBoxFlat Box(Color background, Color border)
-    {
-        return new StyleBoxFlat
-        {
-            BackgroundColor = background,
-            BorderColor = border,
-            BorderThickness = new Thickness(1),
-        };
-    }
+    private static StyleRule Panel(string styleClass, StyleBoxFlat box) =>
+        Element<PanelContainer>().Class(styleClass).Prop(PanelContainer.StylePropertyPanel, box);
 
-    private static StyleRule ContainerRule<T>(string styleClass, string? pseudoClass, StyleBox styleBox) where T : ContainerButton
+    private static StyleRule ButtonState<T>(
+        string styleClass, string pseudoClass, StyleBoxFlat layout, Color background, Color border)
+        where T : ContainerButton
     {
-        var selector = Element<T>().Class(styleClass);
-        if (pseudoClass != null)
-            selector = selector.Pseudo(pseudoClass);
-
-        return selector.Prop(ContainerButton.StylePropertyStyleBox, styleBox);
+        var box = new StyleBoxFlat(layout) { BackgroundColor = background, BorderColor = border };
+        return Element<T>().Class(styleClass).Pseudo(pseudoClass).Prop(ContainerButton.StylePropertyStyleBox, box);
     }
+    // SCM-end
 }

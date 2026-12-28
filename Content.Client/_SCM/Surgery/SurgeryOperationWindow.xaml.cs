@@ -16,7 +16,7 @@ public sealed partial class SurgeryOperationWindow : FancyWindow
     public SurgeryOperationWindow()
     {
         RobustXamlLoader.Load(this);
-        UseDeadSpaceMenuStyle();
+        UseSCMMenuStyle(); // SCM
 
         var code = new Label
         {

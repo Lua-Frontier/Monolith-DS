@@ -3,13 +3,127 @@ using Content.Shared._WG.PlanetMap;
 
 namespace Content.Server._WG.PlanetMap;
 
-/// <summary>Turns sets of road tiles into a few simplified polylines.</summary>
+/// <summary>Compacts planet roads and authored city geometry for the scanner.</summary> // SCM
 public static class WGPlanetMapGeometry
 {
     private static readonly Vector2i[] Neighbours =
     {
         new(1, 0), new(1, 1), new(0, 1), new(-1, 1), new(-1, 0), new(-1, -1), new(0, -1), new(1, -1),
     };
+
+    // SCM-start
+    /// <summary>Add roofed rooms and their walls once per storey, including shared partitions and corners.</summary>
+    internal static void AddStorey(Dictionary<Vector2i, int> heights, HashSet<Vector2i> rooms, HashSet<Vector2i> walls)
+    {
+        var seen = new HashSet<Vector2i>();
+        var room = new List<Vector2i>();
+        var footprint = new HashSet<Vector2i>();
+        foreach (var start in rooms)
+        {
+            if (!seen.Add(start))
+                continue;
+
+            room.Clear();
+            room.Add(start);
+            var enclosed = 0;
+            var open = 0;
+            for (var i = 0; i < room.Count; i++)
+            for (var side = 0; side < Neighbours.Length; side += 2)
+            {
+                var next = room[i] + Neighbours[side];
+                if (rooms.Contains(next))
+                {
+                    if (seen.Add(next))
+                        room.Add(next);
+                }
+                else if (walls.Contains(next))
+                    enclosed++;
+                else
+                    open++;
+            }
+
+            // Allow stair openings and damaged facades, but exclude open-sided canopies.
+            if (enclosed <= open)
+                continue;
+
+            foreach (var tile in room)
+            {
+                footprint.Add(tile);
+                foreach (var offset in Neighbours)
+                {
+                    if (walls.Contains(tile + offset))
+                        footprint.Add(tile + offset);
+                }
+            }
+        }
+
+        foreach (var tile in footprint)
+            heights[tile] = heights.GetValueOrDefault(tile) + 1;
+    }
+
+    internal static List<WGPlanetMapBuildingBlock> BuildingBlocks(Dictionary<Vector2i, int> heights)
+    {
+        // Hide small stair shafts inside taller wings. Never bridge a missing tile or an open courtyard.
+        int RoofHeight(Vector2i tile)
+        {
+            var height = heights[tile];
+            var lowest = int.MaxValue;
+            for (var side = 0; side < Neighbours.Length; side += 2)
+            {
+                var highest = height;
+                var next = tile;
+                for (var i = 0; i < 3; i++)
+                {
+                    next += Neighbours[side];
+                    if (!heights.TryGetValue(next, out var adjacent))
+                        break;
+                    highest = Math.Max(highest, adjacent);
+                }
+
+                if (highest == height)
+                    return height;
+                lowest = Math.Min(lowest, highest);
+            }
+            return lowest;
+        }
+
+        var blocks = new List<WGPlanetMapBuildingBlock>();
+        foreach (var group in heights.Keys.GroupBy(RoofHeight))
+        foreach (var box in StreetBlocks(group))
+            blocks.Add(new WGPlanetMapBuildingBlock(box.BottomLeft, box.Size, (byte) Math.Min(group.Key, byte.MaxValue)));
+        return blocks;
+    }
+
+    /// <summary>Merge equal runs of tiles on consecutive rows, preserving widths and holes.</summary>
+    public static List<Box2i> StreetBlocks(IEnumerable<Vector2i> streets)
+    {
+        var blocks = new List<Box2i>();
+        var last = new Dictionary<(int Left, int Right), int>();
+        foreach (var row in streets.GroupBy(tile => tile.Y).OrderBy(row => row.Key))
+        {
+            var columns = row.Select(tile => tile.X).OrderBy(x => x).ToArray();
+            var i = 0;
+            while (i < columns.Length)
+            {
+                var left = columns[i++];
+                var right = left + 1;
+                while (i < columns.Length && columns[i] <= right)
+                    right = columns[i++] + 1;
+
+                if (last.TryGetValue((left, right), out var index) && blocks[index].Top == row.Key)
+                {
+                    blocks[index] = new Box2i(left, blocks[index].Bottom, right, row.Key + 1);
+                    continue;
+                }
+
+                last[(left, right)] = blocks.Count;
+                blocks.Add(new Box2i(left, row.Key, right, row.Key + 1));
+            }
+        }
+
+        return blocks;
+    }
+    // SCM-end
 
     /// <summary>
     /// Every line of a set of tiles, thinned to one tile wide and simplified, split wherever <paramref name="tunnel"/>

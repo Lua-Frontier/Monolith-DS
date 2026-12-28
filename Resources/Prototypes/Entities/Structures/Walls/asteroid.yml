@@ -783,10 +783,10 @@
 
 # Mono
 - type: entity
-  id: WallRockCrocus
+  id: WallRockVerdansk # SCM
   parent: WallRock
   name: rock
-  suffix: planetmap, Crocus
+  suffix: planetmap, Verdansk # SCM
   components:
   - type: Destructible
     thresholds:

@@ -1,7 +1,7 @@
+using System.Linq; // SCM
 using System.Numerics;
 using Content.Shared.Procedural;
 using Content.Shared.Tag;
-using Robust.Shared.Collections;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
@@ -56,16 +56,16 @@ public sealed partial class DungeonJob
         }
     }
 
-    private void WidenCorridor(Dungeon dungeon, float width, ICollection<Vector2i> corridorTiles)
+    private void WidenCorridor(Dungeon dungeon, float width, ICollection<Vector2i> corridorTiles,
+        ICollection<Vector2i>? originalPath = null) // SCM
     {
         var expansion = width - 2;
 
         // Widen the path
         if (expansion >= 1)
         {
-            var toAdd = new ValueList<Vector2i>();
-
-            foreach (var node in corridorTiles)
+            // SCM: use the original path so each tile expands exactly once.
+            foreach (var node in originalPath ?? corridorTiles.ToArray())
             {
                 // Uhhh not sure on the cleanest way to do this but tl;dr we don't want to hug
                 // exterior walls and make the path smaller.
@@ -85,14 +85,9 @@ public sealed partial class DungeonJob
                             continue;
                         }
 
-                        toAdd.Add(neighbor);
+                        corridorTiles.Add(neighbor); // SCM
                     }
                 }
-            }
-
-            foreach (var node in toAdd)
-            {
-                corridorTiles.Add(node);
             }
         }
     }

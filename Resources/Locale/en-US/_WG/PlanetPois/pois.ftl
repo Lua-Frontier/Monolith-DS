@@ -1,9 +1,9 @@
 wg-poi-unknown-signal = Unknown signal
 wg-poi-signal-identified = Signal identified: { $name }.
 
-wg-poi-asclepiu-research = Overgrown research station
-wg-poi-asclepiu-clinic = Derelict clinic
-wg-poi-asclepiu-dorms = Abandoned dormitory
+wg-poi-verda-research = Overgrown research station
+wg-poi-verda-clinic = Derelict clinic
+wg-poi-verda-dorms = Abandoned dormitory
 wg-poi-merak-mineshaft = Sand-choked mineshaft
 wg-poi-merak-outpost = Abandoned salvage outpost
 wg-poi-fervidus-brig = Scorched brig

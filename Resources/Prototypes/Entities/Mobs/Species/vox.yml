@@ -141,6 +141,11 @@
           32:
             sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: vox-bra
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: vox-bottom
       socks:
         sizeMaps:
           32:
@@ -222,6 +227,11 @@
           32:
             sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: vox-bra
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: vox-bottom
       socks:
         sizeMaps:
           32:

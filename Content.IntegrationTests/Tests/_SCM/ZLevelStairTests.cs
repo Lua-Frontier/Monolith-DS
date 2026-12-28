@@ -10,6 +10,13 @@ using System.Reflection;
 using Content.Client.Viewport;
 using Content.IntegrationTests.Pair;
 using Content.Server._CE.ZLevels.Core;
+// SCM-start
+using Content.Server._SCM.Salvage;
+using Content.Server._WG.Caverns;
+using Content.Server.Salvage.Expeditions;
+using Content.Shared._SCM.CCVar;
+using Content.Shared.Salvage.Expeditions;
+// SCM-end
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.PlanetCities;
 using Content.Shared._WG.Planets;
@@ -64,15 +71,20 @@ public sealed class ZLevelStairTests
                 entities.Dirty(map, gravity);
             }
 
-            entities.EnsureComponent<WGPlanetCityGridComponent>(upper).City = "WGCityCrocus";
+            entities.EnsureComponent<WGPlanetCityGridComponent>(upper).City = "WGCityVerdansk"; // SCM
         });
         return (lower, upper);
     }
 
-    private static void MoveDown(TestPair pair, EntityUid player, BoundKeyState state)
+    // SCM-start
+    private static void MoveDown(TestPair pair, EntityUid player, BoundKeyState state) =>
+        Walk(pair, player, state, false);
+
+    private static void Walk(TestPair pair, EntityUid player, BoundKeyState state, bool up)
     {
         var client = pair.Client;
-        var key = EngineKeyFunctions.MoveDown;
+        var key = up ? EngineKeyFunctions.MoveUp : EngineKeyFunctions.MoveDown;
+        // SCM-end
         var id = client.ResolveDependency<IInputManager>().NetworkBindMap.KeyFunctionID(key);
         var message = new ClientFullInputCmdMessage(client.Timing.CurTick, client.Timing.TickFraction, id)
         {
@@ -83,8 +95,88 @@ public sealed class ZLevelStairTests
         client.System<Robust.Client.GameObjects.InputSystem>().HandleInputCommand(client.Session!, key, message);
         var mover = client.EntMan.GetComponent<InputMoverComponent>(player);
         Assert.That(mover.CanMove, Is.True);
-        Assert.That(mover.HeldMoveButtons.HasFlag(MoveButtons.Down), Is.EqualTo(state == BoundKeyState.Down));
+        Assert.That(mover.HeldMoveButtons.HasFlag(up ? MoveButtons.Up : MoveButtons.Down), Is.EqualTo(state == BoundKeyState.Down)); // SCM
     }
+
+    // SCM-start
+    [Test]
+    public async Task ExpeditionStairsRoundTrip()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var client = pair.Client;
+        var em = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var levels = server.System<CEZLevelsSystem>();
+        EntityUid surface = default, basement = default;
+        await server.WaitAssertion(() =>
+        {
+            server.CfgMan.SetCVar(SCMCVars.ZLevelsGridNetworks, true);
+            surface = maps.CreateMap(out _);
+            basement = maps.CreateMap(out _);
+            var network = levels.CreateMapNetwork();
+            var expedition = em.AddComponent<SalvageExpeditionComponent>(surface);
+            expedition.Basement = basement;
+            expedition.Network = network.Owner;
+            expedition.MissionParams = new SalvageMissionParams();
+            expedition.EndTime = server.Timing.CurTime + TimeSpan.FromMinutes(30);
+            em.AddComponent<SalvageExpeditionBasementComponent>(basement).Surface = surface;
+            Assert.That(levels.TryAddMapsIntoNetwork(network, new() { [surface] = 0, [basement] = -1 }), Is.True);
+            var tile = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
+            foreach (var map in new[] { surface, basement })
+            {
+                var grid = em.EnsureComponent<MapGridComponent>(map);
+                grid.CanSplit = false;
+                var gravity = em.EnsureComponent<GravityComponent>(map);
+                gravity.Enabled = gravity.Inherent = true;
+                em.Dirty(map, gravity);
+                for (var x = -2; x <= 8; x++)
+                for (var y = -4; y <= 4; y++)
+                    maps.SetTile(map, grid, new Vector2i(x, y), tile);
+            }
+
+            Assert.That(server.System<ExpeditionStairsSystem>().Install(surface, basement,
+                [Vector2i.Zero, new Vector2i(6, 0)]), Is.True);
+            Assert.That(levels.TryMapUp(surface, out _), Is.False);
+            Assert.That(levels.TryMapDown(basement, out _), Is.False);
+            Assert.That(levels.HasTileAbove(new Vector2i(1, 0), basement), Is.True);
+            Assert.That(levels.HasTileAbove(Vector2i.Zero, basement), Is.False);
+        });
+
+        var actor = await AttachViewer(pair, surface, new Vector2(0.5f, 0.49f));
+        var player = em.GetNetEntity(actor);
+        var lower = em.GetNetEntity(basement);
+        await pair.RunTicksSync(18);
+        await server.WaitAssertion(() =>
+        {
+            var eyes = server.System<WGCavernEyeSystem>();
+            Assert.That(eyes.SeesCavern(actor, surface, new Vector2(100, 100), 1f), Is.False);
+            Assert.That(eyes.SeesCavern(actor, surface, new Vector2(0.5f), 1f), Is.True);
+        });
+        await client.WaitAssertion(() =>
+        {
+            Assert.That(client.EntMan.GetEntity(lower).IsValid(), Is.True);
+            var local = client.EntMan.GetEntity(player);
+            Assert.That(client.EntMan.GetComponent<CEZPhysicsComponent>(local).CachedStickyGround, Is.True);
+        });
+
+        foreach (var up in new[] { false, true })
+        {
+            var target = up ? surface : basement;
+            var netTarget = em.GetNetEntity(target);
+            await client.WaitAssertion(() => Walk(pair, client.EntMan.GetEntity(player), BoundKeyState.Down, up));
+            await pair.RunTicksSync(up ? 17 : 10);
+            await client.WaitAssertion(() => Walk(pair, client.EntMan.GetEntity(player), BoundKeyState.Up, up));
+            await pair.RunTicksSync(6);
+            await server.WaitAssertion(() => Assert.That(em.GetComponent<TransformComponent>(actor).MapUid, Is.EqualTo(target)));
+            await client.WaitAssertion(() => Assert.That(
+                client.EntMan.GetComponent<TransformComponent>(client.EntMan.GetEntity(player)).MapUid,
+                Is.EqualTo(client.EntMan.GetEntity(netTarget))));
+        }
+
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     private static Vector2 PredictedPosition(TransformComponent transform) =>
         transform.ActivelyLerping && transform.PredictedLerp && transform.LerpParent == transform.ParentUid

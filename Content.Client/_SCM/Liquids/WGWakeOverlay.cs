@@ -6,6 +6,7 @@
  */
 
 using System.Numerics;
+using Content.Shared._WG.Liquids; // SCM
 using Robust.Client.Graphics;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;
@@ -27,6 +28,17 @@ public sealed partial class WGWakeOverlay : Overlay
     private readonly record struct Ripple(MapId Map, Vector2 Position, float Size, float Glow, TimeSpan Born, EntityUid? Grid, Color Tint, EntityUid? Sinking = null);
     private readonly Dictionary<EntityUid, TimeSpan> _descents = new();
     private readonly Queue<Ripple> _rings = new();
+    // SCM-start
+    private const float StrokeLifetime = 0.41f;
+    private const int StrokeLimit = 128;
+    private static readonly ProtoId<ShaderPrototype> SwimShader = "SCMOceanSwimWake";
+    private readonly WGLiquidSystem _liquids;
+    private readonly ShaderInstance _swimShader;
+    private readonly record struct Stroke(EntityUid Sea, Vector2 Centre, Vector2 Forward, float Side, TimeSpan Born);
+    private readonly Queue<Stroke> _strokes = new();
+    // Each stroke is less than a tile wide and can intersect at most four tiles.
+    private readonly DrawVertexUV2DColor[] _vertices = new DrawVertexUV2DColor[StrokeLimit * 4 * 6];
+    // SCM-end
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities | OverlaySpace.WorldSpaceBelowFOV;
 
     public WGWakeOverlay()
@@ -34,8 +46,86 @@ public sealed partial class WGWakeOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _transform = _entities.System<SharedTransformSystem>();
         _glow = _prototypes.Index(SpriteSystem.UnshadedId).Instance();
+        // SCM-start
+        _liquids = _entities.System<WGLiquidSystem>();
+        _swimShader = _prototypes.Index(SwimShader).InstanceUnique();
+        // SCM-end
         ZIndex = 13;
     }
+
+    // SCM-start
+    protected override void DisposeBehavior()
+    {
+        _swimShader.Dispose();
+        base.DisposeBehavior();
+    }
+
+    internal void Swim(EntityUid sea, Vector2 position, Vector2 forward, bool left, float glow)
+    {
+        if (_strokes.Count >= StrokeLimit)
+            _strokes.Dequeue();
+        _strokes.Enqueue(new Stroke(sea, position - 0.08f * forward, forward,
+            (left ? 1f : -1f) * (1f + glow), _time.RealTime));
+    }
+
+    private void DrawStrokes(in OverlayDrawArgs args, TimeSpan now)
+    {
+        while (_strokes.TryPeek(out var first) && (now - first.Born).TotalSeconds >= StrokeLifetime)
+            _strokes.Dequeue();
+        if (_strokes.Count == 0)
+            return;
+
+        var count = 0;
+        const float reach = 0.45f;
+        var view = args.WorldAABB.Enlarged(reach);
+        foreach (var stroke in _strokes)
+        {
+            if (stroke.Sea != args.MapUid || !view.Contains(stroke.Centre))
+                continue;
+
+            var age = (float) (now - stroke.Born).TotalSeconds / StrokeLifetime;
+            var parameters = new Vector2(age, stroke.Side);
+            var left = new Vector2(-stroke.Forward.Y, stroke.Forward.X);
+            var min = stroke.Centre - new Vector2(reach);
+            var max = stroke.Centre + new Vector2(reach);
+            var start = min.Floored();
+            var end = max.Floored();
+            // Clip on the actual ocean grid so a wake cannot run onto a beach, pier or landed hull.
+            for (var x = start.X; x <= end.X; x++)
+            for (var y = start.Y; y <= end.Y; y++)
+            {
+                if (_liquids.VehicleWaterAt(stroke.Sea, new Vector2i(x, y)) is not { Infinite: true, Depth: > 0f })
+                    continue;
+                var lo = Vector2.Max(min, new Vector2(x, y));
+                var hi = Vector2.Min(max, new Vector2(x + 1, y + 1));
+                var a = Vertex(lo);
+                var b = Vertex(hi);
+                _vertices[count++] = a;
+                _vertices[count++] = Vertex(new Vector2(hi.X, lo.Y));
+                _vertices[count++] = b;
+                _vertices[count++] = a;
+                _vertices[count++] = b;
+                _vertices[count++] = Vertex(new Vector2(lo.X, hi.Y));
+            }
+
+            DrawVertexUV2DColor Vertex(Vector2 point)
+            {
+                var delta = point - stroke.Centre;
+                return new DrawVertexUV2DColor(point, Color.White)
+                {
+                    UV = parameters,
+                    UV2 = new Vector2(Vector2.Dot(delta, stroke.Forward), Vector2.Dot(delta, left)),
+                };
+            }
+        }
+
+        if (count == 0)
+            return;
+        args.WorldHandle.UseShader(_swimShader);
+        args.WorldHandle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, Texture.White, _vertices.AsSpan(0, count));
+        args.WorldHandle.UseShader(null);
+    }
+    // SCM-end
 
     /// <summary>Keep memory bounded even in a crowd.</summary>
     public void Add(MapId map, Vector2 position, float size, float glow) =>
@@ -72,6 +162,8 @@ public sealed partial class WGWakeOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var now = _time.RealTime;
+        if (args.Space == OverlaySpace.WorldSpaceBelowEntities) // SCM
+            DrawStrokes(args, now);
         while (_rings.TryPeek(out var first) && (now - first.Born).TotalSeconds >= 0.9)
             Expire();
 

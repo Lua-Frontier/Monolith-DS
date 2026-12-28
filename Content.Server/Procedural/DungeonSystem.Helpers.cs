@@ -1,3 +1,4 @@
+using System.Threading.Tasks; // SCM
 using Content.Shared.NPC;
 using Robust.Shared.Collections;
 using Robust.Shared.Utility;
@@ -75,12 +76,15 @@ public sealed partial class DungeonSystem
     /// <summary>
     /// Primarily for dungeon usage.
     /// </summary>
-    public void GetCorridorNodes(HashSet<Vector2i> corridorTiles,
+    // SCM-start
+    public async Task GetCorridorNodes(HashSet<Vector2i> corridorTiles,
         List<(Vector2i Start, Vector2i End)> edges,
         int pathLimit,
         HashSet<Vector2i>? forbiddenTiles = null,
-        Func<Vector2i, float>? tileCallback = null)
+        Func<Vector2i, float>? tileCallback = null,
+        DungeonJob.DungeonJob? job = null)
     {
+        // SCM-end
         // Pathfind each entrance
         var frontier = new PriorityQueue<Vector2i, float>();
         var cameFrom = new Dictionary<Vector2i, Vector2i>();
@@ -88,6 +92,7 @@ public sealed partial class DungeonSystem
         var costSoFar = new Dictionary<Vector2i, float>();
         forbiddenTiles ??= new HashSet<Vector2i>();
 
+        var visited = 0; // SCM
         foreach (var (start, end) in edges)
         {
             frontier.Clear();
@@ -102,6 +107,11 @@ public sealed partial class DungeonSystem
 
             while (frontier.Count > 0 && count < pathLimit)
             {
+                // SCM-start
+                if (job != null && ++visited % 128 == 0)
+                    await job.SuspendDungeon();
+                // SCM-end
+
                 count++;
                 var node = frontier.Dequeue();
 

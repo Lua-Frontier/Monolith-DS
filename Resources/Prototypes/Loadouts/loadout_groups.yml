@@ -198,6 +198,7 @@
   minLimit: 0
   loadouts:
   - PassengerGloves
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: CommonBackpack
@@ -380,6 +381,7 @@
   - JanitorRubberGloves
   - OrangeGloves
   - PurpleGloves
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: JanitorOuterClothing
@@ -919,6 +921,7 @@
   - LatexGloves
   - PurpleGloves
   - RobohandsGloves
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: ScientistPDA
@@ -1210,6 +1213,7 @@
   loadouts:
   - LatexGloves
   - NitrileGloves
+  subgroups: [ SCMArmWarmers ] # SCM
 
 - type: loadoutGroup
   id: MedicalMask
@@ -1318,6 +1322,7 @@
   - BlueBoxingGloves
   - GreenBoxingGloves
   - YellowBoxingGloves
+  subgroups: [ SCMArmWarmers ] # SCM
 
 # Other
 - type: loadoutGroup

@@ -57,6 +57,7 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
     /// <summary>Tiles under the hull with no ground known.</summary>
     public int Unknown { get; private set; }
 
+    public WGLandingTile? Water { get; private set; } // SCM
     public float Opacity { get; private set; } // SCM
 
     private readonly Dictionary<Vector2i, (WGLandingTile Status, TimeSpan Until)> _cache = new();
@@ -152,6 +153,7 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
         Tiles.Clear();
         Blocked = 0;
         Unknown = 0;
+        Water = null; // SCM
 
         foreach (var index in _footprint)
         {
@@ -171,6 +173,12 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
                 case WGLandingTile.NoGround:
                     Unknown++;
                     break;
+                // SCM-start
+                case WGLandingTile.Shallows when Water == null:
+                case WGLandingTile.DeepWater:
+                    Water = cached.Status;
+                    break;
+                // SCM-end
             }
         }
 
@@ -219,6 +227,7 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
         _cache.Clear();
         Blocked = 0;
         Unknown = 0;
+        Water = null; // SCM
         _outlineTick = GameTick.Zero;
     }
 }

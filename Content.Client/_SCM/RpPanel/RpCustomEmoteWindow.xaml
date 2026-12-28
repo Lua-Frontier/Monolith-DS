@@ -2,12 +2,12 @@
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                xmlns:rp="clr-namespace:Content.Client._SCM.RpPanel"
                x:Class="Content.Client._SCM.RpPanel.RpCustomEmoteWindow"
-               HeaderClass="DS14MenuHeader"
-               TitleClass="DS14MenuTitle"
+               HeaderClass="SCMMenuHeader"
+               TitleClass="SCMMenuTitle"
                Title="{Loc rp-custom-emote-title-new}"
                Resizable="False"
                SetWidth="460">
-    <PanelContainer StyleClasses="DS14MenuShell" HorizontalExpand="True" VerticalExpand="True">
+    <PanelContainer StyleClasses="SCMMenuShell" HorizontalExpand="True" VerticalExpand="True">
         <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
             <BoxContainer Orientation="Horizontal" SeparationOverride="10">
                 <PanelContainer StyleClasses="RpPanelIconFrame" SetSize="48 48" VerticalAlignment="Top">
@@ -22,7 +22,7 @@
                                HSeparationOverride="6"
                                VSeparationOverride="6">
                     <Label Text="{Loc rp-custom-emote-name}" StyleClasses="RpPanelMuted" MinWidth="90"/>
-                    <LineEdit Name="NameInput" StyleClasses="DS14MenuInput" HorizontalExpand="True"/>
+                    <LineEdit Name="NameInput" StyleClasses="SCMMenuInput" HorizontalExpand="True"/>
                     <Label Text="{Loc rp-custom-emote-body-part}" StyleClasses="RpPanelMuted"/>
                     <OptionButton Name="CategorySelector" StyleClasses="RpPanelOption" HorizontalExpand="True"/>
                     <Label Text="{Loc rp-custom-emote-kind}" StyleClasses="RpPanelMuted"/>
@@ -39,29 +39,29 @@
                 <Button Name="TargetModeButton"
                         ToggleMode="True"
                         HorizontalExpand="True"
-                        StyleClasses="DS14MenuProfileControl RpPanelToggle"
+                        StyleClasses="SCMMenuProfileControl RpPanelToggle"
                         Text="{Loc rp-custom-emote-mode-target}"/>
                 <Button Name="SelfModeButton"
                         ToggleMode="True"
                         HorizontalExpand="True"
-                        StyleClasses="DS14MenuProfileControl RpPanelToggle"
+                        StyleClasses="SCMMenuProfileControl RpPanelToggle"
                         Text="{Loc rp-custom-emote-mode-self}"/>
             </BoxContainer>
             <LineEdit Name="MessageInput"
-                      StyleClasses="DS14MenuInput"
+                      StyleClasses="SCMMenuInput"
                       HorizontalExpand="True"/>
             <Label Name="HintLabel" StyleClasses="RpPanelMuted"/>
 
             <BoxContainer Orientation="Horizontal" SeparationOverride="6" MinHeight="32">
                 <Button Name="DeleteButton"
-                        StyleClasses="DS14MenuProfileControlDanger"
+                        StyleClasses="SCMMenuProfileControlDanger"
                         Text="{Loc rp-custom-emote-delete}"/>
                 <Control HorizontalExpand="True"/>
                 <Button Name="CancelButton"
-                        StyleClasses="DS14MenuProfileControl"
+                        StyleClasses="SCMMenuProfileControl"
                         Text="{Loc rp-custom-emote-cancel}"/>
                 <Button Name="SaveButton"
-                        StyleClasses="DS14MenuProfileControl"
+                        StyleClasses="SCMMenuProfileControl"
                         Text="{Loc rp-custom-emote-save}"/>
             </BoxContainer>
         </BoxContainer>

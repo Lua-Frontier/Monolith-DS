@@ -8,6 +8,12 @@
   components:
   # SCM-start
   - type: Inventory
+    displacements:
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: narrow-bottom
     maleDisplacements:
       bra:
         sizeMaps:
@@ -198,6 +204,12 @@
   components:
   # SCM-start
   - type: Inventory
+    displacements:
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: narrow-bottom
     maleDisplacements:
       bra:
         sizeMaps:

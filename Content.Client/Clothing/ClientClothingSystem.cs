@@ -28,6 +28,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     public const string Jumpsuit = "jumpsuit";
     private const string Shoes = "shoes"; // SCM
     private const string HelmetOptics = "head-optics"; // SCM
+    private const string HardsuitGlow = "outerClothing-glow"; // SCM
 
     /// <summary>
     /// This is a shitty hotfix written by me (Paul) to save me from renaming all files.
@@ -117,6 +118,17 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         }
     }
 
+    // SCM-start
+    // Some species share the human inventory but have their own fitted sprites.
+    private string? GetVisualSpeciesId(EntityUid wearer, InventoryComponent inventory, string slot)
+    {
+        if (inventory.SpeciesId != null || slot is not ("balaclava" or "socks" or "gloves" or "outerClothing" or "head"))
+            return inventory.SpeciesId;
+
+        return CompOrNull<HumanoidAppearanceComponent>(wearer)?.Species.Id.ToLowerInvariant();
+    }
+    // SCM-end
+
     private void OnGetVisuals(EntityUid uid, ClothingComponent item, GetEquipmentVisualsEvent args)
     {
         if (!TryComp(args.Equipee, out InventoryComponent? inventory))
@@ -124,10 +136,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
         List<PrototypeLayerData>? layers = null;
         var speciesSpecific = false; // SCM
+        var speciesId = GetVisualSpeciesId(args.Equipee, inventory, args.Slot); // SCM
 
         // first attempt to get species specific data.
-        if (inventory.SpeciesId != null
-            && item.ClothingVisuals.TryGetValue($"{args.Slot}-{inventory.SpeciesId}", out var speciesLayers)
+        if (speciesId != null
+            && item.ClothingVisuals.TryGetValue($"{args.Slot}-{speciesId}", out var speciesLayers)
             && HasLayerStates(uid, speciesLayers)) // SCM
         {
             layers = speciesLayers;
@@ -138,11 +151,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         if (layers == null && !item.ClothingVisuals.TryGetValue(args.Slot, out layers))
         {
             // No generic data either. Attempt to generate defaults from the item's RSI & item-prefixes
-            if (!TryGetDefaultVisuals(uid, item, args.Slot, inventory.SpeciesId, out layers))
+            if (!TryGetDefaultVisuals(uid, item, args.Slot, speciesId, out layers)) // SCM
                 return;
         }
-        else if (!speciesSpecific && inventory.SpeciesId != null) // SCM
-            layers = GetSpeciesStateLayers(item, layers, inventory.SpeciesId); // SCM
+        else if (!speciesSpecific && speciesId != null) // SCM
+            layers = GetSpeciesStateLayers(item, layers, speciesId); // SCM
 
         // add each layer to the visuals
         var i = 0;
@@ -269,7 +282,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         layer.State = state;
         layers = new() { layer };
 
-        // SCM-start: lenses stay visible independently of the helmet lamp.
+        // SCM-start
         if (slot == "head" && clothing.EquippedPrefix is "off" or "on" && clothing.EquippedState == null)
         {
             var optics = speciesId != null && state.EndsWith($"-{speciesId}", StringComparison.Ordinal)
@@ -277,6 +290,13 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                 : "optics-HELMET";
             if (rsi.TryGetState(optics, out _))
             {
+                if (clothing.EquippedPrefix == "on")
+                {
+                    var litOptics = $"on-{optics}";
+                    if (rsi.TryGetState(litOptics, out _))
+                        optics = litOptics;
+                }
+
                 layers.Add(new PrototypeLayerData
                 {
                     RsiPath = layer.RsiPath,
@@ -331,7 +351,15 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         var enumerator = _inventorySystem.GetSlotEnumerator((uid, component));
         while (enumerator.NextItem(out var item, out var slot))
         {
-            RenderEquipment(uid, item, slot.Name, component, sprite);
+            // SCM-start
+            // Initial inventory contents can arrive before GotEquippedEvent can resolve the slot.
+            if (!TryComp(item, out ClothingComponent? clothing))
+                continue;
+
+            clothing.InSlot = slot.Name;
+            clothing.InSlotFlag = slot.SlotFlags;
+            RenderEquipment(uid, item, slot.Name, component, sprite, clothing);
+            // SCM-end
         }
     }
 
@@ -512,11 +540,13 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             if (displacementData is not null)
             {
                 //Checking that the state is not tied to the current race. In this case we don't need to use the displacement maps.
-                if (layerData.State is not null && inventory.SpeciesId is not null && layerData.State.EndsWith(inventory.SpeciesId))
+                if (layerData.State is not null && GetVisualSpeciesId(equipee, inventory, slot) is { } speciesId &&
+                    layerData.State.EndsWith(speciesId, StringComparison.Ordinal)) // SCM
                     continue;
 
-                // SCM-start: the default displacement shader would shade the lenses again.
-                var map = key == HelmetOptics
+                // SCM-start
+                // Keep emissive layers unshaded when applying the wearer's displacement map.
+                var map = key is HelmetOptics or HardsuitGlow
                     ? new DisplacementData { SizeMaps = displacementData.SizeMaps, ShaderOverride = "UnshadedDisplacement" }
                     : displacementData;
                 // SCM-end

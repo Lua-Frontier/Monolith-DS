@@ -1,5 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._Mono.Cleanup; // SCM
 using Content.Server.Construction;
 using Robust.Shared.CPUJob.JobQueues.Queues;
 using Content.Server.Decals;
@@ -52,7 +53,8 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
     public const int CollisionLayer = (int) CollisionGroup.Impassable;
 
     private readonly JobQueue _dungeonJobQueue = new(DungeonJobTime);
-    private readonly Dictionary<DungeonJob.DungeonJob, CancellationTokenSource> _dungeonJobs = new();
+    private CancellationTokenSource _roundCancellation = new(); // SCM
+    internal CancellationToken RoundCancellation => _roundCancellation.Token; // SCM
 
     public static readonly ProtoId<ContentTileDefinition> FallbackTileId = "FloorSteel";
 
@@ -78,23 +80,16 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
 
     private void OnRoundCleanup(RoundRestartCleanupEvent ev)
     {
-        foreach (var token in _dungeonJobs.Values)
-        {
-            token.Cancel();
-        }
-
-        _dungeonJobs.Clear();
+        // SCM-start
+        using var previous = _roundCancellation;
+        _roundCancellation = new CancellationTokenSource();
+        previous.Cancel();
+        // SCM-end
     }
 
     private void OnRoundStart(RoundStartingEvent ev)
     {
-        var query = AllEntityQuery<DungeonAtlasTemplateComponent>();
-
-        while (query.MoveNext(out var uid, out _))
-        {
-            QueueDel(uid);
-        }
-
+        // SCM: keep paused templates warmed by planet POIs in the lobby. Round cleanup flushes them.
         if (!_configManager.GetCVar(CCVars.ProcgenPreload))
             return;
 
@@ -108,12 +103,10 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
     public override void Shutdown()
     {
         base.Shutdown();
-        foreach (var token in _dungeonJobs.Values)
-        {
-            token.Cancel();
-        }
-
-        _dungeonJobs.Clear();
+        // SCM-start
+        _roundCancellation.Cancel();
+        _roundCancellation.Dispose();
+        // SCM-end
     }
 
     private void PrototypeReload(PrototypesReloadedEventArgs obj)
@@ -123,57 +116,46 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
             return;
         }
 
-        foreach (var proto in rooms.Modified.Values)
+        // SCM-start
+        var changed = new HashSet<ResPath>();
+        foreach (DungeonRoomPrototype room in rooms.Modified.Values)
+            changed.Add(room.AtlasPath);
+
+        var query = AllEntityQuery<DungeonAtlasTemplateComponent>();
+        while (query.MoveNext(out var uid, out var template))
         {
-            var roomProto = (DungeonRoomPrototype) proto;
-            var query = AllEntityQuery<DungeonAtlasTemplateComponent>();
-
-            while (query.MoveNext(out var uid, out var comp))
-            {
-                if (!roomProto.AtlasPath.Equals(comp.Path))
-                    continue;
-
+            if (changed.Contains(template.Path))
                 QueueDel(uid);
-                break;
-            }
         }
 
         if (!_configManager.GetCVar(CCVars.ProcgenPreload))
             return;
 
-        foreach (var proto in rooms.Modified.Values)
+        foreach (DungeonRoomPrototype room in rooms.Modified.Values)
+            GetOrCreateTemplate(room);
+    }
+
+    internal bool TryGetTemplate(ResPath path, out MapId id)
+    {
+        var query = AllEntityQuery<DungeonAtlasTemplateComponent>();
+        while (query.MoveNext(out var uid, out var template))
         {
-            var roomProto = (DungeonRoomPrototype) proto;
-            var query = AllEntityQuery<DungeonAtlasTemplateComponent>();
-            var found = false;
+            if (!template.Path.Equals(path) || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+                continue;
 
-            while (query.MoveNext(out var comp))
-            {
-                if (!roomProto.AtlasPath.Equals(comp.Path))
-                    continue;
-
-                found = true;
-                break;
-            }
-
-            if (!found)
-            {
-                GetOrCreateTemplate(roomProto);
-            }
+            id = Transform(uid).MapID;
+            return true;
         }
+
+        id = MapId.Nullspace;
+        return false;
     }
 
     public MapId GetOrCreateTemplate(DungeonRoomPrototype proto)
     {
-        var query = AllEntityQuery<DungeonAtlasTemplateComponent>();
-        DungeonAtlasTemplateComponent? comp;
-
-        while (query.MoveNext(out var uid, out comp))
-        {
-            // Exists
-            if (comp.Path.Equals(proto.AtlasPath))
-                return Transform(uid).MapID;
-        }
+        if (TryGetTemplate(proto.AtlasPath, out var id))
+            return id;
+        // SCM-end
 
         var opts = new MapLoadOptions
         {
@@ -184,8 +166,10 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
         if (!_loader.TryLoadGeneric(proto.AtlasPath, out var res, opts) || !res.Maps.TryFirstOrNull(out var map))
             throw new Exception($"Failed to load dungeon template.");
 
-        comp = AddComp<DungeonAtlasTemplateComponent>(map.Value.Owner);
-        comp.Path = proto.AtlasPath;
+        // SCM-start
+        EnsureComp<CleanupImmuneComponent>(map.Value.Owner);
+        AddComp<DungeonAtlasTemplateComponent>(map.Value.Owner).Path = proto.AtlasPath;
+        // SCM-end
         return map.Value.Comp.MapId;
     }
 
@@ -201,31 +185,7 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
         int seed,
         EntityCoordinates? coordinates = null)
     {
-        var cancelToken = new CancellationTokenSource();
-        var job = new DungeonJob.DungeonJob(
-            Log,
-            DungeonJobTime,
-            EntityManager,
-            _prototype,
-            _tileDefManager,
-            _anchorable,
-            _decals,
-            this,
-            _lookup,
-            _tile,
-            _turf,
-            _transform,
-            gen,
-            grid,
-            gridUid,
-            seed,
-            position,
-            genID, // Frontier
-            coordinates,
-            cancelToken.Token);
-
-        _dungeonJobs.Add(job, cancelToken);
-        _dungeonJobQueue.EnqueueJob(job);
+        EnqueueDungeon(gen, genID, gridUid, grid, position, seed, coordinates, _roundCancellation.Token, false); // SCM
     }
 
     public async Task<List<Dungeon>> GenerateDungeonAsync(
@@ -234,9 +194,37 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
         EntityUid gridUid,
         MapGridComponent grid,
         Vector2i position,
-        int seed)
+        // SCM-start
+        int seed,
+        CancellationToken cancellation = default,
+        bool expedition = false,
+        int? expeditionDepth = null)
     {
-        var cancelToken = new CancellationTokenSource();
+        cancellation.ThrowIfCancellationRequested();
+        if (expeditionDepth != null && (!expedition || expeditionDepth is not (0 or -1)))
+            throw new ArgumentOutOfRangeException(nameof(expeditionDepth));
+
+        using var linked = cancellation.CanBeCanceled
+            ? CancellationTokenSource.CreateLinkedTokenSource(_roundCancellation.Token, cancellation)
+            : null;
+        var job = EnqueueDungeon(gen, genID, gridUid, grid, position, seed, null,
+            linked?.Token ?? _roundCancellation.Token, expedition, expeditionDepth);
+        return (await job.AsTask)!;
+    }
+
+    private DungeonJob.DungeonJob EnqueueDungeon(
+        DungeonConfig gen,
+        string genID,
+        EntityUid gridUid,
+        MapGridComponent grid,
+        Vector2i position,
+        int seed,
+        EntityCoordinates? coordinates,
+        CancellationToken cancellation,
+        bool expedition,
+        int? expeditionDepth = null)
+    {
+        // SCM-end
         var job = new DungeonJob.DungeonJob(
             Log,
             DungeonJobTime,
@@ -256,19 +244,15 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
             seed,
             position,
             genID, // Frontier
-            null,
-            cancelToken.Token);
+            // SCM-start
+            coordinates,
+            cancellation,
+            expedition,
+            expeditionDepth);
 
-        _dungeonJobs.Add(job, cancelToken);
         _dungeonJobQueue.EnqueueJob(job);
-        await job.AsTask;
-
-        if (job.Exception != null)
-        {
-            throw job.Exception;
-        }
-
-        return job.Result!;
+        return job;
+        // SCM-end
     }
 
     public Angle GetDungeonRotation(int seed)

@@ -20,6 +20,10 @@
   # SCM-end
   - type: SCMWaterVehicle
   # SCM-start
+  - type: GridVehicleMover
+    waterDrag: 0.55
+  # SCM-end
+  # SCM-start
   - type: Icon
     sprite: _SCM/Structures/Vehicles/Humvee/humvee.rsi
     state: humvee_base

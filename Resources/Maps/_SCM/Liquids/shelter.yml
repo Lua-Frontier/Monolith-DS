@@ -52,6 +52,14 @@ entities:
     - type: Shuttle
       dampingModifier: 0.25
     - type: GridPathfinding
+    # SCM-start
+    - type: Roof
+      data:
+        -1,-1: 13835058055282163712
+        -1,0: 3233857728
+        0,-1: 504403158265495552
+        0,0: 117901063
+    # SCM-end
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
@@ -190,16 +198,6 @@ entities:
     - type: Transform
       pos: 2.5,2.5
       parent: 1
-  - uid: 9
-    components:
-    - type: Transform
-      pos: -1.5,1.5
-      parent: 1
-  - uid: 10
-    components:
-    - type: Transform
-      pos: 2.5,1.5
-      parent: 1
   - uid: 11
     components:
     - type: Transform
@@ -230,6 +228,20 @@ entities:
     - type: Transform
       pos: 2.5,-0.5
       parent: 1
+# SCM-start
+- proto: Window
+  entities:
+  - uid: 9
+    components:
+    - type: Transform
+      pos: -1.5,1.5
+      parent: 1
+  - uid: 10
+    components:
+    - type: Transform
+      pos: 2.5,1.5
+      parent: 1
+# SCM-end
 - proto: WoodDoor
   entities:
   - uid: 15

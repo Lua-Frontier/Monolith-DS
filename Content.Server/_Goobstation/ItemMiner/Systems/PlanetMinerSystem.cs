@@ -52,6 +52,6 @@ public sealed partial class PlanetMinerSystem : EntitySystem
         }
 
         if (ent.Comp.RequireExpedition)
-            args.Cancelled |= !_expedQuery.HasComp(mapUid);
+            args.Cancelled |= !_expedQuery.HasComp(mapUid) && !HasComp<SalvageExpeditionBasementComponent>(mapUid); // SCM
     }
 }

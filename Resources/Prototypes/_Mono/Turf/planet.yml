@@ -9,9 +9,9 @@
   indestructible: true
 
 - type: tile
-  id: FloorPlanetGrassCrocus
+  id: FloorPlanetGrassVerdansk # SCM
   parent: BaseFloorPlanet
-  name: tiles-grass-crocus
+  name: tiles-grass-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Grass/grass.png
   variants: 6
   placementVariants:
@@ -33,7 +33,7 @@
     West: /Textures/_Mono/Tiles/planet/WizDenRespritening/Grass/double_edge_W.png
   deconstructTools: [ Digging ]
   deconstructTimeMultiplier: 1
-  baseTurf: FloorPlanetDirtCrocus
+  baseTurf: FloorPlanetDirtVerdansk # SCM
   isSubfloor: true
   weather: true
   footstepSounds:
@@ -42,9 +42,9 @@
     collection: FootstepGrass
 
 - type: tile
-  id: FloorPlanetGrassCrocusNoEdge
+  id: FloorPlanetGrassVerdanskNoEdge # SCM
   parent: BaseFloorPlanet
-  name: tiles-grass-crocus
+  name: tiles-grass-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Grass/grass.png
   variants: 6
   placementVariants:
@@ -56,7 +56,7 @@
   - 1
   deconstructTools: [ Digging ]
   deconstructTimeMultiplier: 1
-  baseTurf: FloorPlanetDirtCrocus
+  baseTurf: FloorPlanetDirtVerdansk # SCM
   isSubfloor: true
   weather: true
   footstepSounds:
@@ -65,9 +65,9 @@
     collection: FootstepGrass
 
 - type: tile
-  id: FloorPlanetRedGrassCrocus
+  id: FloorPlanetRedGrassVerdansk # SCM
   parent: BaseFloorPlanet
-  name: tiles-redgrass-crocus
+  name: tiles-redgrass-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/grass.png
   variants: 6
   placementVariants:
@@ -89,7 +89,7 @@
     West: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/double_edge_W.png
   deconstructTools: [ Digging ]
   deconstructTimeMultiplier: 1
-  baseTurf: FloorPlanetDirtCrocus
+  baseTurf: FloorPlanetDirtVerdansk # SCM
   isSubfloor: true
   weather: true
   footstepSounds:
@@ -98,9 +98,9 @@
     collection: FootstepGrass
 
 - type: tile
-  id: FloorPlanetRedGrassCrocusNoEdge
+  id: FloorPlanetRedGrassVerdanskNoEdge # SCM
   parent: BaseFloorPlanet
-  name: tiles-redgrass-crocus
+  name: tiles-redgrass-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/grass.png
   variants: 6
   placementVariants:
@@ -112,7 +112,7 @@
   - 1
   deconstructTools: [ Digging ]
   deconstructTimeMultiplier: 1
-  baseTurf: FloorPlanetDirtCrocus
+  baseTurf: FloorPlanetDirtVerdansk # SCM
   isSubfloor: true
   weather: true
   footstepSounds:
@@ -121,9 +121,9 @@
     collection: FootstepGrass
 
 - type: tile
-  id: FloorPlanetDirtCrocus
+  id: FloorPlanetDirtVerdansk # SCM
   parent: BaseFloorPlanet
-  name: tiles-dirt-crocus
+  name: tiles-dirt-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Dirt/dirt.png
   variants: 5
   placementVariants:
@@ -144,7 +144,7 @@
     West: /Textures/_Mono/Tiles/planet/WizDenRespritening/Dirt/double_edge_W.png
   deconstructTools: [ Digging ]
   deconstructTimeMultiplier: 1
-  baseTurf: FloorPlanetDirtCrocusNoEdge
+  baseTurf: FloorPlanetDirtVerdanskNoEdge # SCM
   isSubfloor: true
   weather: true
   footstepSounds:
@@ -154,9 +154,9 @@
   indestructible: true
 
 - type: tile
-  id: FloorPlanetDirtCrocusNoEdge
+  id: FloorPlanetDirtVerdanskNoEdge # SCM
   parent: BaseFloorPlanet
-  name: tiles-dirt-crocus
+  name: tiles-dirt-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Dirt/dirt.png
   variants: 5
   placementVariants:
@@ -176,9 +176,9 @@
   indestructible: true
 
 - type: tile
-  id: FloorPlanetCrocusBedrock
+  id: FloorPlanetVerdanskBedrock # SCM
   parent: BaseFloorPlanet
-  name: tiles-bedrock-crocus
+  name: tiles-bedrock-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/bedrock.png
   edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 1
@@ -189,8 +189,8 @@
   indestructible: true
 
 - type: tile
-  id: FloorConcreteCrocus
-  name: tiles-concrete-crocus
+  id: FloorConcreteVerdansk # SCM
+  name: tiles-concrete-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Concrete/concrete.png
   footstepSounds:
     collection: FootstepTile
@@ -199,8 +199,8 @@
   indestructible: true
 
 - type: tile
-  id: FloorConcreteMonoCrocus
-  name: tiles-concrete-mono-crocus
+  id: FloorConcreteMonoVerdansk # SCM
+  name: tiles-concrete-mono-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Concrete/concrete-mono.png
   variants: 2
   placementVariants:
@@ -213,8 +213,8 @@
   indestructible: true
 
 - type: tile
-  id: FloorConcreteSmoothCrocus
-  name: tiles-concrete-smooth-crocus
+  id: FloorConcreteSmoothVerdansk # SCM
+  name: tiles-concrete-smooth-verdansk # SCM
   sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Concrete/concrete-smooth.png
   variants: 2
   placementVariants:

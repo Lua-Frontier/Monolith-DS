@@ -57,10 +57,10 @@
   minLimit: 1
   hidden: false
   loadouts:
-  - TsfmcClothingJumpsuitType47FCrocus
-  - TsfmcClothingJumpsuitType47DCrocus
+  - TsfmcClothingJumpsuitType47FVerdansk # SCM
+  - TsfmcClothingJumpsuitType47DVerdansk # SCM
   fallbacks:
-  - TsfmcClothingJumpsuitType47FCrocus
+  - TsfmcClothingJumpsuitType47FVerdansk # SCM
 
 - type: loadoutGroup
   id: TsfmcJumpsuitEngi
@@ -106,6 +106,7 @@
   minLimit: 0 # SCM: 1 > 0
   loadouts:
   - TsfmcCombatGloves
+  subgroups: [ SCMArmWarmers ] # SCM
   fallbacks:
   - TsfmcCombatGloves
 
@@ -118,6 +119,7 @@
   - TsfmcCombatGloves
   - TsfmcNitrileGloves
   - TsfmcLatexGloves
+  subgroups: [ SCMArmWarmers ] # SCM
   fallbacks:
   - TsfmcNitrileGloves
 

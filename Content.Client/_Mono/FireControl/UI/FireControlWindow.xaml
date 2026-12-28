@@ -9,7 +9,7 @@
             Title="{Loc 'gunnery-window-title'}"
             SetSize="980 720"
             MinSize="980 720">
-    <!-- SCM: Dead Space 14 menu look like the AHelp; the radar fills the window and scales with it; buttons and weapons like the shuttle console -->
+    <!-- SCM -->
     <BoxContainer Name="RootBox" Orientation="Horizontal" Margin="8 6 8 8">
         <PanelContainer StyleClasses="SCMConsoleSection" VerticalExpand="True" HorizontalExpand="False" MinWidth="290" MaxWidth="290">
             <BoxContainer Name="ControlsBox" Orientation="Vertical" Margin="4" SeparationOverride="4">

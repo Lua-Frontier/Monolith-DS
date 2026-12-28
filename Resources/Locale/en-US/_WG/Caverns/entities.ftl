@@ -1,4 +1,4 @@
-ent-WGCavernShadeAsclepiu = sinkhole
+ent-WGCavernShadeVerda = sinkhole
     .desc = The ground has slumped into a wet limestone shaft. Water drips somewhere below.
 ent-WGCavernShadeFervidus = skylight
     .desc = A hole in the roof of a lava tube. Heat shimmers up out of the dark.
@@ -11,7 +11,7 @@ ent-WGCavernShadeThrascias = moulin
 ent-WGCavernShadeCarcinoma = throat
     .desc = The flesh parts around a wet, ribbed opening that swallows the light.
 
-ent-WGCavernStairsAsclepiu = earth steps
+ent-WGCavernStairsVerda = earth steps
     .desc = Roots and packed earth make a rough stair up to the surface.
 ent-WGCavernStairsFervidus = basalt steps
     .desc = Cooled lava has set into a rough stair up the side of the shaft.
@@ -50,7 +50,7 @@ ent-WGCavernDigestiveAcid = digestive acid
 ent-WGCavernTendons = dormant tendons
     .desc = Mature strands of meat choke the throat. Pushing through them is slow going.
 
-ent-WGCavernFaunaAsclepiu = underkarst wildlife spawner
+ent-WGCavernFaunaVerda = underkarst wildlife spawner
     .desc = Spawns cavern wildlife near visitors, within the planet caps.
 ent-WGCavernFaunaFervidus = cinder vault wildlife spawner
     .desc = Spawns cavern wildlife near visitors, within the planet caps.

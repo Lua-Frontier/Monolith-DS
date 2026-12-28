@@ -6,7 +6,7 @@
 # own, stretch clear spells and shift the temperature. The outdoor air is the ground's air plus the season, the weather
 # (weatherTemperature) and the hour (dayTemperatureSwing either side, warmest at 15:00, coldest at 05:00), in kelvin.
 - type: wgPlanetWeather
-  id: WGPlanetWeatherAsclepiu
+  id: WGPlanetWeatherVerda # SCM
   planetType: PlanetTypeHabitable # SCM: Verda
   storms:
   - main: WGRainLow
@@ -392,7 +392,7 @@
     state: dust_med
   color: "#b83c46"
 
-# Fog for Asclepiu's autumn and winter; on a planet WolfWeather draws it.
+# Fog for Verda's autumn and winter; on a planet WolfWeather draws it.
 - type: weather
   id: WGFogMist
   sprite:

@@ -1,3 +1,4 @@
+using System.Linq; // SCM
 using System.Numerics;
 using Content.Shared._WG.PlanetMap;
 
@@ -20,17 +21,75 @@ public static class WGPlanetMapMesh
     /// <summary>A batch of triangles of one ground, with the box that holds them for culling.</summary>
     public readonly record struct Patch(WGPlanetMapGround Ground, Box2 Bounds, Vector2[] Triangles);
 
-    /// <summary>A world box's corners through a view that may be turned, in order round the box.</summary>
-    public static Vector2[] BoxCorners(Vector2 min, Vector2 max, Matrix3x2 worldToView)
+    // SCM-start
+    /// <summary>The street surface in world coordinates. Keep narrow lanes visible when zoomed out.</summary>
+    public static void Streets(List<Vector2> into, Box2i[] streets, float minimumWidth)
     {
-        return new[]
+        foreach (var block in streets)
         {
-            Vector2.Transform(min, worldToView),
-            Vector2.Transform(new Vector2(max.X, min.Y), worldToView),
-            Vector2.Transform(max, worldToView),
-            Vector2.Transform(new Vector2(min.X, max.Y), worldToView),
-        };
+            var half = new Vector2(MathF.Max(block.Width, minimumWidth) * 0.5f, 0f);
+            Quad(into, block.Center - half, block.Center + half, MathF.Max(block.Height, minimumWidth) * 0.5f);
+        }
     }
+
+    /// <summary>Roof triangles by height and line pairs along the exterior and courtyards.</summary>
+    public static Dictionary<byte, List<Vector2>> Buildings(WGPlanetMapBuildingBlock[] blocks, List<Vector2> outline)
+    {
+        var fills = new Dictionary<byte, List<Vector2>>();
+        var corners = new Dictionary<Vector2i, bool>();
+        void Toggle(Vector2i point) => corners[point] = !corners.GetValueOrDefault(point);
+
+        foreach (var block in blocks)
+        {
+            var box = block.Bounds;
+            Toggle(box.BottomLeft);
+            Toggle(box.BottomRight);
+            Toggle(box.TopLeft);
+            Toggle(box.TopRight);
+        }
+
+        // Only odd corners turn the perimeter. Pair them on each row and column to skip internal seams.
+        var rows = corners.Keys.OrderBy(p => p.Y).ThenBy(p => p.X).GroupBy(p => p.Y).ToDictionary(g => g.Key, g => g.ToArray());
+        var columns = corners.Keys.OrderBy(p => p.X).ThenBy(p => p.Y).GroupBy(p => p.X).ToDictionary(g => g.Key, g => g.ToArray());
+        foreach (var line in rows.Values.Concat(columns.Values))
+        foreach (var point in line)
+        {
+            if (corners[point])
+                outline.Add(point);
+        }
+
+        foreach (var block in blocks)
+        {
+            if (!fills.TryGetValue(block.Storeys, out var mesh))
+                fills.Add(block.Storeys, mesh = new List<Vector2>());
+
+            var box = block.Bounds;
+            // Split both sides of each shared edge at the same vertices. Otherwise rotation opens
+            // pixel-wide cracks where a short block meets the middle of a longer one.
+            void Edge(Vector2i start, Vector2i end, Vector2i[] line, bool reverse)
+            {
+                foreach (var point in line)
+                {
+                    if (point == start || point.X < start.X || point.Y < start.Y)
+                        continue;
+                    if (point.X > end.X || point.Y > end.Y)
+                        break;
+
+                    mesh.Add(box.Center);
+                    mesh.Add(reverse ? point : start);
+                    mesh.Add(reverse ? start : point);
+                    start = point;
+                }
+            }
+
+            Edge(box.BottomLeft, box.BottomRight, rows[box.Bottom], true);
+            Edge(box.TopLeft, box.TopRight, rows[box.Top], false);
+            Edge(box.BottomLeft, box.TopLeft, columns[box.Left], false);
+            Edge(box.BottomRight, box.TopRight, columns[box.Right], true);
+        }
+        return fills;
+    }
+    // SCM-end
 
     /// <summary>Marching squares over the cell centres, one ground at a time, so each patch has smooth edges.</summary>
     public static List<Patch> Terrain(WGPlanetMapTerrain terrain)
@@ -137,6 +196,37 @@ public static class WGPlanetMapMesh
         for (var i = 1; i + 1 < points.Count; i++)
             Quad(into, points[i] - new Vector2(half, 0f), points[i] + new Vector2(half, 0f), half);
     }
+
+    // SCM-start
+    /// <summary>Crossbars at the two roof edges, perpendicular to the local road direction.</summary>
+    public static void TunnelPortals(List<Vector2> into, IReadOnlyList<Vector2> points, float width, float pixel)
+    {
+        if (points.Count < 2 || width <= 0f || points[0] == points[^1])
+            return;
+
+        var first = 1;
+        var last = points.Count - 2;
+        while (points[first] == points[0])
+            first++;
+        while (points[last] == points[^1])
+            last--;
+
+        // Split runs start at the first covered tile and end at the first uncovered tile.
+        var incoming = Vector2.Normalize(points[first] - points[0]);
+        var outgoing = Vector2.Normalize(points[^1] - points[last]);
+        var entry = points[0] - incoming * 0.5f;
+        var exit = points[^1] - outgoing * 0.5f;
+        var depth = MathF.Min(MathF.Max(1f, 1.2f * pixel), Vector2.Distance(entry, exit) * 0.25f);
+        void Crossbar(Vector2 centre, Vector2 along)
+        {
+            var side = new Vector2(-along.Y, along.X) * (width * 0.5f);
+            Quad(into, centre - side, centre + side, depth * 0.5f);
+        }
+
+        Crossbar(entry, incoming);
+        Crossbar(exit, outgoing);
+    }
+    // SCM-end
 
     /// <summary>A polyline as dashes: <paramref name="dash"/> drawn, <paramref name="gap"/> left out, carried across corners.</summary>
     public static void Dashes(List<Vector2> into, IReadOnlyList<Vector2> points, float width, float dash, float gap)

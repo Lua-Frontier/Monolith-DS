@@ -51,11 +51,15 @@ public sealed partial class WGLiquidNetworkSystem : EntitySystem
     public static bool HasOcean(IEntityManager entities, EntityUid grid) =>
         entities.HasComponent<WGSwimSurfaceComponent>(grid) ||
         entities.HasComponent<WGSwimBelowComponent>(grid) ||
-        entities.TryGetComponent<WGLiquidSurfaceComponent>(grid, out var water) && water.Columns.Count > 0;
+        entities.TryGetComponent<WGLiquidSurfaceComponent>(grid, out var water) && (water.Columns.Count > 0 || water.Pools.Count > 0); // SCM
 
     /// <summary>Classify visible terrain once per chunk. Active floods bypass the cache.</summary>
     public bool HasSurface(Entity<MapGridComponent> grid, Vector2i index)
     {
+        // SCM-start
+        if (TryComp<WGLiquidSurfaceComponent>(grid, out var water) && water.Pools.ContainsKey(index))
+            return true;
+        // SCM-end
         if (_received.TryGetValue(grid.Owner, out var dynamicChunks) && dynamicChunks.ContainsKey(index))
             return true;
         if (!_terrain.TryGetValue(grid.Owner, out var cached))

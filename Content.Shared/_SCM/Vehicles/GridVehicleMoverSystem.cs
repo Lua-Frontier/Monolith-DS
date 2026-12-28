@@ -7,6 +7,7 @@
 using System.Numerics;
 using Content.Shared._SCM.Vehicles.Components;
 using Content.Shared._SCM.Water;
+using Content.Shared._WG.Liquids; // SCM
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
 using Content.Shared.CombatMode;
@@ -50,6 +51,11 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SCMWaterSystem _water = default!;
+    // SCM-start
+    [Dependency] private WGLiquidSystem _ocean = default!;
+    [Dependency] private VehicleEngineSystem _engines = default!;
+    private readonly List<Vector2i> _waterCells = new();
+    // SCM-end
 
     private const float FixedStep = 1f / 60f;
     private const int MaxStepsPerFrame = 6;
@@ -75,7 +81,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     private EntityQuery<FixturesComponent> _fixturesQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
 
-    private readonly HashSet<Entity<PhysicsComponent>> _intersecting = new();
+    private readonly HashSet<EntityUid> _intersecting = new(); // SCM
 
     public override void Initialize()
     {
@@ -89,6 +95,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         SubscribeLocalEvent<GridVehicleMoverComponent, TileFrictionEvent>(OnTowFriction);
         SubscribeLocalEvent<GridVehicleMoverComponent, PullStartedMessage>(OnTowStart);
         SubscribeLocalEvent<GridVehicleMoverComponent, PullStoppedMessage>(OnTowEnd);
+        SubscribeLocalEvent<GridVehicleMoverComponent, VehicleEngineStartAttemptEvent>(OnStartInWater);
+        SubscribeLocalEvent<HoverVehicleComponent, DamageChangedEvent>(OnHoverDamage);
         // SCM-end
         SubscribeAllEvent<VehicleSpeedLimitEvent>(OnSpeedLimit);
         SubscribeAllEvent<VehicleSteeringEvent>(OnSteering);
@@ -219,6 +227,20 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
             // При посадке и смене гравитации режим меняется до первого шага.
             UpdateFloating((uid, mover, xform));
+            // Check before input and towing, including coasting, reverse and a running engine at rest.
+            var waterFactor = 1f;
+            if (!mover.Floating && (mover.IsMoving || mover.CurrentSpeed != 0f || mover.ImpactVelocity != Vector2.Zero ||
+                mover.AngularVelocityDegrees != 0f || mover.ImpactSpinDegrees != 0f ||
+                TryComp<VehicleEngineComponent>(uid, out var engine) && engine.EngineOn))
+            {
+                waterFactor = OceanSpeedFactor(uid, mover, xform);
+                if (waterFactor <= 0f)
+                {
+                    StopInWater(uid);
+                    continue;
+                }
+            }
+
             // Снимаем сцепку до первого шага под тягой водителя, в том числе у ховера.
             if (_net.IsServer && TryComp<PullableComponent>(uid, out var tow) && tow.BeingPulled)
             {
@@ -266,7 +288,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             var steps = Math.Clamp((int) MathF.Round(frameTime / FixedStep), 1, MaxStepsPerFrame);
             var stepTime = frameTime / steps;
             var hull = GetHull(uid, grid, xform);
-            var speedMultiplier = throttle == 0f ? 1f : GetSpeedMultiplier(uid, mover, xform); // SCM
+            var speedMultiplier = throttle == 0f ? 1f : GetSpeedMultiplier(uid, mover, xform, waterFactor); // SCM
             // SCM-start
             if (!_net.IsClient && mover.CurrentSpeed != 0f)
                 _ramStarts[uid] = GetRamMotion(mover, hull.GridPos + hull.GridRot.RotateVec(startPosition),
@@ -354,26 +376,35 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
     public (float Throttle, float Steering, bool Handbrake) GetInput(EntityUid uid, VehicleSeatsComponent seats)
     {
-        if (seats.Driver is not { } driver ||
-            !TryComp<InputMoverComponent>(driver, out var input))
+        // SCM-start
+        var buttons = default(MoveButtons);
+        var throttle = 0f;
+        Angle? cursor;
+        if (seats.Driver is { } driver)
         {
-            return (0f, 0f, false);
-        }
+            if (!TryComp<InputMoverComponent>(driver, out var input))
+                return default;
 
-        var buttons = input.HeldMoveButtons;
-        var cursor = (buttons & (MoveButtons.Left | MoveButtons.Right)) == 0 ? GetCursorHeading(seats) : null; // SCM
-        if ((cursor == null && (buttons & (MoveButtons.AnyDirection | MoveButtons.Walk)) == 0) ||
-            !_actionBlocker.CanConsciouslyPerformAction(driver))
-        {
-            return (0f, 0f, false);
+            buttons = input.HeldMoveButtons;
+            cursor = (buttons & (MoveButtons.Left | MoveButtons.Right)) == 0 ? GetCursorHeading(seats) : null;
+            if ((cursor == null && (buttons & (MoveButtons.AnyDirection | MoveButtons.Walk)) == 0) ||
+                !_actionBlocker.CanConsciouslyPerformAction(driver))
+                return default;
         }
+        else if (_net.IsServer && TryComp<VehicleAutopilotComponent>(uid, out var pilot) && pilot.Heading != null)
+        {
+            cursor = pilot.Heading;
+            throttle = pilot.Throttle;
+        }
+        else
+            return default;
+        // SCM-end
 
         var ev = new VehicleCanMoveEvent();
         RaiseLocalEvent(uid, ref ev);
         if (ev.Cancelled)
             return (0f, 0f, false);
 
-        var throttle = 0f;
         var steering = 0f;
 
         if ((buttons & MoveButtons.Up) != 0)
@@ -390,7 +421,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             // SCM-start
             var from = _transform.GetWorldRotation(uid);
             var selecting = mover.SelectHeadingAtRest && !mover.Floating && MathF.Abs(mover.CurrentSpeed) <= MinSpeed;
-            if (selecting && TryComp<VehicleStartHeadingComponent>(driver, out var selected))
+            if (selecting && TryComp<VehicleStartHeadingComponent>(seats.Driver, out var selected))
                 from += Angle.FromDegrees(selected.OffsetDegrees);
 
             var delta = (float) Angle.ShortestDistance(from, heading).Degrees;
@@ -738,7 +769,64 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     }
     // SCM-end
 
-    private float GetSpeedMultiplier(EntityUid uid, GridVehicleMoverComponent mover, TransformComponent xform) // SCM
+    // SCM-start
+    private void OnStartInWater(Entity<GridVehicleMoverComponent> ent, ref VehicleEngineStartAttemptEvent args)
+    {
+        if (OceanSpeedFactor(ent, ent.Comp, Transform(ent)) <= 0f)
+            args.Cancelled = true;
+    }
+
+    private void OnHoverDamage(Entity<HoverVehicleComponent> ent, ref DamageChangedEvent args)
+    {
+        if (_net.IsClient || !args.DamageIncreased || !TryComp<GridVehicleMoverComponent>(ent, out var mover) ||
+            !TryComp<VehicleEngineComponent>(ent, out var engine) || !engine.EngineOn)
+            return;
+
+        if (OceanSpeedFactor(ent, mover, Transform(ent), ignoreLift: true) <= 0f)
+            StopInWater(ent);
+    }
+
+    /// <summary>Use the actual contact patch on both sides of prediction. A partly grounded hull can back out.</summary>
+    private float OceanSpeedFactor(EntityUid uid, GridVehicleMoverComponent mover, TransformComponent xf, bool ignoreLift = false)
+    {
+        if (xf.GridUid is not { } grid || xf.ParentUid != grid)
+            return 1f;
+        if (HasComp<WGSwimBelowComponent>(grid))
+            return _ocean.OpenSea(xf) ? 0f : 1f;
+        if (!HasComp<WGSwimSurfaceComponent>(grid) || !ignoreLift && _ocean.Hovers(uid))
+            return 1f;
+
+        if (!TryGetVehicleFootprint(uid, grid, _waterCells))
+            _waterCells.Add(xf.LocalPosition.Floored());
+
+        var hover = HasComp<HoverVehicleComponent>(uid);
+        var stall = hover ? WGSwimming.MinimumDepth : Math.Clamp(mover.StallDepth, 0.01f, WGSwimming.MinimumDepth);
+        var traction = 0f;
+        foreach (var cell in _waterCells)
+        {
+            var depth = _ocean.VehicleWaterAt(grid, cell).Depth;
+            if (depth < stall)
+                traction += Math.Clamp(1f - depth * mover.WaterDrag, 0.1f, 1f);
+        }
+
+        return traction <= 0f ? 0f : Math.Max(0.1f, traction / _waterCells.Count);
+    }
+
+    public void StopInWater(EntityUid uid)
+    {
+        if (!TryComp<GridVehicleMoverComponent>(uid, out var mover))
+            return;
+        _engines.Stall(uid);
+        mover.IsMoving = false;
+        mover.Handbrake = false;
+        mover.HoverThrusting = false;
+        mover.ImpactVelocity = Vector2.Zero;
+        mover.ImpactSpinDegrees = 0f;
+        Stop(uid, mover);
+    }
+    // SCM-end
+
+    private float GetSpeedMultiplier(EntityUid uid, GridVehicleMoverComponent mover, TransformComponent xform, float waterFactor) // SCM
     {
         var speed = 1f;
 
@@ -757,9 +845,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 speed *= MathHelper.Lerp(mover.SpeedAtZeroIntegrity, 1f, ratio / mover.FullSpeedIntegrityFraction);
         }
 
-        // SCM — ховер не касается грунта. У остальных поверхность под центром корпуса общая для подшагов.
+        // SCM: retain grounded terrain penalties without stacking a second water slowdown.
         if (!HasComp<HoverVehicleComponent>(uid))
-            speed *= _water.GetVehicleSpeedFactor(uid, mover.WeightClass, xform);
+            speed *= Math.Min(waterFactor, _water.GetVehicleSpeedFactor(uid, mover.WeightClass, xform)); // SCM
 
         return speed;
     }

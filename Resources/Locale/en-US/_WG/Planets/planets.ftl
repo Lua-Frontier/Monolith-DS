@@ -10,7 +10,7 @@ wg-shuttle-map-surface = { $name } (surface)
 wg-shuttle-map-sector = { $name }
 wg-shuttle-map-transit = Between levels
 wg-shuttle-map-level = Level { $level }
-wg-planet-asclepiu-surface = Verda
+wg-planet-verda-surface = Verda
 
 ## FTL
 wg-shuttle-console-in-transit = Cannot engage FTL while changing altitude.

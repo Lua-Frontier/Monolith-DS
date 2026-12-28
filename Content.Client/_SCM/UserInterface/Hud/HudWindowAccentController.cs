@@ -15,15 +15,17 @@ public sealed partial class HudWindowAccentController : UIController
         DefaultWindow.StyleClassWindowHeader,
         "WindowHeadingBackground",
         "WindowHeadingBackgroundLight",
-        DeadSpaceAHelpStyles.Shell,
-        DeadSpaceAHelpStyles.Header,
+        // SCM-start
+        AHelpStyles.Shell,
+        AHelpStyles.Header,
+        // SCM-end
     };
 
     private static readonly string[] Titles =
     {
         DefaultWindow.StyleClassWindowTitle,
         "FancyWindowTitle",
-        DeadSpaceAHelpStyles.Title,
+        AHelpStyles.Title, // SCM
     };
 
     public override void Initialize()

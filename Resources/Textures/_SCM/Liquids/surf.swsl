@@ -1,0 +1,56 @@
+// SCM-start: ocean surf shared by the coast and immersed vehicles. Adapted from
+// Wolfgate #1207 (810f086f60), Happyowl93 and pepe, AGPL-3.0-only.
+uniform highp float WG_RAIN;
+const highp float FOAM_WIDTH = 0.05;
+const highp float FOAM_SPEED = 0.5;
+const highp float FOAM_SCALE = 1.5;
+const highp float FOAM_WOBBLE = 0.8;
+
+highp float hash(highp vec2 p)
+{
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+
+    highp float a = hash(i);
+    highp float b = hash(i + vec2(1.0, 0.0));
+    highp float c = hash(i + vec2(0.0, 1.0));
+    highp float d = hash(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+highp float fbm(highp vec2 p)
+{
+    highp float v = 0.0;
+    highp float a = 0.5;
+
+    for (int i = 0; i < 3; i++)
+    {
+        v += a * vnoise(p);
+        p = p * 2.03 + vec2(19.7, 7.3);
+        a *= 0.5;
+    }
+
+    return v;
+}
+
+highp float waveY(highp vec2 p, highp float t)
+{
+    return sin(p.y * 5.1 + sin(p.x * 2.4 - t) * 1.35 - t * 0.7);
+}
+
+highp float surgeAt(highp vec2 tilePos, highp float t, highp float b)
+{
+    highp float lump = fbm(tilePos / FOAM_SCALE + vec2(0.0, TIME * FOAM_SPEED * 0.15));
+    highp float beat = sin(TIME * FOAM_SPEED + lump * 6.28);
+    highp float reach = FOAM_WIDTH * (1.0 + FOAM_WOBBLE * (0.6 * (lump * 2.0 - 1.0) + 0.4 * beat));
+    return reach * (3.0 + WG_RAIN) + 0.055 * (1.0 + beat)
+        + 0.045 * (1.0 + sin(1.43 * t + 6.0 * lump + b));
+}
+// SCM-end

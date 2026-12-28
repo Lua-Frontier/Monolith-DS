@@ -683,93 +683,94 @@
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/Socks/stockingsfishnetgreen.rsi
 
-# source: _DeadSpace/Entities/Clothing/Underwear/socks.yml
+# SCM-start
 - type: entity
-  parent: ClothingUnderwearSocksBase
-  id: USSPSFClothingUnderwearSocksHeadofPersonnel
-  suffix: USSP
-  name: носки начальника отдела кадров
-  description: Мягкие носки с манжетами в цвет формы начальника отдела кадров.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/socks.rsi
-- type: entity
-  parent: ClothingUnderwearSocksBase
   id: USSPSFClothingUnderwearSocksCaptain
-  suffix: USSP
+  parent: ClothingUnderwearSocksBase
   name: носки капитана
-  description: Пара носков из комплекта капитана. Упругая резинка держит форму после стирки.
+  suffix: USSP
+  description: Красные носки с золотистой вышивкой на манжетах. На пятках вязка заметно плотнее.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Command/captain/socks.rsi
 
-# White
 - type: entity
-  parent: ClothingUnderwearSocksBase
   id: USSPSFClothingUnderwearSocksCaptainWhite
-  suffix: USSP
+  parent: ClothingUnderwearSocksBase
   name: белые носки капитана
-  description: Парадные белые носки к капитанскому кителю. Пятки усилены вторым слоем вязки.
+  suffix: USSP
+  description: Белые носки с голубоватым отливом. Край манжеты украшен золотистой вышивкой.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Command/captain/socks_white.rsi
 
-# Black
 - type: entity
-  parent: ClothingUnderwearSocksBase
   id: USSPSFClothingUnderwearSocksCaptainBlack
-  suffix: USSP
+  parent: ClothingUnderwearSocksBase
   name: чёрные носки капитана
-  description: Чёрные носки под начищенные капитанские сапоги.
+  suffix: USSP
+  description: Чёрные носки с золотистой вышивкой у щиколотки. Мысок и пятка связаны из более плотной пряжи.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Command/captain/socks_black.rsi
 
-## Blueshield
 - type: entity
+  id: USSPSFClothingUnderwearSocksHeadofPersonnel
   parent: ClothingUnderwearSocksBase
-  id: USSPSFClothingUnderwearSocksBlueShieldOfficer
+  name: носки начальника отдела кадров
   suffix: USSP
-  name: носки оперативника КГБ
-  description: Плотные носки из комплекта оперативника КГБ. У пяток двойная вязка.
+  description: Синие носки с бордовой полосой на манжетах. Сбоку вывязана золотистая метка.
   components:
   - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Command/blueshield/socks.rsi
+    sprite: _SCM/Clothing/Underwear/USSP/Civilian/head_of_personnel/socks.rsi
 
-## Engineering
 - type: entity
-  parent: ClothingUnderwearSocksBase
   id: USSPSFClothingUnderwearSocksHeadOfSecurity
-  suffix: USSP
+  parent: ClothingUnderwearSocksBase
   name: носки начальника милиции
-  description: Мягкие носки с манжетами в цвет формы начальника милиции.
+  suffix: USSP
+  description: Плотные чёрные носки с алой отделкой на манжетах и пятках.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Security/head_of_security/socks.rsi
+
 - type: entity
-  parent: ClothingUnderwearSocksBase
-  id: USSPSFClothingUnderwearSocksBrigmedic
-  suffix: USSP
-  name: носки дежурного врача
-  description: Пара носков из комплекта дежурного врача. Упругая резинка держит форму после стирки.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/socks.rsi
-- type: entity
-  parent: ClothingUnderwearSocksBase
-  id: USSPSFClothingUnderwearSocksCadet
-  suffix: USSP
-  name: носки младшего милиционера
-  description: Трикотажные носки из комплекта младшего милиционера с усиленным мыском.
-  components:
-  - type: Sprite
-    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/socks.rsi
-- type: entity
-  parent: ClothingUnderwearSocksBase
   id: USSPSFClothingUnderwearSocksSecurityOfficer
-  suffix: USSP
+  parent: ClothingUnderwearSocksBase
   name: носки милиционера
-  description: Носки из комплекта милиционера. Внутренний шов почти не ощущается под пальцами.
+  suffix: USSP
+  description: Короткие графитовые носки с бордовой полосой у щиколотки и тёмно-красной подошвой.
   components:
   - type: Sprite
     sprite: _SCM/Clothing/Underwear/USSP/Security/security_officer/socks.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearSocksCadet
+  parent: ClothingUnderwearSocksBase
+  name: носки младшего милиционера
+  suffix: USSP
+  description: Короткие серые носки. На каждой манжете вывязана одна красная полоса.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/cadet/socks.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearSocksBrigmedic
+  parent: ClothingUnderwearSocksBase
+  name: носки дежурного врача
+  suffix: USSP
+  description: Высокие чёрные носки с красными полосами под манжетами и плотными мысками.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Security/brigmedic/socks.rsi
+
+- type: entity
+  id: USSPSFClothingUnderwearSocksBlueShieldOfficer
+  parent: ClothingUnderwearSocksBase
+  name: носки оперативника КГБ
+  suffix: USSP
+  description: Чёрные носки с бордовыми пятками. Контрастная нить тянется по всей длине подошвы.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/USSP/Command/blueshield/socks.rsi
+# SCM-end

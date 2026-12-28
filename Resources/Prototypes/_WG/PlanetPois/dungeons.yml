@@ -2,9 +2,9 @@
 # tint to match), with a few of the world's mobs and some loot, since the bare configs have neither. A base keeps its
 # own indoor floor; only the caves (mines, Carcinoma's ruin) take the world's ground for theirs. The mobs are the plain argocytes: the Expeditions ones despawn off a salvage map.
 
-# Asclepiu: temperate, overgrown
+# Verda: temperate, overgrown
 - type: dungeonConfig
-  id: WGPoiAsclepiuResearch
+  id: WGPoiVerdaResearch # SCM
   data:
     colors:
       Decals: "#4f7a3aff"
@@ -27,7 +27,7 @@
       amount: 1
 
 - type: dungeonConfig
-  id: WGPoiAsclepiuClinic
+  id: WGPoiVerdaClinic # SCM
   data:
     colors:
       Decals: "#4f7a3aff"
@@ -50,7 +50,7 @@
       amount: 1
 
 - type: dungeonConfig
-  id: WGPoiAsclepiuDorms
+  id: WGPoiVerdaDorms # SCM
   data:
     colors:
       Decals: "#4f7a3aff"

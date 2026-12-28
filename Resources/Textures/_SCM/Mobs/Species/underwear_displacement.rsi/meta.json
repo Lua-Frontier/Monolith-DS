@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Underwear displacement by c_quarian (discord). Bottom maps adapted from Hydrakin by Zethine / @synthetic_086 (discord) and Harpy by Null.",
+    "copyright": "Underwear displacement by c_quarian (discord). Bottom maps adapted from Hydrakin by Zethine / @synthetic_086 (discord), Harpy by Null and the Vox jumpsuit by PJB3005.",
     "size": {
         "x": 32,
         "y": 32
@@ -10,6 +10,26 @@
         "srgb": false
     },
     "states": [
+        {
+            "name": "narrow-bottom",
+            "directions": 4
+        },
+        {
+            "name": "ipc-bottom",
+            "directions": 4
+        },
+        {
+            "name": "diona-bottom",
+            "directions": 4
+        },
+        {
+            "name": "tajaran-bottom",
+            "directions": 4
+        },
+        {
+            "name": "vox-bottom",
+            "directions": 4
+        },
         {
             "name": "vox-socks",
             "directions": 4

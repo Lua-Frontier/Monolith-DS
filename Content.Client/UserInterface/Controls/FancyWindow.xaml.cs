@@ -46,12 +46,12 @@ namespace Content.Client.UserInterface.Controls
             }
         }
 
-        // SCM-start: lets console windows take the Dead Space 14 menu look, like the AHelp
-        public void UseDeadSpaceMenuStyle()
+        // SCM-start
+        public void UseSCMMenuStyle()
         {
-            WindowBackground.SetOnlyStyleClass(DeadSpaceAHelpStyles.Shell);
-            WindowHeading.SetOnlyStyleClass(DeadSpaceAHelpStyles.Header);
-            WindowTitle.SetOnlyStyleClass(DeadSpaceAHelpStyles.Title);
+            WindowBackground.SetOnlyStyleClass(AHelpStyles.Shell);
+            WindowHeading.SetOnlyStyleClass(AHelpStyles.Header);
+            WindowTitle.SetOnlyStyleClass(AHelpStyles.Title);
         }
         // SCM-end
 

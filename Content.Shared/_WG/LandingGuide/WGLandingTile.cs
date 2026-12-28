@@ -14,4 +14,9 @@ public enum WGLandingTile : byte
 
     /// <summary>No ground known here: not loaded yet, outside the world's circle or a hole.</summary>
     NoGround,
+
+    // SCM-start: both permit touchdown.
+    Shallows,
+    DeepWater,
+    // SCM-end
 }

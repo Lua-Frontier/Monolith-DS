@@ -118,6 +118,14 @@
     - LoadoutClothingUnderwearSocksThighGreen
     - LoadoutClothingUnderwearSocksThighSR
     - LoadoutClothingUnderwearSocksStockings
+    # SCM-start
+    - LoadoutClothingUnderwearSocksWomanDetective
+    - LoadoutClothingUnderwearLongSocksStandard
+    - LoadoutClothingUnderwearSocksStockingsDamaged
+    - LoadoutClothingUnderwearSocksFishnetStockingsGreen
+    - LoadoutClothingUnderwearSocksFishnetStockingsRed
+    - LoadoutClothingUnderwearSocksFishnetStockingsYellow
+    # SCM-end
 
 
   fallbacks:
@@ -524,6 +532,44 @@
   price: 200
   equipment:
     socks: ClothingUnderwearSocksStockings
+
+# SCM-start
+- type: loadout
+  id: LoadoutClothingUnderwearSocksWomanDetective
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksWomanDetective
+
+- type: loadout
+  id: LoadoutClothingUnderwearLongSocksStandard
+  price: 200
+  equipment:
+    socks: ClothingUnderwearLongSocksStandard
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksStockingsDamaged
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksStockingsDamaged
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksFishnetStockingsGreen
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksFishnetStockingsGreen
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksFishnetStockingsRed
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksFishnetStockingsRed
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksFishnetStockingsYellow
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksFishnetStockingsYellow
+# SCM-end
 
 - type: loadout
   id: UsspLoadoutUwSocksCaptain

@@ -9,6 +9,7 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Collections;
+using Robust.Shared.Containers; // SCM
 using Robust.Shared.Timing;
 
 namespace Content.Server.Movement.Systems;
@@ -34,6 +35,10 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
         if (TryComp<ModsuitSocketsComponent>(pack, out var sockets) &&
             sockets.Sockets.TryGetValue("mod_jet", out var slot))
             return slot.Item;
+
+        // A suit's propellant cylinder is separate from the wearer's breathing tank.
+        if (Container.TryGetContainer(pack, "jetpack-fuel", out var fuel) && fuel is ContainerSlot cylinder)
+            return cylinder.ContainedEntity;
 
         return pack;
     }
@@ -99,7 +104,7 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
             // SCM-start
             if (FuelTank(uid) is not { } tankUid || !TryComp<GasTankComponent>(tankUid, out var gasTankComp))
             {
-                if (HasComp<ModsuitControllerComponent>(uid))
+                if (HasComp<ModsuitControllerComponent>(uid) || Container.TryGetContainer(uid, "jetpack-fuel", out _))
                     toDisable.Add((uid, comp));
                 continue;
             }

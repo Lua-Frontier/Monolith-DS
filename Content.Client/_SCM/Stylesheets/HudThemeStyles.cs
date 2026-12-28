@@ -194,18 +194,7 @@ public static class HudThemeStyles
 
         foreach (var accent in HudAccents.Tinted)
         {
-            var color = HudAccents.Of(accent);
-            var cls = HudAccents.Class(accent);
-            var shell = WindowFrame(color);
-            shell.SetContentMarginOverride(StyleBox.Margin.All, 10);
-            var header = Header(color, true);
-            header.SetContentMarginOverride(StyleBox.Margin.Vertical, 6);
-            rules.Add(Element<PanelContainer>().Class(DeadSpaceAHelpStyles.Shell).Class(cls)
-                .Prop(PanelContainer.StylePropertyPanel, shell));
-            rules.Add(Element<PanelContainer>().Class(DeadSpaceAHelpStyles.Header).Class(cls)
-                .Prop(PanelContainer.StylePropertyPanel, header));
-            rules.Add(Element<Label>().Class(DeadSpaceAHelpStyles.Title).Class(cls)
-                .Prop(Label.StylePropertyFontColor, color));
+            AHelpStyles.AddWindowRules(rules, accent); // SCM
         }
 
         rules.Add(new StyleRule(SelectorElement.Type(typeof(StripeBack)), new[]

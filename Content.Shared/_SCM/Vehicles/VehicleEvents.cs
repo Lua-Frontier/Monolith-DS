@@ -136,6 +136,11 @@ public readonly record struct VehicleCrashEvent(float Speed, System.Numerics.Vec
 [ByRefEvent]
 public record struct VehicleEngineStartAttemptEvent(EntityUid Driver, bool Cancelled = false);
 
+// SCM-start
+[ByRefEvent]
+public readonly record struct VehicleWaterLiftChangedEvent;
+// SCM-end
+
 [ByRefEvent]
 public record struct VehicleSeatsChangedEvent(EntityUid Occupant, VehicleSeatRole Role, bool Seated);
 

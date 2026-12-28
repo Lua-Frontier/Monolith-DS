@@ -22,9 +22,9 @@ tilemap:
   30: FloorMaintGridDark
   22: FloorMaintMonoSterile
   23: FloorMaintSterile
-  27: FloorPlanetDirtCrocus
-  28: FloorPlanetGrassCrocus
-  29: FloorPlanetGrassCrocusNoEdge
+  27: FloorPlanetDirtVerdansk
+  28: FloorPlanetGrassVerdansk
+  29: FloorPlanetGrassVerdanskNoEdge
   17: FloorPlastic
   20: FloorTechMaintDark
   14: FloorTechMaintSterile
@@ -226,17 +226,17 @@ entities:
             139: -15,-12
             140: -15,-13
         - node:
-            id: BushCrocusGreen2
+            id: BushVerdanskGreen2
             color: '#FFFFFFFF'
           decals:
             1069: 8,-4
         - node:
-            id: BushCrocusGreen6
+            id: BushVerdanskGreen6
             color: '#FFFFFFFF'
           decals:
             1070: 9,-2
         - node:
-            id: BushCrocusGreen8
+            id: BushVerdanskGreen8
             color: '#FFFFFFFF'
           decals:
             1074: 0,-12

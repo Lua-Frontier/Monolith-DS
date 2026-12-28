@@ -5,6 +5,7 @@ scm-vehicle-verb-take-seat = Сесть: { $seat }
 scm-vehicle-verb-switch-seat = Пересесть: { $seat }
 scm-vehicle-examine-integrity = Целостность корпуса: [color=lightgreen]{ $percent }%[/color].
 scm-vehicle-examine-wrecked = Корпус [color=red]разбит[/color] ({ $percent }%), машину нужно отремонтировать сваркой.
+scm-vehicle-examine-wrecked-no-repair = Корпус [color=red]разбит[/color] ({ $percent }%). Ремонт снаружи невозможен.
 scm-vehicle-turret-take = Взять управление турелью
 scm-vehicle-turret-release = Отпустить турель
 scm-vehicle-turret-hands = Для управления турелью освободите обе руки.

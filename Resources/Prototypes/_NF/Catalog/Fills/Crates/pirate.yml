@@ -8,7 +8,7 @@
     contents:
       - id: ClothingNeckCloakPirateCap
       - id: Cutlass # Frontier EnergyCutlass<Cutlass
-      - id: ClothingHeadsetAltFreelancer # Frontier
+      # SCM - без гарнитуры Авангарда
 
 - type: entity
   id: CratePirateChest

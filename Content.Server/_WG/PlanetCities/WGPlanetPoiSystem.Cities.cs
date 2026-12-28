@@ -4,12 +4,15 @@ using System.Threading.Tasks;
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server._WG.Caverns;
 using Content.Server._WG.PlanetCities;
+using Content.Server._WG.PlanetMap; // SCM
 using Content.Server._WG.Planets;
 using Content.Server.Station.Systems;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.PlanetCities;
+using Content.Shared._WG.PlanetMap; // SCM
 using Content.Shared.Maps;
+using Content.Shared.Mining.Components; // SCM
 using Content.Shared._WG.PlanetPois;
 using Content.Shared.Damage.Components;
 using Content.Shared.Light.Components;
@@ -44,8 +47,11 @@ public sealed partial class WGPlanetPoiSystem
     /// <param name="Paved">Tiles of an entrance road, where nothing solid of <paramref name="Deferred"/> may stand.</param>
     private sealed record CityLevel(int Depth, ResPath Path, EntityUid Staging, Entity<MapGridComponent> Grid, List<DeferredSpawn> Deferred, HashSet<Vector2i> Paved);
 
+    // SCM-start
     /// <summary>A city with its spot on the world held: its station, its entry for placement and roads, and its footprint.</summary>
-    private sealed record CityPlan(WGFixedCityPrototype City, StationConfig Config, WGPlanetPoiEntry Entry, Box2i Footprint, Vector2i Origin, Box2i Reservation, List<Vector2i> Approaches);
+    private sealed record CityPlan(WGFixedCityPrototype City, StationConfig Config, WGPlanetPoiEntry Entry, Box2i Footprint,
+        Vector2i Origin, Box2i Reservation, List<Vector2i> Approaches, List<WGFixedCityEntrance> Entrances);
+    // SCM-end
 
     /// <summary>Resumes on a later tick, so a city is built a level at a time rather than in one long tick.</summary>
     private Task NextTick() => _preload.NextTick();
@@ -145,6 +151,7 @@ public sealed partial class WGPlanetPoiSystem
 
         var footprint = city.Footprint;
         var sockets = new List<WGPlanetPoiSocket>();
+        var entrances = new List<WGFixedCityEntrance>(); // SCM
         foreach (var entrance in city.Entrances)
         {
             if (!Contains(footprint, entrance.Start))
@@ -161,6 +168,7 @@ public sealed partial class WGPlanetPoiSystem
             }
 
             sockets.Add(new WGPlanetPoiSocket { Offset = edge, Direction = entrance.Direction });
+            entrances.Add(entrance); // SCM
         }
 
         var entry = new WGPlanetPoiEntry
@@ -178,11 +186,29 @@ public sealed partial class WGPlanetPoiSystem
             },
         };
 
-        if (!TryOrigin((ground, biome), centre, radius, table, entry, footprint, reserved, entranceBoxes, out var origin))
+        // SCM-start: keep the full road clearance around the city even when only one approach fits.
+        var placed = TryOrigin((ground, biome), centre, radius, table, entry, footprint, reserved, entranceBoxes, out var origin);
+        if (!placed && table.Roads != null && sockets.Count > 1)
+        {
+            for (var i = 0; i < sockets.Count; i++)
+            {
+                entry.Sockets = new List<WGPlanetPoiSocket> { sockets[i] };
+                if (!TryOrigin((ground, biome), centre, radius, table, entry, footprint, reserved, entranceBoxes, out origin))
+                    continue;
+
+                entrances = new List<WGFixedCityEntrance> { entrances[i] };
+                placed = true;
+                Log.Warning($"{city.ID} fits only with a single approach at {sockets[i].Offset}.");
+                break;
+            }
+        }
+
+        if (!placed)
         {
             Log.Warning($"No room for {city.ID} on {ToPrettyString(ground)}; the city is left out.");
             return null;
         }
+        // SCM-end
 
         var reservation = Translate(footprint, origin);
         reserved.Add(PlacementBounds(reservation, entry, table.Roads));
@@ -191,7 +217,7 @@ public sealed partial class WGPlanetPoiSystem
         if (table.Roads is { } roads)
         {
             var clearance = roads.Width / 2 + roads.ShoulderWidth + 1;
-            foreach (var socket in sockets)
+            foreach (var socket in entry.Sockets) // SCM
             {
                 var direction = Direction(socket.Direction);
                 for (var step = 1; step <= clearance * 2 + 1; step++)
@@ -205,7 +231,7 @@ public sealed partial class WGPlanetPoiSystem
         }
 
         _biome.WgPinTiles((ground, biome), Tiles(reservation).Concat(approaches).ToList());
-        return new CityPlan(city, config, entry, footprint, origin, reservation, approaches);
+        return new CityPlan(city, config, entry, footprint, origin, reservation, approaches, entrances); // SCM
     }
 
     /// <summary>Loads every level the world has a layer for, swaps and clears what the city asks and cuts its entrances.</summary>
@@ -255,7 +281,7 @@ public sealed partial class WGPlanetPoiSystem
         if (levels.FirstOrDefault(level => level.Depth == 0) is not { } groundLevel)
             return false;
 
-        foreach (var entrance in city.Entrances)
+        foreach (var entrance in plan.Entrances) // SCM
         {
             CutEntrance(groundLevel.Grid, plan.Footprint, entrance, groundLevel.Paved);
         }
@@ -464,7 +490,7 @@ public sealed partial class WGPlanetPoiSystem
     }
 
     /// <summary>Paves a straight road from the start tile to the footprint's edge, clearing what blocks it.</summary>
-    private void CutEntrance(Entity<MapGridComponent> grid, Box2i footprint, WGFixedCityEntrance entrance, HashSet<Vector2i> paved)
+    internal void CutEntrance(Entity<MapGridComponent> grid, Box2i footprint, WGFixedCityEntrance entrance, HashSet<Vector2i> paved) // SCM
     {
         if (!Contains(footprint, entrance.Start) || entrance.Width < 1 || entrance.Width % 2 == 0)
         {
@@ -485,14 +511,17 @@ public sealed partial class WGPlanetPoiSystem
                 var cell = position + side * offset;
                 cells.Add((cell, tile));
                 paved.Add(cell);
-                var anchored = _maps.GetAnchoredEntities(grid.Owner, grid.Comp, cell);
-                while (anchored.MoveNext(out var uid))
-                {
-                    if (TryComp<Robust.Shared.Physics.Components.PhysicsComponent>(uid, out var body) && body.Hard && body.CanCollide)
-                        blockers.Add(uid.Value);
-                }
             }
         }
+
+        // SCM-start: trees and rocks can be static without anchors. On the staging grid, check their origins directly.
+        var children = Transform(grid).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (paved.Contains(Transform(child).LocalPosition.Floored()) && BlocksVehicle(child))
+                blockers.Add(child);
+        }
+        // SCM-end
 
         foreach (var blocker in blockers)
         {
@@ -519,8 +548,14 @@ public sealed partial class WGPlanetPoiSystem
         List<uint> createdDecals,
         HashSet<Vector2i> changed)
     {
-        var (city, config, entry, footprint, origin, reservation, _) = plan;
+        var (city, config, entry, footprint, origin, reservation, _, _) = plan; // SCM
         var siteTiles = new HashSet<Vector2i>();
+        // SCM-start
+        var streetTypes = city.Entrances.Select(entrance => (int) _tiles[entrance.Tile].TileId).ToHashSet();
+        if (table.Roads is { } roads)
+            streetTypes.Add(_tiles[roads.Tile].TileId);
+        var streets = new List<Vector2i>();
+        // SCM-end
         // A floor is under cover wherever any level above it has a tile: the separate grids of the upper levels don't
         // roof what is below them the way a planet's own layers do.
         var tilesByDepth = levels.ToDictionary(level => level.Depth, level => SCMOpaqueLevelTiles(level.Grid)); // SCM
@@ -530,7 +565,16 @@ public sealed partial class WGPlanetPoiSystem
             if (TerminatingOrDeleted(ground))
                 return new HashSet<Vector2i>();
 
-            var tiles = LevelTiles(level.Grid).Select(tile => tile + origin).ToHashSet();
+            // SCM-start: collect the street surface during the existing scan, after tile swaps and entrance cuts.
+            var tiles = new HashSet<Vector2i>();
+            foreach (var tile in _maps.GetAllTiles(level.Grid.Owner, level.Grid.Comp))
+            {
+                var position = tile.GridIndices + origin;
+                tiles.Add(position);
+                if (level.Depth == 0 && streetTypes.Contains(tile.Tile.TypeId))
+                    streets.Add(position);
+            }
+            // SCM-end
             var roofs = LevelRoofs(level.Grid);
             foreach (var (depth, higher) in tilesByDepth)
             {
@@ -586,6 +630,11 @@ public sealed partial class WGPlanetPoiSystem
             return new HashSet<Vector2i>();
 
         var stairwells = OpenStairwells(ground, grid, floors, out var scmOpenings); // SCM
+        // SCM-start: include authored single-storey roofs before the lighting pass replaces them.
+        List<WGPlanetMapBuildingBlock> buildings;
+        using (_preload.Time($"mapping {city.ID}'s buildings"))
+            buildings = ScannerBuildings(floors, streetTypes, streets);
+        // SCM-end
         _scmCityRoofs.RecalculateCity(floors.Select(floor => (floor.Depth, floor.Grid.Owner, floor.Tiles, floor.Indoor))); // SCM
         var site = new WGPlanetPoiSite
         {
@@ -594,6 +643,8 @@ public sealed partial class WGPlanetPoiSystem
             Origin = origin,
             Bounds = reservation,
             TileCount = siteTiles.Count,
+            StreetBlocks = WGPlanetMapGeometry.StreetBlocks(streets), // SCM
+            Buildings = buildings, // SCM
             Connection = entry.Connection,
             Expeditions = false,
             Difficulty = table.Difficulty,
@@ -603,21 +654,7 @@ public sealed partial class WGPlanetPoiSystem
         };
 
         if (table.Roads != null && entry.Connection != WGPlanetPoiConnection.Isolated)
-        {
-            try
-            {
-                site.Sockets = ResolveSockets(ground, grid, entry, site, siteTiles, table.Roads, initialPins, centre, radius - 1, table.CentreClear);
-                if (entry.Connection == WGPlanetPoiConnection.Through)
-                    ValidateThrough(ground, grid, site, siteTiles);
-            }
-            catch (InvalidOperationException error)
-            {
-                Log.Warning($"{city.ID} on {ToPrettyString(ground)} stays off the roads: {error.Message}");
-                site.Sockets = new List<WGPlanetRoadSocket>();
-                site.AccessPaths.Clear();
-                site.Connection = WGPlanetPoiConnection.Isolated;
-            }
-        }
+            ResolveSiteRoads(ground, grid, entry, site, siteTiles, table.Roads, initialPins, centre, radius - 1, table.CentreClear); // SCM
 
         var middle = new Vector2i((reservation.Left + reservation.Right) / 2, (reservation.Bottom + reservation.Top) / 2);
         site.Signal = SpawnSignal(ground, orbit, middle, entry, table);
@@ -664,6 +701,60 @@ public sealed partial class WGPlanetPoiSystem
         Log.Info($"Built {city.ID} on {ToPrettyString(ground)} at {origin}, {levels.Count} levels.");
         return siteTiles.Union(stairwells).Union(scmOpenings).ToHashSet(); // SCM
     }
+
+    // SCM-start
+    private List<WGPlanetMapBuildingBlock> ScannerBuildings(List<CityFloor> floors, HashSet<int> streetTypes, List<Vector2i> streets)
+    {
+        // Work downwards. A plateau hides passages below it but does not add height to a house on top.
+        var buried = new HashSet<Vector2i>();
+        var heights = new Dictionary<Vector2i, int>();
+        foreach (var floor in floors.OrderByDescending(floor => floor.Depth))
+        {
+            if (floor.Depth < 0)
+                break;
+
+            var walls = new HashSet<Vector2i>();
+            var rooms = new HashSet<Vector2i>();
+            foreach (var index in floor.Tiles)
+            {
+                if (buried.Contains(index) || !_maps.TryGetTile(floor.Grid.Comp, index, out var tile))
+                    continue;
+
+                if (streetTypes.Contains(tile.TypeId))
+                {
+                    buried.Add(index);
+                    continue;
+                }
+
+                foreach (var entity in _maps.GetAnchoredEntities(floor.Grid.Owner, floor.Grid.Comp, index))
+                {
+                    if (!_scmCityRoofs.IsSupport(entity))
+                        continue;
+
+                    // Mineable rock has the Wall tag too, even where it stands on concrete.
+                    if (HasComp<MiningScannerViewableComponent>(entity))
+                        buried.Add(index);
+                    else
+                        walls.Add(index);
+                    break;
+                }
+
+                // A window can stand on grass. Keep the facade but mask whatever is under the soil.
+                if (_tiles[tile.TypeId] is ContentTileDefinition { IsSubFloor: true, Indestructible: true })
+                    buried.Add(index);
+                else if (floor.Indoor.Contains(index) && !walls.Contains(index) && !buried.Contains(index))
+                    rooms.Add(index);
+            }
+
+            WGPlanetMapGeometry.AddStorey(heights, rooms, walls);
+        }
+
+        // Keep the road continuous under glazed walkways without cutting rooms before enclosure checks.
+        foreach (var street in streets)
+            heights.Remove(street);
+        return WGPlanetMapGeometry.BuildingBlocks(heights);
+    }
+    // SCM-end
 
     /// <summary>
     /// Keeps open the street's holes over stairs on the level below: pinned empty, or the biome would grow its ground
@@ -819,8 +910,7 @@ public sealed partial class WGPlanetPoiSystem
             var spawned = Spawn(proto, new EntityCoordinates(target, position + origin));
             if (rotation != Angle.Zero)
                 _transform.SetLocalRotation(spawned, rotation);
-            if (level.Paved.Contains(position.Floored())
-                && TryComp<Robust.Shared.Physics.Components.PhysicsComponent>(spawned, out var body) && body.Hard && body.CanCollide)
+            if (level.Paved.Contains(position.Floored()) && BlocksVehicle(spawned)) // SCM
             {
                 Del(spawned);
                 continue;

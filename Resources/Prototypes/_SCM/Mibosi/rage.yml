@@ -1,0 +1,20 @@
+- type: entity
+  id: ActionMibosiRage
+  name: Blood Rage
+  description: Move and strike faster, hit harder, regenerate and take reduced damage for 25 seconds. The shield and reflector stay active.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 25
+    icon: { sprite: _SCM/Mibosi/actions.rsi, state: rage }
+    itemIconStyle: NoItem
+    event: !type:MibosiRageEvent
+
+- type: entity
+  parent: EffectSparks
+  id: EffectMibosiSparks
+  name: dying embers
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#ff3b22"

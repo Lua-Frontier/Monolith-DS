@@ -6,6 +6,7 @@
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Gravity;
+using Content.Server.Salvage.Expeditions; // SCM
 using Content.Server._SCM.Planets; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
@@ -794,6 +795,13 @@ public sealed partial class CEZLevelsSystem
     {
         if (!TryComp<MapGridComponent>(mapUid, out var mapGrid))
             return false;
+
+        // SCM-start
+        // A rectangular deck can cover every surface tile in its bounding box.
+        if (TryComp<SalvageExpeditionComponent>(mapUid, out var expedition)
+            && expedition.Shuttle == grid.Owner && expedition.CoveredGround.Count != 0)
+            return true;
+        // SCM-end
 
         // SCM: a city floor has edges, so it holds a hull only under the hull's own tiles, not its bounding box
         if (HasComp<Content.Shared._WG.PlanetCities.WGPlanetCityGridComponent>(mapUid))

@@ -90,7 +90,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        UseDeadSpaceMenuStyle(); // SCM
+        UseSCMMenuStyle(); // SCM
         Content.Client.Stylesheets.ConsoleStyles.Caps(this); // SCM
         InitializeCameras(); // SCM
         CameraBar.Visible = false; // SCM

@@ -44,8 +44,8 @@ public sealed partial class GraphicsTab : Control
         Control.AddOption(new Content.Client._SCM.Options.OptionUIScale(Control, _cfg, UIScaleAutoCheckBox, UIScaleSlider));
         // SCM-end
 
-        var vpStretch = Control.AddOptionCheckBox(CCVars.ViewportStretch, ViewportStretchCheckBox);
         // SCM-start
+        Control.AddOptionCheckBox(CCVars.ViewportStretch, ViewportStretchCheckBox);
         Control.AddOptionDropDown(
             CCVars.ViewportScalingFilterMode,
             DropDownFilterMode,
@@ -53,17 +53,14 @@ public sealed partial class GraphicsTab : Control
                 new OptionDropDownCVar<string>.ValueOption("nearest", Loc.GetString("ui-options-filter-nearest")),
                 new OptionDropDownCVar<string>.ValueOption("bilinear", Loc.GetString("ui-options-filter-bilinear")),
             ]);
+        Control.AddOptionCheckBox(CCVars.ViewportVerticalFit, ViewportVerticalFitCheckBox);
         // SCM-end
-        var vpVertFit = Control.AddOptionCheckBox(CCVars.ViewportVerticalFit, ViewportVerticalFitCheckBox);
         Control.AddOptionSlider(
             CCVars.ViewportFixedScaleFactor,
             ViewportScaleSlider,
             1,
             5,
             (_, value) => Loc.GetString("ui-options-vp-scale-value", ("scale", value)));
-
-        vpStretch.ImmediateValueChanged += _ => UpdateViewportSettingsVisibility();
-        vpVertFit.ImmediateValueChanged += _ => UpdateViewportSettingsVisibility();
 
         Control.AddOptionSlider(
             CCVars.ViewportWidth,
@@ -138,6 +135,7 @@ public sealed partial class GraphicsTab : Control
         AddEffect(SCMCVars.ShaderFire, ShaderFireCheckBox, "ui-options-scm-shader-fire-summary");
         AddEffect(SCMCVars.PuddleFlames, PuddleFlamesCheckBox, "ui-options-scm-puddle-flames-summary");
         // Reset and reload assign Pressed directly without firing OnToggled.
+        Control.StateUpdated += UpdateViewportSettingsVisibility;
         Control.StateUpdated += UpdateGlowSettingsVisibility;
         // SCM-end
 
@@ -147,7 +145,6 @@ public sealed partial class GraphicsTab : Control
         _cfg.OnValueChanged(CCVars.ViewportMaximumWidth, _ => UpdateViewportWidthRange());
 
         UpdateViewportWidthRange();
-        UpdateViewportSettingsVisibility();
     }
 
     // SCM-start

@@ -25,15 +25,25 @@ public sealed partial class DungeonJob
         // There's a lot of ways you could do this.
         // For now we'll just connect every LV cable in the dungeon.
         var cableTiles = new HashSet<Vector2i>();
-        var allTiles = new HashSet<Vector2i>(dungeon.CorridorTiles);
+        // SCM-start
+        var allTiles = new HashSet<Vector2i>(dungeon.CorridorTiles.Count + dungeon.RoomTiles.Count +
+                                             dungeon.RoomExteriorTiles.Count + dungeon.CorridorExteriorTiles.Count);
+        allTiles.UnionWith(dungeon.CorridorTiles);
+        // SCM-end
         allTiles.UnionWith(dungeon.RoomTiles);
         allTiles.UnionWith(dungeon.RoomExteriorTiles);
         allTiles.UnionWith(dungeon.CorridorExteriorTiles);
         var nodeQuery = _entManager.GetEntityQuery<NodeContainerComponent>();
 
         // Gather existing nodes
+        var visited = 0; // SCM
         foreach (var tile in allTiles)
         {
+            // SCM-start
+            if (_expedition && ++visited % 128 == 0)
+                await SuspendDungeon();
+            // SCM-end
+
             var anchored = _maps.GetAnchoredEntities(_gridUid, _grid, tile);
 
             while (anchored.MoveNext(out var anc))
@@ -64,32 +74,39 @@ public sealed partial class DungeonJob
         var remaining = new HashSet<Vector2i>(startNodes);
         var frontier = new PriorityQueue<Vector2i, float>();
         frontier.Enqueue(start, 0f);
-        var cameFrom = new Dictionary<Vector2i, Vector2i>();
-        var costSoFar = new Dictionary<Vector2i, float>();
-        var lastDirection = new Dictionary<Vector2i, Direction>();
-        costSoFar[start] = 0f;
-        lastDirection[start] = Direction.Invalid;
+        // SCM-start
+        // A root has no incoming direction. Keep the route and cost in one entry per tile.
+        var paths = new Dictionary<Vector2i, (Vector2i From, float Cost, Direction Direction)>(allTiles.Count)
+        {
+            [start] = (default, 0f, Direction.Invalid),
+        };
+        // SCM-end
 
         while (remaining.Count > 0)
         {
+            // SCM-start
+            if (_expedition && ++visited % 128 == 0)
+                await SuspendDungeon();
+            // SCM-end
+
             if (frontier.Count == 0)
             {
                 var newStart = remaining.First();
                 frontier.Enqueue(newStart, 0f);
-                costSoFar[newStart] = 0f; // SCM
-                lastDirection[newStart] = Direction.Invalid;
+                paths[newStart] = (default, 0f, Direction.Invalid); // SCM
             }
 
             var node = frontier.Dequeue();
+            var path = paths[node]; // SCM
 
             if (remaining.Remove(node))
             {
                 var weh = node;
 
-                while (cameFrom.TryGetValue(weh, out var receiver))
+                while (paths.TryGetValue(weh, out var link) && link.Direction != Direction.Invalid) // SCM
                 {
                     cableTiles.Add(weh);
-                    weh = receiver;
+                    weh = link.From; // SCM
 
                     if (weh == start)
                         break;
@@ -106,10 +123,14 @@ public sealed partial class DungeonJob
                 var dir = (Direction) (i * 2);
 
                 var neighbor = node + dir.ToIntVec();
+                // SCM-start
+                if (_expeditionDepth == 0 && dungeon.StairLandings.Contains(neighbor))
+                    continue;
+                // SCM-end
                 var tileCost = 1f;
 
                 // Prefer straight lines.
-                if (lastDirection[node] != dir)
+                if (path.Direction != dir) // SCM
                 {
                     tileCost *= 1.1f;
                 }
@@ -125,20 +146,21 @@ public sealed partial class DungeonJob
                     tileCost *= 20f;
                 }
 
-                var gScore = costSoFar[node] + tileCost;
+                // SCM-start
+                var gScore = path.Cost + tileCost;
 
-                if (costSoFar.TryGetValue(neighbor, out var nextValue) && gScore >= nextValue)
+                if (paths.TryGetValue(neighbor, out var next) && gScore >= next.Cost)
                 {
                     continue;
                 }
 
-                cameFrom[neighbor] = node;
-                costSoFar[neighbor] = gScore;
-                lastDirection[neighbor] = dir;
+                paths[neighbor] = (node, gScore, dir);
+                // SCM-end
                 frontier.Enqueue(neighbor, gScore);
             }
         }
 
+        var spawned = 0; // SCM
         foreach (var tile in cableTiles)
         {
             if (reservedTiles.Contains(tile))
@@ -163,6 +185,10 @@ public sealed partial class DungeonJob
                 continue;
 
             _entManager.SpawnEntity(ent, _maps.GridTileToLocal(_gridUid, _grid, tile));
+            // SCM-start
+            if (_expedition && ++spawned % 8 == 0)
+                await SuspendDungeon();
+            // SCM-end
         }
     }
 }

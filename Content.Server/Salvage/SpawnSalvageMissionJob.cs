@@ -41,6 +41,15 @@ using Robust.Shared.GameObjects;
 using Content.Shared._Crescent.SpaceBiomes;
 using Content.Server._SCM.Salvage; // SCM
 using Content.Shared._SCM.Rng; // SCM
+using Content.Server._CE.ZLevels.Core; // SCM
+using Content.Server._Mono.Cleanup; // SCM
+using Content.Shared.Doors.Components; // SCM
+using Content.Shared.Procedural.PostGeneration; // SCM
+// SCM-start
+using Content.Server._WG.PlanetPois;
+using Content.Shared._SCM.Salvage;
+using Content.Shared._WG.Planets;
+// SCM-end
 
 namespace Content.Server.Salvage;
 
@@ -50,7 +59,6 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
     private readonly IEntityManager _entManager;
     private readonly IGameTiming _timing;
-    private readonly SharedMapSystem _mapManager;
     private readonly IPrototypeManager _prototypeManager;
     private readonly AnchorableSystem _anchorable;
     private readonly BiomeSystem _biome;
@@ -60,8 +68,10 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
     private readonly ShuttleSystem _shuttle;
     private readonly StationSystem _stationSystem;
     private readonly SalvageSystem _salvage;
-    private readonly SharedTransformSystem _xforms;
     private readonly SharedMapSystem _map;
+    private readonly EntityUid _shuttleUid; // SCM
+    private readonly SalvageMission _mission; // SCM
+    private readonly bool _twoLevels; // SCM
 
     public readonly EntityUid Station;
     public readonly EntityUid? CoordinatesDisk;
@@ -80,6 +90,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
     private const float StartupTime = 5.5f;
     private const float HyperSpaceTime = 50f;
 
+    // SCM-start
     public SpawnSalvageMissionJob(
         double maxTime,
         IEntityManager entManager,
@@ -94,16 +105,17 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         StationSystem stationSystem,
         MetaDataSystem metaData,
         SalvageSystem salvage,
-        SharedTransformSystem xform,
-        SharedMapSystem map,
         EntityUid station,
+        EntityUid shuttleUid,
         EntityUid? coordinatesDisk,
         SalvageMissionParams missionParams,
+        SalvageMission mission,
+        bool zLevels,
         CancellationToken cancellation = default) : base(maxTime, cancellation)
     {
         _entManager = entManager;
         _timing = timing;
-        _mapManager = mapManager;
+        _map = mapManager;
         _prototypeManager = protoManager;
         _anchorable = anchorable;
         _biome = biome;
@@ -113,8 +125,9 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         _stationSystem = stationSystem;
         _metaData = metaData;
         _salvage = salvage;
-        _xforms = xform;
-        _map = map;
+        _shuttleUid = shuttleUid;
+        _mission = mission;
+        _twoLevels = zLevels && mission.Mission != SalvageMissionType.Mining;
         Station = station;
         CoordinatesDisk = coordinatesDisk;
         _missionParams = missionParams;
@@ -122,47 +135,63 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
     protected override async Task<bool> Process()
     {
-        // Frontier: gracefully handle expedition failures
-        bool success = true;
-        string? errorStackTrace = null;
+        var success = false;
         try
         {
-            await InternalProcess().ContinueWith((t) => { success = false; errorStackTrace = t.Exception?.InnerException?.StackTrace; }, TaskContinuationOptions.OnlyOnFaulted);
+            success = await InternalProcess();
+        }
+        catch (OperationCanceledException)
+        {
+            // The station or the round ended during generation.
+        }
+        catch (Exception e)
+        {
+            Logger.GetSawmill("salvage").Error($"Expedition {_missionParams.Seed} failed: {e}");
         }
         finally
         {
-            ExpeditionSpawnCompleteEvent ev = new(Station, success, _missionParams.Index);
-            _entManager.EventBus.RaiseLocalEvent(Station, ev);
-            if (errorStackTrace != null)
-                Logger.GetSawmill("salvage").Error($"Expedition generation failed with exception: {errorStackTrace}!");
-            if (!success)
-            {
-                // Invalidate station, expedition cancellation will be handled by task handler
-                if (_entManager.TryGetComponent<SalvageExpeditionComponent>(mapUid, out var salvage))
-                    salvage.Station = EntityUid.Invalid;
+            if (!success && _entManager.EntityExists(mapUid))
+                _salvage.DiscardExpedition(mapUid);
 
-                _entManager.QueueDeleteEntity(mapUid);
-            }
+            if (!Cancellation.IsCancellationRequested && _entManager.EntityExists(Station))
+                _entManager.EventBus.RaiseLocalEvent(Station, new ExpeditionSpawnCompleteEvent(Station, success, _missionParams.Index));
         }
+
         return success;
-        // End Frontier: gracefully handle expedition failures
     }
 
-    private async Task<bool> InternalProcess() // Frontier: make process an internal function (for a try block indenting an entire), add "out EntityUid mapUid" param
+    private bool CanDepart()
     {
-        Logger.GetSawmill("salvage").Debug($"Spawning salvage mission with seed {_missionParams.Seed}");
+        return !Cancellation.IsCancellationRequested &&
+               _entManager.TryGetComponent<SalvageExpeditionDataComponent>(Station, out var data) &&
+               data.ActiveMission == _missionParams.Index &&
+               _entManager.TryGetComponent<StationDataComponent>(Station, out var station) &&
+               _stationSystem.GetLargestGrid((Station, station)) == _shuttleUid &&
+               _entManager.HasComponent<ShuttleComponent>(_shuttleUid) &&
+               !_entManager.IsQueuedForDeletion(_shuttleUid) &&
+               !_entManager.HasComponent<FTLComponent>(_shuttleUid) &&
+               !_shuttle.WgRefusesFtlDeparture(_shuttleUid);
+    }
+
+    private async Task<bool> InternalProcess()
+    {
+        if (!CanDepart())
+            return false;
+
+        var mission = _mission;
         var config = _missionParams.MissionType;
+        // SCM-end
         mapUid = _map.CreateMap(out var mapId, runMapInit: false); // Frontier: remove "var"
-        MetaDataComponent? metadata = null;
         var grid = _entManager.EnsureComponent<MapGridComponent>(mapUid);
         var random = new Random(_missionParams.Seed);
         var destComp = _entManager.AddComponent<FTLDestinationComponent>(mapUid);
         destComp.BeaconsOnly = true;
         destComp.RequireCoordinateDisk = true;
         destComp.Enabled = true;
-        _metaData.SetEntityName(
-            mapUid,
-            _entManager.System<SharedSalvageSystem>().GetFTLName(_prototypeManager.Index<LocalizedDatasetPrototype>(NamesBorerId), _missionParams.Seed));
+        // SCM-start
+        var name = _salvage.GetFTLName(_prototypeManager.Index<LocalizedDatasetPrototype>(NamesBorerId), _missionParams.Seed);
+        _metaData.SetEntityName(mapUid, name);
+        // SCM-end
         _entManager.AddComponent<FTLBeaconComponent>(mapUid);
 
         // Saving the mission mapUid to a CD is made optional, in case one is somehow made in a process without a CD entity
@@ -173,192 +202,230 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
             _entManager.Dirty(CoordinatesDisk.Value, cd);
         }
 
-        // Setup mission configs
-        // As we go through the config the rating will deplete so we'll go for most important to least important.
-
-        var mission = _entManager.System<SharedSalvageSystem>()
-            .GetMission(_missionParams.MissionType, _missionParams.Difficulty, _missionParams.Seed);
-
-        var missionWeather = _prototypeManager.Index<SalvageWeatherMod>(mission.Weather);
+        // SCM-start
         var missionBiome = _prototypeManager.Index<SalvageBiomeModPrototype>(mission.Biome);
-        BiomeComponent? biome = null;
-
         if (missionBiome.BiomePrototype != null)
         {
-            biome = _entManager.AddComponent<BiomeComponent>(mapUid);
-            var biomeSystem = _entManager.System<BiomeSystem>();
-            biomeSystem.SetTemplate(mapUid, biome, _prototypeManager.Index<BiomeTemplatePrototype>(missionBiome.BiomePrototype));
-            biomeSystem.SetSeed(mapUid, biome, mission.Seed);
+            var biome = _entManager.AddComponent<BiomeComponent>(mapUid);
+            _biome.SetTemplate(mapUid, biome, _prototypeManager.Index<BiomeTemplatePrototype>(missionBiome.BiomePrototype));
+            _biome.SetSeed(mapUid, biome, mission.Seed);
             _entManager.Dirty(mapUid, biome);
-
-            // Gravity
-            var gravity = _entManager.EnsureComponent<GravityComponent>(mapUid);
-            gravity.Enabled = true;
-            _entManager.Dirty(mapUid, gravity, metadata);
-
-            // Atmos
-            var air = _prototypeManager.Index<SalvageAirMod>(mission.Air);
-            // copy into a new array since the yml deserialization discards the fixed length
-            var moles = new float[Atmospherics.AdjustedNumberOfGases];
-            air.Gases.CopyTo(moles, 0);
-            var atmos = _entManager.EnsureComponent<MapAtmosphereComponent>(mapUid);
-            _entManager.System<AtmosphereSystem>().SetMapSpace(mapUid, air.Space, atmos);
-            _entManager.System<AtmosphereSystem>().SetMapGasMixture(mapUid, new GasMixture(moles, mission.Temperature), atmos);
-
-            if (!air.Space)
-            {
-                var weather = _entManager.EnsureComponent<WeatherComponent>(mapUid);
-                _entManager.System<WeatherSystem>().SetWeather(mapId, _prototypeManager.Index<WeatherPrototype>(missionWeather.WeatherPrototype), null);
-                _entManager.Dirty(mapUid, weather);
-            }
-
-            if (mission.Color != null)
-            {
-                var lighting = _entManager.EnsureComponent<MapLightComponent>(mapUid);
-                lighting.AmbientLightColor = mission.Color.Value;
-                _entManager.Dirty(mapUid, lighting);
-            }
         }
 
-        _mapManager.InitializeMap(mapId);
-        _mapManager.SetPaused(mapId, true);
-
-        // Setup expedition
+        // Register each map with its owner before any initialization or asynchronous generation.
         var expedition = _entManager.AddComponent<SalvageExpeditionComponent>(mapUid);
-        expedition.Station = Station;
-        expedition.EndTime = _timing.CurTime + mission.Duration;
+        expedition.Shuttle = _shuttleUid;
+        expedition.Generating = _twoLevels;
         expedition.MissionParams = _missionParams;
         expedition.Difficulty = _missionParams.Difficulty;
         expedition.Rewards = mission.Rewards.ConvertAll(r => new EntProtoId(r));
 
-        // On Frontier, we cant share our locations it breaks ftl in a bad bad way
-        // Don't want consoles to have the incorrect name until refreshed.
-        /*var ftlUid = _entManager.CreateEntityUninitialized("FTLPoint", new EntityCoordinates(mapUid, grid.TileSizeHalfVector));
-        _metaData.SetEntityName(ftlUid, SharedSalvageSystem.GetFTLName(_prototypeManager.Index<DatasetPrototype>("NamesBorer"), _missionParams.Seed));
-        _entManager.InitializeAndStartEntity(ftlUid);*/
-
-        // so we just gunna yeet them there instead why not. they chose this life.
-        /*var stationData = _entManager.GetComponent<StationDataComponent>(Station);
-        var shuttleUid = _stationSystem.GetLargestGrid(stationData);
-        if (shuttleUid is { Valid : true } vesselUid)
+        var air = _prototypeManager.Index<SalvageAirMod>(mission.Air);
+        SetEnvironment(mapUid, air);
+        if (!air.Space && missionBiome.BiomePrototype != null)
         {
-            var shuttle = _entManager.GetComponent<ShuttleComponent>(vesselUid);
-            _shuttle.FTLToCoordinates(vesselUid, shuttle, new EntityCoordinates(mapUid, Vector2.Zero), 0f, 5.5f, 50f);
-        }*/
+            var weather = _entManager.EnsureComponent<WeatherComponent>(mapUid);
+            var mod = _prototypeManager.Index<SalvageWeatherMod>(mission.Weather);
+            _weather.SetWeather(mapId, _prototypeManager.Index<WeatherPrototype>(mod.WeatherPrototype), null);
+            _entManager.Dirty(mapUid, weather);
+        }
 
-        var landingPadRadius = 4; // Frontier: 24<4 - using this as a margin (4-16), not a radius
-        var minDungeonOffset = landingPadRadius + 4;
-
-        // We'll use the dungeon rotation as the spawn angle
-        var dungeonRotation = _dungeon.GetDungeonRotation(_missionParams.Seed);
-
-        Dungeon dungeon = default!; // Frontier: explicitly type as Dungeon
-
-        Vector2 dungeonOffset = new Vector2(); // Frontier: needed for dungeon offset
-        if (config != SalvageMissionType.Mining) // Frontier: why?
+        if (_twoLevels)
         {
-            var maxDungeonOffset = minDungeonOffset + 12;
-            var dungeonOffsetDistance = minDungeonOffset + (maxDungeonOffset - minDungeonOffset) * SeededRandom.NextFloat(random); // SCM
-            dungeonOffset = new Vector2(0f, dungeonOffsetDistance);
-            dungeonOffset = dungeonRotation.RotateVec(dungeonOffset);
+            await SuspendIfOutOfTime();
+            if (!Ready(expedition, false))
+                return false;
+
+            var lower = _map.CreateMap(out _, runMapInit: false);
+            expedition.Basement = lower;
+            _entManager.AddComponent<SalvageExpeditionBasementComponent>(lower).Surface = mapUid;
+            _metaData.SetEntityName(lower, $"{name} (-1)");
+            _entManager.EnsureComponent<MapGridComponent>(lower).CanSplit = false;
+            grid.CanSplit = false;
+            SetEnvironment(lower, air);
+
+            var sky = _map.CreateMap(out _, runMapInit: false);
+            expedition.Airspace = sky;
+            _entManager.AddComponent<SalvageExpeditionAirspaceComponent>(sky).Surface = mapUid;
+            _metaData.SetEntityName(sky, $"{name} (+1)");
+            SetEnvironment(sky, air);
+
+            var levels = _entManager.System<CEZLevelsSystem>();
+            var network = levels.CreateMapNetwork();
+            expedition.Network = network.Owner;
+            if (!levels.TryAddMapsIntoNetwork(network, new() { [mapUid] = 0, [lower] = -1, [sky] = 1 }))
+                return false;
+
+            levels.InitializeZNetwork(network);
+            _map.SetPaused(lower, true);
+            _map.SetPaused(sky, true);
+        }
+        else
+        {
+            _map.InitializeMap(mapId);
+        }
+
+        _map.SetPaused(mapId, true);
+        expedition.EndTime = _timing.CurTime + mission.Duration;
+
+        var rotation = _dungeon.GetDungeonRotation(_missionParams.Seed);
+        var offset = Vector2.Zero;
+        var dungeonBox = new Box2();
+        if (config == SalvageMissionType.Mining)
+        {
+            SetupMining(mission, mapUid);
+        }
+        else
+        {
+            offset = rotation.RotateVec(new Vector2(0f, 8f + 12f * SeededRandom.NextFloat(random)));
             var dungeonMod = _prototypeManager.Index<SalvageDungeonModPrototype>(mission.Dungeon);
             var dungeonConfig = _prototypeManager.Index(dungeonMod.Proto);
-            var dungeons = await WaitAsyncTask(_dungeon.GenerateDungeonAsync(dungeonConfig, dungeonConfig.ID, mapUid, grid, (Vector2i) dungeonOffset, // Frontier: add dungeonConfig.ID
-                    _missionParams.Seed));
-
-            dungeon = dungeons.First();
-
-            // Aborty
-            if (dungeon.Rooms.Count == 0)
+            if (_twoLevels)
             {
-                return false;
+                await WaitAsyncTask(_entManager.System<WGPlanetPoiSystem>().WarmAtlasesAsync(dungeonConfig, Cancellation));
+                if (!Ready(expedition))
+                    return false;
             }
 
-            expedition.DungeonLocation = dungeonOffset;
+            var floors = new List<ExpeditionFloor>(_twoLevels ? 2 : 1);
+            foreach (var uid in new EntityUid?[] { mapUid, expedition.Basement })
+            {
+                if (uid is not { } floorUid)
+                    continue;
+
+                var floorGrid = _entManager.GetComponent<MapGridComponent>(floorUid);
+                int? depth = _twoLevels ? floorUid == mapUid ? 0 : -1 : null;
+                var dungeons = await WaitAsyncTask(_dungeon.GenerateDungeonAsync(dungeonConfig, dungeonConfig.ID,
+                    floorUid, floorGrid, (Vector2i) offset, _missionParams.Seed,
+                    cancellation: Cancellation, expedition: true, expeditionDepth: depth));
+                if (!Ready(expedition))
+                    return false;
+
+                if (dungeons.Count != 1 || dungeons[0].Rooms.Count != (_twoLevels ? 9 : 18) ||
+                    depth == 0 && dungeons[0].ExternalEntrances.Count != 2)
+                {
+                    Logger.GetSawmill("salvage").Warning($"Incomplete layout for {mission.Dungeon} seed {mission.Seed} depth {depth}");
+                    return false;
+                }
+
+                if (_twoLevels)
+                    floorGrid.CanSplit = false;
+                floors.Add(new ExpeditionFloor((floorUid, floorGrid), dungeons[0]));
+            }
+
+            var surface = floors[0].Dungeon;
+            await SuspendIfOutOfTime();
+            if (!Ready(expedition))
+                return false;
+
+            if (expedition.Basement is { } basement)
+            {
+                var landings = surface.StairLandings;
+                if (landings.Count != 2 || !landings.SequenceEqual(floors[1].Dungeon.StairLandings) ||
+                    !_entManager.System<ExpeditionStairsSystem>().Install(mapUid, basement, landings))
+                {
+                    Logger.GetSawmill("salvage").Warning($"Invalid stair landings for {mission.Dungeon} seed {mission.Seed}");
+                    return false;
+                }
+            }
+
+            expedition.DungeonLocation = offset;
+            dungeonBox = new Box2(offset, offset);
+            foreach (var tile in surface.AllTiles)
+                dungeonBox = dungeonBox.ExtendToContain(tile);
+
+            if (_twoLevels)
+            {
+                // Include the far edges of the last row and column, on both floors.
+                foreach (var tile in floors[1].Dungeon.AllTiles)
+                    dungeonBox = dungeonBox.ExtendToContain(tile);
+                dungeonBox = new Box2(dungeonBox.BottomLeft, dungeonBox.TopRight + Vector2.One);
+            }
+
+            var mine = dungeonConfig.Layers.Any(layer => layer is WormCorridorDunGen);
+            if (!await SetupObjectives(mission, floors, random, mine) || !Ready(expedition))
+            {
+                Logger.GetSawmill("salvage").Warning($"No accessible objectives for {mission.Dungeon} seed {mission.Seed}");
+                return false;
+            }
         }
 
-        // Frontier: get map bounding box
-        Box2 dungeonBox = new Box2(dungeonOffset, dungeonOffset);
-        foreach (var tile in dungeon.AllTiles)
+        _entManager.System<ExpeditionHudSystem>().Setup(mapUid);
+        foreach (var loot in _prototypeManager.EnumeratePrototypes<SalvageLootPrototype>())
         {
-            dungeonBox = dungeonBox.ExtendToContain(tile);
+            if (loot.Guaranteed)
+                SpawnDungeonLoot(missionBiome, loot, mapUid);
         }
 
-        var stationData = _entManager.GetComponent<StationDataComponent>(Station);
+        if (!Ready(expedition) || !_entManager.TryGetComponent<MapGridComponent>(_shuttleUid, out var shuttleGrid))
+            return false;
 
-        // Frontier: get ship bounding box relative to largest grid coords
-        var shuttleUid = _stationSystem.GetLargestGrid((Station, stationData));
-        Box2 shuttleBox = new Box2();
-
-        if (shuttleUid is { Valid: true } vesselUid &&
-            _entManager.TryGetComponent<MapGridComponent>(vesselUid, out var gridComp))
+        // Centre the shuttle outside the dungeon on the original approach vector.
+        var shuttleBox = shuttleGrid.LocalAABB;
+        var direction = rotation.RotateVec(Vector2.UnitY);
+        var clearance = direction * (dungeonBox.Size + shuttleBox.Size) / 2f;
+        var coords = (dungeonBox.Center - clearance - offset - shuttleBox.Center).Rounded();
+        if (expedition.Airspace is { } airspace)
         {
-            shuttleBox = gridComp.LocalAABB;
+            var reach = MathF.Max(ExpeditionFlightZoneComponent.Radius, shuttleBox.Size.Length() * 0.5f);
+            var middle = dungeonBox.Center - direction * (dungeonBox.Size * 0.5f + new Vector2(reach + offset.Length()));
+            coords = (middle - shuttleBox.Center).Rounded();
+            var center = coords + shuttleBox.Center;
+            SetFlightLayer(mapUid, center);
+            SetFlightLayer(airspace, center);
         }
 
-        // Frontier: offset ship spawn point from bounding boxes
-        Vector2 dungeonProjection = new Vector2(dungeonBox.Width * (float) -Math.Sin(dungeonRotation) / 2, dungeonBox.Height * (float) Math.Cos(dungeonRotation) / 2); // Project boxes to get relevant offset for dungeon rotation.
-        Vector2 shuttleProjection = new Vector2(shuttleBox.Width * (float) -Math.Sin(dungeonRotation) / 2, shuttleBox.Height * (float) Math.Cos(dungeonRotation) / 2); // Note: sine is negative because of CCW rotation (starting north, then west)
-        Vector2 coords = dungeonBox.Center - dungeonProjection - dungeonOffset - shuttleProjection - shuttleBox.Center; // Coordinates to spawn the ship at to center it with the dungeon's bounding boxes
-        coords = coords.Rounded(); // Ensure grid is aligned to map coords
-
-        // Frontier: delay ship FTL
-        if (shuttleUid is { Valid: true })
-        {
-            var shuttle = _entManager.GetComponent<ShuttleComponent>(shuttleUid.Value);
-            MassAdjustFTLExpedStartup(shuttleUid, out var massStartupTime);
-            _shuttle.FTLToCoordinates(shuttleUid.Value, shuttle, new EntityCoordinates(mapUid, coords), 0f, massStartupTime, HyperSpaceTime);
-        }
-
-        List<Vector2i> reservedTiles = new();
-
-        // Frontier: no need for intersecting tiles, we offset the map
-
-        // Vector2 clearBoxCenter = dungeonBox.Center - dungeonProjection - dungeonOffset - shuttleProjection;
-        // float clearBoxHalfWidth = shuttleBox.Width / 2.0f + 4.0f;
-        // float clearBoxHalfHeight = shuttleBox.Height / 2.0f + 4.0f;
-        // Box2 shuttleClearBox = new Box2(clearBoxCenter.X - clearBoxHalfWidth,
-        //     clearBoxCenter.Y - clearBoxHalfHeight,
-        //     clearBoxCenter.X + clearBoxHalfWidth,
-        //     clearBoxCenter.Y + clearBoxHalfHeight);
-
-        // foreach (var tile in _map.GetTilesIntersecting(mapUid, grid, new Circle(Vector2.Zero, landingPadRadius), false))
-        // {
-        //     if (!_biome.TryGetBiomeTile(mapUid, grid, tile.GridIndices, out _))
-        //         continue;
-
-        //     reservedTiles.Add(tile.GridIndices);
-        // }
-        // End Frontier
-
-        // Mission setup
-        switch (config)
-        {
-            case SalvageMissionType.Mining:
-                await SetupMining(mission, mapUid);
-                break;
-            case SalvageMissionType.Destruction:
-                await SetupStructure(mission, dungeon, mapUid, grid, random);
-                break;
-            case SalvageMissionType.Elimination:
-                await SetupElimination(mission, dungeon, mapUid, grid, random);
-                break;
-            default:
-                throw new NotImplementedException();
-        }
-
-        _entManager.System<ExpeditionHudSystem>().Setup(mapUid); // SCM: expedition HUD
-
-        // Handle loot
-        // We'll always add this loot if possible
-        foreach (var lootProto in _prototypeManager.EnumeratePrototypes<SalvageLootPrototype>())
-        {
-            if (!lootProto.Guaranteed)
-                continue;
-            await SpawnDungeonLoot(dungeon, missionBiome, lootProto, mapUid, grid, random, reservedTiles);
-        }
-        return true;
+        var shuttle = _entManager.GetComponent<ShuttleComponent>(_shuttleUid);
+        MassAdjustFTLExpedStartup(_shuttleUid, out var massStartupTime);
+        expedition.Station = Station;
+        expedition.Generating = false;
+        return _shuttle.FTLToCoordinates(_shuttleUid, shuttle, new EntityCoordinates(mapUid, coords),
+            0f, massStartupTime, HyperSpaceTime);
     }
+
+    private bool Ready(SalvageExpeditionComponent expedition, bool requireNetwork = true)
+    {
+        return CanDepart() && !expedition.Closing && !expedition.Aborted && _entManager.EntityExists(mapUid) &&
+               !_entManager.IsQueuedForDeletion(mapUid) && (!_twoLevels || !requireNetwork ||
+               expedition.Airspace is { } sky && _entManager.EntityExists(sky) && !_entManager.IsQueuedForDeletion(sky) &&
+               expedition.Basement is { } lower && _entManager.EntityExists(lower) &&
+               !_entManager.IsQueuedForDeletion(lower) && expedition.Network is { } network &&
+               _entManager.EntityExists(network) && !_entManager.IsQueuedForDeletion(network));
+    }
+
+    private void SetFlightLayer(EntityUid map, Vector2 center)
+    {
+        var layer = _entManager.EnsureComponent<WGPlanetLayerComponent>(map);
+        _entManager.Dirty(map, layer);
+        var zone = _entManager.EnsureComponent<ExpeditionFlightZoneComponent>(map);
+        zone.Center = center;
+        _entManager.Dirty(map, zone);
+    }
+
+    private void SetEnvironment(EntityUid map, SalvageAirMod air)
+    {
+        _entManager.EnsureComponent<CleanupImmuneComponent>(map);
+        var gravity = _entManager.EnsureComponent<GravityComponent>(map);
+        gravity.Enabled = true;
+        if (_twoLevels)
+            gravity.Inherent = true;
+        _entManager.Dirty(map, gravity);
+
+        var moles = new float[Atmospherics.AdjustedNumberOfGases];
+        air.Gases.CopyTo(moles, 0);
+        var atmosphere = _entManager.EnsureComponent<MapAtmosphereComponent>(map);
+        var atmos = _entManager.System<AtmosphereSystem>();
+        atmos.SetMapSpace(map, air.Space, atmosphere);
+        atmos.SetMapGasMixture(map, new GasMixture(moles, _mission.Temperature), atmosphere);
+
+        if (_mission.Color is { } color)
+        {
+            var lighting = _entManager.EnsureComponent<MapLightComponent>(map);
+            lighting.AmbientLightColor = color;
+            _entManager.Dirty(map, lighting);
+        }
+    }
+    // SCM-end
 
     private void MassAdjustFTLExpedStartup(EntityUid? shuttleUid, out float massStartupTime)
     {
@@ -372,7 +439,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         massStartupTime = StartupTime * massMultiplier;
     }
 
-    private async Task SpawnDungeonLoot(Dungeon? dungeon, SalvageBiomeModPrototype biomeMod, SalvageLootPrototype loot, EntityUid gridUid, MapGridComponent grid, Random random, List<Vector2i> reservedTiles)
+    private void SpawnDungeonLoot(SalvageBiomeModPrototype biomeMod, SalvageLootPrototype loot, EntityUid gridUid) // SCM
     {
         for (var i = 0; i < loot.LootRules.Count; i++)
         {
@@ -403,7 +470,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
     #region Mission Specific
 
-    private async Task SetupMining(
+    private void SetupMining( // SCM
         SalvageMission mission,
         EntityUid gridUid)
     {
@@ -419,135 +486,265 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         }
     }
 
-    private async Task SetupStructure(
-        SalvageMission mission,
-        Dungeon dungeon,
-        EntityUid gridUid,
-        MapGridComponent grid,
-        Random random)
+    // SCM-start
+    private sealed class ExpeditionFloor(Entity<MapGridComponent> grid, Dungeon dungeon)
     {
-        var structureComp = _entManager.EnsureComponent<SalvageStructureExpeditionComponent>(gridUid);
-        var availableRooms = dungeon.Rooms.ToList();
-        var faction = _prototypeManager.Index<SalvageFactionPrototype>(mission.Faction);
-        await SpawnMobsRandomRooms(mission, dungeon, faction, grid, random);
-
-        var structureCount = _salvage.GetStructureCount(mission.Difficulty);
-        var shaggy = faction.Configs["DefenseStructure"];
-        var validSpawns = new List<Vector2i>();
-
-        // Spawn the objectives
-        for (var i = 0; i < structureCount; i++)
-        {
-            var structureRoom = availableRooms[random.Next(availableRooms.Count)];
-            validSpawns.Clear();
-            validSpawns.AddRange(structureRoom.Tiles);
-            SeededRandom.Shuffle(random, validSpawns); // SCM
-
-            while (validSpawns.Count > 0)
-            {
-                var spawnTile = validSpawns[^1];
-                validSpawns.RemoveAt(validSpawns.Count - 1);
-
-                if (!_anchorable.TileFree((gridUid, grid), spawnTile, (int) CollisionGroup.MachineLayer,
-                        (int) CollisionGroup.MachineMask)) // Frontier: MachineLayer<MachineMask
-                {
-                    continue;
-                }
-
-                var spawnPosition = _map.GridTileToLocal(mapUid, grid, spawnTile);
-                var uid = _entManager.SpawnEntity(shaggy, spawnPosition);
-                _entManager.AddComponent<SalvageStructureComponent>(uid);
-                structureComp.Structures.Add(uid);
-                break;
-            }
-        }
+        public readonly Entity<MapGridComponent> Grid = grid;
+        public readonly Dungeon Dungeon = dungeon;
+        public readonly HashSet<Vector2i> Reachable = new();
+        public readonly HashSet<Vector2i> Paths = new();
+        public readonly HashSet<Vector2i> Occupied = new();
     }
 
-    private async Task SetupElimination(
-        SalvageMission mission,
-        Dungeon dungeon,
-        EntityUid gridUid,
-        MapGridComponent grid,
-        Random random)
+    private async Task<bool> SetupObjectives(SalvageMission mission, List<ExpeditionFloor> floors, Random random, bool mine)
     {
-        // spawn megafauna in a random place
-        var roomIndex = random.Next(dungeon.Rooms.Count);
-        var room = dungeon.Rooms[roomIndex];
-        var tile = room.Tiles.ElementAt(random.Next(room.Tiles.Count));
-        var position = _map.GridTileToLocal(mapUid, grid, tile);
-
         var faction = _prototypeManager.Index<SalvageFactionPrototype>(mission.Faction);
-        var prototype = faction.Configs["Megafauna"];
-        // SCM-start: megafauna is always an NPC, no ghost role for it
+        var elimination = mission.Mission == SalvageMissionType.Elimination;
+        foreach (var floor in floors)
+        {
+            if (!await FindPaths(floor, mine, elimination))
+                return false;
+        }
+
+        var candidates = new List<Vector2i>();
+        if (!elimination)
+            await SpawnMobsRandomRooms(mission, floors, faction, random);
+
+        var count = elimination ? 1 : _salvage.GetStructureCount(mission.Difficulty);
+        var firstFloor = _twoLevels ? random.Next(floors.Count) : 0;
+        var rooms = floors[0].Dungeon.Rooms.Count;
+        for (var i = 0; i < count; i++)
+        {
+            var first = random.Next(rooms);
+            var placed = false;
+            for (var attempt = 0; attempt < floors.Count * rooms && !placed; attempt++)
+            {
+                // Alternate floors. Try the other one if the preferred floor has no valid spawn.
+                var floor = floors[(firstFloor + i + attempt / rooms) % floors.Count];
+                var grid = floor.Grid;
+                var room = floor.Dungeon.Rooms[(first + attempt) % rooms];
+                candidates.Clear();
+                candidates.AddRange(room.Tiles);
+                if (candidates.Count == 0)
+                    continue;
+
+                if (!elimination)
+                    SeededRandom.Shuffle(random, candidates);
+
+                var start = elimination ? random.Next(candidates.Count) : candidates.Count - 1;
+                for (var j = 0; j < candidates.Count; j++)
+                {
+                    var tile = candidates[(start + candidates.Count - j) % candidates.Count];
+                    if (floor.Occupied.Contains(tile) || !floor.Reachable.Contains(tile) || floor.Paths.Contains(tile) ||
+                        elimination && !HasClearance(tile, floor.Reachable) ||
+                        !_anchorable.TileFree(grid, tile, (int) CollisionGroup.MachineLayer, (int) CollisionGroup.MachineMask))
+                        continue;
+
+                    var position = _map.GridTileToLocal(grid.Owner, grid.Comp, tile);
+                    if (elimination)
+                    {
+                        var boss = SpawnNpc(faction.Configs["Megafauna"], position);
+                        _entManager.EnsureComponent<SalvageEliminationExpeditionComponent>(mapUid).Megafauna.Add(boss);
+                    }
+                    else
+                    {
+                        var structure = _entManager.SpawnEntity(faction.Configs["DefenseStructure"], position);
+                        _entManager.AddComponent<SalvageStructureComponent>(structure);
+                        _entManager.EnsureComponent<SalvageStructureExpeditionComponent>(mapUid).Structures.Add(structure);
+                    }
+
+                    floor.Occupied.Add(tile);
+                    placed = true;
+                    break;
+                }
+
+                await SuspendIfOutOfTime();
+            }
+
+            if (!placed)
+                return false;
+        }
+
+        if (elimination)
+            await SpawnMobsRandomRooms(mission, floors, faction, random, 0.5f);
+
+        return count > 0;
+    }
+
+    // Reserve room for large bosses and an approach from each side.
+    private static bool HasClearance(Vector2i tile, HashSet<Vector2i> reachable)
+    {
+        for (var x = -1; x <= 1; x++)
+        for (var y = -1; y <= 1; y++)
+        {
+            if (!reachable.Contains(tile + new Vector2i(x, y)))
+                return false;
+        }
+
+        return true;
+    }
+
+    private async Task<bool> FindPaths(ExpeditionFloor floor, bool mine, bool elimination)
+    {
+        var dungeon = floor.Dungeon;
+        var grid = floor.Grid;
+        var capacity = dungeon.RoomTiles.Count + dungeon.CorridorTiles.Count +
+                       dungeon.Entrances.Count + dungeon.ExternalEntrances.Count;
+        var unvisited = new HashSet<Vector2i>(capacity);
+        unvisited.UnionWith(dungeon.RoomTiles);
+        unvisited.UnionWith(dungeon.CorridorTiles);
+        unvisited.UnionWith(dungeon.Entrances);
+        unvisited.UnionWith(dungeon.ExternalEntrances);
+        unvisited.ExceptWith(dungeon.StairLandings);
+        floor.Reachable.EnsureCapacity(unvisited.Count);
+        if (!elimination)
+            floor.Paths.EnsureCapacity(unvisited.Count);
+        // A dead end in the search tree can still be the only tile inside a doorway.
+        if (_twoLevels)
+        {
+            if (dungeon.ExpeditionFurniture != null)
+                floor.Occupied.UnionWith(dungeon.ExpeditionFurniture);
+
+            foreach (var door in dungeon.Entrances)
+            {
+                for (var i = 0; i < 4; i++)
+                {
+                    var inside = door + ((Direction) (2 * i)).ToIntVec();
+                    if (dungeon.RoomTiles.Contains(inside))
+                        floor.Paths.Add(inside);
+                }
+            }
+        }
+
+        var pending = new Queue<Vector2i>();
+        var physics = _entManager.GetEntityQuery<PhysicsComponent>();
+        var doors = _entManager.GetEntityQuery<DoorComponent>();
+
+        bool Visit(Vector2i tile)
+        {
+            if (!unvisited.Remove(tile))
+                return false;
+
+            var entities = _map.GetAnchoredEntities(grid.Owner, grid.Comp, tile);
+            while (entities.MoveNext(out var uid))
+            {
+                if (!physics.TryGetComponent(uid, out var body) || !body.Hard || !body.CanCollide ||
+                    doors.TryGetComponent(uid, out var door) && door.State != DoorState.Welded)
+                    continue;
+
+                if ((body.CollisionLayer & (int) CollisionGroup.MobMask) != 0 ||
+                    (body.CollisionMask & (int) CollisionGroup.MobLayer) != 0)
+                    return false;
+            }
+
+            floor.Reachable.Add(tile);
+            pending.Enqueue(tile);
+            return true;
+        }
+
+        foreach (var entrance in dungeon.ExternalEntrances)
+            Visit(entrance);
+
+        // The ascent exits north of the opening. The foot of each flight is to its south.
+        var surface = grid.Owner == mapUid;
+        var step = new Vector2i(0, surface ? 1 : -1);
+        if (_twoLevels && !surface)
+            Visit(dungeon.StairLandings[0] + step);
+        else if (!_twoLevels && mine && pending.Count == 0)
+        {
+            foreach (var tile in dungeon.CorridorTiles)
+            {
+                if (Visit(tile))
+                    break;
+            }
+        }
+
+        var processed = 0;
+        while (pending.TryDequeue(out var current))
+        {
+            // Only build on leaves of the search tree. All paths to other targets stay open.
+            for (var i = 0; i < 4; i++)
+            {
+                if (Visit(current + ((Direction) (i * 2)).ToIntVec()) && !elimination)
+                    floor.Paths.Add(current);
+            }
+
+            if (++processed % 128 == 0)
+                await SuspendIfOutOfTime();
+        }
+
+        foreach (var landing in dungeon.StairLandings)
+        {
+            if (!floor.Reachable.Contains(landing + step))
+                return false;
+        }
+
+        return floor.Reachable.Overlaps(dungeon.RoomTiles);
+    }
+
+    private EntityUid SpawnNpc(string? prototype, EntityCoordinates position)
+    {
         var uid = _entManager.CreateEntityUninitialized(prototype, position);
         _entManager.RemoveComponent<GhostTakeoverAvailableComponent>(uid);
         _entManager.RemoveComponent<GhostRoleComponent>(uid);
         _entManager.InitializeAndStartEntity(uid);
-        // SCM-end
-        var eliminationComp = _entManager.EnsureComponent<SalvageEliminationExpeditionComponent>(gridUid);
-        eliminationComp.Megafauna.Add(uid);
-
-        // spawn less mobs than usual since there's megafauna to deal with too
-        await SpawnMobsRandomRooms(mission, dungeon, faction, grid, random, 0.5f);
+        return uid;
     }
 
-    private async Task SpawnMobsRandomRooms(SalvageMission mission, Dungeon dungeon, SalvageFactionPrototype faction, MapGridComponent grid, Random random, float scale = 1f)
+    private async Task SpawnMobsRandomRooms(SalvageMission mission, List<ExpeditionFloor> floors,
+        SalvageFactionPrototype faction, Random random, float scale = 1f)
     {
-        // scale affects how many groups are spawned, not the size of the groups themselves
-        var groupSpawns = _salvage.GetSpawnCount(mission.Difficulty) * scale;
-        var groupSum = faction.MobGroups.Sum(o => o.Prob);
-        var validSpawns = new List<Vector2i>();
+        if (faction.MobGroups.Count == 0)
+            return;
 
+        var groupSpawns = _salvage.GetSpawnCount(mission.Difficulty) * scale;
+        var validSpawns = new List<Vector2i>();
+        var firstFloor = _twoLevels ? random.Next(floors.Count) : 0;
         for (var i = 0; i < groupSpawns; i++)
         {
-            var roll = SeededRandom.NextFloat(random) * groupSum; // SCM
-            var value = 0f;
+            // Keep the legacy random stream and uniform group selection.
+            _ = SeededRandom.NextFloat(random);
+            var group = faction.MobGroups[random.Next(faction.MobGroups.Count)];
+            var startFloor = (firstFloor + i) % floors.Count;
+            var rooms = floors[startFloor].Dungeon.Rooms;
+            var startRoom = random.Next(rooms.Count);
+            validSpawns.Clear();
+            validSpawns.AddRange(rooms[startRoom].Tiles);
+            SeededRandom.Shuffle(random, validSpawns);
 
-            foreach (var group in faction.MobGroups)
+            // Keep the original rolls. Only the overflow searches other rooms, on this floor first.
+            var entries = EntitySpawnCollection.GetSpawns(group.Entries, random);
+            var placed = 0;
+            for (var attempt = 0; placed < entries.Count && attempt < floors.Count * rooms.Count; attempt++)
             {
-                value += group.Prob;
-
-                if (value < roll)
-                    continue;
-
-                var mobGroupIndex = random.Next(faction.MobGroups.Count);
-                var mobGroup = faction.MobGroups[mobGroupIndex];
-
-                var spawnRoomIndex = random.Next(dungeon.Rooms.Count);
-                var spawnRoom = dungeon.Rooms[spawnRoomIndex];
-                validSpawns.Clear();
-                validSpawns.AddRange(spawnRoom.Tiles);
-                SeededRandom.Shuffle(random, validSpawns); // SCM
-
-                foreach (var entry in EntitySpawnCollection.GetSpawns(mobGroup.Entries, random))
+                var floor = floors[(startFloor + attempt / rooms.Count) % floors.Count];
+                var grid = floor.Grid;
+                if (attempt > 0)
                 {
-                    while (validSpawns.Count > 0)
-                    {
-                        var spawnTile = validSpawns[^1];
-                        validSpawns.RemoveAt(validSpawns.Count - 1);
-
-                        if (!_anchorable.TileFree((mapUid, grid), spawnTile, (int)CollisionGroup.MachineLayer,
-                                (int)CollisionGroup.MachineLayer))
-                        {
-                            continue;
-                        }
-
-                        var spawnPosition = _map.GridTileToLocal(mapUid, grid, spawnTile); // Frontier: grid<_map
-
-                        var uid = _entManager.CreateEntityUninitialized(entry, spawnPosition);
-                        _entManager.RemoveComponent<GhostTakeoverAvailableComponent>(uid);
-                        _entManager.RemoveComponent<GhostRoleComponent>(uid);
-                        _entManager.InitializeAndStartEntity(uid);
-
-                        break;
-                    }
+                    await SuspendIfOutOfTime();
+                    validSpawns.AddRange(floor.Dungeon.Rooms[(startRoom + attempt) % rooms.Count].Tiles);
                 }
 
-                await SuspendIfOutOfTime();
-                break;
+                while (placed < entries.Count && validSpawns.Count > 0)
+                {
+                    var tile = validSpawns[^1];
+                    validSpawns.RemoveAt(validSpawns.Count - 1);
+                    if (floor.Occupied.Contains(tile) || attempt > 0 && !floor.Reachable.Contains(tile) ||
+                        !_anchorable.TileFree(grid, tile, (int) CollisionGroup.MachineLayer, (int) CollisionGroup.MachineLayer))
+                        continue;
+
+                    SpawnNpc(entries[placed++], _map.GridTileToLocal(grid.Owner, grid.Comp, tile));
+                    floor.Occupied.Add(tile);
+                }
             }
+
+            if (placed < entries.Count)
+                Logger.GetSawmill("salvage").Warning($"No room for {entries.Count - placed} NPCs in {mission.Dungeon} seed {mission.Seed}");
+
+            await SuspendIfOutOfTime();
         }
     }
+    // SCM-end
 
     #endregion
 }

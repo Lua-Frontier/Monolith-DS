@@ -250,20 +250,17 @@ public sealed partial class HeatHazeOverlay : Overlay
                 || !_appearance.TryGetData<bool>(uid, ThrusterStateKey, out var on, appearance) || !on
                 || !_appearance.TryGetData<bool>(uid, ThrustingKey, out var thrusting, appearance) || !thrusting)
                 continue;
-            // SCM-end
 
-            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
-            if (!bounds.Contains(position))
-                continue;
-
-            // -- Сопло дует в локальный +Y: там же зона ожога из ThrusterComponent.BurnPoly
-            // SCM-start
             if (!_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree || sprite.Color.A <= 0f ||
                 !_sprites.TryGetLayer((uid, sprite), EffectSourcesSystem.ThrusterPlumeKey, out var plume, false) ||
                 !plume.Visible || plume.Blank)
                 continue;
 
-            Add(position + rotation.RotateVec(new Vector2(0f, 1.1f)), 1.3f, 0.8f * sprite.Color.A * plume.Color.A);
+            // У крупных двигателей центр факела смещён относительно опорного тайла.
+            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
+            var center = position + rotation.RotateVec((sprite.Offset + plume.Offset) * sprite.Scale);
+            if (bounds.Contains(center))
+                Add(center, 1.3f, 0.8f * sprite.Color.A * plume.Color.A);
             // SCM-end
         }
     }

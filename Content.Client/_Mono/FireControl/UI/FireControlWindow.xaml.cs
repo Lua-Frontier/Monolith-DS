@@ -47,7 +47,7 @@ public sealed partial class FireControlWindow : FancyWindow
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        UseDeadSpaceMenuStyle(); // SCM
+        UseSCMMenuStyle(); // SCM
         ConsoleStyles.Caps(this); // SCM
         ConsoleStyles.AddGunShape(SelectBallisticButton, Content.Client._SCM.UserInterface.Hud.HudStatus.Caution); // SCM
         ConsoleStyles.AddGunShape(SelectEnergyButton, Content.Client._SCM.UserInterface.Hud.HudStatus.Advisory); // SCM

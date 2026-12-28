@@ -11,7 +11,7 @@ using Robust.Shared.Utility;
 using Robust.Client.UserInterface.RichText;
 using Content.Client.UserInterface.RichText;
 using Robust.Shared.Input;
-using Content.Client.DeadSpace.UserInterface.RichText; // SCM
+using Content.Client._SCM.UserInterface.RichText; // SCM
 
 namespace Content.Client.Paper.UI
 {
@@ -48,14 +48,14 @@ namespace Content.Client.Paper.UI
             typeof(HeadingTag),
             typeof(ItalicTag),
             typeof(MonoTag),
-// SCM-start:
+            // SCM-start
             typeof(ConfusionTag),
             typeof(CyrillicConfusionTag),
             typeof(CutTag),
             typeof(ShiftTag),
             typeof(SmallTag),
             typeof(UnderlineTag),
-// SCM-end.
+            // SCM-end
         };
 
         public event Action<string>? OnSaved;

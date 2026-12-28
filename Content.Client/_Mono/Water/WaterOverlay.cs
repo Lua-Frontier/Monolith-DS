@@ -1,11 +1,12 @@
 // SCM-start: ocean rendering adapted from Wolfgate #1207 (810f086f60), Happyowl93 and pepe.
 using Content.Client._SCM.Liquids;
-using Content.Client._WG.GroundCover;
+using Content.Client._Mono.Tiles;
+using Content.Shared._SCM.Vehicles;
+using Content.Shared._SCM.Vehicles.Components;
 using Content.Client.Graphics;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.GroundCover;
 using Content.Shared._WG.Liquids;
-using Content.Shared.Inventory;
 using Robust.Client.GameObjects;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Utility;
@@ -308,7 +309,6 @@ public sealed partial class WaterOverlay : GridOverlay
     }
 
     // SCM-start: combine Wolfgate's flora and seabed passes with this grid's water batch.
-    [Dependency] private IOverlayManager _wgOverlays = default!;
     private WGLiquidNetworkSystem? _wgSurfaces;
     private readonly List<Box2> _wgWetBounds = new();
 
@@ -316,9 +316,7 @@ public sealed partial class WaterOverlay : GridOverlay
     private List<Box2> WgVisibleWater(Entity<MapGridComponent> grid, Box2Rotated world)
     {
         _wgWetBounds.Clear();
-        var rain = _entManager.HasComponent<MapComponent>(grid.Owner) &&
-                   _wgOverlays.TryGetOverlay<WGGroundCoverOverlay>(out var cover) ? cover.GetRain(grid.Owner) : 0f;
-        _oceanShader.SetParameter("WG_RAIN", rain);
+        _oceanShader.SetParameter("WG_RAIN", _entManager.System<WGLiquidVisualsSystem>().Rain(grid.Owner));
         _wgSurfaces ??= _entManager.System<WGLiquidNetworkSystem>();
         var local = _xformSystem.GetInvWorldMatrix(grid.Owner).TransformBox(world);
         // Planet maps have no grid fixtures, so their collision bounds can be empty.
@@ -395,7 +393,9 @@ public sealed partial class WaterOverlay : GridOverlay
     private Texture? _wgHull;
     private Texture? _wgRoofing;
     private readonly HashSet<EntityUid> _wgBelow = new();
-    private readonly List<(Entity<SpriteComponent> Sprite, TransformComponent Xf, float Depth)> _wgVisible = new();
+    private readonly List<(Entity<SpriteComponent> Sprite, Vector2 Position, Angle Rotation, Vector2 Anchor, Tile Tile,
+        float Depth, float Falling)> _wgVisible = new();
+    private readonly List<Vector2i> _wgFootprint = new();
     private readonly Dictionary<int, SpriteComponent.PostShaderEntry[]> _wgDiverShaders = new();
 
     /// <summary>Draw live sprites in the surface grid pass so decks and characters naturally cover them.</summary>
@@ -409,19 +409,56 @@ public sealed partial class WaterOverlay : GridOverlay
 
         WgDrawHulls(handle, bounds, bed.Owner);
         var sprites = _entManager.System<SpriteSystem>();
+        var visuals = _entManager.System<WGLiquidVisualsSystem>();
+        var masks = _entManager.System<TileEntityShaderSystem>();
         _wgBelow.Clear();
-        _lookup.GetEntitiesIntersecting(bed.Owner, bounds, _wgBelow, LookupFlags.Uncontained | LookupFlags.Approximate);
+        _wgVisible.Clear();
+        _lookup.GetEntitiesIntersecting(bed.Owner, bounds.Enlarged(4f), _wgBelow, LookupFlags.Uncontained | LookupFlags.Approximate);
         foreach (var uid in _wgBelow)
         {
-            if (!_entManager.TryGetComponent<SpriteComponent>(uid, out var sprite) || !sprite.AddToTree ||
+            if (!_entManager.TryGetComponent<SpriteComponent>(uid, out var sprite) || !sprite.AddToTree || !sprite.Visible ||
                 !_entManager.TryGetComponent<TransformComponent>(uid, out var xf) || xf.ParentUid != bed.Owner ||
-                !bounds.Contains(xf.LocalPosition) || sprites.HasPostShader(sprite, ContentPostShaderIds.Stealth))
+                sprites.HasPostShader(sprite, ContentPostShaderIds.Stealth))
+                continue;
+
+            var vehicle = _entManager.HasComponent<GridVehicleMoverComponent>(uid);
+            if (!vehicle && !bounds.Contains(xf.LocalPosition))
                 continue;
 
             var cell = xf.LocalPosition.Floored();
-            var depth = _wgWater.SeabedViewDepth(Grid, cell);
-            if (depth > 0f && !_wgWater.SubmergedRoof(bottom, cell))
-                _wgVisible.Add(((uid, sprite), xf, depth));
+            var depth = VisibleDepth(cell);
+            if (depth <= 0f && vehicle &&
+                _entManager.System<GridVehicleMoverSystem>().TryGetVehicleFootprint(uid, Grid.Owner, _wgFootprint))
+            {
+                foreach (var other in _wgFootprint)
+                {
+                    if ((depth = VisibleDepth(other)) <= 0f)
+                        continue;
+                    cell = other;
+                    break;
+                }
+            }
+            if (depth <= 0f || !_mapSystem.TryGetTile(Grid.Comp, cell, out var tile))
+                continue;
+
+            var falling = visuals.Descending(uid);
+            _wgVisible.Add(((uid, sprite), xf.LocalPosition, xf.LocalRotation, xf.LocalPosition, tile, depth, falling));
+            if (!vehicle)
+                continue;
+
+            // Only project the visible bodywork and exposed riders. Never enumerate storage contents as cargo.
+            var children = xf.ChildEnumerator;
+            while (children.MoveNext(out var child))
+            {
+                if (!_entManager.TryGetComponent<TransformComponent>(child, out var part) ||
+                    !visuals.IsVehiclePart(uid, child, part) ||
+                    !_entManager.TryGetComponent<SpriteComponent>(child, out var layer) || !layer.Visible || !layer.AddToTree ||
+                    sprites.HasPostShader(layer, ContentPostShaderIds.Stealth))
+                    continue;
+
+                var at = xf.LocalPosition + xf.LocalRotation.RotateVec(part.LocalPosition);
+                _wgVisible.Add(((child, layer), at, xf.LocalRotation + part.LocalRotation, xf.LocalPosition, tile, depth, falling));
+            }
         }
         if (_wgVisible.Count == 0)
             return;
@@ -429,23 +466,18 @@ public sealed partial class WaterOverlay : GridOverlay
         _wgVisible.Sort(static (a, b) =>
         {
             var order = a.Sprite.Comp.DrawDepth.CompareTo(b.Sprite.Comp.DrawDepth);
-            return order != 0 ? order : b.Xf.LocalPosition.Y.CompareTo(a.Xf.LocalPosition.Y);
+            return order != 0 ? order : b.Position.Y.CompareTo(a.Position.Y);
         });
-        var visuals = _entManager.System<WGLiquidVisualsSystem>();
-        var old = handle.Modulate;
-        var pixels = Vector2.Distance(viewport.WorldToLocal(Vector2.UnitY), viewport.WorldToLocal(Vector2.Zero));
-        foreach (var (sprite, xf, depth) in _wgVisible)
+        foreach (var (sprite, at, rotation, anchor, tile, depth, falling) in _wgVisible)
         {
             var visibility = Math.Clamp(1f - depth * 0.075f, 0.38f, 0.92f);
-            var clarity = visibility;
-            var position = xf.LocalPosition;
-            var falling = visuals.Descending(sprite.Owner);
-            if (falling > 0f)
-            {
-                position += (-eye).RotateVec(Vector2.UnitY) * (0.18f * falling * falling);
-                clarity += (1f - clarity) * falling;
-            }
-            var tint = new Color(0.52f + 0.38f * clarity, 0.9f, 1f, clarity);
+            var clarity = visibility + (1f - visibility) * falling;
+            var shift = (-eye).RotateVec(Vector2.UnitY) * (0.18f * falling * falling);
+            var position = at + shift;
+            var passes = WgDiverPass(tile, clarity);
+            if (!masks.SetOceanMask(passes[0].Shader, sprite, viewport, Grid, position, rotation, anchor + shift, bottom))
+                continue;
+
             if (_entManager.TryGetComponent<PointLightComponent>(sprite.Owner, out var light) && light.AddToTree)
             {
                 // RenderSprite leaves its last layer transform on the drawing handle.
@@ -454,32 +486,24 @@ public sealed partial class WaterOverlay : GridOverlay
                 var glow = light.Color;
                 for (var i = 1; i <= 6; i++)
                     handle.DrawCircle(position, radius * i / 6f, glow.WithAlpha(0.08f * clarity));
-                tint = Color.White.WithAlpha(0.66f + clarity * 0.32f);
+                passes[0].Shader.SetParameter("SUBMERGED_ALPHA", 0.66f + clarity * 0.32f);
             }
 
-            // Composite clothing and hands first. Fading individual layers shows the body through the suit.
-            if (_entManager.HasComponent<InventoryComponent>(sprite.Owner) &&
-                _mapSystem.TryGetTile(Grid.Comp, xf.LocalPosition.Floored(), out var tile))
-            {
-                sprites.RenderSprite(sprite, handle, eye, xf.LocalRotation, position, WgDiverPass(tile, visibility, pixels));
-                continue;
-            }
-
-            handle.Modulate = old * tint;
-            sprites.RenderSprite(sprite, handle, eye, xf.LocalRotation, position);
-            handle.Modulate = old;
+            handle.SetTransform(Matrix3x2.Identity);
+            sprites.RenderSprite(sprite, handle, eye, rotation, position, passes);
         }
         _wgVisible.Clear();
+
+        float VisibleDepth(Vector2i cell) =>
+            _wgWater.SubmergedRoof(bottom, cell) ? 0f : _wgWater.SeabedViewDepth(Grid, cell);
     }
 
     /// <summary>One full-immersion pass per ocean tile type, independent of the diver's own view.</summary>
-    private SpriteComponent.PostShaderEntry[] WgDiverPass(Tile tile, float clarity, float pixels)
+    private SpriteComponent.PostShaderEntry[] WgDiverPass(Tile tile, float clarity)
     {
         if (!_wgDiverShaders.TryGetValue(tile.TypeId, out var passes))
         {
             var shader = _proto.Index(DiverShader).InstanceUnique();
-            // Put the waterline and tile edges outside the sprite, including oversized equipment.
-            shader.SetParameter("TILE_RECT", new Vector4(-32f, -32f, 32f, 32f));
             shader.SetParameter("GROUND", 0f);
             shader.SetParameter("SUBMERGE_HEIGHT", 32f);
             shader.SetParameter("TINT", _wgTiles.GetContentTileDefinition(tile).WGWaterColor);
@@ -490,7 +514,6 @@ public sealed partial class WaterOverlay : GridOverlay
         }
 
         passes[0].Shader.SetParameter("SUBMERGED_ALPHA", clarity);
-        passes[0].Shader.SetParameter("PIXELS_PER_TILE", MathF.Max(1f, pixels));
         return passes;
     }
 

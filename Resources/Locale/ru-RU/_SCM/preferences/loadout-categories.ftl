@@ -37,6 +37,7 @@ loadout-category-neck-scarf = Шарфы и галстуки
 loadout-category-gloves-combat = Боевые перчатки
 loadout-category-gloves-color = Цветные перчатки
 loadout-category-gloves-boxing = Боксёрские перчатки
+loadout-category-gloves-arm-warmers = Нарукавники
 loadout-category-belt-webbing = Разгрузочные жилеты
 loadout-category-belt-bag = Сумки и папки
 loadout-category-eyes-hud = Визоры и ИЛС

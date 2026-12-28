@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Threading.Tasks; // SCM
 using Content.Shared.Decals;
 using Content.Shared.Maps;
 using Content.Shared.Procedural;
@@ -135,13 +136,27 @@ public sealed partial class DungeonSystem
         HashSet<Vector2i>? reservedTiles = null,
         bool clearExisting = false)
     {
+        // SCM-start
+        // Without a job there are no suspension points.
+        SpawnRoomAsync(gridUid, grid, roomTransform, room, reservedTiles, clearExisting, null, new()).GetAwaiter().GetResult();
+    }
+
+    internal async Task SpawnRoomAsync(
+        EntityUid gridUid,
+        MapGridComponent grid,
+        Matrix3x2 roomTransform,
+        DungeonRoomPrototype room,
+        HashSet<Vector2i>? reservedTiles,
+        bool clearExisting,
+        DungeonJob.DungeonJob? job,
+        HashSet<EntityUid> templateEntities)
+    {
+        // SCM-end
         // Ensure the underlying template exists.
         var roomMap = GetOrCreateTemplate(room);
         var templateMapUid = _maps.GetMapOrInvalid(roomMap);
         var templateGrid = Comp<MapGridComponent>(templateMapUid);
         var roomDimensions = room.Size;
-
-        var entitySet = new HashSet<EntityUid>();
 
         var finalRoomRotation = roomTransform.Rotation();
 
@@ -189,8 +204,20 @@ public sealed partial class DungeonSystem
         // Load entities
         // TODO: I don't think engine supports full entity copying so we do this piece of shit.
 
-        foreach (var templateEnt in _lookup.GetEntitiesIntersecting(templateMapUid, bounds, LookupFlags.Uncontained))
+        // SCM-start
+        var spawned = 0;
+        // The job owns the buffer across suspensions, including when several floors generate together.
+        templateEntities.Clear();
+        _lookup.GetEntitiesIntersecting(templateMapUid, bounds, templateEntities, LookupFlags.Uncontained);
+        foreach (var templateEnt in templateEntities)
         {
+            if (job != null && spawned % 8 == 0)
+            {
+                await job.SuspendDungeon();
+                if (TerminatingOrDeleted(gridUid) || TerminatingOrDeleted(templateMapUid))
+                    throw new OperationCanceledException();
+            }
+            // SCM-end
             var templateXform = _xformQuery.GetComponent(templateEnt);
             var childPos = Vector2.Transform(templateXform.LocalPosition - roomCenter, roomTransform);
 
@@ -202,6 +229,8 @@ public sealed partial class DungeonSystem
 
             // TODO: Copy the templated entity as is with serv
             var ent = Spawn(protoId, new EntityCoordinates(gridUid, childPos));
+            job?.RememberRoomContents(childPos.Floored(), ent, protoId); // SCM
+            spawned++; // SCM
 
             var childXform = _xformQuery.GetComponent(ent);
             var anchored = templateXform.Anchored;

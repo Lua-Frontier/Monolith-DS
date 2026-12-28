@@ -30,8 +30,9 @@ public sealed partial class WGPlanetMapSystem : EntitySystem
     [Dependency] private SharedBiomeSystem _biome = default!;
     [Dependency] private WGPlanetPreloadSystem _preload = default!;
 
-    /// <summary>The most polyline points a world's roads, footpaths and tunnels may take in all.</summary>
+    /// <summary>Shared point budget for lines, streets and city silhouettes.</summary> // SCM
     public const int MaxPoints = 4000;
+    internal const int BuildingCost = 3; // SCM: origin, size and height
 
     /// <summary>How far out an unbounded world's terrain is sampled.</summary>
     public const float UnboundedExtent = 384f;
@@ -133,12 +134,29 @@ public sealed partial class WGPlanetMapSystem : EntitySystem
         DirtyField(orbitUid, map, nameof(WGPlanetMapComponent.Sites));
     }
 
-    /// <summary>The roads, footpaths and tunnels of a ground, within the point budget, roads first.</summary>
-    private void DrawRoads(WGPlanetMapComponent map, WGPlanetPoiComponent record)
+    // SCM-start
+    /// <summary>Draw the paved approaches too, without changing the centreline used by road generation.</summary>
+    internal static void DrawRoads(WGPlanetMapComponent map, WGPlanetPoiComponent record)
     {
-        var centreline = record.Centreline;
+        var centreline = new HashSet<Vector2i>(record.Centreline);
+        foreach (var site in record.Sites)
+        foreach (var socket in site.Sockets)
+        {
+            var step = WGPlanetRoadPlanner.Direction(socket.Direction);
+            var end = socket.Position;
+            while (record.RoadTiles.Contains(end) && !record.Centreline.Contains(end))
+                end += step;
+
+            if (!record.Centreline.Contains(end))
+                continue;
+
+            for (var tile = socket.Position; tile != end; tile += step)
+                centreline.Add(tile);
+        }
+
         map.RoadWidth = centreline.Count > 0 ? MathF.Max(1f, (float) record.RoadTiles.Count / centreline.Count) : 3f;
-        map.ShoulderWidth = centreline.Count > 0 ? (float) record.ShoulderTiles.Count / centreline.Count : 0f;
+        map.ShoulderWidth = centreline.Count > 0 ? record.ShoulderTiles.Count / (2f * centreline.Count) : 0f;
+        // SCM-end
 
         var tunnels = new HashSet<Vector2i>();
         foreach (var tunnel in record.Tunnels)
@@ -147,10 +165,25 @@ public sealed partial class WGPlanetMapSystem : EntitySystem
         var lines = WGPlanetMapGeometry.Lines(centreline, WGPlanetMapLineKind.Road,
             tunnels.Count > 0 ? tunnels.Contains : null, MaxPoints);
         var used = lines.Sum(line => line.Points.Length);
+        // SCM-start: two corners per rectangle count against the same network budget as polylines.
+        map.Streets = record.Sites.SelectMany(site => site.StreetBlocks)
+            .OrderByDescending(box => box.Width * box.Height)
+            .Take((MaxPoints - used) / 2)
+            .ToArray();
+        used += map.Streets.Length * 2;
+        // SCM-end
         var trails = new HashSet<Vector2i>(record.TrailTiles);
         trails.ExceptWith(record.RoadTiles);
         lines.AddRange(WGPlanetMapGeometry.Lines(trails, WGPlanetMapLineKind.Trail, null, MaxPoints - used));
         map.Lines = lines;
+
+        // SCM-start: never displace a route to fit extra roof detail.
+        used = lines.Sum(line => line.Points.Length) + map.Streets.Length * 2;
+        map.Buildings = record.Sites.Where(site => site.City).SelectMany(site => site.Buildings)
+            .OrderByDescending(block => block.Bounds.Area)
+            .Take((MaxPoints - used) / BuildingCost)
+            .ToArray();
+        // SCM-end
     }
 
     /// <summary>

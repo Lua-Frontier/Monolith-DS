@@ -22,6 +22,7 @@ using Robust.Shared.Audio; // SCM
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
@@ -60,6 +61,7 @@ public sealed partial class GridVehicleMoverSystem
     private readonly List<EntityUid> _mobs = new();
     private readonly ChainShape _mobPushPath = new() { Vertices = new Vector2[3] }; // SCM — один сегмент с радиусом тела
     private readonly List<Entity<VehicleCrushableComponent>> _crushables = new();
+    private readonly PolygonShape _probeBounds = new(0f); // SCM
 
     // -- То, что не меняется между пробами одного тика: считается один раз, а не на каждую пробу
     private readonly record struct Hull(
@@ -93,6 +95,104 @@ public sealed partial class GridVehicleMoverSystem
         in Hull hull, Vector2 position, Angle rotation, EntityUid? ignore = null)
         => Probe(uid, mover, seats, hull, position, rotation, false, out _, ignore: ignore);
 
+    // SCM-start
+    /// <summary>Проверка позы на своём гриде без тарана. Без угла резервируем место под разворот.</summary>
+    public bool CanOccupy(EntityUid uid, Vector2 localPosition, Angle? localRotation)
+    {
+        var xf = Transform(uid);
+        if (xf.GridUid is not { } grid || xf.ParentUid != grid ||
+            !TryComp<GridVehicleMoverComponent>(uid, out var mover) || !TryComp<VehicleSeatsComponent>(uid, out var seats))
+            return false;
+
+        var hull = GetHull(uid, grid, xf);
+        if (hull.Fixtures == null)
+            return false;
+
+        if (localRotation == null)
+        {
+            var radius = (Vector2.Abs(hull.Bounds.Center) + hull.Bounds.Size * 0.5f).Length();
+            hull = hull with { Shape = null, Bounds = Box2.CenteredAround(Vector2.Zero, new Vector2(2f * radius)) };
+        }
+
+        return CanOccupy(uid, mover, seats, hull, localPosition, localRotation ?? Angle.Zero);
+    }
+
+    /// <summary>Project the vehicle onto another layer without ramming anything at the destination.</summary>
+    public bool CanLand(EntityUid uid, EntityUid targetGrid, Vector2? worldPosition = null)
+    {
+        if (!TryComp<GridVehicleMoverComponent>(uid, out var mover) || !TryComp<VehicleSeatsComponent>(uid, out var seats))
+            return false;
+
+        var xf = Transform(uid);
+        var hull = GetHull(uid, targetGrid, xf) with { Map = Transform(targetGrid).MapID };
+        var (pos, rot) = _transform.GetWorldPositionRotation(xf);
+        return hull.Fixtures != null && CanOccupy(uid, mover, seats, hull,
+            (-hull.GridRot).RotateVec((worldPosition ?? pos) - hull.GridPos), rot - hull.GridRot);
+    }
+
+    /// <summary>Tiles touched by the hard hull, including unloaded terrain on the opposite layer.</summary>
+    public bool TryGetVehicleFootprint(EntityUid uid, EntityUid targetGrid, List<Vector2i> tiles, Vector2? worldPosition = null)
+    {
+        tiles.Clear();
+        if (!TryComp<MapGridComponent>(targetGrid, out var grid) || !_fixturesQuery.TryComp(uid, out var fixtures))
+            return false;
+
+        var xf = Transform(uid);
+        var pose = new PhysicsTransform(xf.LocalPosition, xf.LocalRotation);
+        if (xf.ParentUid != targetGrid || worldPosition != null)
+        {
+            var (pos, rot) = _transform.GetWorldPositionRotation(xf);
+            var (origin, angle) = _transform.GetWorldPositionRotation(targetGrid);
+            pose = new PhysicsTransform((-angle).RotateVec((worldPosition ?? pos) - origin), rot - angle);
+        }
+
+        var size = grid.TileSize;
+        var half = size * 0.5f;
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (!fixture.Hard)
+                continue;
+            var shape = fixture.Shape;
+            var bounds = shape.ComputeAABB(pose, 0);
+            // A mere touch at a tile edge or the physics skin cannot support a vehicle.
+            bounds = bounds.Enlarged(-(shape is PolygonShape p ? p.Radius : 0f) - 0.0001f);
+            var min = (bounds.BottomLeft / size).Floored();
+            var max = (bounds.TopRight / size).Floored();
+            for (var y = min.Y; y <= max.Y; y++)
+            for (var x = min.X; x <= max.X; x++)
+            {
+                var cell = new Vector2i(x, y);
+                var center = new Vector2(x * size + half, y * size + half);
+                if (shape is PolygonShape polygon && !TouchesTile(polygon, pose, center, half))
+                    continue;
+                if (shape is PhysShapeCircle circle)
+                {
+                    var delta = Vector2.Abs(PhysicsTransform.Mul(pose, circle.Position) - center) - new Vector2(half);
+                    if (Vector2.Max(delta, Vector2.Zero).LengthSquared() >= circle.Radius * circle.Radius)
+                        continue;
+                }
+                if (fixtures.Fixtures.Count == 1 || !tiles.Contains(cell))
+                    tiles.Add(cell);
+            }
+        }
+        return tiles.Count != 0;
+    }
+
+    private static bool TouchesTile(PolygonShape polygon, in PhysicsTransform pose, Vector2 center, float half)
+    {
+        // The bounding box already tested the two tile axes. Check the remaining hull axes.
+        var local = PhysicsTransform.MulT(pose, center);
+        for (var i = 0; i < polygon.VertexCount; i++)
+        {
+            var normal = polygon.Normals[i];
+            var axis = PhysicsTransform.Mul(pose.Quaternion2D, normal);
+            if (Vector2.Dot(local - polygon.Vertices[i], normal) >= half * (MathF.Abs(axis.X) + MathF.Abs(axis.Y)) - 0.0001f)
+                return false;
+        }
+        return true;
+    }
+    // SCM-end
+
     private bool Probe(
         EntityUid uid,
         GridVehicleMoverComponent mover,
@@ -115,10 +215,16 @@ public sealed partial class GridVehicleMoverSystem
         var worldPos = hullData.GridPos + hullData.GridRot.RotateVec(localPos);
         const LookupFlags flags = LookupFlags.Dynamic | LookupFlags.Static;
         _intersecting.Clear();
-        if (hullData.Shape is { } shape)
-            _lookup.GetEntitiesIntersecting(hullData.Map, shape, new PhysicsTransform(worldPos, worldRot), _intersecting, flags);
-        else
-            _lookup.GetEntitiesIntersecting(hullData.Map, new Box2Rotated(hullData.Bounds.Translated(worldPos), worldRot, worldPos), _intersecting, flags);
+        // SCM-start
+        // Запрос по компоненту на пустой карте отсекает стены, чей центр лежит вне корпуса.
+        var shape = hullData.Shape;
+        if (shape == null)
+        {
+            _probeBounds.SetAsBox(hullData.Bounds);
+            shape = _probeBounds;
+        }
+        _lookup.GetEntitiesIntersecting(hullData.Map, shape, new PhysicsTransform(worldPos, worldRot), _intersecting, flags);
+        // SCM-end
 
         // SCM-start
         // Сначала собираем контакты. Проверка выхода из стены и инерционный ход
@@ -130,9 +236,10 @@ public sealed partial class GridVehicleMoverSystem
         _smashes.Clear();
         _mobs.Clear();
         _crushables.Clear();
-        foreach (var (other, otherBody) in _intersecting)
+        foreach (var other in _intersecting)
         {
-            if (other == uid || other == grid || other == ignore || !otherBody.CanCollide ||
+            if (other == uid || other == grid || other == ignore ||
+                !_physicsQuery.TryComp(other, out var otherBody) || !otherBody.CanCollide ||
                 TerminatingOrDeleted(other) || EntityManager.IsQueuedForDeletion(other))
                 continue;
 

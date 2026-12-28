@@ -308,6 +308,35 @@
       hardpointType: Support
       visualLayer: extraSupport
 
+# SCM-start
+- type: entity
+  parent: SCMVehicleTankLongstreet
+  id: SCMVehicleTankLongstreetHostile
+  suffix: Autonomous, hostile, HE
+  description: An unmanned hover tank guarding the area. Its automatic loader supplies the LTB cannon with unlimited high-explosive shells.
+  components:
+  - type: AutonomousTank
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: VehicleSeats
+    accessDisabled: true
+  - type: VehicleInterior
+    fadeRate: 0 # SCM - при наведении корпус и башня остаются непрозрачными.
+    seatOffsets:
+      South: []
+      North: []
+      East: []
+      West: []
+  - type: StrapSlots
+    offsets: []
+  - type: VehicleFuel
+    enabled: false
+  - type: HardpointSlots
+    loadout:
+      turret-cannon: SCMLongstreetCannonHE
+# SCM-end
+
 - type: entity
   parent: SCMVehicleTankLongstreet
   id: SCMVehicleTankLongstreetOneMan
@@ -460,6 +489,23 @@
       name: scm-vehicle-shell-heat
       capacity: 24
       startingCount: 24
+
+# SCM-start
+- type: entity
+  parent: SCMLongstreetCannon
+  id: SCMLongstreetCannonHE
+  suffix: HE
+  categories: [ HideSpawnMenu ]
+  description: A single-shot LTB cannon fed by the autonomous tank's high-explosive shell loader.
+  components:
+  - type: VehicleShellMagazine
+    shells:
+    - ammoType: TankShellHE
+      proto: SCMCartridgeTankHE
+      name: scm-vehicle-shell-he
+      capacity: 1
+      startingCount: 1
+# SCM-end
 
 # SCM-start
 - type: entity

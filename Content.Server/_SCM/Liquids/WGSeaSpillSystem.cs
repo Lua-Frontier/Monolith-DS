@@ -199,14 +199,14 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
 
     private void OnSwimmerInit(Entity<StaminaComponent> ent, ref MapInitEvent args)
     {
-        if (_water.OpenSea(Transform(ent)))
+        if (_water.InOpenSea(ent, Transform(ent), out _)) // SCM
             TrackDiver(ent);
     }
 
     private void OnLayerChange(Entity<StaminaComponent> ent, ref MoveEvent args)
     {
         if (args.OldPosition.EntityId != args.NewPosition.EntityId &&
-            _water.OpenSea(args.Component))
+            _water.InOpenSea(ent, args.Component, out _)) // SCM
             TrackDiver(ent);
     }
 
@@ -230,18 +230,20 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
     internal WaterSample Sample(EntityUid uid, WGLiquidColumn column)
     {
         var xf = Transform(uid);
-        var below = _water.OpenSea(xf);
-        if ((!below && column.Depth <= 0f) || !_turf.TryGetTileRef(xf.Coordinates, out var tile))
+        // SCM-start
+        var below = _water.InOpenSea(uid, xf, out _);
+        if ((!below && column.Depth <= 0f) || xf.GridUid is not { } grid ||
+            !TryComp<MapGridComponent>(grid, out var map) || !_map.TryGetTileRef(grid, map, xf.Coordinates, out var tile))
             return default;
 
-        var grid = tile.Value.GridUid;
-        var at = tile.Value.GridIndices;
+        var at = tile.GridIndices;
+        // SCM-end
         if (below)
             return new(grid, WGSwimming.MinimumDepth, true, At(grid, at), "Water");
         if (column.Flood)
             return new(grid, column.Depth, false, null, CompOrNull<WGFloodComponent>(grid)?.Reagent);
         if (column.Infinite)
-            return new(grid, column.Depth, true, At(grid, at), _turf.GetContentTileDefinition(tile.Value).Reagent?.Id);
+            return new(grid, column.Depth, true, At(grid, at), _turf.GetContentTileDefinition(tile).Reagent?.Id); // SCM
         return new(grid, column.Depth, false, null, null);
     }
 
@@ -258,9 +260,9 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
     {
         fraction = 0f;
         var xf = Transform(uid);
-        if (xf.GridUid is not { } grid || xf.ParentUid != grid)
+        if (xf.GridUid is not { } grid || !_water.Exposed(uid, xf, grid)) // SCM
             return null;
-        if (_water.OpenSea(xf))
+        if (_water.InOpenSea(uid, xf, out _)) // SCM
         {
             fraction = 1f;
             return 285.15f;
@@ -282,14 +284,14 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
         if (!args.IsInDetailsRange || args.Examiner != ent.Owner || Immersion(ent, out _) is not { } kelvin)
             return;
         var xf = Transform(ent);
-        var grid = xf.ParentUid;
-        var at = xf.LocalPosition.Floored();
-        var column = _water.Contact(ent);
-        var depth = _water.OpenSea(xf) && _turf.TryGetTileRef(xf.Coordinates, out var tile)
-            ? _turf.GetContentTileDefinition(tile.Value).WGBedDepth : column.Depth;
+        // SCM-start
+        var column = _water.Contact(ent, out var tile);
+        var depth = _water.InOpenSea(ent, xf, out _) && !tile.Tile.IsEmpty
+            ? _turf.GetContentTileDefinition(tile).WGBedDepth : column.Depth;
+        // SCM-end
         args.PushMarkup(Loc.GetString("wg-water-reading", ("depth", MathF.Round(depth, 2)),
             ("temperature", (int) MathF.Round(kelvin - 273.15f))));
-        if (column.Infinite && Drift(grid, at, depth) is var flow && flow != Vector2i.Zero)
+        if (column.Infinite && Drift(tile.GridUid, tile.GridIndices, depth) is var flow && flow != Vector2i.Zero) // SCM
             args.PushMarkup(Loc.GetString(flow == Vector2i.Right ? "wg-water-east" : flow == Vector2i.Left
                 ? "wg-water-west" : flow == Vector2i.Up ? "wg-water-north" : "wg-water-south"));
         var water = Sample(ent, column);
@@ -301,7 +303,7 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
     private void OnWet(Entity<InputMoverComponent> ent, ref WGLiquidContactEvent args)
     {
         if (!args.Column.Flood && args.Column.Depth >= WGSwimming.MinimumDepth ||
-            _water.OpenSea(Transform(ent)))
+            _water.InOpenSea(ent, Transform(ent), out _)) // SCM
             _swimmers.Add(ent);
         else
             _swimmers.Remove(ent);
@@ -361,10 +363,10 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
             }
             var xf = Transform(uid);
             TryComp<StaminaComponent>(uid, out var stamina);
-            if (stamina != null && _water.OpenSea(xf))
+            if (stamina != null && xf.GridUid is { } grid && _water.InOpenSea(uid, xf, out var at)) // SCM
             {
                 HoldRecovery(uid, stamina);
-                if (!_exposure.ContainsKey(uid) && At(xf.ParentUid, xf.LocalPosition.Floored()) != null)
+                if (!_exposure.ContainsKey(uid) && At(grid, at) != null) // SCM
                     Expose(uid, default);
                 continue;
             }
@@ -376,7 +378,7 @@ public sealed partial class WGSeaSpillSystem : EntitySystem
             }
             if (stamina != null)
                 TreadWater(uid, stamina);
-            if (!column.Infinite)
+            if (!column.Infinite || xf.ParentUid != tile.GridUid) // SCM
                 continue;
             var flow = Flow(tile.GridUid, tile.GridIndices, column.Depth);
             _physics.ApplyLinearImpulse(uid, (Vector2) flow * (0.45f * body.Mass), body: body);

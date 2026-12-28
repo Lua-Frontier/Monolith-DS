@@ -54,6 +54,10 @@
     - ActionSCMVehicleHorn
     - ActionSCMVehicleSpotlight
   - type: GridVehicleMover
+    # SCM-start
+    stallDepth: 0.5
+    waterDrag: 1.8
+    # SCM-end
     maxSpeed: 13.077
     weightClass: Weak
     maxReverseSpeed: 3

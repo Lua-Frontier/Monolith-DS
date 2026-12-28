@@ -1,0 +1,167 @@
+- type: entity
+  id: CrateMibosi
+  parent: CrateGenericSteel
+  name: Mibosi event kit
+  description: An Oni hardsuit with a separate oxygen tank, a menpo, a kanabo and a two-handed katana.
+  suffix: Admin, event
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingOuterHardsuitMibosi
+    - id: ClothingMaskMibosi
+    - id: OxygenTankFilled
+    - id: WeaponMibosiKanabo
+    - id: WeaponMibosiKatana
+
+- type: entity
+  id: ClothingOuterHardsuitMibosi
+  parent: [ ClothingOuterHardsuitBaseNoPlateholder, MonoEnergyShieldClothing ]
+  name: Mibosi hardsuit
+  description: A shielded Oni hardsuit. Deploy the kabuto and magnetic boots together. The thrusters have their own tank.
+  components:
+  - type: MibosiItem
+  - type: MibosiSuit
+  - type: Sprite
+    sprite: _SCM/Mibosi/suit.rsi
+    state: icon
+  - type: Item
+    size: Huge
+  - type: Clothing
+    sprite: _SCM/Mibosi/suit.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: trim
+        shader: unshaded
+        map: [mibosi-trim]
+  - type: ToggleableClothing
+    replaceCurrentClothing: true
+    clothingPrototypes:
+      head: ClothingHeadHelmetMibosi
+      shoes: ClothingShoesBootsMibosi
+  - type: SpeedTieredFootsteps
+    forcedTier: Heavy
+  - type: ClothingSpeedModifier
+    walkModifier: 1
+    sprintModifier: 1
+  - type: PressureProtection
+    highPressureMultiplier: 0.02
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.003
+    coolingCoefficient: 0.003
+  - type: ExplosionResistance
+    damageCoefficient: 0.2
+  - type: FireProtection
+    reduction: 0.75
+  - type: StaminaDamageResistance
+    coefficient: 0.4
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.3
+        Piercing: 0.35
+        Heat: 0.25
+        Cold: 0.25
+        Radiation: 0.15
+        Caustic: 0.3
+        Shock: 0.35
+  - type: Reflect
+    reflectProb: 0.35
+    spread: 15
+  - type: PersonalShield
+    visuals:
+      color: "#ec332a"
+      fillLevel: 0.16
+      hexDensity: 6
+      pixelGrid: 192
+      scale: 2.3
+    shield:
+      requiredSlot: OUTERCLOTHING
+      maxCharge: 500
+      regenRate: 12
+      spinupTime: 1
+      breakCooldown: 10
+      powerDraw: 1
+  - type: Jetpack
+    acceleration: 1.15
+    weightlessModifier: 2.4
+    moleUsage: 0.00085
+  - type: Appearance
+  - type: ItemSlots
+    slots:
+      jetpack-fuel:
+        name: mibosi-propellant
+        startingItem: OxygenTankFilled
+        whitelist:
+          components:
+          - GasTank
+  - type: ContainerContainer
+    containers:
+      jetpack-fuel: !type:ContainerSlot {}
+      toggleable-clothing: !type:Container {}
+      storagebase: !type:Container {}
+  - type: Tag
+    tags:
+    - Hardsuit
+
+- type: entity
+  id: ClothingHeadHelmetMibosi
+  parent: ClothingHeadHardsuitBase
+  name: Mibosi kabuto
+  description: A sealed helmet with gilded horns and a white mane.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MibosiItem
+  - type: Sprite
+    sprite: _SCM/Mibosi/kabuto.rsi
+  - type: Clothing
+    sprite: _SCM/Mibosi/kabuto.rsi
+    clothingVisuals:
+      head:
+      - state: mane
+        map: [mibosi-mane]
+      - state: equipped-HELMET
+  - type: PressureProtection
+    highPressureMultiplier: 0.02
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.003
+    coolingCoefficient: 0.003
+  - type: EyeProtection
+    protectionTime: 15
+
+- type: entity
+  id: ClothingMaskMibosi
+  parent: ClothingMaskBase
+  name: Mibosi menpo
+  description: A black Oni mask. Two trails of gold run down the cheekbones to the fangs.
+  components:
+  - type: MibosiItem
+  - type: Sprite
+    sprite: _SCM/Mibosi/menpo.rsi
+  - type: Clothing
+    sprite: _SCM/Mibosi/menpo.rsi
+    clothingVisuals:
+      mask:
+      - state: equipped-MASK
+      - state: rage-eyes
+        shader: unshaded
+        visible: false
+        map: [mibosi-eyes]
+
+- type: entity
+  id: ClothingShoesBootsMibosi
+  parent: ClothingShoesBootsMagAdv
+  name: Mibosi magnetic boots
+  description: Armored magnetic boots integrated into the Oni hardsuit.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MibosiItem
+  - type: Sprite
+    sprite: _SCM/Mibosi/boots.rsi
+  - type: Clothing
+    sprite: _SCM/Mibosi/boots.rsi
+  - type: ToggleClothing
+    mustEquip: true

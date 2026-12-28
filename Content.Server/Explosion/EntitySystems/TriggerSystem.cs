@@ -33,6 +33,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared._EinsteinEngines.Language;
+using Content.Shared._SCM.Mibosi; // SCM
 using Content.Shared.Humanoid;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -88,6 +89,7 @@ namespace Content.Server.Explosion.EntitySystems
         [Dependency] private StationSystem _station = default!; // Frontier: medical insurance
         [Dependency] private SharedMapSystem _map = default!; // Frontier: medical insurance
         [Dependency] private Content.Server.Stack.StackSystem _stack = default!; // SCM
+        [Dependency] private MibosiParrySystem _parry = default!; // SCM
 
         public override void Initialize()
         {
@@ -314,6 +316,12 @@ namespace Content.Server.Explosion.EntitySystems
 
         private void OnTriggerCollide(EntityUid uid, TriggerOnCollideComponent component, ref StartCollideEvent args)
         {
+            // SCM-start
+            if (args.OurFixtureId == SharedProjectileSystem.ProjectileFixture && args.OtherFixture.Hard &&
+                _parry.IsParriedContact(uid, args.OtherEntity))
+                return;
+            // SCM-end
+
             if (args.OurFixtureId == component.FixtureID && (!component.IgnoreOtherNonHard || args.OtherFixture.Hard))
                 Trigger(uid, args.OtherEntity);
         }

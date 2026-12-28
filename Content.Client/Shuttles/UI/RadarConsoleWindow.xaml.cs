@@ -15,7 +15,7 @@ public sealed partial class RadarConsoleWindow : FancyWindow,
     public RadarConsoleWindow()
     {
         RobustXamlLoader.Load(this);
-        UseDeadSpaceMenuStyle(); // SCM
+        UseSCMMenuStyle(); // SCM
 
     // Mono
         IFFToggle.OnToggled += OnIFFTogglePressed;

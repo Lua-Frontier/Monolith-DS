@@ -54,12 +54,12 @@
   id: TSFNaniteCanisterLarge
   name: federation bulk nanite canister
   description: A large reinforced silvered-glass cylinder specially made to contain inert recombinative programmable nanites used for micro-scale advanced manufacturing outside the sector. The Dynasty's factories would love to get their hands on this.
-  suffix: CROCUS OBJECTIVE, 75 DC
+  suffix: VERDANSK OBJECTIVE, 75 DC # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/TradeGoods/factiongoods.rsi #Feel free to make better sprites.
     layers:
-    - state: nanitecanistercrocus
+    - state: nanitecanisterverdansk # SCM
       map: ["base"]
   - type: Item
     size: Huge

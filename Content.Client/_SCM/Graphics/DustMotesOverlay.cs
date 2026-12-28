@@ -184,7 +184,7 @@ public sealed partial class DustMotesOverlay : Overlay
                 var metal = weights.Metal;
                 if (metal != Vector4.Zero && !IsMetal(_turf.GetContentTileDefinition(tile)))
                     metal = Vector4.Zero;
-                if (metal != Vector4.Zero || Motes || Scattering)
+                if (metal != Vector4.Zero || (Motes || Scattering) && weights.Air != Vector4.Zero)
                     _visible.Add(((Vector2) index * tileSize, weights.Air, metal));
             }
 
@@ -209,10 +209,17 @@ public sealed partial class DustMotesOverlay : Overlay
     // Merge the four corner weights before drawing. Overlapping lamps never draw a tile twice.
     private void CoverTiles(Vector2 center, float radius, float tileSize, Box2 view)
     {
-        var left = (int) MathF.Floor(MathF.Max(view.Left, center.X - radius) / tileSize);
-        var bottom = (int) MathF.Floor(MathF.Max(view.Bottom, center.Y - radius) / tileSize);
-        var right = (int) MathF.Floor(MathF.Min(view.Right, center.X + radius) / tileSize);
-        var top = (int) MathF.Floor(MathF.Min(view.Top, center.Y + radius) / tileSize);
+        // SCM-start
+        // Sampled only at tile corners. A narrow sheen can miss all four under a small lamp.
+        // Keep a minimum footprint for metal only. The light texture still limits its reach.
+        var radiusSq = radius * radius;
+        var extent = MetalSheen ? MathF.Max(radius, 1.25f * tileSize) : radius;
+        var metalX = 1f / MathF.Max(radiusSq / 3.8f, tileSize * tileSize);
+        var metalY = 1f / (extent * extent);
+        var left = (int) MathF.Floor(MathF.Max(view.Left, center.X - extent) / tileSize);
+        var bottom = (int) MathF.Floor(MathF.Max(view.Bottom, center.Y - extent) / tileSize);
+        var right = (int) MathF.Floor(MathF.Min(view.Right, center.X + extent) / tileSize);
+        var top = (int) MathF.Floor(MathF.Min(view.Top, center.Y + extent) / tileSize);
         for (var y = bottom; y <= top; y++)
         for (var x = left; x <= right; x++)
         {
@@ -220,20 +227,20 @@ public sealed partial class DustMotesOverlay : Overlay
             var dy = y * tileSize - center.Y;
             var u = new Vector4(dx, dx + tileSize, dx + tileSize, dx);
             var v = new Vector4(dy, dy, dy + tileSize, dy + tileSize);
-            var weights = Vector4.One - (u * u + v * v) / (radius * radius);
-            var index = new Vector2i(x, y);
-            if (Vector4.Max(weights, Vector4.Zero) == Vector4.Zero)
+            var xx = u * u;
+            var yy = v * v;
+            var air = Vector4.Max(Vector4.Zero, Vector4.One - (xx + yy) / radiusSq);
+            var metal = MetalSheen
+                ? Vector4.Max(Vector4.Zero, Vector4.One - xx * metalX - yy * metalY)
+                : Vector4.Zero;
+            if (air == Vector4.Zero && metal == Vector4.Zero)
                 continue;
 
+            var index = new Vector2i(x, y);
             _tiles.TryGetValue(index, out var previous);
-            // SCM-start
-            // A narrower lobe across the grain stays aligned with the ship as it rotates.
-            var metal = previous.Metal;
-            if (MetalSheen)
-                metal = Vector4.Max(metal, weights - 2.8f * u * u / (radius * radius));
-            _tiles[index] = (Vector4.Max(previous.Air, weights), metal);
-            // SCM-end
+            _tiles[index] = (Vector4.Max(previous.Air, air), Vector4.Max(previous.Metal, metal));
         }
+        // SCM-end
     }
 
     // Grid-space UVs keep particles fixed relative to a moving ship.

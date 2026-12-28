@@ -145,19 +145,40 @@
         visible: false
   - type: Inventory
     # SCM-start
+    displacements:
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: narrow-bottom
     maleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
+            state: hip
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
+            state: hip
       bra:
         sizeMaps:
           32:
             sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: narrow-bra
-    # SCM-end
     femaleDisplacements:
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
+            state: hip
       jumpsuit:
         sizeMaps:
           32:
-            sprite: Mobs/Species/Human/displacement.rsi
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
             state: jumpsuit-female
+    # SCM-end
 
 
 - type: entity
@@ -169,17 +190,38 @@
     species: Moth
   - type: Inventory
     # SCM-start
+    displacements:
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
+            state: narrow-bottom
     maleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
+            state: hip
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
+            state: hip
       bra:
         sizeMaps:
           32:
             sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: narrow-bra
-    # SCM-end
     femaleDisplacements:
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
+            state: hip
       jumpsuit:
         sizeMaps:
           32:
-            sprite: Mobs/Species/Human/displacement.rsi
+            sprite: _SCM/Mobs/Species/Moth/displacement.rsi
             state: jumpsuit-female
+    # SCM-end
 

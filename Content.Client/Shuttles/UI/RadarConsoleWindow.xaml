@@ -11,7 +11,7 @@
                          VerticalExpand = "True"/>
     </LayoutContainer>
     <!-- Mono - IFF Settings -->
-    <!-- SCM: Dead Space 14 menu look like the AHelp, the window shell and header are set in code -->
+    <!-- SCM -->
     <BoxContainer Orientation="Vertical"
                 Margin="2 2 2 2"
                 VerticalExpand="True"

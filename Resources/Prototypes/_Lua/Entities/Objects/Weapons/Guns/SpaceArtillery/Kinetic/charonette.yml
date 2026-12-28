@@ -1,4 +1,4 @@
-# Lua: ported from sector-frontier-14-ds, rebuilt on the Monolith ship weapon bases and the M381 CHARON.
+# Lua: ported from sector-frontier-14, rebuilt on the Monolith ship weapon bases and the M381 CHARON.
 # A smaller CHARON: half the battery, slower slug, always self-recharging (no reloads, no loader needed).
 # Fires a scaled-down CHARON APHE slug with a 3x smaller blast radius.
 # SCM: hits as hard as a Bofors APHE shell without going through walls, 750 m/s, 2.5 km range.

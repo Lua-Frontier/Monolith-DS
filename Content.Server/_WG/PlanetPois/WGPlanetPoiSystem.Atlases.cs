@@ -1,5 +1,7 @@
 using System.Linq;
+using System.Threading; // SCM
 using System.Threading.Tasks;
+using Content.Server._Mono.Cleanup; // SCM
 using Content.Server.Procedural;
 using Content.Shared.Procedural;
 using Content.Shared.Procedural.DungeonGenerators;
@@ -8,6 +10,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Serialization.Markdown.Sequence;
 using Robust.Shared.Serialization.Markdown.Value;
+using Robust.Shared.Timing; // SCM
 using Robust.Shared.Utility;
 
 namespace Content.Server._WG.PlanetPois;
@@ -19,44 +22,109 @@ namespace Content.Server._WG.PlanetPois;
 /// </summary>
 public sealed partial class WGPlanetPoiSystem
 {
-    /// <summary>Loads every atlas the dungeon's rooms come from that isn't loaded yet, as the dungeon system would.</summary>
-    private async Task WarmAtlasesAsync(DungeonConfigPrototype config)
+    // SCM-start
+    private sealed class AtlasLoad(CancellationToken round)
     {
+        public readonly CancellationTokenSource Cancellation = CancellationTokenSource.CreateLinkedTokenSource(round);
+        public Task? Loading;
+        public int Waiters;
+    }
+
+    private readonly Dictionary<ResPath, AtlasLoad> _atlasLoads = new();
+    private GameTick? _lastAtlasLoad;
+
+    /// <summary>Share an atlas load between sites and expeditions until the last caller leaves.</summary>
+    public async Task WarmAtlasesAsync(DungeonConfigPrototype config, CancellationToken cancellation = default)
+    {
+        var round = _dungeon.RoundCancellation;
         foreach (var path in AtlasesOf(config))
         {
+            cancellation.ThrowIfCancellationRequested();
+            round.ThrowIfCancellationRequested();
             if (AtlasLoaded(path))
                 continue;
 
-            if (await ReadMapAsync(path) is not { } data || MapRoot(data) is not { } root)
-                continue;
+            if (!_atlasLoads.TryGetValue(path, out var load) || load.Cancellation.IsCancellationRequested)
+                _atlasLoads[path] = load = new AtlasLoad(round);
 
-            var deferred = await Task.Run(() => TakePlainEntities(data, root));
-            await _preload.Breathe();
-            // Another dungeon may have loaded it meanwhile.
-            if (AtlasLoaded(path))
-                continue;
-
-            var options = new MapLoadOptions
+            load.Waiters++;
+            try
             {
-                DeserializationOptions = DeserializationOptions.Default with { PauseMaps = true },
-                ExpectedCategory = FileCategory.Map,
-            };
-
-            LoadResult? result;
-            using (_preload.Time($"loading room atlas {path}, {deferred.Count} spawned after"))
-            {
-                if (!_loader.TryLoadGeneric(data, path.ToString(), out result, options) || result.Maps.Count != 1)
-                    continue;
+                load.Loading ??= LoadAtlasAsync(path, load.Cancellation.Token);
+                await load.Loading.WaitAsync(cancellation);
             }
-
-            var map = result.Maps.Single().Owner;
-            await SpawnDeferredAsync(map, deferred);
-            if (TerminatingOrDeleted(map) || AtlasLoaded(path))
-                continue;
-
-            EnsureComp<DungeonAtlasTemplateComponent>(map).Path = path;
+            finally
+            {
+                if (--load.Waiters == 0)
+                {
+                    if (_atlasLoads.TryGetValue(path, out var current) && current == load)
+                        _atlasLoads.Remove(path);
+                    load.Cancellation.Cancel();
+                    load.Cancellation.Dispose();
+                }
+            }
         }
     }
+
+    private async Task LoadAtlasAsync(ResPath path, CancellationToken cancellation)
+    {
+        var data = await ReadMapAsync(path);
+        cancellation.ThrowIfCancellationRequested();
+        if (data == null || MapRoot(data) is not { } root || AtlasLoaded(path))
+            return;
+
+        var deferred = await Task.Run(() => TakePlainEntities(data, root, atlas: true), cancellation);
+        cancellation.ThrowIfCancellationRequested();
+        await _preload.Breathe();
+        // Several readers can resume together. Only the loader's synchronous part needs its own tick.
+        while (_lastAtlasLoad == _timing.CurTick)
+        {
+            cancellation.ThrowIfCancellationRequested();
+            await _preload.NextTick();
+            await _preload.Breathe();
+        }
+
+        cancellation.ThrowIfCancellationRequested();
+        if (AtlasLoaded(path))
+            return;
+
+        var options = new MapLoadOptions
+        {
+            DeserializationOptions = DeserializationOptions.Default with { PauseMaps = true },
+            ExpectedCategory = FileCategory.Map,
+        };
+
+        _lastAtlasLoad = _timing.CurTick;
+        LoadResult? result;
+        using (_preload.Time($"loading room atlas {path}, {deferred.Count} spawned after"))
+        {
+            if (!_loader.TryLoadGeneric(data, path.ToString(), out result, options))
+                return;
+        }
+
+        var retained = false;
+        try
+        {
+            if (result.Maps.Count != 1)
+                return;
+
+            var map = result.Maps.Single().Owner;
+            EnsureComp<CleanupImmuneComponent>(map);
+            await SpawnDeferredAsync(map, deferred, cancellation);
+            cancellation.ThrowIfCancellationRequested();
+            if (TerminatingOrDeleted(map) || EntityManager.IsQueuedForDeletion(map) || AtlasLoaded(path))
+                return;
+
+            EnsureComp<DungeonAtlasTemplateComponent>(map).Path = path;
+            retained = true;
+        }
+        finally
+        {
+            if (!retained)
+                _loader.Delete(result);
+        }
+    }
+    // SCM-end
 
     /// <summary>The uid of a map file's map entity: listed under <c>maps</c>, or in older files the one with a Map component.</summary>
     private static string? MapRoot(MappingDataNode data)
@@ -81,17 +149,7 @@ public sealed partial class WGPlanetPoiSystem
         return null;
     }
 
-    private bool AtlasLoaded(ResPath path)
-    {
-        var query = AllEntityQuery<DungeonAtlasTemplateComponent>();
-        while (query.MoveNext(out var atlas))
-        {
-            if (atlas.Path.Equals(path))
-                return true;
-        }
-
-        return false;
-    }
+    private bool AtlasLoaded(ResPath path) => _dungeon.TryGetTemplate(path, out _); // SCM
 
     /// <summary>The atlases of the rooms a dungeon config and the configs it nests can pick, by their room tags.</summary>
     private HashSet<ResPath> AtlasesOf(DungeonConfigPrototype config)

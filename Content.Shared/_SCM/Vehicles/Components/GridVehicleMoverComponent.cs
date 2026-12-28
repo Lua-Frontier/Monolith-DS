@@ -190,6 +190,14 @@ public sealed partial class GridVehicleMoverComponent : Component
     [DataField]
     public VehicleWeightClass WeightClass = VehicleWeightClass.Light;
 
+    // SCM-start
+    /// <summary>Metres of water that drown the engine when the entire hull is immersed.</summary>
+    [DataField] public float StallDepth = 1f;
+
+    /// <summary>Fraction of top speed lost per metre when fording.</summary>
+    [DataField] public float WaterDrag = 0.8f;
+    // SCM-end
+
     // -- На малой скорости машина толкает машину своего класса и легче, а не упирается в неё
     [DataField]
     public bool CanPushVehicles = true;

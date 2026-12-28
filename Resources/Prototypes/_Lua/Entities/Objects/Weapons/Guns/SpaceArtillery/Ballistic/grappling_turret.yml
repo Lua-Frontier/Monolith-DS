@@ -1,4 +1,4 @@
-# Lua: ported from sector-frontier-14-ds, rebuilt on the Monolith ship weapon bases.
+# Lua: ported from sector-frontier-14, rebuilt on the Monolith ship weapon bases.
 # Fires a hook that tethers this shuttle to the shuttle it hits, see ShuttleGrappleTurretSystem.
 
 - type: entity

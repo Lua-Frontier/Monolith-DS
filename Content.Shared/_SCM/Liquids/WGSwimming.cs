@@ -18,6 +18,12 @@ public sealed partial class WGSwimBelowComponent : Component;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class WGSwimSurfaceComponent : Component;
 
+// SCM-start
+/// <summary>Fixed surface buildings use daylight through openings, unlike landed shuttles.</summary>
+[RegisterComponent, NetworkedComponent, UnsavedComponent]
+public sealed partial class WGSurfaceSiteComponent : Component;
+// SCM-end
+
 /// <summary>Swim between open water and the bed using the character's action bar.</summary>
 public sealed partial class WGSwimActionEvent : InstantActionEvent;
 

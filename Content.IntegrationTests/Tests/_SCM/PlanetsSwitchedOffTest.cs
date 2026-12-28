@@ -5,6 +5,7 @@ using Content.Server._FarHorizons.StarSystem;
 using Content.Server._WG.Planets;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Lathe;
+using Content.Shared.Maps; // SCM
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Preferences;
 using Content.Shared.Research.Prototypes;
@@ -13,6 +14,7 @@ using Content.Shared._FarHorizons.StarSystem.Prototypes;
 using Content.Shared._SCM.CCVar;
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.GroundCover;
+using Content.Shared._WG.PlanetCities; // SCM
 using Content.Shared._WG.Planets;
 using Content.Shared._WG.WolfWeather;
 using Robust.Shared.GameObjects;
@@ -27,9 +29,10 @@ namespace Content.IntegrationTests.Tests._SCM;
 public sealed class PlanetsSwitchedOffTest
 {
     private static readonly ProtoId<CargoProductPrototype> Timepiece = "WGPlanetTimepiece";
-    private static readonly ProtoId<WGPlanetSurfacePrototype> AsclepiuSurface = "WGSurfaceAsclepiu";
+    private static readonly ProtoId<WGPlanetSurfacePrototype> VerdaSurface = "WGSurfaceVerda"; // SCM
+    private static readonly ProtoId<WGFixedCityPrototype> VerdanskCity = "WGCityVerdansk"; // SCM
 
-    private static readonly string[] AllWorlds = { "Fervidus", "Merak", "Verda", "Aerumna", "Thrascias", "Neris" };
+    private static readonly string[] AllWorlds = { "Fervidus", "Merak", "Верда", "Aerumna", "Thrascias", "Neris" }; // SCM
 
     [TestCase(false, false, false)]
     [TestCase(false, true, true)]
@@ -85,7 +88,7 @@ public sealed class PlanetsSwitchedOffTest
                 if (networks)
                     expected.AddRange(new[] { "Fervidus", "Merak", "Thrascias" });
                 if (verda)
-                    expected.Add("Verda");
+                    expected.Add("Верда"); // SCM
                 if (neris)
                     expected.Add("Neris");
                 Assert.That(built, Is.EquivalentTo(expected));
@@ -122,6 +125,34 @@ public sealed class PlanetsSwitchedOffTest
         await pair.CleanReturnAsync();
     }
 
+    // SCM-start
+    [Test]
+    public async Task VerdanskStationAndBothPlanetNamesResolveOnVerda()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var city = server.ProtoMan.Index(VerdanskCity);
+            Assert.That(city.Surface, Is.EqualTo(VerdaSurface));
+            var source = server.ProtoMan.Index<GameMapPrototype>(city.GameMap);
+            Assert.That(source.Stations.ContainsKey(city.Station), Is.True);
+
+            var registry = server.System<WGPlanetRegistrySystem>();
+            var body = server.EntMan.SpawnEntity(null, map.GridCoords);
+            server.System<MetaDataSystem>().SetEntityName(body, "Верда");
+            registry.ApplySurface(body, server.ProtoMan.Index(city.Surface));
+            foreach (var name in new[] { "Верда", "Verda" })
+            {
+                Assert.That(registry.TryGetPlanetByName(name, out var found), Is.True);
+                Assert.That(found.Owner, Is.EqualTo(body));
+            }
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task NoWorldsUnlessBothCVarsAreOn()
     {
@@ -136,16 +167,16 @@ public sealed class PlanetsSwitchedOffTest
             Assert.That(cfg.GetCVar(SCMCVars.PlanetNetworks), Is.False);
             Assert.That(cfg.GetCVar(SCMCVars.ZLevelsGridNetworks), Is.False);
 
-            var surface = proto.Index(AsclepiuSurface);
-            Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
+            var surface = proto.Index(VerdaSurface); // SCM
+            Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Верда", null), Is.Null); // SCM
 
             cfg.SetCVar(SCMCVars.PlanetVerda, true);
-            Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
+            Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Верда", null), Is.Null); // SCM
 
             cfg.SetCVar(SCMCVars.PlanetVerda, false);
             cfg.SetCVar(SCMCVars.PlanetNeris, true);
             cfg.SetCVar(SCMCVars.ZLevelsGridNetworks, true);
-            Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
+            Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Верда", null), Is.Null); // SCM
             Assert.That(server.EntMan.Count<WGPlanetNetworkComponent>(), Is.Zero);
         });
 

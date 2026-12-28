@@ -6,6 +6,7 @@ using Content.Shared._WG.Planets.Flight;
 using Content.Shared._WG.Planets;
 // SCM-start
 using Content.Server.Shuttles.Components;
+using Content.Shared._SCM.Salvage;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Physics.Events;
@@ -34,6 +35,10 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
     public const float PushBackSpeed = 2f;
 
     private readonly List<EntityUid> _leaving = new();
+    // SCM-start
+    private readonly List<EntityUid> _padHulls = new();
+    private readonly Dictionary<EntityUid, Angle> _lockedHeading = new();
+    // SCM-end
 
     private EntityQuery<WGPlanetLayerComponent> _layerQuery;
     private EntityQuery<CEZTransitMapComponent> _transitQuery;
@@ -45,6 +50,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
         _layerQuery = GetEntityQuery<WGPlanetLayerComponent>();
         _transitQuery = GetEntityQuery<CEZTransitMapComponent>();
         SubscribeLocalEvent<ShuttleComponent, PhysicsBodyStatusChangedEvent>(OnShuttleStatusChanged); // SCM
+        SubscribeLocalEvent<PhysicsUpdateAfterSolveEvent>(AfterFlightStep); // SCM
     }
 
     // SCM-start: adapted from Wolfgate #1185.
@@ -70,6 +76,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        _padHulls.Clear(); // SCM
 
         // Walk the grids, not the layers' children: a planet's ground is itself a grid, so every mob and item on it is a
         // child of the layer.
@@ -87,14 +94,23 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             if (!_transitQuery.HasComp(map) && !_layerQuery.HasComp(map)) // SCM: gaps are dragged too, below
                 continue;
 
-            TurnBack(uid, body, xform);
+            // SCM-start
+            var expedition = _bounds.IsExpeditionLayer(map);
+            if (expedition)
+            {
+                _padHulls.Add(uid);
+                ConstrainFlight(uid, body);
+            }
+            else
+                TurnBack(uid, body, xform);
+            // SCM-end
 
             if (!TryGetLimits(uid, xform, out var maxSpeed, out var damping))
                 continue;
 
             // SCM-start: no damping keeps the hull's own
             if (damping > 0f)
-                Hold(uid, body, damping);
+                Hold(uid, body, damping, expedition);
             else
                 Release(uid, body);
             // SCM-end
@@ -115,7 +131,51 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             if (TryComp<PhysicsComponent>(uid, out var body))
                 Release(uid, body);
         }
+
+        // SCM-start
+        foreach (var uid in _lockedHeading.Keys)
+        {
+            if (!_padHulls.Contains(uid))
+                _lockedHeading.Remove(uid);
+        }
+        // SCM-end
     }
+
+    // SCM-start
+    private void AfterFlightStep(ref PhysicsUpdateAfterSolveEvent args)
+    {
+        foreach (var uid in _padHulls)
+        {
+            if (!TerminatingOrDeleted(uid) && TryComp<PhysicsComponent>(uid, out var body) &&
+                body.BodyType == BodyType.Dynamic && Transform(uid).MapUid is { } map &&
+                _bounds.IsExpeditionLayer(map))
+                ConstrainFlight(uid, body);
+        }
+    }
+
+    private void ConstrainFlight(EntityUid uid, PhysicsComponent body)
+    {
+        // Keep vertical CE motion and engine power intact even on a hull too large to turn.
+        if (_bounds.HullReach(uid) >= ExpeditionFlightZoneComponent.Radius)
+        {
+            var rotation = _transform.GetWorldRotation(uid);
+            if (!_lockedHeading.TryGetValue(uid, out var heading))
+                _lockedHeading.Add(uid, rotation);
+            else if (rotation != heading)
+                _transform.SetWorldRotation(uid, heading);
+        }
+        else
+        {
+            _lockedHeading.Remove(uid);
+            if (_bounds.IsHullInside(uid))
+                return;
+        }
+
+        _bounds.ClampHull(uid);
+        _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+        _physics.SetAngularVelocity(uid, 0f, body: body);
+    }
+    // SCM-end
 
     /// <summary>
     /// A hull flying into the margin inside a bounded world's circle loses its outward speed and is pushed back in. One
@@ -201,7 +261,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
     }
 
     /// <summary>Applies the layer's damping, saving the grid's own the first time.</summary>
-    private void Hold(EntityUid grid, PhysicsComponent body, float damping)
+    private void Hold(EntityUid grid, PhysicsComponent body, float damping, bool expedition) // SCM
     {
         if (!TryComp<WGPlanetDragComponent>(grid, out var comp))
         {
@@ -209,6 +269,12 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             comp.OriginalDamping = body.LinearDamping;
         }
 
+        // SCM-start
+        // CE moves a whole grid without changing its tile contact. Otherwise the friction controller
+        // reapplies ground damping on the empty air layer and on the way up.
+        if (expedition && body.BodyStatus == BodyStatus.OnGround)
+            _physics.SetBodyStatus(grid, body, BodyStatus.InAir);
+        // SCM-end
         _physics.SetLinearDamping(grid, body, damping);
     }
 
@@ -218,6 +284,12 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
         if (!TryComp<WGPlanetDragComponent>(grid, out var comp))
             return;
 
+        // SCM-start
+        // An evacuation can leave the air layer directly for hyperspace or the sector.
+        if (body.BodyStatus == BodyStatus.InAir && Transform(grid).MapUid is { } map &&
+            HasComp<ExpeditionFlightZoneComponent>(map) && _zLevels.WgIsGroundUnder(grid, map))
+            _physics.SetBodyStatus(grid, body, BodyStatus.OnGround);
+        // SCM-end
         _physics.SetLinearDamping(grid, body, comp.OriginalDamping);
         RemComp<WGPlanetDragComponent>(grid);
     }

@@ -9,13 +9,17 @@
   params:
     DEEP_COLOR: "#1A3E55"
     FOAM_COLOR: "#E8F7FA"
-    FOAM_WIDTH: 0.05
+    # SCM: the surf parameters live in surf.swsl for both passes.
     EDGE_WIDTH: 0.1
     EDGE_DARKEN: 0.62
-    FOAM_SPEED: 0.5
-    FOAM_SCALE: 1.5
-    FOAM_WOBBLE: 0.8
     FOAM_FALLOFF: 0.55
+
+# SCM-start
+- type: shader
+  id: SCMOceanSwimWake
+  kind: source
+  path: "/Textures/_SCM/Liquids/swim_wake.swsl"
+# SCM-end
 
 - type: shader
   id: SCMOceanSubmerged
@@ -37,4 +41,14 @@
     SURFACE_FREQUENCY: 14.4
     GROUND: -10.0
     PIXELS_PER_TILE: 32.0
-    TILE_RECT: "0,0,0,0"
+    # SCM-start
+    WG_ORIGIN: "0,0,0,0"
+    WG_AXES: "1,0,0,1"
+    WG_ROWS_A: "0,0,0,0"
+    WG_ROWS_B: "0,0,0,0"
+    WG_ROWS_C: "0,0,0,0"
+    WG_SEABED: 0.0
+    WG_VEHICLE: 0.0
+    WG_MASK_BASE: "0,0"
+    WG_FOAM: 0.0
+    # SCM-end

@@ -8,7 +8,6 @@ using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Client.UserInterface.XAML;
-// using Robust.Client.Utility; // Commented by Erida
 using Robust.Shared.Prototypes;
 using static Robust.Client.UserInterface.Controls.BaseButton;
 
@@ -21,8 +20,7 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
     [Dependency] private IEntityManager _e = default!;
     [Dependency] private ILocalizationManager _loc = default!;
     private readonly DecalPlacementSystem _decalPlacementSystem;
-	private readonly DecalCopySystem _decalCopySystem; // Erida
-	private readonly SpriteSystem _spriteSystem; // SCM
+    private readonly SpriteSystem _spriteSystem; // SCM
 
     public FloatSpinBox RotationSpinBox;
 
@@ -33,7 +31,7 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
     private Color _color = Color.White;
     private bool _useColor;
     private bool _snap;
-    private float _rotation;
+    private Angle _rotation; // SCM
     private bool _cleanable;
     private int _zIndex;
 
@@ -45,8 +43,7 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
         IoCManager.InjectDependencies(this);
 
         _decalPlacementSystem = _e.System<DecalPlacementSystem>();
-		_decalCopySystem = _e.System<DecalCopySystem>(); // Erida
-		_spriteSystem = _e.System<SpriteSystem>(); // SCM
+        _spriteSystem = _e.System<SpriteSystem>(); // SCM
 
         // This needs to be done in C# so we can have custom stuff passed in the constructor
         // and thus have a proper step size
@@ -58,15 +55,6 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
 
         Search.OnTextChanged += _ => RefreshList();
         ColorPicker.OnColorChanged += OnColorPicked;
-
-// Erida-start:
-        _decalCopySystem.UpdateClientColorAction += color =>
-        {
-            _color = color;
-            ColorPicker.Color = color;
-            RefreshList();
-        };
-// Erida-end.
 
         PickerOpen.OnPressed += _ =>
         {
@@ -96,16 +84,18 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
 
         RotationSpinBox.OnValueChanged += args =>
         {
-            _rotation = args.Value;
+            _rotation = Angle.FromDegrees(args.Value); // SCM
             UpdateDecalPlacementInfo();
         };
-// Erida-start:
-        SwitchCopy.OnPressed += args =>
+        // SCM-start
+        SwitchCopy.OnToggled += args =>
         {
-            _decalPlacementSystem.SetActive(false);
-            _decalCopySystem.SetActive(true);
+            if (args.Pressed)
+                _decalPlacementSystem.BeginPicking(FinishPicking);
+            else
+                _decalPlacementSystem.EndPicking();
         };
-// Erida-end.
+        // SCM-end
         EnableAuto.OnToggled += args =>
         {
             _auto = args.Pressed;
@@ -147,9 +137,30 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
         if (_selected is null)
             return;
 
-        var color = _useColor ? _color : Color.White;
-        _decalPlacementSystem.UpdateDecalInfo(_selected, color, _rotation, _snap, _zIndex, _cleanable);
+        _decalPlacementSystem.SetBrush(_selected, _useColor ? _color : null, _rotation, _snap, _zIndex, _cleanable); // SCM
     }
+
+    // SCM-start
+    private void FinishPicking(Decal? sample)
+    {
+        SwitchCopy.Pressed = false;
+        if (sample == null)
+            return;
+
+        // Do not run SelectDecal here. Prototype defaults would overwrite the sampled flags and snap.
+        _selected = sample.Id;
+        _auto = EnableAuto.Pressed = false;
+        _useColor = EnableColor.Pressed = sample.Color.HasValue;
+        _cleanable = EnableCleanable.Pressed = sample.Cleanable;
+        _color = ColorPicker.Color = sample.Color ?? Color.White;
+        _rotation = sample.Angle;
+        RotationSpinBox.Value = (float) _rotation.Degrees;
+        _zIndex = sample.ZIndex;
+        ZIndexSpinBox.OverrideValue(_zIndex);
+        UpdateDecalPlacementInfo();
+        RefreshList();
+    }
+    // SCM-end
 
     private void RefreshList()
     {
@@ -209,6 +220,7 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
         if (!_prototype.TryIndex<DecalPrototype>(decalId, out var decal))
             return;
 
+        _decalPlacementSystem.EndPicking(); // SCM
         _selected = decalId;
 
         if (_auto)
@@ -248,10 +260,11 @@ public sealed partial class DecalPlacerWindow : DefaultWindow
         _decalPlacementSystem.SetActive(true);
     }
 
-    public override void Close()
+    // SCM-start
+    protected override void ExitedTree()
     {
-        base.Close();
         _decalPlacementSystem.SetActive(false);
-		_decalCopySystem.SetActive(false); // Erida
+        base.ExitedTree();
     }
+    // SCM-end
 }

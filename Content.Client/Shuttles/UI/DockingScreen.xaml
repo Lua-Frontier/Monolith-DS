@@ -2,7 +2,7 @@
                HorizontalExpand="True"
                xmlns:controls="https://spacestation14.io"
                xmlns:ui="clr-namespace:Content.Client.Shuttles.UI">
-    <!-- SCM: Dead Space 14 menu colors (SCMConsole* style classes) -->
+    <!-- SCM -->
     <ui:ShuttleDockControl Name="DockingControl"
                        MouseFilter="Stop"
                        VerticalAlignment="Stretch"
