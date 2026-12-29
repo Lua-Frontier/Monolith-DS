@@ -1,4 +1,5 @@
 using Content.Shared._SCM.Vehicles; // SCM
+using System.Linq;
 using System.Numerics;
 using Content.Shared._Starfall.Particles;
 using Content.Shared.CCVar;
@@ -33,8 +34,6 @@ public sealed partial class ParticleSystem : EntitySystem
 
     private readonly List<ActiveEmitter> _emitters = new();
 
-    // SCM: resolved RSI frames per effect, so a shot does not look the RSI up again
-    private readonly Dictionary<string, (Texture[] Frames, float[] Delays)> _frameCache = new();
     private readonly List<(ProtoId<ParticleEffectPrototype> Id, MapCoordinates Coords)> _pendingSubEmitters = new();
     private ParticleOverlay _overlay = default!;
 
@@ -83,14 +82,6 @@ public sealed partial class ParticleSystem : EntitySystem
         Subs.CVar(_cfg, CCVars.ParticleQuality, OnQualityChanged, true);
         Subs.CVar(_cfg, CCVars.ParticleGlobalBudget, v => _globalBudget = v, true);
         // SCM-end
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded); // SCM
-    }
-
-    // SCM: drop cached frames when effects are reloaded
-    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
-    {
-        if (args.WasModified<ParticleEffectPrototype>())
-            _frameCache.Clear();
     }
 
     public override void Shutdown()
@@ -311,7 +302,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
             if (inView)
             {
-                remainingBudget -= emitter.LiveCount; // SCM: was a scan over the whole pool
+                remainingBudget -= emitter.Particles.Count(p => p.Alive);
                 TickEmitter(emitter, frameTime, eyeAngle, ref remainingBudget);
             }
             else
@@ -400,9 +391,6 @@ public sealed partial class ParticleSystem : EntitySystem
         if (emitter.Proto.Burst || duration > TimeSpan.Zero && emitter.Age >= duration)
             emitter.Exhausted = true;
 
-        if (emitter.LiveCount == 0)
-            return;
-
         foreach (var p in emitter.Particles)
         {
             if (!p.Alive)
@@ -414,7 +402,6 @@ public sealed partial class ParticleSystem : EntitySystem
 
             p.Alive = false;
             emitter.FreePool.Enqueue(p);
-            emitter.LiveCount--;
         }
     }
 
@@ -512,13 +499,12 @@ public sealed partial class ParticleSystem : EntitySystem
         }
 
         // =^..^= Simulate live particles =^..^=
-        var step = TimeSpan.FromSeconds(dt); // SCM: once per tick instead of per particle
         foreach (var p in emitter.Particles)
         {
             if (!p.Alive)
                 continue;
 
-            p.Age += step;
+            p.Age += TimeSpan.FromSeconds(dt);
 
             if (p.Age >= p.Lifetime)
             {
@@ -531,7 +517,6 @@ public sealed partial class ParticleSystem : EntitySystem
 
                 p.Alive = false;
                 emitter.FreePool.Enqueue(p);
-                emitter.LiveCount--; // SCM
                 continue;
             }
 
@@ -567,7 +552,8 @@ public sealed partial class ParticleSystem : EntitySystem
             // Bypass quality settings for gameplay-critical particles
             var qualityMult = proto.IgnoreQualitySettings ? 1f : QualityMultipliers[Math.Clamp(_quality, 0, QualityMultipliers.Length - 1)];
             var scaledMax = (int)Math.Ceiling(Math.Min(maxCount, HardMaxParticles) * qualityMult * emitter.Intensity);
-            var canEmit = Math.Min(scaledMax - emitter.LiveCount, remainingBudget); // SCM: liveCount > emitter.LiveCount
+            var liveCount = emitter.Particles.Count(p => p.Alive);
+            var canEmit = Math.Min(scaledMax - liveCount, remainingBudget);
             if (canEmit > 0)
             {
                 // EmissionOverTime rate multiplier
@@ -630,7 +616,6 @@ public sealed partial class ParticleSystem : EntitySystem
         }
 
         p.Alive = true;
-        emitter.LiveCount++; // SCM
 
         // Resolve spawn time overridable fields
         var ovr = emitter.Overrides;
@@ -782,21 +767,6 @@ public sealed partial class ParticleSystem : EntitySystem
 
     private void ResolveFrames(ActiveEmitter emitter)
     {
-        // SCM start: frames are cached per effect
-        if (_frameCache.TryGetValue(emitter.Proto.ID, out var cached))
-        {
-            emitter.Frames = cached.Frames;
-            emitter.Delays = cached.Delays;
-            return;
-        }
-
-        ResolveFramesUncached(emitter);
-        _frameCache[emitter.Proto.ID] = (emitter.Frames, emitter.Delays);
-    }
-
-    private void ResolveFramesUncached(ActiveEmitter emitter)
-    {
-        // SCM end
         switch (emitter.Proto.Sprite)
         {
             case SpriteSpecifier.Rsi rsi:

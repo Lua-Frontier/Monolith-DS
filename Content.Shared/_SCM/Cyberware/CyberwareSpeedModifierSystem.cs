@@ -30,7 +30,7 @@ public sealed partial class CyberwareSpeedModifierSystem : EntitySystem
         _movement.RefreshMovementSpeedModifiers(uid);
     }
 
-    private void OnShutdown(EntityUid uid, CyberwareSpeedModifierComponent comp, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, CyberwareSpeedModifierComponent comp, ref ComponentShutdown args) // SCM
     {
         _movement.RefreshMovementSpeedModifiers(uid);
     }

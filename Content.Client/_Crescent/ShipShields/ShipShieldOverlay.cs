@@ -8,7 +8,6 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing; // SCM
 using Content.Client._SCM.ShipShields; // SCM
 
 namespace Content.Client._Crescent.ShipShields;
@@ -20,7 +19,6 @@ public sealed class ShipShieldOverlay : Overlay
     private readonly FixtureSystem _fixture;
     private readonly SharedPhysicsSystem _physics;
     private readonly IEntityManager _entManager;
-    private readonly IGameTiming _timing; // SCM
     // SCM-start
     private readonly ShipShieldImpactSystem _impacts;
     private readonly Vector2[] _impactPositions = new Vector2[ShipShieldImpactSystem.MaxImpacts];
@@ -36,7 +34,6 @@ public sealed class ShipShieldOverlay : Overlay
     public ShipShieldOverlay(IEntityManager entityManager, IPrototypeManager prototypeManager)
     {
         _entManager = entityManager;
-        _timing = IoCManager.Resolve<IGameTiming>(); // SCM
         _impacts = _entManager.System<ShipShieldImpactSystem>(); // SCM
         _fixture = _entManager.System<FixtureSystem>();
         _physics = _entManager.System<Robust.Client.Physics.PhysicsSystem>();
@@ -90,7 +87,7 @@ public sealed class ShipShieldOverlay : Overlay
 
             var shader = GetShader(uid);
             _seen.Add(uid);
-            shader.SetParameter("progress", ShipShieldVisualsProgress.GetShaderProgress(visuals, _timing.CurTime)); // SCM
+            shader.SetParameter("progress", ShipShieldVisualsProgress.GetShaderProgress(visuals)); // SCM
             shader.SetParameter("skin_color", color);
             shader.SetParameter("brightness", visuals.Brightness);
             shader.SetParameter("pixel_grid", visuals.PixelGrid);

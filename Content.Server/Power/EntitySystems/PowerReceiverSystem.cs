@@ -70,7 +70,7 @@ namespace Content.Server.Power.EntitySystems
             });
         }
 
-        private void OnProviderShutdown(EntityUid uid, ApcPowerProviderComponent component, ComponentShutdown args)
+        private void OnProviderShutdown(EntityUid uid, ApcPowerProviderComponent component, ref ComponentShutdown args) // SCM
         {
             foreach (var receiver in component.LinkedReceivers)
             {

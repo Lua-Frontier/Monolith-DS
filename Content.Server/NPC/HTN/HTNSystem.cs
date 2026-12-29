@@ -141,9 +141,9 @@ public sealed partial class HTNSystem : EntitySystem
         }
     }
 
-    private void OnHTNShutdown(EntityUid uid, HTNComponent component, ComponentShutdown args)
+    private void OnHTNShutdown(EntityUid uid, HTNComponent component, ref ComponentShutdown args) // SCM
     {
-        _npc.OnNPCShutdown(uid, component, args);
+        _npc.OnNPCShutdown(uid, component, ref args); // SCM
         component.PlanningToken?.Cancel();
         component.PlanningJob = null;
     }
@@ -530,7 +530,7 @@ public sealed partial class HTNSystem : EntitySystem
         var branchTraversal = component.Plan?.BranchTraversalRecord;
 
         var job = new HTNPlanJob(
-            0.003, // SCM
+            0.02,
             _prototypeManager,
             component.RootTask,
             component.Blackboard.ShallowClone(), branchTraversal, cancelToken.Token);

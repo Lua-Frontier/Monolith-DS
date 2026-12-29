@@ -14,7 +14,7 @@ public sealed partial class KillSignSystem : EntitySystem
         SubscribeLocalEvent<KillSignComponent, ComponentShutdown>(KillSignRemoved);
     }
 
-    private void KillSignRemoved(EntityUid uid, KillSignComponent component, ComponentShutdown args)
+    private void KillSignRemoved(EntityUid uid, KillSignComponent component, ref ComponentShutdown args) // SCM
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
             return;

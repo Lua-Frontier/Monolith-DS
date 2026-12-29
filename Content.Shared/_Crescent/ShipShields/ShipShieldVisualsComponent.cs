@@ -3,7 +3,7 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._Crescent.ShipShields;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause] // SCM: added AutoGenerateComponentPause
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ShipShieldVisualsComponent : Component
 {
     /// <summary>
@@ -19,11 +19,11 @@ public sealed partial class ShipShieldVisualsComponent : Component
     public float Padding = 50f;
 
     // SCM-start: animated shader parameters ported from Sector Frontier.
-    [ViewVariables, AutoNetworkedField, AutoPausedField] // SCM: added AutoPausedField
-    public TimeSpan? FormStart; // SCM: float Form > TimeSpan? FormStart
+    [ViewVariables, AutoNetworkedField]
+    public float Form;
 
-    [ViewVariables, AutoNetworkedField, AutoPausedField] // SCM: added AutoPausedField
-    public TimeSpan? ShatterStart; // SCM: float Shatter > TimeSpan? ShatterStart
+    [ViewVariables, AutoNetworkedField]
+    public float Shatter;
 
     [DataField]
     public float SpinupTime = 1.25f;
@@ -66,20 +66,9 @@ public sealed partial class ShipShieldVisualsComponent : Component
 public static class ShipShieldVisualsProgress
 {
     public static bool IsVisible(ShipShieldVisualsComponent visuals) =>
-        visuals.FormStart != null || visuals.ShatterStart != null;
+        visuals.Form > 0f || visuals.Shatter > 0f;
 
-    public static bool IsShatterFinished(ShipShieldVisualsComponent visuals, TimeSpan now) =>
-        visuals.ShatterStart is { } start && now >= start + TimeSpan.FromSeconds(MathF.Max(visuals.ShatterTime, 0.01f));
-
-    public static float GetShaderProgress(ShipShieldVisualsComponent visuals, TimeSpan now)
-    {
-        if (visuals.ShatterStart is { } shatterStart)
-            return 1f + Fraction(now - shatterStart, visuals.ShatterTime);
-
-        return visuals.FormStart is { } formStart ? Fraction(now - formStart, visuals.SpinupTime) : 0f;
-    }
-
-    private static float Fraction(TimeSpan elapsed, float duration) =>
-        Math.Clamp((float) elapsed.TotalSeconds / MathF.Max(duration, 0.01f), 0f, 1f);
+    public static float GetShaderProgress(ShipShieldVisualsComponent visuals) =>
+        visuals.Shatter > 0f ? 1f + MathF.Min(visuals.Shatter, 1f) : visuals.Form;
 }
 // SCM-end

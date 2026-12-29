@@ -448,7 +448,7 @@ namespace Content.Client.Hands.Systems
                 OnPlayerHandsAdded?.Invoke(component);
         }
 
-        private void OnHandsShutdown(EntityUid uid, HandsComponent component, ComponentShutdown args)
+        private void OnHandsShutdown(EntityUid uid, HandsComponent component, ref ComponentShutdown args) // SCM
         {
             if (_playerManager.LocalEntity == uid)
                 OnPlayerHandsRemoved?.Invoke();

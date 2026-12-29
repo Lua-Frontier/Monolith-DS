@@ -25,7 +25,7 @@ public sealed partial class InfantSystem : EntitySystem
         _sprite.SetScale((uid, sprite), component.VisualScale);
     }
 
-    private void OnShutdown(EntityUid uid, InfantComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, InfantComponent component, ref ComponentShutdown args) // SCM
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
             return;

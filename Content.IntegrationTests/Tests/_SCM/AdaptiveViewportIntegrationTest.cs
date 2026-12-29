@@ -51,7 +51,7 @@ public sealed class AdaptiveViewportIntegrationTest
             Check(true, true, false, 2, 1971);
             Check(true, true, true, 1, 1971);
             // Legacy stretch truncates both box edges to whole pixels.
-            Check(false, true, false, 2, 1970);
+            Check(false, true, false, 3, 1970); // SCM
         });
         await pair.CleanReturnAsync();
     }

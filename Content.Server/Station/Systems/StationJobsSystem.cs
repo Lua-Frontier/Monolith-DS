@@ -86,7 +86,7 @@ public sealed partial class StationJobsSystem : EntitySystem
         }
     }
 
-    private void OnStationDeletion(EntityUid uid, StationJobsComponent component, ComponentShutdown args)
+    private void OnStationDeletion(EntityUid uid, StationJobsComponent component, ref ComponentShutdown args) // SCM
     {
         UpdateJobsAvailable(); // we no longer exist so the jobs list is changed.
     }

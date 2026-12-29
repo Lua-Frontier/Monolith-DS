@@ -126,8 +126,6 @@ public abstract partial class SharedBiomeSystem : EntitySystem
                 return true;
             }
             // SCM-end
-            if (layer is not (BiomeTileLayer or BiomeMetaLayer)) // SCM: only these can provide floor
-                continue;
             var noiseCopy = GetNoise(layer.Noise, seed);
 
             var invert = layer.Invert;
@@ -148,11 +146,13 @@ public abstract partial class SharedBiomeSystem : EntitySystem
                 continue;
             }
 
-            // SCM-start: the threshold was already tested above.
-            var tileLayer = (BiomeTileLayer) layer;
-            tile = MakeTile(indices, noiseCopy, ProtoManager.Index(tileLayer.Tile), tileLayer.Variants);
-            return true;
-            // SCM-end
+            if (layer is not BiomeTileLayer tileLayer)
+                continue;
+
+            if (TryGetTile(indices, noiseCopy, tileLayer.Invert, tileLayer.Threshold, ProtoManager.Index(tileLayer.Tile), tileLayer.Variants, out tile))
+            {
+                return true;
+            }
         }
 
         tile = null;
@@ -171,6 +171,21 @@ public abstract partial class SharedBiomeSystem : EntitySystem
     /// <summary>
     /// Gets the underlying biome tile, ignoring any existing tile that may be there.
     /// </summary>
+    private bool TryGetTile(Vector2i indices, FastNoiseLite noise, bool invert, float threshold, ContentTileDefinition tileDef, List<byte>? variants, [NotNullWhen(true)] out Tile? tile)
+    {
+        var found = noise.GetNoise(indices.X, indices.Y);
+        found = invert ? found * -1 : found;
+
+        if (found < threshold)
+        {
+            tile = null;
+            return false;
+        }
+
+        tile = MakeTile(indices, noise, tileDef, variants); // SCM
+        return true;
+    }
+
     // SCM-start
     private Tile MakeTile(Vector2i indices, FastNoiseLite noise, ContentTileDefinition tileDef, List<byte>? variants)
     {

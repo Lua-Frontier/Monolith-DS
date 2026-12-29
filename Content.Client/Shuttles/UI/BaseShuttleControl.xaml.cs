@@ -1,5 +1,4 @@
 using System.Numerics;
-using System.Runtime.InteropServices; // SCM
 using Content.Client._SCM.Shuttles; // SCM
 using Content.Client.UserInterface.Controls;
 using Content.Shared._SCM.Shuttles; // SCM
@@ -26,14 +25,14 @@ namespace Content.Client.Shuttles.UI;
 [Virtual]
 public partial class BaseShuttleControl : MapGridControl
 {
-//    [Dependency] private IParallelManager _parallel = default!; // Commented by SCM: DrawGrid no longer transforms vertices on the CPU
+    [Dependency] private IParallelManager _parallel = default!;
     [Dependency] private ITileDefinitionManager _tileDef = default!; // Mono
     protected readonly EntityLookupSystem _lookup; // Mono
     protected readonly SharedMapSystem Maps;
 
     protected readonly Font Font;
 
-//    private GridDrawJob _drawJob; // Commented by SCM
+    private GridDrawJob _drawJob;
 
     // Cache grid drawing data as it can be expensive to build
 //    public readonly Dictionary<EntityUid, GridDrawData> GridData = new(); // Commented by SCM
@@ -46,10 +45,8 @@ public partial class BaseShuttleControl : MapGridControl
     private readonly Dictionary<Vector2i, (Vector2 Start, Vector2 End)?[]> _gridDirEdges = new();
     // stores inward directions of borders
     private readonly List<(Vector2 Start, Vector2 End)> _edges = new();
-    private readonly Dictionary<Vector2, int> _edgeStarts = new(); // SCM
-    private readonly HashSet<int> _mergedEdges = new(); // SCM
 
-//    private Vector2[] _allVertices = Array.Empty<Vector2>(); // Commented by SCM
+    private Vector2[] _allVertices = Array.Empty<Vector2>();
 
     private (DirectionFlag, Vector2i)[] _neighborDirections;
 
@@ -65,12 +62,10 @@ public partial class BaseShuttleControl : MapGridControl
         _lookup = EntManager.System<EntityLookupSystem>(); // Mono
         Font = new VectorFont(IoCManager.Resolve<IResourceCache>().GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 12);
 
-// SCM-start: GridDrawJob removed
-//        _drawJob = new GridDrawJob()
-//        {
-//            ScaledVertices = _allVertices,
-//        };
-// SCM-end
+        _drawJob = new GridDrawJob()
+        {
+            ScaledVertices = _allVertices,
+        };
 
         _neighborDirections = new (DirectionFlag, Vector2i)[4];
 
@@ -422,7 +417,7 @@ public partial class BaseShuttleControl : MapGridControl
         return Vector2.Clamp(requested, minPosition, maxPosition);
     }
 
-    protected static Vector2 GetAzimuthDirection(Angle baseAngle, float azimuthDegrees) // SCM: private > protected
+    protected static Vector2 GetAzimuthDirection(Angle baseAngle, float azimuthDegrees) // SCM
     {
         var angle = baseAngle + Angle.FromDegrees(azimuthDegrees);
         var radians = (float)angle.Theta - MathF.PI / 2f;
@@ -430,58 +425,12 @@ public partial class BaseShuttleControl : MapGridControl
     }
     // End Mono
 
-// SCM-start: the cache is built apart from drawing; vertices are drawn in grid space through the handle transform, the GPU moves them into the view
     protected void DrawGrid(DrawingHandleScreen handle, Matrix3x2 gridToView, Entity<MapGridComponent> grid, Color color, float alpha = 0.01f, bool drawFill = false)
     {
-        var gridData = GetGridDrawData(grid);
-        var oldTransform = handle.GetTransform();
-        handle.SetTransform(gridToView * oldTransform);
-
-        if (drawFill)
-            DrawGridVertices(handle, gridData, DrawPrimitiveTopology.TriangleList, 0, gridData.EdgeIndex, GetGridFillColor(color, alpha));
-        else
-            DrawGridVertices(handle, gridData, DrawPrimitiveTopology.LineList, gridData.EdgeIndex, gridData.Vertices.Count, color);
-
-        handle.SetTransform(oldTransform);
-    }
-
-    protected void DrawGridFilled(DrawingHandleScreen handle, Matrix3x2 gridToView, Entity<MapGridComponent> grid, Color fillColor, Color outlineColor)
-    {
-        var gridData = GetGridDrawData(grid);
-        var oldTransform = handle.GetTransform();
-        handle.SetTransform(gridToView * oldTransform);
-
-        DrawGridVertices(handle, gridData, DrawPrimitiveTopology.TriangleList, 0, gridData.EdgeIndex, fillColor);
-        DrawGridVertices(handle, gridData, DrawPrimitiveTopology.LineList, gridData.EdgeIndex, gridData.Vertices.Count, outlineColor);
-
-        handle.SetTransform(oldTransform);
-    }
-
-    protected Color GetGridFillColor(Color color, float alpha)
-    {
-        return Color.ToSrgb(Color.InterpolateBetween(BackingColor, color, alpha)).WithAlpha(1f);
-    }
-
-    private static void DrawGridVertices(DrawingHandleScreen handle, GridDrawData gridData, DrawPrimitiveTopology topology, int start, int end, Color color)
-    {
-        if (end <= start)
-            return;
-
-        const int batchSize = 3 * 4096;
-        var vertices = CollectionsMarshal.AsSpan(gridData.Vertices);
-        for (var i = start; i < end; i += batchSize)
-        {
-            handle.DrawPrimitives(topology, vertices.Slice(i, Math.Min(batchSize, end - i)), color);
-        }
-    }
-
-    protected GridDrawData GetGridDrawData(Entity<MapGridComponent> grid)
-    {
         var rator = Maps.GetAllTiles(grid.Owner, grid.Comp);
-//        var minimapScale = MinimapScale; // Commented by SCM: unused, vertices are transformed by the handle
-//        var midpoint = MidPointVector; // SCM: new Vector2(MidPoint, MidPoint) > MidPointVector, the radar can be non-square now // Commented by SCM: unused
+        var minimapScale = MinimapScale;
+        var midpoint = MidPointVector; // SCM: new Vector2(MidPoint, MidPoint) > MidPointVector, the radar can be non-square now
         var tileSize = grid.Comp.TileSize;
-// SCM-end
 
         // Check if we even have data
         // TODO: Need to prune old grid-data if we don't draw it.
@@ -651,44 +600,46 @@ public partial class BaseShuttleControl : MapGridControl
             // SCM end
 
             // Decompose the edges into longer lines to save data.
-            // SCM start
-            _edgeStarts.Clear();
-            for (var i = 0; i < _edges.Count; i++)
+            // Now we decompose the lines into longer lines (less data to send to the GPU)
+            var decomposed = true;
+
+            while (decomposed)
             {
-                _edgeStarts.TryAdd(_edges[i].Start, i);
-            }
+                decomposed = false;
 
-            _mergedEdges.Clear();
-            for (var i = 0; i < _edges.Count; i++)
-            {
-                if (_mergedEdges.Contains(i))
-                    continue;
-
-                var (start, end) = _edges[i];
-                while (_edgeStarts.TryGetValue(end, out var j) &&
-                       j != i &&
-                       !_mergedEdges.Contains(j) &&
-                       CollinearSimplifier.IsCollinear(start, end, _edges[j].End, 10f * float.Epsilon))
-                {
-                    end = _edges[j].End;
-                    _mergedEdges.Add(j);
-                }
-
-                _edges[i] = (start, end);
-            }
-
-            if (_mergedEdges.Count > 0)
-            {
-                var kept = 0;
                 for (var i = 0; i < _edges.Count; i++)
                 {
-                    if (!_mergedEdges.Contains(i))
-                        _edges[kept++] = _edges[i];
-                }
+                    var (start, end) = _edges[i];
+                    var neighborFound = false;
+                    var neighborIndex = 0;
+                    Vector2 neighborStart;
+                    Vector2 neighborEnd = Vector2.Zero;
 
-                _edges.RemoveRange(kept, _edges.Count - kept);
+                    // Does our end correspond with another start?
+                    for (var j = i + 1; j < _edges.Count; j++)
+                    {
+                        (neighborStart, neighborEnd) = _edges[j];
+
+                        if (!end.Equals(neighborStart))
+                            continue;
+
+                        neighborFound = true;
+                        neighborIndex = j;
+                        break;
+                    }
+
+                    if (!neighborFound)
+                        continue;
+
+                    // Check if our start and the neighbor's end are collinear
+                    if (!CollinearSimplifier.IsCollinear(start, end, neighborEnd, 10f * float.Epsilon))
+                        continue;
+
+                    decomposed = true;
+                    _edges[i] = (start, neighborEnd);
+                    _edges.RemoveAt(neighborIndex);
+                }
             }
-            // SCM end
 
             gridData.Vertices.EnsureCapacity(_edges.Count * 2);
 
@@ -701,9 +652,37 @@ public partial class BaseShuttleControl : MapGridControl
             gridData.LastBuild = grid.Comp.LastTileModifiedTick;
         }
 
-        return gridData; // SCM
+        var totalData = gridData.Vertices.Count;
+        var triCount = gridData.EdgeIndex;
+        var edgeCount = totalData - gridData.EdgeIndex;
+        Extensions.EnsureLength(ref _allVertices, totalData);
+
+        _drawJob.MidPoint = midpoint;
+        _drawJob.Matrix = gridToView;
+        _drawJob.MinimapScale = minimapScale;
+        _drawJob.Vertices = gridData.Vertices;
+        _drawJob.ScaledVertices = _allVertices;
+
+        _parallel.ProcessNow(_drawJob, totalData);
+
+        if (drawFill)
+        {
+            const float BatchSize = 3f * 4096;
+            var fillColor = Color.ToSrgb(Color.InterpolateBetween(BackingColor, color, alpha)).WithAlpha(1f);
+
+            for (var i = 0; i < Math.Ceiling(triCount / BatchSize); i++)
+            {
+                var start = (int)(i * BatchSize);
+                var end = (int)Math.Min(triCount, start + BatchSize);
+                var count = end - start;
+                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, new Span<Vector2>(_allVertices, start, count), fillColor);
+            }
+        }
+        else
+        {
+            handle.DrawPrimitives(DrawPrimitiveTopology.LineList, new Span<Vector2>(_allVertices, gridData.EdgeIndex, edgeCount), color);
+        }
     }
-// SCM-end
 
     private static int GetDirIndex(Vector2i dir)
     {
@@ -714,24 +693,22 @@ public partial class BaseShuttleControl : MapGridControl
         return Math.Abs(dir.Y) * 2 + (dir.X + dir.Y + 1) / 2;
     }
 
-// SCM-start: GridDrawJob removed, DrawGrid no longer transforms vertices on the CPU
-//    private record struct GridDrawJob : IParallelRobustJob
-//    {
-//        public int BatchSize => 64;
-//
-//        public float MinimapScale;
-//        public Vector2 MidPoint;
-//        public Matrix3x2 Matrix;
-//
-//        public List<Vector2> Vertices;
-//        public Vector2[] ScaledVertices;
-//
-//        public void Execute(int index)
-//        {
-//            ScaledVertices[index] = Vector2.Transform(Vertices[index], Matrix);
-//        }
-//    }
-// SCM-end
+    private record struct GridDrawJob : IParallelRobustJob
+    {
+        public int BatchSize => 64;
+
+        public float MinimapScale;
+        public Vector2 MidPoint;
+        public Matrix3x2 Matrix;
+
+        public List<Vector2> Vertices;
+        public Vector2[] ScaledVertices;
+
+        public void Execute(int index)
+        {
+            ScaledVertices[index] = Vector2.Transform(Vertices[index], Matrix);
+        }
+    }
 }
 
 public sealed class GridDrawData

@@ -63,8 +63,6 @@ namespace Content.Server.Atmos.EntitySystems
         private Dictionary<Entity<FlammableComponent>, float> _fireEvents = new();
         private Dictionary<Entity<FlammableComponent>, float> _processingFireEvents = new();
         private readonly List<Entity<FlammableComponent>> _dueFlammables = new();
-        private static readonly TimeSpan SweepInterval = TimeSpan.FromSeconds(0.1);
-        private TimeSpan _nextSweep;
         // SCM-end
 
         public override void Initialize()
@@ -445,17 +443,7 @@ namespace Content.Server.Atmos.EntitySystems
             }
             _processingFireEvents.Clear(); // SCM
 
-            if (WgSkipSweep()) // WOLFGATE(Dormancy): the once-a-second sweep runs ten times a second, not every tick.
-                return;
-
             var curTime = _timing.CurTime;
-
-            // SCM-start
-            if (curTime < _nextSweep)
-                return;
-
-            _nextSweep = curTime + SweepInterval;
-            // SCM-end
 
             // TODO: This needs cleanup to take off the crust from TemperatureComponent and shit.
             // SCM-start

@@ -29,7 +29,6 @@ namespace Content.Client.Construction.UI
         [Dependency] private EntityManager _entManager = default!;
         [Dependency] private IEntitySystemManager _systemManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
-        [Dependency] private IPlacementManager _placementManager = default!;
         [Dependency] private IUserInterfaceManager _uiManager = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IConfigurationManager _cfg = default!; // SCM
@@ -39,6 +38,7 @@ namespace Content.Client.Construction.UI
         private readonly SpriteSystem _spriteSystem;
 
         private ConstructionSystem? _constructionSystem;
+        private PlacementSystem? _placementManager; // SCM
         private ConstructionPrototype? _selected;
         private List<ConstructionPrototype> _favoritedRecipes = [];
         private Dictionary<string, TextureButton> _recipeButtons = new();
@@ -95,11 +95,13 @@ namespace Content.Client.Construction.UI
             // This is required so that if we load after the system is initialized, we can bind to it immediately
             if (_systemManager.TryGetEntitySystem<ConstructionSystem>(out var constructionSystem))
                 SystemBindingChanged(constructionSystem);
+            // SCM-start
+            if (_systemManager.TryGetEntitySystem<PlacementSystem>(out var placement))
+                BindPlacement(placement);
+            // SCM-end
 
             _systemManager.SystemLoaded += OnSystemLoaded;
             _systemManager.SystemUnloaded += OnSystemUnloaded;
-
-            _placementManager.PlacementChanged += OnPlacementChanged;
 
             _constructionView.OnClose += () => _uiManager.GetActiveUIWidget<GameTopMenuBar>().CraftingButton.Pressed = false;
             _constructionView.ClearAllGhosts += (_, _) => _constructionSystem?.ClearAllGhosts();
@@ -108,7 +110,7 @@ namespace Content.Client.Construction.UI
             _constructionView.BuildButtonToggled += (_, b) => BuildButtonToggled(b);
             _constructionView.EraseButtonToggled += (_, b) =>
             {
-                if (_constructionSystem is null) return;
+                if (_constructionSystem is null || _placementManager is null) return; // SCM
                 if (b) _placementManager.Clear();
                 _placementManager.ToggleEraserHijacked(new ConstructionPlacementHijack(_constructionSystem, null));
                 _constructionView.EraseButtonPressed = b;
@@ -136,8 +138,20 @@ namespace Content.Client.Construction.UI
             _systemManager.SystemLoaded -= OnSystemLoaded;
             _systemManager.SystemUnloaded -= OnSystemUnloaded;
 
-            _placementManager.PlacementChanged -= OnPlacementChanged;
+            BindPlacement(null); // SCM
         }
+
+        // SCM-start
+        private void BindPlacement(PlacementSystem? placement)
+        {
+            if (_placementManager != null)
+                _placementManager.PlacementChanged -= OnPlacementChanged;
+
+            _placementManager = placement;
+            if (_placementManager != null)
+                _placementManager.PlacementChanged += OnPlacementChanged;
+        }
+        // SCM-end
 
         private void OnPlacementChanged(object? sender, EventArgs e)
         {
@@ -154,7 +168,7 @@ namespace Content.Client.Construction.UI
             }
 
             _selected = (ConstructionPrototype) item.Metadata!;
-            if (_placementManager.IsActive && !_placementManager.Eraser) UpdateGhostPlacement();
+            if (_placementManager is { IsActive: true, Eraser: false }) UpdateGhostPlacement(); // SCM
             PopulateInfo(_selected);
         }
 
@@ -168,7 +182,7 @@ namespace Content.Client.Construction.UI
             }
 
             _selected = recipe;
-            if (_placementManager.IsActive && !_placementManager.Eraser) UpdateGhostPlacement();
+            if (_placementManager is { IsActive: true, Eraser: false }) UpdateGhostPlacement(); // SCM
             PopulateInfo(_selected);
         }
 
@@ -393,7 +407,7 @@ namespace Content.Client.Construction.UI
                 if (_selected == null) return;
 
                 // not bound to a construction system
-                if (_constructionSystem is null)
+                if (_constructionSystem is null || _placementManager is null) // SCM
                 {
                     _constructionView.BuildButtonPressed = false;
                     return;
@@ -415,14 +429,14 @@ namespace Content.Client.Construction.UI
                 UpdateGhostPlacement();
             }
             else
-                _placementManager.Clear();
+                _placementManager?.Clear(); // SCM
 
             _constructionView.BuildButtonPressed = pressed;
         }
 
         private void UpdateGhostPlacement()
         {
-            if (_selected == null)
+            if (_selected == null || _placementManager == null || _constructionSystem == null) // SCM
                 return;
 
             if (_selected.Type != ConstructionType.Structure)
@@ -431,13 +445,11 @@ namespace Content.Client.Construction.UI
                 return;
             }
 
-            var constructSystem = _systemManager.GetEntitySystem<ConstructionSystem>();
-
             _placementManager.BeginPlacing(new PlacementInformation()
             {
                 IsTile = false,
                 PlacementOption = _selected.PlacementMode,
-            }, new ConstructionPlacementHijack(constructSystem, _selected));
+            }, new ConstructionPlacementHijack(_constructionSystem, _selected)); // SCM
 
             _constructionView.BuildButtonPressed = true;
         }
@@ -445,11 +457,13 @@ namespace Content.Client.Construction.UI
         private void OnSystemLoaded(object? sender, SystemChangedArgs args)
         {
             if (args.System is ConstructionSystem system) SystemBindingChanged(system);
+            if (args.System is PlacementSystem placement) BindPlacement(placement); // SCM
         }
 
         private void OnSystemUnloaded(object? sender, SystemChangedArgs args)
         {
             if (args.System is ConstructionSystem) SystemBindingChanged(null);
+            if (args.System == _placementManager) BindPlacement(null); // SCM
         }
 
         private void OnViewFavoriteRecipe()
@@ -589,7 +603,7 @@ namespace Content.Client.Construction.UI
 
         private void SystemFlipConstructionPrototype(object? sender, EventArgs eventArgs)
         {
-            if (!_placementManager.IsActive || _placementManager.Eraser)
+            if (_placementManager is not { IsActive: true, Eraser: false }) // SCM
             {
                 return;
             }

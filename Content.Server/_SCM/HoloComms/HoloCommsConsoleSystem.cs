@@ -217,7 +217,7 @@ public sealed partial class HoloCommsConsoleSystem : EntitySystem
     }
 
     // -- окно связи открывается только из окна консоли, с запертой консоли не звонят
-    private void OnUiMessageAttempt(EntityUid uid, HoloCommsConsoleComponent component, BoundUserInterfaceMessageAttempt args)
+    private void OnUiMessageAttempt(EntityUid uid, HoloCommsConsoleComponent component, ref BoundUserInterfaceMessageAttempt args) // SCM
     {
         if (!HoloCommsUiKey.Key.Equals(args.UiKey))
             return;

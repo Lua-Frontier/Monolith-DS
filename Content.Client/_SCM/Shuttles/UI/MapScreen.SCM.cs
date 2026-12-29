@@ -246,7 +246,13 @@ public sealed partial class MapScreen
         var hadHeadings = _mapHeadings.Count > 0;
         var expanded = GetExpandedHeadings();
 
-        RebuildMapObjects(); // SCM: includes all pending rows and sorts each section once
+        RebuildMapObjects();
+
+        foreach (var (mapId, mapObj) in _pendingMapObjects)
+        {
+            AddMapObject(mapId, mapObj);
+        }
+        _pendingMapObjects.Clear();
 
         if (hadHeadings)
             SetExpandedHeadings(expanded);

@@ -118,20 +118,18 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         RefreshShuttleConsoles();
     }
 
-    private void OnFtlDestShutdown(EntityUid uid, FTLDestinationComponent component, ComponentShutdown args)
+    private void OnFtlDestShutdown(EntityUid uid, FTLDestinationComponent component, ref ComponentShutdown args) // SCM
     {
         RefreshShuttleConsoles();
     }
 
     private void OnDock(DockEvent ev)
     {
-        ForgetCachedDocks(); // SCM
         RefreshShuttleConsoles();
     }
 
     private void OnUndock(UndockEvent ev)
     {
-        ForgetCachedDocks(); // SCM
         RefreshShuttleConsoles();
     }
 
@@ -367,10 +365,6 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     public Dictionary<NetEntity, List<DockingPortState>> GetAllDocks()
     {
         // TODO: NEED TO MAKE SURE THIS UPDATES ON ANCHORING CHANGES!
-        // SCM-start
-        if (TryGetCachedDocks(out var cached))
-            return cached;
-        // SCM-end
         var result = new Dictionary<NetEntity, List<DockingPortState>>();
         var query = AllEntityQuery<DockingComponent, TransformComponent, MetaDataComponent>();
 
@@ -406,7 +400,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             gridDocks.Add(state);
         }
 
-        return CacheDocks(result); // SCM
+        return result;
     }
 
     private void UpdateState(EntityUid consoleUid, ref DockingInterfaceState? dockState)
@@ -485,13 +479,13 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         }
     }
 
-    protected override void HandlePilotShutdown(EntityUid uid, PilotComponent component, ComponentShutdown args)
+    protected override void HandlePilotShutdown(EntityUid uid, PilotComponent component, ref ComponentShutdown args) // SCM
     {
-        base.HandlePilotShutdown(uid, component, args);
+        base.HandlePilotShutdown(uid, component, ref args);
         RemovePilot(uid, component);
     }
 
-    private void OnConsoleShutdown(EntityUid uid, ShuttleConsoleComponent component, ComponentShutdown args)
+    private void OnConsoleShutdown(EntityUid uid, ShuttleConsoleComponent component, ref ComponentShutdown args) // SCM
     {
         ClearPilots(component);
     }

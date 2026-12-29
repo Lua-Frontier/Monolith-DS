@@ -117,7 +117,7 @@ public sealed partial class ShuttleGrappleTurretSystem : EntitySystem
         }
     }
 
-    private void OnTurretShutdown(EntityUid uid, ShuttleGrappleTurretComponent component, ComponentShutdown args)
+    private void OnTurretShutdown(EntityUid uid, ShuttleGrappleTurretComponent component, ref ComponentShutdown args) // SCM
     {
         ClearTether(uid, component);
     }

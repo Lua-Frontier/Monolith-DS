@@ -15,12 +15,9 @@ namespace Content.Server._Mono.FireControl;
 public sealed partial class FireControlSystem
 {
     private static readonly TimeSpan ShuttleConsoleLogSpacing = TimeSpan.FromSeconds(1);
-    private static readonly TimeSpan ShuttleConsoleUiSpacing = TimeSpan.FromSeconds(0.5);
     private const float ShuttleConsoleLogLookupRange = 1024f;
 
     private readonly Dictionary<EntityUid, TimeSpan> _shuttleConsoleNextLog = new();
-    private readonly Dictionary<EntityUid, TimeSpan> _shuttleConsoleNextUi = new();
-    private readonly HashSet<EntityUid> _pendingShuttleConsoles = new();
 
     /// <summary>
     /// Weapon -> shuttle console that fired it last, so its guided missiles follow that console's cursor.
@@ -85,7 +82,7 @@ public sealed partial class FireControlSystem
         RememberShuttleConsoleWeapons(console, selected, server);
         FireWeapons(serverUid.Value, selected, coordinates, server);
         LogShuttleConsoleFire(console, actor, grid, xform.MapID, coordinates);
-        QueueShuttleConsoleUpdate(console);
+        _shuttleConsoleSystem.UpdateConsoleWeapons(console); // SCM
     }
 
     /// <summary>
@@ -160,38 +157,5 @@ public sealed partial class FireControlSystem
 
         _adminLogger.Add(LogType.ShipgunFired, LogImpact.High,
             $"{ToPrettyString(actor):user} fired weaponry of ship {ToPrettyString(grid):entity} from a shuttle console from ({ourPos}) to ({firePos}), closest grid: {ToPrettyString(closest)}");
-    }
-
-    private void QueueShuttleConsoleUpdate(EntityUid console)
-    {
-        var now = _timing.CurTime;
-        if (!_shuttleConsoleNextUi.TryGetValue(console, out var next) || next <= now)
-        {
-            _shuttleConsoleNextUi[console] = now + ShuttleConsoleUiSpacing;
-            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // SCM
-            return;
-        }
-
-        _pendingShuttleConsoles.Add(console);
-    }
-
-    private void UpdatePendingShuttleConsoles()
-    {
-        if (_pendingShuttleConsoles.Count == 0)
-            return;
-
-        var now = _timing.CurTime;
-        _pendingShuttleConsoles.RemoveWhere(console =>
-        {
-            if (TerminatingOrDeleted(console))
-                return true;
-
-            if (_shuttleConsoleNextUi.TryGetValue(console, out var next) && next > now)
-                return false;
-
-            _shuttleConsoleNextUi[console] = now + ShuttleConsoleUiSpacing;
-            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // SCM
-            return true;
-        });
     }
 }

@@ -24,7 +24,7 @@ public sealed partial class SharedVehicleRadioSystem : EntitySystem
         => TryComp<VehicleOccupantComponent>(user, out var occupant) && occupant.Vehicle == vehicle;
 
     // SCM-start
-    private void OnUiAttempt(EntityUid uid, VehicleRadioComponent component, BoundUserInterfaceMessageAttempt args)
+    private void OnUiAttempt(EntityUid uid, VehicleRadioComponent component, ref BoundUserInterfaceMessageAttempt args) // SCM
     {
         if (args.UiKey is BoomboxUiKey.Key && !IsInside(uid, args.Actor))
             args.Cancel();

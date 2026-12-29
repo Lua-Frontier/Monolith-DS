@@ -42,13 +42,6 @@ public abstract partial class SharedIgnitionSourceSystem : EntitySystem
             return;
 
         ent.Comp.Ignited = ignited;
-        IgnitedChanged(ent, ignited); // SCM
         Dirty(ent, ent.Comp);
     }
-
-    // SCM-start
-    protected virtual void IgnitedChanged(EntityUid uid, bool ignited)
-    {
-    }
-    // SCM-end
 }

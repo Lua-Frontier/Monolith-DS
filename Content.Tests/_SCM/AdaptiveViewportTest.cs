@@ -24,16 +24,4 @@ public sealed class AdaptiveViewportTest
         Assert.That(result.TopLeft, Is.EqualTo((window - result.Size) / 2));
         Assert.That(result.Width / (float) x, Is.EqualTo(result.Height / (float) y).Within(0.001f));
     }
-
-    [TestCase(0.8f, 1)]
-    [TestCase(1.99f, 2)]
-    [TestCase(2f, 2)]
-    [TestCase(1852f / 896f, 2)]
-    [TestCase(2.25f, 2)]
-    [TestCase(2.26f, 3)]
-    [TestCase(3.01f, 3)]
-    public void StretchAvoidsUnnecessaryRenderTier(float ratio, int expected)
-    {
-        Assert.That(ScalingViewport.StretchScale(ratio), Is.EqualTo(expected));
-    }
 }

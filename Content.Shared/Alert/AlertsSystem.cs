@@ -268,7 +268,7 @@ public abstract partial class AlertsSystem : EntitySystem
         }
     }
 
-    protected virtual void HandleComponentShutdown(EntityUid uid, AlertsComponent component, ComponentShutdown args)
+    protected virtual void HandleComponentShutdown(EntityUid uid, AlertsComponent component, ref ComponentShutdown args) // SCM
     {
         RaiseLocalEvent(uid, new AlertSyncEvent(uid), true);
     }

@@ -6,7 +6,6 @@ using System.Linq; // SCM
 using Content.Shared._SCM.Performance;
 using Content.Shared._SCM.CCVar; // SCM
 // SCM-start
-using Content.Server.Worldgen.Systems;
 using Content.Server.Worldgen.Systems.GC;
 using Content.Shared.CCVar;
 using Content.Shared._WG.CCVar;
@@ -255,8 +254,6 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         return ">500";
     }
 
-    internal bool ProductionPresetRead { get; set; }
-
     // ProcessorCount is fixed at startup. The host can narrow the process mask later.
     private static string ReadAffinity()
     {
@@ -283,22 +280,20 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         var gc = GC.GetConfigurationVariables();
         gc.TryGetValue("GCDynamicAdaptationMode", out var adaptation);
         gc.TryGetValue("ConcurrentGC", out var concurrent);
-        return $"config.preset_production={_cfg.GetCVar(CCVars.ConfigPresetProduction)}, production.toml read at startup={ProductionPresetRead}, " +
-                     $"tickrate {_timing.TickRate}, budget {_timing.TickPeriod.TotalMilliseconds:F2} ms, " +
+        return $"tickrate {_timing.TickRate}, budget {_timing.TickPeriod.TotalMilliseconds:F2} ms, " +
                      $"game.time_scale={_timing.TimeScale}, adjusted period {_timing.CalcAdjustedTickPeriod().TotalMilliseconds:F2} ms.\n" +
                      $".NET {Environment.Version}, logical CPUs (.NET) {Environment.ProcessorCount}, process affinity {ReadAffinity()}, " +
                      $"parallel limit {_parallel.ParallelProcessCount} (thread.parallel_count={_cfg.GetCVar(CVars.ThreadParallelCount)}), workers min/max {minWorkers}/{maxWorkers}.\n" +
                      $"Server GC {GCSettings.IsServerGC}, latency {GCSettings.LatencyMode}, concurrent {concurrent ?? "?"}, DATAS {adaptation ?? "?"}, GC memory budget {memory / (1024 * 1024)} MiB. " +
                      $"DB config {_cfg.GetCVar(CCVars.DatabaseEngine)}, sync {_cfg.GetCVar(CCVars.DatabaseSynchronous)}, replay recording {_replays.IsRecording}.\n" +
                      $"Profiler {_prof.IsEnabled}, warning {_thresholdSeconds * 1000:F0} ms, summary {_summaryPeriod.TotalSeconds:F0} s. " +
-                     $"PVS {_cfg.GetCVar(CVars.NetPVS)}, range {_cfg.GetCVar(CVars.NetMaxUpdateRange)}, priority {_cfg.GetCVar(CVars.NetPvsPriorityRange)}, detail {_cfg.GetCVar(CVars.NetPvsDetailRange)}, " +
+                     $"PVS {_cfg.GetCVar(CVars.NetPVS)}, range {_cfg.GetCVar(CVars.NetMaxUpdateRange)}, priority {_cfg.GetCVar(CVars.NetPvsPriorityRange)}, " +
                      $"compression {_cfg.GetCVar(CVars.NetPvsCompressLevel)}, late msg log {_cfg.GetCVar(CVars.NetLogLateMsg)}, " +
-                     $"async {_cfg.GetCVar(CVars.NetPvsAsync)}, full states {_cfg.GetCVar<int>("net.pvs_full_states_per_tick")}/tick.\n" +
+                     $"async {_cfg.GetCVar(CVars.NetPvsAsync)}.\n" +
                      $"Physics minimum {_cfg.GetCVar(CVars.TargetMinimumTickrate)} Hz, iterations pos/vel {_cfg.GetCVar(CVars.PositionIterations)}/{_cfg.GetCVar(CVars.VelocityIterations)}, sleep {_cfg.GetCVar(CVars.TimeToSleep)} s, space wind {_cfg.GetCVar(CCVars.SpaceWind)}. " +
                      $"NPC max updates {_cfg.GetCVar(CCVars.NPCMaxUpdates)}, pause outside range {_cfg.GetCVar(CCVars.NPCPauseWhenNoPlayersInRange)}.\n" +
-                     $"Planet preload {_cfg.GetCVar(PlanetCVars.Preload)}, radius {_cfg.GetCVar(PlanetCVars.Radius)}, range limited {_cfg.GetCVar(PlanetCVars.PvsRangeLimited)}, off-planet dormancy {_cfg.GetCVar(SCMCVars.OffPlanetDormancy)}.\n" +
-                     $"Budgets (ms): chunks {_cfg.GetCVar(PerformanceCVars.ChunkLoadBudgetMs)}, debris {_cfg.GetCVar(PerformanceCVars.DebrisDeleteBudgetMs)}, " +
-                     $"entgc {_cfg.GetCVar(CCVars.GCMaximumTimeMs)}, map init/delete {_cfg.GetCVar(PerformanceCVars.MapInitBudgetMs)}/{_cfg.GetCVar(PerformanceCVars.MapDeletionBudgetMs)}, " +
+                     $"Planet preload {_cfg.GetCVar(PlanetCVars.Preload)}, radius {_cfg.GetCVar(PlanetCVars.Radius)}, off-planet dormancy {_cfg.GetCVar(SCMCVars.OffPlanetDormancy)}.\n" +
+                     $"Budgets (ms): entgc {_cfg.GetCVar(CCVars.GCMaximumTimeMs)}, map init/delete {_cfg.GetCVar(PerformanceCVars.MapInitBudgetMs)}/{_cfg.GetCVar(PerformanceCVars.MapDeletionBudgetMs)}, " +
                      $"planet preload/generation {_cfg.GetCVar(PlanetCVars.PreloadBudget)}/{_cfg.GetCVar(PlanetCVars.GenerationBudget)}.";
     }
 
@@ -695,7 +690,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         {
             _sb.Append($", network out/in {(network.SentBytes - _summaryNetwork.SentBytes) / seconds / 131072:F2}/{(network.ReceivedBytes - _summaryNetwork.ReceivedBytes) / seconds / 131072:F2} Mibit/s");
         }
-        _sb.Append($", pending chunks {EntityManager.System<WorldControllerSystem>().PendingLoads}, entgc {EntityManager.System<GCQueueSystem>().PendingCount}");
+        _sb.Append($", entgc {EntityManager.System<GCQueueSystem>().PendingCount}");
         if (_summaryThread == Environment.CurrentManagedThreadId && _summaryScheduler is { } from &&
             scheduler is { } to && to.CpuNs >= from.CpuNs && to.WaitNs >= from.WaitNs)
         {

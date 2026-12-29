@@ -45,6 +45,11 @@ public sealed partial class DeviceNetworkSystem
         }
 
         var budget = TimeSpan.FromMilliseconds(_guardCfg.GetCVar(PerformanceCVars.DeviceNetGuardTickBudgetMs));
+        // SCM-start
+        if (budget <= TimeSpan.Zero)
+            return false;
+        // SCM-end
+
         var minPackets = Math.Max(1, _guardCfg.GetCVar(PerformanceCVars.DeviceNetGuardMinPacketsPerTick));
         var sent = 0;
         _guardWatch.Restart();

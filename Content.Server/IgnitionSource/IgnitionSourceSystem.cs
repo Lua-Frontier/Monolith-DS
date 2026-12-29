@@ -11,15 +11,9 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
     {
         base.Update(frameTime);
 
-        // SCM-start
-        _litWalk.Clear();
-        _litWalk.AddRange(_lit);
-        foreach (var uid in _litWalk)
+        var query = EntityQueryEnumerator<IgnitionSourceComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var xform))
         {
-            if (Paused(uid) || !TryComp(uid, out IgnitionSourceComponent? comp) || !TryComp(uid, out TransformComponent? xform))
-                continue;
-        // SCM-end
-
             if (!comp.Ignited)
                 continue;
 

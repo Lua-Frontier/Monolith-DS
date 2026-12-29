@@ -181,17 +181,17 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         }
         var deleted = Deleted(target);
 
-        // SCM-start: one PVS pass per hit instead of three, effects and damage flash share the same recipients
-        var impactFilter = Robust.Shared.Player.Filter.Pvs(coordinates, entityMan: EntityManager);
-        var damageFilter = impactFilter;
-        var filter = impactFilter;
+        var filter = Robust.Shared.Player.Filter.Pvs(coordinates, entityMan: EntityManager);
         if (_guns.GunPrediction &&
             TryComp(projectile, out PredictedProjectileServerComponent? serverProjectile) &&
             serverProjectile.Shooter is { } shooter)
         {
-            filter = impactFilter.Clone().RemovePlayer(shooter);
+            filter = filter.RemovePlayer(shooter);
         }
-        // SCM-end
+
+        // Create a separate filter for impact effects and damage effects that includes the shooter
+        var impactFilter = Robust.Shared.Player.Filter.Pvs(coordinates, entityMan: EntityManager);
+        var damageFilter = Robust.Shared.Player.Filter.Pvs(coordinates, entityMan: EntityManager);
 
         if (modifiedDamage is not null && (Exists(component.Shooter) || Exists(component.Weapon)))
         {

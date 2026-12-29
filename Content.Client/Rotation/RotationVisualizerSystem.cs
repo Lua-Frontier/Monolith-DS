@@ -25,7 +25,7 @@ public sealed partial class RotationVisualizerSystem : SharedRotationVisualsSyst
         base.Initialize();
 
         SubscribeLocalEvent<RotationVisualsComponent, AppearanceChangeEvent>(OnAppearanceChange);
-        SubscribeLocalEvent<RotationVisualsComponent, ComponentShutdown>((uid, _, _) =>
+        SubscribeLocalEvent<RotationVisualsComponent, ComponentShutdown>((Entity<RotationVisualsComponent> uid, ref ComponentShutdown _) => // SCM
         {
             _rotationTargets.Remove(uid); // SCM
             _standingDrawDepths.Remove(uid); // SCM

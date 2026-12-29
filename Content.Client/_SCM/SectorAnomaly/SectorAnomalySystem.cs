@@ -85,7 +85,7 @@ public sealed partial class SectorAnomalySystem : EntitySystem
         _sources++;
     }
 
-    private void OnShutdown(EntityUid uid, IComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, IComponent component, ref ComponentShutdown args) // SCM
     {
         _sources--;
     }

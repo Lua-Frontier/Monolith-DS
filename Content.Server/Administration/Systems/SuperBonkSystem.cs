@@ -99,7 +99,7 @@ public sealed partial class SuperBonkSystem : EntitySystem
         }
     }
 
-    private void OnBonkShutdown(EntityUid uid, SuperBonkComponent comp, ComponentShutdown ev)
+    private void OnBonkShutdown(EntityUid uid, SuperBonkComponent comp, ref ComponentShutdown ev) // SCM
     {
         if (comp.RemoveClumsy)
             RemComp<ClumsyComponent>(comp.Target);

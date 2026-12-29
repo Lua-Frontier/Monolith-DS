@@ -32,7 +32,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
     private int _gridHeight = 0;
 
     private byte _displayMode = 1<<0;
-    private bool _displayDirty = true; // SCM
 
     private enum DisplayModes : byte
     {
@@ -95,7 +94,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
     public void Update(NuclearReactorBuiState msg)
     {
         _data = msg.SlotData;
-        _displayDirty = true; // SCM
 
         ReactorTempValue.Text = FormatTemperature(msg.ReactorTemp);
         ReactorTempBar.Value = msg.ReactorTemp;
@@ -155,7 +153,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
 
     public void InitReactorGrid()
     {
-        _displayDirty = true; // SCM
         for (var x = 0; x < _gridWidth; x++)
         {
             for (var y = 0; y < _gridHeight; y++)
@@ -199,18 +196,7 @@ public sealed partial class NuclearReactorWindow : FancyWindow
     {
         base.FrameUpdate(args);
 
-        // SCM-start
-        if (!_displayDirty)
-            return;
-
-        _displayDirty = false;
-        ViewLabel.Text = (DisplayModes)_displayMode switch
-        {
-            DisplayModes.Neutron => Loc.GetString("comp-nuclear-reactor-ui-view-neutron"),
-            DisplayModes.Target => Loc.GetString("comp-nuclear-reactor-ui-view-target"),
-            _ => Loc.GetString("comp-nuclear-reactor-ui-view-temp"),
-        };
-        // SCM-end
+        //Update the grid
         for (var x = 0; x < _gridWidth; x++)
         {
             for (var y = 0; y < _gridHeight; y++)
@@ -222,12 +208,15 @@ public sealed partial class NuclearReactorWindow : FancyWindow
                 {
                     case (byte)DisplayModes.Temperature:
                         box.BackgroundColor = GetColor(293.15, 1200, exists ? _data[vect].Temperature : 0);
+                        ViewLabel.Text = Loc.GetString("comp-nuclear-reactor-ui-view-temp");
                         break;
                     case (byte)DisplayModes.Neutron:
                         box.BackgroundColor = GetColor(0, 7, exists ? _data[vect].NeutronCount : 0);
+                        ViewLabel.Text = Loc.GetString("comp-nuclear-reactor-ui-view-neutron");
                         break;
                     case (byte)DisplayModes.Target:
                         box.BackgroundColor = y == _targetX && x == _targetY ? Color.Yellow : Color.Gray;
+                        ViewLabel.Text = Loc.GetString("comp-nuclear-reactor-ui-view-target");
                         break;
                 }
 
@@ -281,7 +270,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
 
     private void OnChangeViewButtonPressed()
     {
-        _displayDirty = true; // SCM
         // The bits go marching one by one...
         _displayMode <<= 1;
         if (_displayMode >= 1 << Enum.GetNames<DisplayModes>().Length)
@@ -290,7 +278,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
 
     private void ChangeTemp()
     {
-        _displayDirty = true; // SCM
         _temperatureMode <<= 1;
         if (_temperatureMode >= 1 << Enum.GetNames<TemperatureModes>().Length)
             _temperatureMode = 1 << 0;
@@ -350,7 +337,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
 
     private void SetTarget(int x, int y)
     {
-        _displayDirty = true; // SCM
         _targetX = Math.Clamp(x, 0, _gridWidth - 1);
         _targetY = Math.Clamp(y, 0, _gridHeight - 1);
 
@@ -363,13 +349,7 @@ public sealed partial class NuclearReactorWindow : FancyWindow
         YDecrement.Disabled = _targetY <= 0;
     }
 
-    // SCM-start
-    public void SetItemName(string? itemName)
-    {
-        ItemName.Text = itemName ?? EmptyText;
-        _displayDirty = true;
-    }
-    // SCM-end
+    public void SetItemName(string? itemName) => ItemName.Text = itemName ?? EmptyText; // SCM: "empty" > EmptyText
 
     private static string FormatPower(float power) => Loc.GetString("comp-nuclear-reactor-ui-therm-format", ("power", power));
 

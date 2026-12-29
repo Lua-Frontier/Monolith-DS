@@ -7,7 +7,6 @@ using Robust.Shared.Utility;
 using Content.Shared._NF.Bank.Components;
 using Robust.Shared.Map;
 using Content.Server._NF.StationEvents.Events;
-using Robust.Shared.Serialization.Markdown.Mapping; // SCM
 
 namespace Content.Server._NF.StationEvents.Components;
 
@@ -81,10 +80,6 @@ public sealed class PendingBluespaceSpawn(IBluespaceSpawnGroup group, int index)
     public readonly IBluespaceSpawnGroup Group = group;
     public readonly int Index = index;
     public ResPath? Path;
-    public volatile bool Parsing;
-    public long ParseMicroseconds; // SCM
-    public MappingDataNode? Parsed;
-    public Robust.Shared.EntitySerialization.Systems.MapLoaderSystem.PreparedGrid? Prepared; // SCM
     public EntityUid? Spawned;
 
     /// <summary>

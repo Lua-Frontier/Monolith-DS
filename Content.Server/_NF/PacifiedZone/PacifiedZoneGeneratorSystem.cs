@@ -35,7 +35,7 @@ namespace Content.Server._NF.PacifiedZone
             UpdatePacifiedState(uid, component);
         }
 
-        private void OnComponentShutdown(EntityUid uid, PacifiedZoneGeneratorComponent component, ComponentShutdown args)
+        private void OnComponentShutdown(EntityUid uid, PacifiedZoneGeneratorComponent component, ref ComponentShutdown args) // SCM
         {
             foreach (var entity in component.TrackedEntities)
             {

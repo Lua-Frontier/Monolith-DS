@@ -9,7 +9,6 @@ using Content.Server.EntityEffects.Effects;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.EntityEffects;
 using Content.Shared.Body.Systems;
-using Content.Shared._SCM.Performance; // SCM
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
 using Content.Shared.Body.Components;
@@ -61,8 +60,7 @@ public sealed partial class RespiratorSystem : EntitySystem
 
     private void OnMapInit(Entity<RespiratorComponent> ent, ref MapInitEvent args)
     {
-        ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval
-            - TickSpread.Offset(ent, ent.Comp.UpdateInterval); // SCM: not all on the tick the round started
+        ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval;
     }
 
     private void OnUnpaused(Entity<RespiratorComponent> ent, ref EntityUnpausedEvent args)

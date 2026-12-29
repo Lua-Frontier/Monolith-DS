@@ -17,7 +17,7 @@
     #  Sheriff: 1
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup # SCM
         nameLoc:
         - station-event-bluespace-name-SyndicateWeaponsCache
         minimumDistance: 1500
@@ -59,7 +59,7 @@
     #  Sheriff: 1
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup # SCM
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
         minimumDistance: 1500
@@ -108,7 +108,7 @@
     #  Sheriff: 1
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup # SCM
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
         minimumDistance: 1500
@@ -153,7 +153,7 @@
     reoccurrenceDelay: 240 # Mono: From 8 to 4 hours
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup # SCM
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 1500
@@ -193,7 +193,7 @@
     reoccurrenceDelay: 240 # Mono: From 8 to 4 hours
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup # SCM
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 2500

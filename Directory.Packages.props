@@ -23,9 +23,4 @@
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="9.0.23" />
     <!-- SCM-end -->
   </ItemGroup>
-  <!-- SCM-start -->
-  <ItemGroup>
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" />
-  </ItemGroup>
-  <!-- SCM-end -->
 </Project>

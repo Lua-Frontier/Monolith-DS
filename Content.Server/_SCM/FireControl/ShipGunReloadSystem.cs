@@ -41,11 +41,11 @@ public sealed partial class ShipGunReloadSystem : EntitySystem
         foreach (var console in server.Consoles)
         {
             if (TryComp<FireControlConsoleComponent>(console, out var consoleComp))
-                _fireControl.QueueUiUpdate(console, consoleComp);
+                _fireControl.UpdateUi(console, consoleComp); // SCM
         }
 
         // Shuttle consoles of the same grid also show the weapons.
         if (Transform(ent).GridUid is { } grid)
-            _fireControl.QueueShuttleConsoleUpdates(grid);
+            _fireControl.RefreshShuttleConsoleReloads(grid); // SCM
     }
 }

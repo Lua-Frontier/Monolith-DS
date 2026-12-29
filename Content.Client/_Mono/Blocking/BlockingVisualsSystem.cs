@@ -61,7 +61,7 @@ public sealed partial class BlockingVisualsSystem : SharedBlockingSystem
         SetShader(uid, component.Enabled, component);
     }
 
-    private void OnShutdown(EntityUid uid, BlockingVisualsComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, BlockingVisualsComponent component, ref ComponentShutdown args) // SCM
     {
         if (!Terminating(uid))
             SetShader(uid, false, component);

@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using Content.Shared.Damage.Components;
 using Content.Shared.Hands.EntitySystems; // SCM
@@ -10,6 +11,7 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Weapons.SmartGun;
 
@@ -84,11 +86,6 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
         }
         else
         {
-            // SCM-start
-            if (value.Color == color && value.Start == start && value.End == end)
-                return;
-            // SCM-end
-
             value.Color = color;
             value.Start = start;
             value.End = end;
@@ -147,18 +144,13 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
         var requiresTargetQuery = GetEntityQuery<RequireProjectileTargetComponent>();
 
         var ray = new CollisionRay(pos, normalized, comp.CollisionMask);
-        // SCM-start
-        // IntersectRay already returns hits in distance order.
-        foreach (var hit in _physics.IntersectRay(xform.MapID, ray, rayLength, xform.ParentUid, false))
-        {
-            if (hit.HitEntity != targetedEntity && !lying &&
-                requiresTargetQuery.TryComp(hit.HitEntity, out var requiresTarget) && requiresTarget.Active)
-                continue;
-
-            rayLength = hit.Distance;
-            break;
-        }
-        // SCM-end
+        var hit = _physics.IntersectRay(xform.MapID, ray, rayLength, xform.ParentUid, false)
+            .OrderBy(x => x.Distance)
+            .FirstOrNull(x =>
+                x.HitEntity == targetedEntity || lying ||
+                !requiresTargetQuery.TryComp(x.HitEntity, out var requiresTarget) || !requiresTarget.Active);
+        if (hit != null)
+            rayLength = hit.Value.Distance;
 
         var end = pos + normalized * rayLength;
 

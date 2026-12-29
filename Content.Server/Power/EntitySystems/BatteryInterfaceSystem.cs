@@ -64,23 +64,11 @@ public sealed partial class BatteryInterfaceSystem : EntitySystem
         netBattery.MaxSupply = Math.Clamp(args.Rate, ent.Comp.MinSupply, ent.Comp.MaxSupply);
     }
 
-    // SCM-start
-    private float _uiAccumulator;
-    private const float UiInterval = 0.25f;
-    // SCM-end
-
     public override void Update(float frameTime)
     {
-        // SCM-start
-        _uiAccumulator += frameTime;
-        if (_uiAccumulator < UiInterval)
-            return;
-        _uiAccumulator = 0f;
+        var query = EntityQueryEnumerator<BatteryInterfaceComponent, BatteryComponent, PowerNetworkBatteryComponent>();
 
-        var query = EntityQueryEnumerator<ActiveUserInterfaceComponent, BatteryInterfaceComponent, BatteryComponent, PowerNetworkBatteryComponent>();
-
-        while (query.MoveNext(out var uid, out _, out var batteryInterface, out var battery, out var netBattery))
-        // SCM-end
+        while (query.MoveNext(out var uid, out var batteryInterface, out var battery, out var netBattery))
         {
             UpdateUI(uid, batteryInterface, battery, netBattery);
         }

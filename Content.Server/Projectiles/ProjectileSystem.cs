@@ -49,7 +49,6 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         _fragmentQuery = GetEntityQuery<ShellFragmentComponent>(); // SCM
         // Mono
         UpdatesBefore.Add(typeof(SharedPhysicsSystem));
-        InitializeFreeFlight(); // SCM
     }
 
     public override DamageSpecifier? ProjectileCollide(Entity<ProjectileComponent, PhysicsComponent> projectile, EntityUid target, MapCoordinates? collisionCoordinates, bool predicted = false)
@@ -250,12 +249,9 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
     {
         base.Update(frameTime);
 
-        _rayCount = 0; // SCM
         var query = EntityQueryEnumerator<ProjectileComponent, PhysicsComponent>();
         while (query.MoveNext(out var uid, out var projectileComp, out var physicsComp))
         {
-            EndFreeFlight((uid, projectileComp)); // SCM: the solver moves it this tick unless its path is clear
-
             if (projectileComp.ProjectileSpent || TerminatingOrDeleted(uid))
             {
                 projectileComp.RaycastResetVelocity = null; // Mono
@@ -275,6 +271,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
                 continue;
 
             var lastMap = _transformSystem.GetMapCoordinates(xform);
+            var lastPosition = lastMap.Position;
             var rayDirection = currentVelocity / velLen;
             // Ensure rayDistance is not zero to prevent issues with IntersectRay if frametime or velocity is zero.
             var rayDistance = velLen * frameTime;
@@ -284,61 +281,27 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             if (!_fixQuery.TryComp(uid, out var fix) || !fix.Fixtures.TryGetValue(ProjectileFixture, out var projFix))
                 continue;
 
-            // SCM-start: collect the rays here, cast them together, handle the hits after that
-            if (xform.MapUid is not { } mapUid)
-                continue;
-
-            var ray = NextRay();
-            ray.Uid = uid;
-            ray.Projectile = projectileComp;
-            ray.Body = physicsComp;
-            ray.Xform = xform;
-            ray.Fixture = projFix;
-            ray.MapUid = mapUid;
-            ray.Start = lastMap;
-            ray.Velocity = currentVelocity;
-            ray.ParentVelocity = parentVel;
-            ray.Direction = rayDirection;
-            ray.Length = rayDistance;
-            ray.Reach = GetReach(projFix);
-        }
-
-        CastRays();
-
-        for (var i = 0; i < _rayCount; i++)
-        {
-            var ray = _rays[i];
-            var (uid, projectileComp, physicsComp, xform) = (ray.Uid, ray.Projectile, ray.Body, ray.Xform);
-            if (projectileComp.ProjectileSpent || TerminatingOrDeleted(uid))
-                continue;
-
-            var (currentVelocity, parentVel, rayDirection) = (ray.Velocity, ray.ParentVelocity, ray.Direction);
-            var (lastMap, projFix) = (ray.Start, ray.Fixture);
-            // SCM-end
+            var hits = _physics.IntersectRay(xform.MapID,
+                new CollisionRay(lastPosition, rayDirection, projFix.CollisionMask),
+                rayDistance,
+                uid, // Entity to ignore (self)
+                false); // IncludeNonHard = false
 
             // do not process other grid velocity if we are gridded
-            // SCM-start
-            if (!ProcessHits(ray.Hits))
+            if (!ProcessHits(hits) && projectileComp.RaycastResetVelocity != null)
             {
-                if (projectileComp.RaycastResetVelocity != null)
-                {
-                    _physics.SetLinearVelocity(uid, currentVelocity, body: physicsComp);
-                    projectileComp.RaycastResetVelocity = null;
-                }
-
-                if (!ray.Near)
-                    TryFreeFlight(uid, projectileComp, physicsComp, xform, frameTime);
+                _physics.SetLinearVelocity(uid, currentVelocity, body: physicsComp);
+                projectileComp.RaycastResetVelocity = null;
             }
-            // SCM-end
 
-            bool ProcessHits(List<(EntityUid Entity, float Distance)> hits) // SCM: IEnumerable<RayCastResults>
+            bool ProcessHits(IEnumerable<RayCastResults> hits)
             {
                 // Process the closest hit
                 // IntersectRay results are not guaranteed to be sorted by distance, so we go through them all.
                 (EntityUid? Uid, float Distance) minHit = (null, float.MaxValue);
                 foreach (var hit in hits)
                 {
-                    var hitEnt = hit.Entity; // SCM
+                    var hitEnt = hit.HitEntity;
 
                     if (!_physQuery.TryComp(hitEnt, out var otherBody) || !_fixQuery.TryComp(hitEnt, out var otherFix))
                         continue;

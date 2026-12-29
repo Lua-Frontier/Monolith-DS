@@ -63,19 +63,11 @@ public sealed partial class TracerSystem : EntitySystem
             var currentPos = _transform.GetWorldPosition(xform);
             tracer.Data.PositionHistory.Add(currentPos);
 
-            // SCM-start: the length is summed once, not again after every removed point
-            var history = tracer.Data.PositionHistory;
-            var length = GetTrailLength(history);
-            var drop = 0;
-            while (history.Count - drop > 2 && length > tracer.Length)
+            while (tracer.Data.PositionHistory.Count > 2 &&
+                   GetTrailLength(tracer.Data.PositionHistory) > tracer.Length)
             {
-                length -= Vector2.Distance(history[drop], history[drop + 1]);
-                drop++;
+                tracer.Data.PositionHistory.RemoveAt(0);
             }
-
-            if (drop > 0)
-                history.RemoveRange(0, drop);
-            // SCM-end
         }
     }
 

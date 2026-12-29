@@ -25,7 +25,7 @@
     maxOccurrences: 1 # once per shift, SCMMonolithFragmentLargeScheduler starts it at 1:30
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup # SCM
         nameLoc:
         - scm-monolithic-event-name-large-fragment
         minCount: 1

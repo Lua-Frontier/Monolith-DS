@@ -447,6 +447,7 @@ namespace Content.Server.Atmos.EntitySystems
                         continue;
 
                     List<GasOverlayChunk> dataToSend = new();
+                    ev.UpdatedChunks[netGrid] = dataToSend;
 
                     previouslySent.TryGetValue(netGrid, out var previousChunks);
 
@@ -466,11 +467,6 @@ namespace Content.Server.Atmos.EntitySystems
                         if (previousChunks == null || !previousChunks.Contains(gIndex))
                             dataToSend.Add(value);
                     }
-
-                    // SCM-start
-                    if (dataToSend.Count != 0)
-                        ev.UpdatedChunks[netGrid] = dataToSend;
-                    // SCM-end
 
                     previouslySent[netGrid] = gridChunks;
                     if (previousChunks != null)

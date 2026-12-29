@@ -49,7 +49,7 @@ public sealed partial class HungerSystem : EntitySystem
         SetHunger(uid, amount, component);
     }
 
-    private void OnShutdown(EntityUid uid, HungerComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, HungerComponent component, ref ComponentShutdown args) // SCM
     {
         _alerts.ClearAlertCategory(uid, component.HungerAlertCategory);
     }

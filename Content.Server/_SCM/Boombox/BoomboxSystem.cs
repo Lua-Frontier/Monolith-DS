@@ -95,7 +95,7 @@ public sealed partial class BoomboxSystem : EntitySystem
         box.Revision++;
     }
 
-    private void OnShutdown(EntityUid uid, BoomboxComponent box, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, BoomboxComponent box, ref ComponentShutdown args) // SCM
     {
         Stop(box);
     }

@@ -149,14 +149,6 @@ public static class MidiParser
                         if (metaLength > trackEnd - stream.StreamPosition)
                             throw new InvalidDataException("MIDI metadata exceeds track length.");
 
-                        // Skip lyrics, markers and duplicate names without allocating or decoding text.
-                        if (!(metaType == 0x03 && track.TrackName == null ||
-                              metaType == 0x04 && track.InstrumentName == null))
-                        {
-                            stream.Skip((int)metaLength);
-                            break;
-                        }
-
                         var metaData = stream.ReadBytes((int)metaLength);
                         // SCM-end
                         // This string can potentially contain control characters, including 0x00 which can cause problems if it ends up in database entries via admin logs

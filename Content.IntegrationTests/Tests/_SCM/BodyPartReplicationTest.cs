@@ -21,7 +21,7 @@ namespace Content.IntegrationTests.Tests._SCM;
 public sealed class BodyPartReplicationTest
 {
     [Test]
-    public async Task ArmDamageOnlyUpdatesChangedComponents()
+    public async Task ArmDamageAndSeveringReplicate()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
         var server = pair.Server;
@@ -87,20 +87,8 @@ public sealed class BodyPartReplicationTest
         {
             await server.WaitAssertion(() =>
             {
-                var part = entities.GetComponent<BodyPartComponent>(arm);
-                var targeting = entities.GetComponent<TargetingComponent>(human);
-                var partTick = part.LastModifiedTick;
-                var targetTick = targeting.LastModifiedTick;
-                var previousPart = (part.Enabled, part.Body);
-                var previousStatus = targeting.BodyStatus[TargetBodyPart.RightArm];
-
                 ChangeDamage(arm, delta, canSever);
                 AssertArm(entities, human, arm, amount, status);
-                Assert.Multiple(() =>
-                {
-                    Assert.That(part.LastModifiedTick != partTick, Is.EqualTo(previousPart != (part.Enabled, part.Body)));
-                    Assert.That(targeting.LastModifiedTick != targetTick, Is.EqualTo(previousStatus != status));
-                });
             });
             await CheckClient(amount, status);
         }
@@ -110,7 +98,7 @@ public sealed class BodyPartReplicationTest
         await ChangeArm(85, 100, TargetIntegrity.Disabled);
         await ChangeArm(-100, 0, TargetIntegrity.Healthy);
 
-        // Healing above the sever threshold must leave the arm attached even without a new targeting state.
+        // Healing above the sever threshold must leave the arm attached.
         await ChangeArm(175, 175, TargetIntegrity.Disabled);
         await ChangeArm(-5, 170, TargetIntegrity.Disabled);
         await server.WaitAssertion(() =>
@@ -118,10 +106,7 @@ public sealed class BodyPartReplicationTest
             var left = server.System<SharedBodySystem>()
                 .GetBodyChildrenOfType(human, BodyPartType.Arm, symmetry: BodyPartSymmetry.Left)
                 .First().Id;
-            var targeting = entities.GetComponent<TargetingComponent>(human);
-            var tick = targeting.LastModifiedTick;
             ChangeDamage(left, 1);
-            Assert.That(targeting.LastModifiedTick, Is.EqualTo(tick));
         });
         await pair.RunTicksSync(30);
         await CheckClient(170, TargetIntegrity.Disabled);

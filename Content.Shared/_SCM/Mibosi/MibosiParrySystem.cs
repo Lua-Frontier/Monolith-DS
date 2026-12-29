@@ -111,7 +111,7 @@ public sealed partial class MibosiParrySystem : EntitySystem
             args.ModifySpeed(0.5f);
     }
 
-    private void OnShutdown(EntityUid uid, MibosiGuardComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, MibosiGuardComponent component, ref ComponentShutdown args) // SCM
     {
         if (_net.IsServer && !TerminatingOrDeleted(component.Katana) &&
             TryComp<WieldableComponent>(component.Katana, out var wield) && wield.Wielded)

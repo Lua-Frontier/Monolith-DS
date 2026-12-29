@@ -245,7 +245,6 @@ public sealed partial class ThrusterSystem : EntitySystem
                 shuttleComponent.AngularThrust += component.Thrust;
                 DebugTools.Assert(!shuttleComponent.AngularThrusters.Contains(uid));
                 shuttleComponent.AngularThrusters.Add(uid);
-                shuttleComponent.AngularFiring = null; // SCM
                 return;
             }
 
@@ -330,7 +329,7 @@ public sealed partial class ThrusterSystem : EntitySystem
         ent.Comp.NextFire = _timing.CurTime + ent.Comp.FireCooldown;
     }
 
-    private void OnThrusterShutdown(EntityUid uid, ThrusterComponent component, ComponentShutdown args)
+    private void OnThrusterShutdown(EntityUid uid, ThrusterComponent component, ref ComponentShutdown args) // SCM
     {
         DisableThruster(uid, component);
     }
@@ -390,7 +389,6 @@ public sealed partial class ThrusterSystem : EntitySystem
                 shuttleComponent.AngularThrust += component.Thrust;
                 DebugTools.Assert(!shuttleComponent.AngularThrusters.Contains(uid));
                 shuttleComponent.AngularThrusters.Add(uid);
-                shuttleComponent.AngularFiring = null; // SCM
                 break;
             // Lua start
             case ThrusterType.Omnidirectional:
@@ -441,7 +439,6 @@ public sealed partial class ThrusterSystem : EntitySystem
         shuttle.AngularThrust += component.AngularThrustExtra;
         DebugTools.Assert(!shuttle.AngularThrusters.Contains(uid));
         shuttle.AngularThrusters.Add(uid);
-        shuttle.AngularFiring = null; // SCM
     }
 
     private static void RemoveAngularThrustExtra(EntityUid uid, ThrusterComponent component, ShuttleComponent shuttle)
@@ -654,7 +651,6 @@ public sealed partial class ThrusterSystem : EntitySystem
             return;
 
         component.ThrustDirections |= direction;
-        component.AngularFiring = null; // SCM
 
         var index = GetFlagIndex(direction);
         var appearanceQuery = GetEntityQuery<AppearanceComponent>();
@@ -680,7 +676,6 @@ public sealed partial class ThrusterSystem : EntitySystem
             return;
 
         component.ThrustDirections &= ~direction;
-        component.AngularFiring = null; // SCM
 
         var index = GetFlagIndex(direction);
         var appearanceQuery = GetEntityQuery<AppearanceComponent>();
@@ -697,19 +692,9 @@ public sealed partial class ThrusterSystem : EntitySystem
         }
     }
 
-    // SCM-start
-    public static readonly DirectionFlag[] CardinalFlags =
-        { DirectionFlag.South, DirectionFlag.East, DirectionFlag.North, DirectionFlag.West };
-    // SCM-end
-
     public void DisableLinearThrusters(ShuttleComponent component)
     {
-        // SCM-start
-        if (component.ThrustDirections == DirectionFlag.None)
-            return;
-
-        foreach (var dir in CardinalFlags)
-        // SCM-end
+        foreach (DirectionFlag dir in Enum.GetValues(typeof(DirectionFlag)))
         {
             DisableLinearThrustDirection(component, dir);
         }
@@ -719,13 +704,6 @@ public sealed partial class ThrusterSystem : EntitySystem
 
     public void SetAngularThrust(ShuttleComponent component, bool on)
     {
-        // SCM-start
-        if (component.AngularFiring == on)
-            return;
-
-        component.AngularFiring = on;
-        // SCM-end
-
         var appearanceQuery = GetEntityQuery<AppearanceComponent>();
         var thrusterQuery = GetEntityQuery<ThrusterComponent>();
 

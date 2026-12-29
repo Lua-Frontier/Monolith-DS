@@ -10,7 +10,6 @@ using Content.Server._NF.Salvage; // Frontier
 
 using EntityPosition = (Robust.Shared.GameObjects.EntityUid Entity, Robust.Shared.Map.EntityCoordinates Coordinates);
 using Content.Server.StationEvents.Events; // Frontier
-using Content.Shared._SCM.Performance; // SCM
 
 namespace Content.Server.Worldgen.Systems;
 
@@ -21,7 +20,6 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
 {
     [Dependency] private TransformSystem _xformSys = default!;
     [Dependency] private LinkedLifecycleGridSystem _linkedLifecycleGrid = default!;
-    [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!; // SCM
     private EntityQuery<LoadedChunkComponent> _loadedQuery;
     private EntityQuery<WorldControllerComponent> _controllerQuery;
     private EntityQuery<ChunkLoaderComponent> _chunkLoaderQuery;
@@ -41,17 +39,9 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
     public override void Update(float frameTime)
     {
         var e = EntityQueryEnumerator<LocalityLoaderComponent, TransformComponent>();
-        // SCM-start
-        var period = TickSpread.Period(_timing, 0.5f);
-        var tick = _timing.CurTick;
-        var misses = 0;
-        // SCM-end
 
         while (e.MoveNext(out var uid, out var loadable, out var xform))
         {
-            if (!TickSpread.Due(uid, tick, period)) // SCM
-                continue; // SCM
-
             if (!_controllerQuery.TryComp(xform.MapUid, out var controller)) // Mono
             {
                 RaiseLocalEvent(uid, new LocalStructureLoadedEvent());
@@ -59,22 +49,16 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
                 continue;
             }
 
-            var worldPos = _xformSys.GetWorldPosition(xform);
-            var coords = WorldGen.WorldToChunkCoords(worldPos).Floored(); // SCM
+            var coords = GetChunkCoords(uid, xform);
             var done = false;
+            var worldPos = _xformSys.GetWorldPosition(xform); // Mono
             for (var i = -1; i < 2 && !done; i++)
             {
                 for (var j = -1; j < 2 && !done; j++)
                 {
-                    // SCM-start
-                    if (!WorldControllerSystem.TryGetChunk(controller, coords + (i, j), out var chunk))
-                    {
-                        misses++;
-                        continue;
-                    }
+                    var chunk = GetOrCreateChunk(coords + (i, j), xform.MapUid!.Value, controller);
                     if (!_loadedQuery.TryGetComponent(chunk, out var loaded) || loaded.Loaders is null)
                         continue;
-                    // SCM-end
 
                     foreach (var loader in loaded.Loaders)
                     {
@@ -98,9 +82,6 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
                 }
             }
         }
-
-        if (misses > 0) // SCM
-            _prof.WriteValue("Locality missing chunk probes", misses); // SCM
     }
 
     // Frontier
@@ -108,12 +89,19 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
     {
         if (entity.IsValid())
         {
-            // SCM-start
-            DespawnRestrictions(entity);
+            // Handle mobrestrictions getting deleted
+            var query = AllEntityQuery<NFSalvageMobRestrictionsComponent>();
 
-            if (MayHoldPlayers(entity))
-                _linkedLifecycleGrid.UnparentPlayersFromGrid(grid: entity, deleteGrid: false, ignoreLifeStage: true);
-            // SCM-end
+            while (query.MoveNext(out var salvUid, out var salvMob))
+            {
+                if (entity == salvMob.LinkedGridEntity && salvMob.DespawnIfOffLinkedGrid) // Mono - fix
+                {
+                    QueueDel(salvUid);
+                }
+            }
+
+            // Do not delete the grid, it is being deleted.
+            _linkedLifecycleGrid.UnparentPlayersFromGrid(grid: entity, deleteGrid: false, ignoreLifeStage: true);
         }
     }
     // Frontier

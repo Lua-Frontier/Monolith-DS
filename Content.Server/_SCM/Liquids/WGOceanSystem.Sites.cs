@@ -6,7 +6,6 @@
 using System.Linq;
 using System.Numerics;
 // SCM-start
-using System.Threading.Tasks;
 using Content.Server._SCM.Planets;
 using Content.Shared._WG.Liquids;
 using Content.Shared.Paper;
@@ -43,13 +42,12 @@ public sealed partial class WGOceanSystem
     // SCM-start
     [Dependency] private SharedShuttleSystem _shuttle = default!;
     [Dependency] private PaperSystem _paper = default!;
-    [Dependency] private WGPlanetPreloadSystem _preload = default!;
     // SCM-end
 
     // SCM-start
     private void InitializeSites()
     {
-        SubscribeLocalEvent<WGPlanetPreloadSitesEvent>(OnPreloadSites);
+        SubscribeLocalEvent<WGPlanetPreloadedEvent>(OnPreloaded);
         SubscribeLocalEvent<SCMPlanetTransceiverComponent, PowerChangedEvent>(OnRelayPowered);
     }
 
@@ -66,77 +64,36 @@ public sealed partial class WGOceanSystem
         _biome.WgLoadSiteArea(terrain, sea.LandingCentre.Floored(), new Vector2i(54, 54));
         _biome.WgLoadStairsLanding(terrain, BeaconPosition(sea, sea.LandingCentre.Floored()));
         var radius = TryComp<WGPlanetBoundsComponent>(ground, out var bounds) ? bounds.Radius : args.Surface.Radius;
-        // Streamed worlds have no forming phase and must be complete when BuildNetwork returns.
-        foreach (var _ in RequiredSites(ground, sea.LandingCentre, radius)) { }
+        FinishSites(ground, sea.LandingCentre, radius);
     }
 
-    private void OnPreloadSites(ref WGPlanetPreloadSitesEvent args)
+    private void OnPreloaded(ref WGPlanetPreloadedEvent args)
     {
         if (TryComp<WGOceanLayerComponent>(args.Ground, out var sea) && !sea.Submerged &&
             sea.AutoTerrain?.SCMSwitch == SCMPlanetSwitch.Neris &&
             TryComp<WGPlanetBoundsComponent>(args.Ground, out var bounds))
-            args.Work.Add(LoadSitesAsync(args.Network, (args.Ground, sea), bounds));
+            FinishSites(args.Ground, bounds.Centre, bounds.Radius);
     }
 
-    private async Task LoadSitesAsync(EntityUid network, Entity<WGOceanLayerComponent> ground, WGPlanetBoundsComponent bounds)
-    {
-        var planet = Comp<WGPlanetNetworkComponent>(network);
-        var net = GetNetEntity(network);
-        var below = ground.Comp.Other;
-        var orbit = planet.OrbitMap;
-        using var steps = RequiredSites(ground, bounds.Centre, bounds.Radius).GetEnumerator();
-        do
-        {
-            await _preload.NextTick();
-            if (TerminatingOrDeleted(network) || EntityManager.IsQueuedForDeletion(network) ||
-                planet.GenerationState != WGPlanetGenerationState.Forming)
-                return;
-
-            if (planet.GroundMap != ground.Owner || planet.OrbitMap != orbit || !planet.LowerLayers.Contains(below) ||
-                !CurrentLayer(ground) || !CurrentLayer(below) || !CurrentLayer(orbit) ||
-                !TryComp<WGOceanLayerComponent>(ground, out var sea) || sea != ground.Comp || sea.Other != below ||
-                !TryComp<WGOceanLayerComponent>(below, out var bed) || bed.Other != ground.Owner)
-                throw new InvalidOperationException("Neris layers changed during site placement.");
-        } while (steps.MoveNext());
-
-        bool CurrentLayer(EntityUid uid) => !TerminatingOrDeleted(uid) && !EntityManager.IsQueuedForDeletion(uid) &&
-            TryComp<WGPlanetLayerComponent>(uid, out var layer) && layer.Network == net;
-    }
-
-    private enum SiteStep { Map, Ready }
-
-    private IEnumerable<SiteStep> RequiredSites(EntityUid ground, Vector2 centre, float radius)
+    private void FinishSites(EntityUid ground, Vector2 centre, float radius)
     {
         // Only the missing grids are retried. The network owns cleanup if a required site still fails.
-        for (var attempt = 0; attempt < 2; attempt++)
-        {
-            if (attempt > 0)
-                Log.Warning($"Retrying incomplete Neris sites on {ToPrettyString(ground)}.");
-            foreach (var step in PlaceSiteSteps(ground, centre, radius, attempt > 0))
-            {
-                if (step == SiteStep.Ready)
-                    yield break;
-                yield return step;
-            }
-        }
+        if (PlaceSites(ground, centre, radius))
+            return;
 
-        throw new InvalidOperationException($"Incomplete Neris sites on {ToPrettyString(ground)}: {string.Join(", ", Comp<WGOceanLayerComponent>(ground).Sites.Keys)}.");
+        Log.Warning($"Retrying incomplete Neris sites on {ToPrettyString(ground)}.");
+        if (!PlaceSites(ground, centre, radius, retry: true))
+            throw new InvalidOperationException($"Incomplete Neris sites on {ToPrettyString(ground)}: {string.Join(", ", Comp<WGOceanLayerComponent>(ground).Sites.Keys)}.");
     }
 
     public bool PlaceSites(EntityUid uid, Vector2 centre, float radius, bool retry = false)
-        => PlaceSiteSteps(uid, centre, radius, retry).Contains(SiteStep.Ready);
-
-    private IEnumerable<SiteStep> PlaceSiteSteps(EntityUid uid, Vector2 centre, float radius, bool retry)
     {
         var sea = Comp<WGOceanLayerComponent>(uid);
         if (sea.Submerged || !TryComp<WGPlanetLayerComponent>(uid, out var layer) ||
             !TryGetEntity(layer.Network, out var network) || !TryComp<WGPlanetNetworkComponent>(network, out var planet))
-            yield break;
+            return false;
         if (TryComp<WGPlanetPoiComponent>(uid, out var ready) && ready.NetworkReady)
-        {
-            yield return SiteStep.Ready;
-            yield break;
-        }
+            return true;
 
         var grid = Comp<MapGridComponent>(uid);
         var origin = centre.Floored();
@@ -155,7 +112,6 @@ public sealed partial class WGOceanSystem
                     continue;
                 _biome.WgLoadSiteArea(terrain, at, new Vector2i(9, 8));
                 Place("relay", at - new Vector2i(5, 2));
-                yield return SiteStep.Map;
                 break;
             }
         }
@@ -169,7 +125,6 @@ public sealed partial class WGOceanSystem
                     continue;
                 _biome.WgLoadStairsLanding(terrain, at);
                 Place("shelter", at);
-                yield return SiteStep.Map;
                 break;
             }
         }
@@ -178,32 +133,29 @@ public sealed partial class WGOceanSystem
         {
             _biome.WgLoadSiteArea(terrain, harbour, new Vector2i(7, 6));
             Place("pontoon", harbour);
-            yield return SiteStep.Map;
         }
 
         if (!HasSite("pontoon"))
-            yield break;
+            return false;
 
         var dock = Location("pontoon");
         if (!HasSite("habitat") && FindSeaSite(dock, 40, 60, 6, 6, 3f) is { } station)
         {
             _biome.WgLoadStairsLanding(bed, station);
             Place("habitat", station, under: true);
-            yield return SiteStep.Map;
         }
         if (!HasSite("wreck") && FindSeaSite(dock, 80, 140, 3, 4, 8f) is { } wreck)
         {
             _biome.WgLoadStairsLanding(bed, wreck);
             Place("wreck", wreck, under: true);
-            yield return SiteStep.Map;
         }
 
-        if (!HasSite("relay") || !HasSite("shelter") || !HasSite("pontoon") || !HasSite("habitat") || !HasSite("wreck"))
-            yield break;
+        if (!HasSite("relay") || !HasSite("shelter") || !HasSite("habitat") || !HasSite("wreck"))
+            return false;
 
         var shelter = Location("shelter");
         if (!PlaceLanding(uid, sea, origin, dock, shelter))
-            yield break;
+            return false;
 
         // Static spawns outside the site grids are committed only after all map loads have succeeded.
         foreach (var side in new[] { -1, 1 })
@@ -217,10 +169,9 @@ public sealed partial class WGOceanSystem
         var record = EnsureComp<WGPlanetPoiComponent>(uid);
         PublishSite(uid, planet.OrbitMap, sea, record, "relay", Location("relay") + new Vector2i(5, 2));
         record.NetworkReady = true;
-        yield return SiteStep.Ready;
+        return true;
 
-        bool HasSite(string key) => sea.Sites.TryGetValue(key, out var hull) && !TerminatingOrDeleted(hull) &&
-            !EntityManager.IsQueuedForDeletion(hull);
+        bool HasSite(string key) => sea.Sites.TryGetValue(key, out var hull) && !TerminatingOrDeleted(hull);
         Vector2i Location(string key) => _transform.GetWorldPosition(sea.Sites[key]).Floored();
 
         void Fish(Vector2i at)

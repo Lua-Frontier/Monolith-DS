@@ -29,7 +29,7 @@ public sealed partial class VehicleSystem : SharedVehicleSystem
         }
     }
 
-    private void OnRiderShutdown(EntityUid uid, RiderComponent component, ComponentShutdown args)
+    private void OnRiderShutdown(EntityUid uid, RiderComponent component, ref ComponentShutdown args) // SCM
     {
         // reset the riders eye centering.
         if (TryComp(uid, out EyeComponent? eyeComp))

@@ -148,7 +148,7 @@ public abstract partial class SwitchableOverlaySystem<TComp, TEvent> : EntitySys
             args.AddAction(ref ent.Comp.ToggleActionEntity, ent.Comp.ToggleAction);
     }
 
-    private void OnShutdown(EntityUid uid, TComp component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, TComp component, ref ComponentShutdown args) // SCM
     {
         if (!component.IsEquipment)
             _actions.RemoveAction(uid, component.ToggleActionEntity);

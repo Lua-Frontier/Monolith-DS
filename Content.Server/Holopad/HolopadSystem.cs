@@ -470,12 +470,6 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         if (!Resolve(entity.Owner, ref telephone, false))
             return;
 
-        // SCM-start
-        if (!_userInterfaceSystem.IsUiOpen(entity.Owner, HolopadUiKey.InteractionWindow)
-            && !_userInterfaceSystem.IsUiOpen(entity.Owner, HolopadUiKey.AiActionWindow))
-            return;
-        // SCM-end
-
         var source = new Entity<TelephoneComponent>(entity, telephone);
         var holopads = new Dictionary<NetEntity, string>();
 

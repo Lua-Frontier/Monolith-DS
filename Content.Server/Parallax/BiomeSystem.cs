@@ -194,7 +194,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         // SCM-start: always clean up, an exception left _activeChunks filled and broke every next update
         try
         {
-            UpdateBiomes(elapsed);
+            UpdateBiomes(elapsed); // SCM
         }
         finally
         {
@@ -225,7 +225,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         var loadBiomes = AllEntityQuery<BiomeComponent, MapGridComponent>();
 
         _unloadTimer += frameTime;
-        var shouldUnload = _unloadTimer >= UnloadInterval && _idleChunks.Count == 0; // SCM
+        var shouldUnload = _unloadTimer > UnloadInterval;
         WgBeginUnload(); // WOLFGATE(Planets): planet layers unload on their own schedule, see BiomeSystem.WGUnload.cs
 
         while (loadBiomes.MoveNext(out var gridUid, out var biome, out var grid))
@@ -247,13 +247,11 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                 continue;
 
             if (shouldUnload)
-                QueueIdleChunks(biome, gridUid); // SCM
+                UnloadChunks(biome, gridUid, grid, biome.Seed);
         }
 
         if (shouldUnload)
             _unloadTimer = 0f;
-
-        UnloadIdleChunks(); // SCM
     }
 
     private void CleanupUpdateCycle()

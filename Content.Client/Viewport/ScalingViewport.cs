@@ -43,7 +43,6 @@ namespace Content.Client.Viewport
 
         // SCM-start
         internal bool AdaptiveFill;
-        internal bool OptimizeStretch;
         private ShaderInstance? _sharpScale;
         // SCM-end
 
@@ -243,14 +242,6 @@ namespace Content.Client.Viewport
             var pixels = new Vector2i((int) MathF.Round(size.X), (int) MathF.Round(size.Y));
             return UIBox2i.FromDimensions((window - pixels) / 2, pixels);
         }
-
-        internal static int StretchScale(float ratio)
-        {
-            // Avoid allocating a whole extra render tier for up to 12.5% enlargement.
-            var lower = Math.Max(1, (int) MathF.Floor(ratio));
-            return ratio <= lower * 1.125f ? lower : lower + 1;
-        }
-
         // SCM-end
         private UIBox2i GetBaseDrawBox() // SCM
         {
@@ -302,7 +293,7 @@ namespace Content.Client.Viewport
             switch (_renderScaleMode)
             {
                 case ScalingViewportRenderScaleMode.CeilInt:
-                    renderScale = OptimizeStretch ? StretchScale(ratio) : (int) Math.Ceiling(ratio); // SCM
+                    renderScale = (int) Math.Ceiling(ratio);
                     break;
                 case ScalingViewportRenderScaleMode.FloorInt:
                     renderScale = (int) Math.Floor(ratio);

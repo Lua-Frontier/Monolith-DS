@@ -29,16 +29,11 @@ using Robust.Server.Physics; // SCM
 using Content.Server._SCM.Maps;
 using Content.Server._SCM.Shuttles;
 using Content.Shared._SCM.Shuttles;
-using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using Content.Shared.GameTicking;
-using Robust.Shared.ContentPack;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Profiling;
 using Robust.Shared.Physics.Components;
-using Robust.Shared.Serialization.Markdown;
-using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Utility;
 // SCM-end
 
@@ -66,7 +61,6 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     // SCM-start
     [Dependency] private NoFlyZoneSystem _noFlyZones = default!;
     [Dependency] private ProfManager _prof = default!;
-    [Dependency] private IResourceManager _resources = default!;
     [Dependency] private DockingSystem _docking = default!;
     [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!;
     [Dependency] private StagedMapInitSystem _stagedMapInit = default!; // SCM
@@ -149,7 +143,6 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                         continue;
 
                     pending.Path = path;
-                    StartParsing(pending, path);
                 }
 
                 component.PendingSpawns.Enqueue(pending);
@@ -198,42 +191,11 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         }
         else
         {
-            if (pending.Parsing)
-                return;
-
-            // SCM-start
-            // Publish on the main thread after the volatile read. Worker time is outside the tick budget.
-            if (pending.ParseMicroseconds > 0)
-            {
-                _prof.WriteValue("Bluespace parse us", pending.ParseMicroseconds);
-                pending.ParseMicroseconds = 0;
-            }
-            // SCM-end
-
             if (component.SpawnMap is not { } mapId || !_mapSystem.MapExists(mapId))
             {
                 FinishSpawning(component);
                 return;
             }
-
-            // SCM-start
-            // Prepare YAML on a separate tick. No ECS entities exist yet if the rule ends here.
-            if (pending.Parsed is { } data && pending.Path is { } path)
-            {
-                pending.Parsed = null;
-                using (_prof.Group("Bluespace prepare grid"))
-                {
-                    if (_loader.TryPrepareGrid(data, path.ToString(), out pending.Prepared))
-                        return;
-                }
-
-                Log.Error($"Failed to prepare bluespace grid {path}");
-                component.PendingSpawns.Dequeue();
-                if (component.PendingSpawns.Count == 0)
-                    FinishSpawning(component);
-                return;
-            }
-            // SCM-end
 
             if (SpawnFromGroup(uid, component, pending, out var spawned)
                 && (pending.PreInitMap != null || NeedsAppraisal(uid, component) || component.ExtendIfPopulated))
@@ -392,38 +354,6 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         component.SpawnMap = null;
     }
 
-    // -- Файл читается в основном потоке: менеджер ресурсов не потокобезопасен, в фоне только разбор YAML
-    private void StartParsing(PendingBluespaceSpawn pending, ResPath path)
-    {
-        using var profile = _prof.Group("Bluespace read file"); // SCM
-        if (!_resources.TryContentFileRead(path.ToRootedPath(), out var stream))
-            return;
-
-        string text;
-        using (var reader = new StreamReader(stream))
-            text = reader.ReadToEnd();
-
-        pending.Parsing = true;
-        Task.Run(() =>
-        {
-            var started = System.Diagnostics.Stopwatch.GetTimestamp(); // SCM
-            try
-            {
-                var documents = DataNodeParser.ParseYamlStream(new StringReader(text)).ToArray();
-                pending.Parsed = documents.Length == 1 ? documents[0].Root as MappingDataNode : null;
-            }
-            catch (Exception e)
-            {
-                Log.Error($"Failed to parse bluespace grid {path}: {e}");
-            }
-            finally
-            {
-                pending.ParseMicroseconds = (long) System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMicroseconds; // SCM
-                pending.Parsing = false;
-            }
-        });
-    }
-
     private void AppraiseStart(EntityUid uid, BluespaceErrorRuleComponent component, EntityUid spawned)
     {
         if (!NeedsAppraisal(uid, component))
@@ -561,7 +491,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         return true;
     }
 
-    // SCM-start: the path is picked in Started, the file may already be parsed in the background
+    // SCM-start
     // -- Грид грузится на карту без map init, а инициализация и прыжок к сектору идут следующим тиком (FinishGridSpawn)
     private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, PendingBluespaceSpawn pending, ResPath path, BluespaceGridSpawnGroup group, out EntityUid spawned)
     {
@@ -570,17 +500,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         var preInitMap = _mapSystem.CreateMap(out var mapId, runMapInit: false);
         Entity<MapGridComponent>? ent = null;
         using (_prof.Group("Bluespace load grid"))
-        {
-            if (pending.Prepared is { } prepared)
-            {
-                pending.Prepared = null;
-                _loader.TryFinishGrid(prepared, mapId, out ent);
-            }
-            else
-            {
-                _loader.TryLoadGrid(mapId, path, out ent);
-            }
-        }
+            _loader.TryLoadGrid(mapId, path, out ent);
 
         if (ent == null)
         {

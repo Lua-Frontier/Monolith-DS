@@ -15,13 +15,6 @@ public sealed partial class ParticleOverlay : Overlay
     private readonly ParticleSystem _system;
     private readonly Dictionary<string, ShaderInstance> _shaderCache = new();
 
-    // SCM: reused every frame instead of a LINQ sort allocating a new list
-    private readonly List<ActiveEmitter> _sorted = new();
-
-    private static readonly Comparison<ActiveEmitter> ByRenderLayer = (a, b) =>
-        (a.Overrides?.RenderLayer ?? a.Proto.RenderLayer).CompareTo(b.Overrides?.RenderLayer ?? b.Proto.RenderLayer);
-
-
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
     public ParticleOverlay(ParticleSystem system)
@@ -39,29 +32,7 @@ public sealed partial class ParticleOverlay : Overlay
         var sinR = MathF.Sin(-eyeAngle);
 
         // Sort emitters by RenderLayer so lower layers draw first
-        // SCM start: only emitters with live particles, and no sorting when all of them share a layer
-        _sorted.Clear();
-        var mixedLayers = false;
-        int? firstLayer = null;
-        foreach (var e in _system.GetEmitters())
-        {
-            if (e.LiveCount == 0)
-                continue;
-
-            var layer = e.Overrides?.RenderLayer ?? e.Proto.RenderLayer;
-            firstLayer ??= layer;
-            mixedLayers |= layer != firstLayer;
-            _sorted.Add(e);
-        }
-
-        if (_sorted.Count == 0)
-            return;
-
-        if (mixedLayers)
-            _sorted.Sort(ByRenderLayer);
-
-        var sorted = _sorted;
-        // SCM end
+        var sorted = _system.GetEmitters().OrderBy(e => e.Overrides?.RenderLayer ?? e.Proto.RenderLayer).ToList();
 
         string? activeShader = null; // track to avoid redundant calls
 

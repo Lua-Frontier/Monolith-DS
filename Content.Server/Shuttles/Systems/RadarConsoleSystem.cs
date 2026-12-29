@@ -54,8 +54,7 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
             angle = _transform.GetWorldRotation(xform) - _transform.GetWorldRotation(parent);
         }
 
-        if (_uiSystem.HasUi(uid, RadarConsoleUiKey.Key)
-            && _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key)) // SCM
+        if (_uiSystem.HasUi(uid, RadarConsoleUiKey.Key))
         {
             NavInterfaceState state;
             var docks = _console.GetAllDocks();
