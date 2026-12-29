@@ -32,10 +32,6 @@ namespace Content.Client.MainMenu
         private ISawmill _sawmill = default!;
 
         private MainMenuControl _mainMenuControl = default!;
-        // SCM-start
-        private _SCM.Captcha.CaptchaWindow? _captcha;
-        private string _captchaAddress = "";
-        // SCM-end
         private bool _isConnecting;
         private bool _shouldGoLobby;
 
@@ -77,7 +73,6 @@ namespace Content.Client.MainMenu
             _client.RunLevelChanged -= RunLevelChanged;
             _netManager.ConnectFailed -= _onConnectFailed;
 
-            _captcha?.Close(); // SCM
             _mainMenuControl.Orphan();
         }
 
@@ -122,10 +117,6 @@ namespace Content.Client.MainMenu
 
         private void TryConnect(string address)
         {
-            // SCM-start
-            _captcha?.Close();
-            _captchaAddress = address;
-            // SCM-end
             var inputName = _mainMenuControl.UsernameBox.Text.Trim();
             if (!UsernameHelpers.IsNameValid(inputName, out var reason))
             {
@@ -213,16 +204,6 @@ namespace Content.Client.MainMenu
 
         private void _onConnectFailed(object? _, NetConnectFailArgs args)
         {
-            // SCM-start
-            _captcha = _SCM.Captcha.CaptchaWindow.ShowChallenge(args, _client, () => TryConnect(_captchaAddress));
-            if (_captcha != null)
-            {
-                _netManager.ConnectFailed -= _onConnectFailed;
-                _setConnectingState(true);
-                _captcha.OnClose += () => _setConnectingState(false);
-                return;
-            }
-            // SCM-end
             _userInterfaceManager.Popup(Loc.GetString("main-menu-failed-to-connect",("reason", args.Reason)));
             _netManager.ConnectFailed -= _onConnectFailed;
             _setConnectingState(false);
