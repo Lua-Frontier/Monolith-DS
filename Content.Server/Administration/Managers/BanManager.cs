@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
+using Content.Shared.Administration; // SCM
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Players;
@@ -17,11 +18,13 @@ using Robust.Server.Player;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
+using Robust.Shared.Console; // SCM
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Toolshed; // SCM
 
 namespace Content.Server.Administration.Managers;
 
@@ -43,6 +46,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     // SCM-start
     [Dependency] private IServerConsoleHost _console = default!;
+    [Dependency] private ToolshedManager _toolshed = default!;
     [Dependency] private IAdminManager _admins = default!;
     private readonly HashSet<NetUserId> _pendingRaidBans = new();
     internal const string RaidBanReason = "-П.0 Набег-Рейд. Обжалование в дискорде https://discord.gg/7xheNEwJT9";
@@ -59,7 +63,6 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     public void Initialize()
     {
-        _console.RemoteCommandFilter = AllowRemoteCommand; // SCM
         _netManager.RegisterNetMessage<MsgRoleBans>();
 
         _db.SubscribeToJsonNotification<BanNotificationData>(
@@ -164,6 +167,23 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         }
 
         return true;
+    }
+
+    [AnyCommand]
+    private void ExecuteExplain(IConsoleShell shell, string text, string[] args)
+    {
+        if (shell.Player is { } sender && !AllowRemoteCommand(sender, text))
+            return;
+
+        // Keep the original shell so Toolshed applies the player's permissions and input limits.
+        _toolshed.InvokeCommand(shell, text, null, out var result, out var context);
+        foreach (var error in context.GetErrors())
+            context.WriteLine(error.Describe());
+
+        var output = _toolshed.PrettyPrintType(result, out var more, moreUsed: true);
+        if (output.Length != 0)
+            shell.WriteMarkup(output);
+        context.WriteVar("more", more);
     }
 
     private bool AllowRemoteCommand(ICommonSession sender, string text)
@@ -421,5 +441,9 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     public void PostInject()
     {
         _sawmill = _logManager.GetSawmill(SawmillId);
+        // SCM-start
+        // AdminManager collects command permissions before BanManager.Initialize runs.
+        _console.RegisterCommand("explain", "Explain a Toolshed expression.", "explain <expression>", ExecuteExplain);
+        // SCM-end
     }
 }

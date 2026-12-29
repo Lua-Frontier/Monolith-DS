@@ -198,7 +198,7 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
         }
     }
 
-    private void OnShutdown(EntityUid uid, SurveillanceCameraMonitorComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, SurveillanceCameraMonitorComponent component, ref ComponentShutdown args) // SCM
     {
         RemoveActiveCamera(uid, component);
     }
@@ -497,11 +497,6 @@ public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
         {
             return;
         }
-
-        // SCM-start
-        if (!_userInterface.IsUiOpen(uid, SurveillanceCameraMonitorUiKey.Key))
-            return;
-        // SCM-end
 
         var state = new SurveillanceCameraMonitorUiState(GetNetEntity(monitor.ActiveCamera), monitor.KnownSubnets.Keys.ToHashSet(), monitor.ActiveCameraAddress, monitor.ActiveSubnet, monitor.KnownCameras);
         _userInterface.SetUiState(uid, SurveillanceCameraMonitorUiKey.Key, state);

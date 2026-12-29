@@ -14,11 +14,6 @@ public abstract partial class CESharedZLevelsSystem
 {
     private readonly List<EntityUid> _activeBodies = new();
 
-    /// <summary>
-    /// SCM: the same bodies as <see cref="_activeBodies"/> for membership checks. Every item, structure and mob has z-physics,
-    /// and a map load or a crowd of moving mobs made the list scans quadratic.
-    /// </summary>
-    private readonly HashSet<EntityUid> _activeBodiesSet = new();
     private readonly HashSet<EntityUid> _scmSpawnGroundChecks = new(); // SCM
 
     public IReadOnlyList<EntityUid> ActiveBodies => _activeBodies;
@@ -167,14 +162,13 @@ public abstract partial class CESharedZLevelsSystem
         if (!Resolve(entity, ref entity.Comp, false))
             return;
 
-        if (_activeBodiesSet.Contains(entity)) // SCM: set instead of list scan
+        if (_activeBodies.Contains(entity))
             return;
 
         entity.Comp.Sleeping = false;
         entity.Comp.SleepTimer = 0f;
 
         _activeBodies.Add(entity);
-        _activeBodiesSet.Add(entity); // SCM
     }
 
     [PublicAPI]
@@ -186,8 +180,7 @@ public abstract partial class CESharedZLevelsSystem
         entity.Comp.Sleeping = true;
         entity.Comp.SleepTimer = 0f;
 
-        if (_activeBodiesSet.Remove(entity)) // SCM: most bodies put to sleep were never active, don't scan the list for them
-            _activeBodies.Remove(entity);
+        _activeBodies.Remove(entity);
     }
 
     [PublicAPI]

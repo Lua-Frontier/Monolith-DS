@@ -482,7 +482,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         }
 
         var smallSound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold; // SCM
-        if (!queued.Silent && (!smallSound || CanPlaySmallExplosionSound(pos))) // SCM
+        if (!queued.Silent)
         {
             // play sound.
             // for the normal audio, we want everyone in pvs range

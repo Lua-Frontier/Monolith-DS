@@ -58,8 +58,6 @@ namespace Content.Client.UserInterface.Controls
             // SCM-start
             Viewport.AdaptiveFill = stretch && _cfg.GetCVar(SCMCVars.AdaptiveViewport) &&
                 _cfg.GetCVar(CCVars.ViewportSnapToleranceMargin) > 0;
-            Viewport.OptimizeStretch = stretch && (Viewport.AdaptiveFill ||
-                _cfg.GetCVar(CCVars.ViewportSnapToleranceMargin) == 0);
             // SCM-end
             if (stretch)
             {

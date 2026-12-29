@@ -155,8 +155,7 @@ public sealed partial class GeneratorSystem : SharedGeneratorSystem
             component.Multiplier,
             availableMaterial);
 
-        if (toRemove != 0) // SCM
-            _materialStorage.TryChangeMaterialAmount(uid, component.FuelMaterial, -toRemove);
+        _materialStorage.TryChangeMaterialAmount(uid, component.FuelMaterial, -toRemove);
     }
 
     private int RemoveFractionalFuel(ref float fractional, float fuelUsed, float multiplier, int availableQuantity)

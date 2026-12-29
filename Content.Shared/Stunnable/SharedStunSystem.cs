@@ -59,7 +59,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         SubscribeLocalEvent<SlowedDownComponent, ComponentShutdown>(OnSlowRemove);
 
         SubscribeLocalEvent<StunnedComponent, ComponentStartup>(UpdateCanMove);
-        SubscribeLocalEvent<StunnedComponent, ComponentShutdown>(UpdateCanMove);
+        SubscribeLocalEvent<StunnedComponent, ComponentShutdown>((Entity<StunnedComponent> ent, ref ComponentShutdown _) => _blocker.UpdateCanMove(ent)); // SCM
 
         SubscribeLocalEvent<StunOnContactComponent, ComponentStartup>(OnStunOnContactStartup);
         SubscribeLocalEvent<StunOnContactComponent, StartCollideEvent>(OnStunOnContactCollide);
@@ -149,7 +149,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         _layingDown.TryLieDown(uid, null, null, DropHeldItemsBehavior.DropIfStanding); // WD EDIT
     }
 
-    private void OnKnockShutdown(EntityUid uid, KnockedDownComponent component, ComponentShutdown args)
+    private void OnKnockShutdown(EntityUid uid, KnockedDownComponent component, ref ComponentShutdown args) // SCM
     {
         // WD EDIT START
         if (!TryComp(uid, out StandingStateComponent? standing))
@@ -178,7 +178,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         _movementSpeedModifier.RefreshMovementSpeedModifiers(uid);
     }
 
-    private void OnSlowRemove(EntityUid uid, SlowedDownComponent component, ComponentShutdown args)
+    private void OnSlowRemove(EntityUid uid, SlowedDownComponent component, ref ComponentShutdown args) // SCM
     {
         component.SprintSpeedModifier = 1f;
         component.WalkSpeedModifier = 1f;

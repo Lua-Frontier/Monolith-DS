@@ -1,6 +1,5 @@
 using Content.Server.Atmos.Components;
 using Content.Shared._SCM.Atmos; // SCM
-using Content.Shared._SCM.Performance; // SCM
 using System.Numerics; // SCM
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
@@ -148,7 +147,7 @@ namespace Content.Server.Atmos.EntitySystems
                     tile.PressureSpecificTarget = curTile;
             }
 
-            _entSet.ClearAndTrim(); // SCM
+            _entSet.Clear();
             _lookup.GetLocalEntitiesIntersecting(tile.GridIndex, tile.GridIndices, _entSet, 0f);
 
             foreach (var entity in _entSet)

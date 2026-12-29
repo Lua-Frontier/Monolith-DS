@@ -92,6 +92,11 @@
   - type: Fixtures
     fixtures:
       fix1:
+        # SCM-start
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        # SCM-end
         layer:     #removed opaque from the layer, allowing lasers to pass through glass airlocks
         - GlassAirlockLayer
   - type: Construction # Frontier

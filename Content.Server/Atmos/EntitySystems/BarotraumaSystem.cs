@@ -1,5 +1,4 @@
 using Content.Shared._SCM.Vehicles; // SCM
-using Content.Shared._SCM.Performance; // SCM
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.Components;
@@ -24,7 +23,7 @@ namespace Content.Server.Atmos.EntitySystems
         [Dependency] private InventorySystem _inventorySystem = default!;
 
         private const float UpdateTimer = 1f;
-        private float _timer = UpdateTimer - TickSpread.ExposureDelay; // SCM
+        private float _timer;
 
         public override void Initialize()
         {

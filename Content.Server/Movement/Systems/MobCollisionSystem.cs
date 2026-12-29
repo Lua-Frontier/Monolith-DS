@@ -34,11 +34,6 @@ public sealed class MobCollisionSystem : SharedMobCollisionSystem
             if (_actorQuery.HasComp(uid) || !PhysicsQuery.TryComp(uid, out var physics))
                 continue;
 
-            // SCM-start
-            if (!physics.Awake)
-                continue;
-            // SCM-end
-
             HandleCollisions((uid, comp, physics), frameTime);
         }
 

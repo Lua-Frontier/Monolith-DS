@@ -843,7 +843,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
     }
     // End Frontier: cherry-pick upstream#37075
 
-    private void OnBoundUIAttempt(BoundUserInterfaceMessageAttempt args)
+    private void OnBoundUIAttempt(ref BoundUserInterfaceMessageAttempt args) // SCM
     {
         if (args.UiKey is not StorageComponent.StorageUiKey.Key ||
             _openStorageLimit == -1 ||

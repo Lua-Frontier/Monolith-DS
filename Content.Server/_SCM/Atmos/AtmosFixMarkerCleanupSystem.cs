@@ -23,7 +23,7 @@ public sealed partial class AtmosFixMarkerCleanupSystem : EntitySystem
         SubscribeLocalEvent<BeforeEntityReadEvent>(_ => _readTick = _timing.CurTick);
         SubscribeLocalEvent<AtmosFixMarkerComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<AtmosFixMarkerComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<AtmosFixMarkerComponent, ComponentShutdown>((ent, _, _) => _loaded.Remove(ent));
+        SubscribeLocalEvent<AtmosFixMarkerComponent, ComponentShutdown>((Entity<AtmosFixMarkerComponent> ent, ref ComponentShutdown _) => _loaded.Remove(ent)); // SCM
     }
 
     private void OnInit(Entity<AtmosFixMarkerComponent> ent, ref ComponentInit args)

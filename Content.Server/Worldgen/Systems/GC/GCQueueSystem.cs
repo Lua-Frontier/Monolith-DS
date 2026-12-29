@@ -29,7 +29,6 @@ public sealed partial class GCQueueSystem : EntitySystem
     {
         _cfg.OnValueChanged(CCVars.GCMaximumTimeMs, s => _maximumProcessTime = TimeSpan.FromMilliseconds(s),
             true);
-        InitializeMinAge(); // SCM
     }
 
     /// <inheritdoc />CCVars
@@ -61,13 +60,7 @@ public sealed partial class GCQueueSystem : EntitySystem
             while (queueWatch.Elapsed < maxQueueTickTime && queue.Count >= proto.MinDepthToProcess &&
                    overallWatch.Elapsed < _maximumProcessTime)
             {
-                // SCM-start
-                if (TooYoung(queue, proto))
-                    break;
-
                 var e = queue.Dequeue();
-                OnDequeued(e);
-                // SCM-end
                 if (!Deleted(e))
                 {
                     var ev = new TryCancelGC();
@@ -99,12 +92,7 @@ public sealed partial class GCQueueSystem : EntitySystem
         }
 
         var proto = _proto.Index<GCQueuePrototype>(comp.Queue);
-        // SCM-start
-        if (AlreadyQueued(e, proto))
-            return;
-
-        if (queue.Count > proto.Depth && !CanOverflow(queue, proto))
-        // SCM-end
+        if (queue.Count > proto.Depth)
         {
             QueueDel(e); // whelp, too full.
             return;
@@ -122,7 +110,6 @@ public sealed partial class GCQueueSystem : EntitySystem
         }
 
         queue.Enqueue(e);
-        OnQueued(e, proto); // SCM
     }
 }
 

@@ -5,8 +5,6 @@ using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
 using Content.Shared.IgnitionSource;
 using Content.Shared.Item.ItemToggle.Components;
-using Content.Shared._SCM.Performance; // SCM
-using Robust.Shared.Timing; // SCM
 
 namespace Content.Server._Mono.Temperature.Systems;
 
@@ -18,26 +16,21 @@ public sealed partial class EntityRadiusHeaterSystem : EntitySystem
     [Dependency] private TemperatureSystem _temp = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
 
-    [Dependency] private IGameTiming _timing = default!; // SCM
-
     private float _updateCooldown = 1f;
+    private TimeSpan _updateTimer = TimeSpan.Zero;
 
     public override void Update(float frameTime)
     {
-        // SCM-start
-        var period = TickSpread.Period(_timing, _updateCooldown);
-        var tick = _timing.CurTick;
-        // SCM-end
+        if (_updateTimer < TimeSpan.FromSeconds(_updateCooldown))
+        {
+            _updateTimer += TimeSpan.FromSeconds(frameTime);
+            return;
+        }
 
         var eqe = EntityQueryEnumerator<EntityRadiusHeaterComponent>();
 
         while (eqe.MoveNext(out var uid, out var comp))
         {
-            // SCM-start
-            if (!TickSpread.Due(uid, tick, period))
-                continue;
-            // SCM-end
-
             if (comp.RequireActivation && TryComp<IgnitionSourceComponent>(uid, out var ignite)
                                        && !ignite.Ignited)
                 continue;
@@ -49,13 +42,16 @@ public sealed partial class EntityRadiusHeaterSystem : EntitySystem
             if (!this.IsPowered(uid, EntityManager))
                 continue;
 
-            var nearby = _lookup.GetEntitiesInRange<TemperatureComponent>(Transform(uid).Coordinates, comp.Radius, LookupFlags.Dynamic | LookupFlags.Sundries); // SCM
+            var nearby = _lookup.GetEntitiesInRange<TemperatureComponent>(Transform(uid).Coordinates, comp.Radius);
             var xform = Transform(uid);
             foreach (var ent in nearby)
             {
                 _temp.ChangeHeat(ent, CalculateThermalEnergy(ent, xform, comp));
             }
         }
+
+
+        _updateTimer = TimeSpan.Zero;
     }
 
     public float CalculateThermalEnergy(Entity<TemperatureComponent> ent,

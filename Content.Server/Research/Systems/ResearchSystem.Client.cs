@@ -71,7 +71,7 @@ public sealed partial class ResearchSystem
         }
     }
 
-    private void OnClientShutdown(EntityUid uid, ResearchClientComponent component, ComponentShutdown args)
+    private void OnClientShutdown(EntityUid uid, ResearchClientComponent component, ref ComponentShutdown args) // SCM
     {
         UnregisterClient(uid, component);
     }

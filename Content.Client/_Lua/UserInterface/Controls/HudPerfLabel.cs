@@ -10,11 +10,7 @@ public sealed class HudPerfLabel : RichTextLabel
     private readonly IGameTiming _gameTiming;
     private readonly ClientServerPerfSystem _serverPerf;
 
-    // SCM-start: setting the text parses its markup and relayouts the label, so it isn't done every frame
-    private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(0.25);
-    private TimeSpan _nextUpdate;
-    private string? _lastText;
-
+    // SCM-start
     private const string Good = "#00FF00";
     private const string Medium = "#FFFF00";
     private const string Bad = "#FF0000";
@@ -31,11 +27,6 @@ public sealed class HudPerfLabel : RichTextLabel
         if (!VisibleInTree)
             return;
         // SCM-start
-        var now = _gameTiming.RealTime;
-        if (now < _nextUpdate)
-            return;
-        _nextUpdate = now + UpdateInterval;
-
         var clientFps = _gameTiming.FramesPerSecondAvg;
         string text;
         if (!_serverPerf.HasData)
@@ -65,9 +56,6 @@ public sealed class HudPerfLabel : RichTextLabel
             text = $"FPS: {clientFps:N0} | SrvFPS: [color={Color(fpsLevel)}]{serverFps:N0}[/color] | TPS: [color={Color(tpsLevel)}]{realTps:N0}[/color]/{targetTps} | [color={Color(status)}]{statusText}[/color]";
         }
 
-        if (text == _lastText)
-            return;
-        _lastText = text;
         Text = text;
         // SCM-end
     }

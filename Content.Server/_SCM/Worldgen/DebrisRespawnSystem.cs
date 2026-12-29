@@ -12,8 +12,6 @@ using Content.Shared.Mind.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
-using Content.Shared._SCM.Performance; // SCM
-using Robust.Shared.Configuration; // SCM
 
 namespace Content.Server._SCM.Worldgen;
 
@@ -28,7 +26,6 @@ public sealed partial class DebrisRespawnSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DebrisFeaturePlacerSystem _placer = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private IConfigurationManager _config = default!; // SCM
 
     /// <summary>
     /// Chunks respawned in one tick at most, generating big asteroids is heavy. The rest wait for the next ticks.
@@ -88,7 +85,9 @@ public sealed partial class DebrisRespawnSystem : EntitySystem
             if (respawn.NextRespawn > now || _due.Count >= MaxChunksPerTick)
                 continue;
 
-            _due.Add((uid, placer, chunk)); // SCM: stay due until replacement is complete.
+            respawn.NextRespawn = now + respawn.Interval;
+            respawn.Warned = false;
+            _due.Add((uid, placer, chunk));
         }
 
         if (_warn.Count > 0)
@@ -100,15 +99,7 @@ public sealed partial class DebrisRespawnSystem : EntitySystem
         CollectOccupiedGrids();
         foreach (var chunk in _due)
         {
-            // SCM-start
-            var budget = _config.GetCVar(PerformanceCVars.DebrisDeleteBudgetMs);
-            if (_placer.TryRespawnDebris(chunk, _occupiedGrids, budget) &&
-                TryComp<DebrisRespawnComponent>(chunk.Owner, out var respawn))
-            {
-                respawn.NextRespawn = now + respawn.Interval;
-                respawn.Warned = false;
-            }
-            // SCM-end
+            _placer.RespawnDebris(chunk, _occupiedGrids);
         }
     }
 

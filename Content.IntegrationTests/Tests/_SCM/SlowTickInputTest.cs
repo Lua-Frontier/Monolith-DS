@@ -132,7 +132,7 @@ public sealed class SlowTickInputTest
                 // SCM-start
                 var cached = report.ReadSummary();
                 Assert.That(cached, Does.Contain("Tick summary ").And.Contain(" TPS").And.Contain(jit.Value));
-                Assert.That(cached, Does.Contain("busy p95 ").And.Contain("p99 ").And.Contain("pending chunks "));
+                Assert.That(cached, Does.Contain("busy p95 ").And.Contain("p99 ").And.Contain("Mibit/s, entgc ")); // SCM
                 Assert.That(cached, Does.Contain("process CPU avg ").And.Contain("network out/in "));
                 Assert.That(cached, Does.Contain("GC paused ").And.Contain(" MiB/s").And.Contain(" TPS, wall "));
                 Assert.That(report.ReadWarning(1), Does.Contain("Slow tick ").And.Contain(jit.Value));
@@ -224,7 +224,7 @@ public sealed class SlowTickInputTest
         }
 
         var config = await Request("config");
-        Assert.That(config, Does.Contain("thread.parallel_count=").And.Contain("production.toml read at startup="));
+        Assert.That(config, Does.Contain("thread.parallel_count="));
         Assert.That(config, Does.Contain("process affinity "));
         Assert.That(config, Does.Contain("game.time_scale=").And.Contain("workers min/max ").And.Contain("Server GC "));
         Assert.That(config, Does.Contain("DATAS ").And.Contain("DB config ").And.Contain("replay recording "));

@@ -37,7 +37,7 @@ public sealed partial class FultonSystem : SharedFultonSystem
     }
     // SCM-end
 
-    private void OnFultonedShutdown(EntityUid uid, FultonedComponent component, ComponentShutdown args)
+    private void OnFultonedShutdown(EntityUid uid, FultonedComponent component, ref ComponentShutdown args) // SCM
     {
         Del(component.Effect);
         component.Effect = EntityUid.Invalid;

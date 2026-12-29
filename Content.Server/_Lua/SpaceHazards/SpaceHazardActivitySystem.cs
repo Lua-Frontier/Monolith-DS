@@ -46,7 +46,7 @@ public sealed partial class SpaceHazardActivitySystem : EntitySystem
         Register(uid, activity);
     }
 
-    private void OnShutdown(EntityUid uid, SpaceHazardActivityComponent activity, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, SpaceHazardActivityComponent activity, ref ComponentShutdown args) // SCM
     {
         Unregister(uid);
     }

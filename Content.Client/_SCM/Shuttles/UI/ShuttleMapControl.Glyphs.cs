@@ -219,7 +219,8 @@ public sealed partial class ShuttleMapControl
             var icon = _mapIconOrder[i];
             if (icon.Grid is { } grid && icon.Entity is { } entity)
             {
-                DrawGridFilled(handle, icon.GridToView, (entity, grid), GetGridFillColor(icon.Color, 0.06f), icon.Color);
+                DrawGrid(handle, icon.GridToView, (entity, grid), icon.Color, 0.06f, true); // SCM
+                DrawGrid(handle, icon.GridToView, (entity, grid), icon.Color); // SCM
                 AddMapDocks(entity, icon.GridToView);
                 continue;
             }

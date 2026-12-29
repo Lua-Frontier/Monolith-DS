@@ -286,7 +286,7 @@ public sealed partial class SalvageSystem
         }
     }
 
-    private void OnExpeditionShutdown(EntityUid uid, SalvageExpeditionComponent component, ComponentShutdown args)
+    private void OnExpeditionShutdown(EntityUid uid, SalvageExpeditionComponent component, ref ComponentShutdown args) // SCM
     {
         component.Stream = _audio.Stop(component.Stream);
         component.BasementStream = _audio.Stop(component.BasementStream);

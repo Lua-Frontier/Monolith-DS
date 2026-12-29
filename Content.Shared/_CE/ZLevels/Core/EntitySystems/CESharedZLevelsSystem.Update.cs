@@ -40,7 +40,6 @@ public abstract partial class CESharedZLevelsSystem
                 !_physicsQuery.TryComp(uid, out var physics))
             {
                 _activeBodies.RemoveAt(i);
-                _activeBodiesSet.Remove(uid); // SCM
                 continue;
             }
 
@@ -60,7 +59,6 @@ public abstract partial class CESharedZLevelsSystem
                 // WOLFGATE END
 
                 _activeBodies.RemoveAt(i);
-                _activeBodiesSet.Remove(uid); // SCM
                 continue;
             }
 

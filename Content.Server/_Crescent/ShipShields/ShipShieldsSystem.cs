@@ -16,7 +16,6 @@ using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Timing; // SCM
 using System.Numerics;
 using Content.Server._Crescent.ShipShields.Components;
 
@@ -37,7 +36,6 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     [Dependency] private PvsOverrideSystem _pvsSys = default!;
     [Dependency] private ShuttleConsoleSystem _shuttleConsole = default!; // Forge
     [Dependency] private FireControlSystem _fireControl = default!; // Forge
-    [Dependency] private IGameTiming _timing = default!; // SCM
 
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<ShipWeaponProjectileComponent> _shipWeaponProjectileQuery;
@@ -120,12 +118,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
             // Forge-Change-Start
             // Push fresh shield state to any consoles on this grid so HP %/recharge timer stays current.
-            var consoleState = GetConsoleState(parent.Value, emitter); // SCM
-            if (emitter.LastConsoleState != consoleState) // SCM
-            {
-                emitter.LastConsoleState = consoleState; // SCM
-                RefreshShieldConsoles(parent.Value); // SCM
-            }
+            RefreshShieldConsoles(parent.Value); // SCM
             // Forge-Change-End
         }
     }
@@ -133,15 +126,22 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     // SCM-start: animate shuttle shield formation and destruction.
     private void UpdateShieldVisuals(float frameTime)
     {
-        var now = _timing.CurTime;
         var query = EntityQueryEnumerator<ShipShieldVisualsComponent, ShipShieldComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var visuals, out var shield, out var xform))
         {
-            if (visuals.ShatterStart != null)
+            if (visuals.Shatter > 0f)
             {
-                if (ShipShieldVisualsProgress.IsShatterFinished(visuals, now))
+                visuals.Shatter += frameTime / MathF.Max(visuals.ShatterTime, 0.01f);
+                Dirty(uid, visuals);
+                if (visuals.Shatter >= 1f)
                     TryQueueDel(uid);
                 continue;
+            }
+
+            if (visuals.Form < 1f)
+            {
+                visuals.Form = MathF.Min(visuals.Form + frameTime / MathF.Max(visuals.SpinupTime, 0.01f), 1f);
+                Dirty(uid, visuals);
             }
 
             // Tile removal detaches every child on that tile, even with GridTraversal off.
@@ -243,14 +243,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         }
     }
 
-    private static (EntityUid Grid, bool Online, int Percent, bool Overloaded) GetConsoleState(EntityUid grid, ShipShieldEmitterComponent emitter) // SCM
-    {
-        var limit = emitter.DamageLimit > 0 ? emitter.DamageLimit : 1f;
-        var percent = (int) MathF.Round(Math.Clamp(1f - emitter.Damage / limit, 0f, 1f) * 100f);
-        return (grid, emitter.Shield != null, percent, emitter.OverloadAccumulator > 0);
-    }
-
-    private void OnEmitterShutdown(EntityUid uid, ShipShieldEmitterComponent emitter, ComponentShutdown args) // Mono
+    private void OnEmitterShutdown(EntityUid uid, ShipShieldEmitterComponent emitter, ref ComponentShutdown args) // Mono // SCM
     {
         var parent = Transform(uid).GridUid; // Forge-Change
 
@@ -287,8 +280,8 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         // Copy shield color from the generator to the shield visuals
         var shieldVisuals = EnsureComp<ShipShieldVisualsComponent>(shield);
         // SCM-start: initialize shader animation state.
-        shieldVisuals.FormStart = _timing.CurTime; // SCM
-        shieldVisuals.ShatterStart = null; // SCM
+        shieldVisuals.Form = 0f;
+        shieldVisuals.Shatter = 0f;
         if (source != null && TryComp<ShipShieldEmitterComponent>(source.Value, out var emitter))
         {
             var color = emitter.ShieldColor;
@@ -347,9 +340,9 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         }
         RemComp<ShipShieldedComponent>(uid);
 
-        if (TryComp<ShipShieldVisualsComponent>(shield, out var visuals) && visuals.ShatterStart == null) // SCM
+        if (TryComp<ShipShieldVisualsComponent>(shield, out var visuals) && visuals.Shatter <= 0f)
         {
-            visuals.ShatterStart = _timing.CurTime; // SCM
+            visuals.Shatter = float.Epsilon;
             Dirty(shield, visuals);
             _physicsSystem.SetCanCollide(shield, false); // Keep the visual fixtures without allowing further hits.
             return true;

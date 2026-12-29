@@ -106,7 +106,6 @@ namespace Content.Server.Atmos.EntitySystems
                 }
             }
 
-            var explored = tileCount; // SCM
             if (tileCount > Atmospherics.MonstermosTileLimit)
             {
                 for (var i = Atmospherics.MonstermosTileLimit; i < tileCount; i++)
@@ -372,12 +371,10 @@ namespace Content.Server.Atmos.EntitySystems
             }
 
             // We do cleanup.
-            // SCM-start
-            Array.Clear(_equalizeTiles, 0, explored);
-            Array.Clear(_equalizeGiverTiles, 0, tileCount);
-            Array.Clear(_equalizeTakerTiles, 0, tileCount);
-            Array.Clear(_equalizeQueue, 0, tileCount);
-            // SCM-end
+            Array.Clear(_equalizeTiles, 0, Atmospherics.MonstermosHardTileLimit);
+            Array.Clear(_equalizeGiverTiles, 0, Atmospherics.MonstermosTileLimit);
+            Array.Clear(_equalizeTakerTiles, 0, Atmospherics.MonstermosTileLimit);
+            Array.Clear(_equalizeQueue, 0, Atmospherics.MonstermosTileLimit);
         }
 
         private void ExplosivelyDepressurize(

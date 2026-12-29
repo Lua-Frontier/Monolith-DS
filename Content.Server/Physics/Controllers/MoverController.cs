@@ -29,18 +29,13 @@ public sealed partial class MoverController : SharedMoverController
     [Dependency] private ThrusterSystem _thruster = default!;
     [Dependency] private Content.Server._Lua.SpaceHazards.NebulaEnvironmentSystem _nebulaEnvironment = default!; // Lua
 
-    private readonly List<(EntityUid Shuttle, EntityUid Pilot)> _shuttlePilots = new(); // SCM
+    private Dictionary<EntityUid, (ShuttleComponent, List<(EntityUid, PilotComponent, InputMoverComponent, TransformComponent)>)> _shuttlePilots = new();
 
     [Dependency] private EntityQuery<ActiveInputMoverComponent> _activeQuery = default!;
     [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips movers at rest nobody is near
     [Dependency] private EntityQuery<DroneConsoleComponent> _droneQuery = default!;
     [Dependency] private EntityQuery<ShuttleComponent> _shuttleQuery = default!;
     [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
-    // SCM-start
-    [Dependency] private EntityQuery<ActorComponent> _actorQuery = default!;
-    private readonly List<ShuttleInput> _shuttleInputs = new();
-    private readonly List<EntityUid> _lostPilots = new();
-    // SCM-end
 
     // Not needed for persistence; just used to save an alloc
     private readonly HashSet<EntityUid> _seenMovers = [];
@@ -207,19 +202,13 @@ public sealed partial class MoverController : SharedMoverController
             if (IsPaused(uid) && !_ghostQuery.HasComp(uid)) // Frontier: Skip processing paused entities. Ghosts are excepted for mapping reasons
                 continue; // Frontier
 
-            // SCM-start: check the cheap idle case before resolving the planet network.
+            // SCM-start
             if (activeComp.RelayedFrom == null
                 && moverComp.HeldMoveButtons == MoveButtons.None
                 && PhysicsQuery.TryComp(uid, out var idleBody)
-                && !idleBody.Awake)
+                && !idleBody.Awake && !_wgDormancy.IsActive(uid))
             {
-                if ((Timing.CurTick > moverComp.LastInputTick
-                        || (moverComp.CurTickWalkMovement == Vector2.Zero && moverComp.CurTickSprintMovement == Vector2.Zero))
-                    && !_actorQuery.HasComp(uid))
-                    continue;
-
-                if (!_wgDormancy.IsActive(uid))
-                    continue;
+                continue;
             }
             // SCM-end
 
@@ -241,7 +230,7 @@ public sealed partial class MoverController : SharedMoverController
         }
 
         using (_tickProfiler.Group("Mover pilots"))
-            HandleShuttlePilot();
+            HandleShuttlePilot(frameTime);
 
         using (_tickProfiler.Group("Mover shuttles"))
             HandleShuttleMovement(frameTime);
@@ -514,10 +503,8 @@ public sealed partial class MoverController : SharedMoverController
         {
             // SCM-start
             processed++;
-            var inputs = _shuttleInputs;
-            inputs.Clear();
-            var toRemove = _lostPilots;
-            toRemove.Clear();
+            var inputs = new List<ShuttleInput>();
+            var toRemove = new List<EntityUid>();
             // SCM-end
 
             var angularMul = 0f;
@@ -682,7 +669,7 @@ public sealed partial class MoverController : SharedMoverController
                 var totalForce = GetDirectionThrust(linearInput, shuttle, body, xform) * _nebulaEnvironment.GetThrustMultiplier(uid); // Lua: nebula thrust penalty
 
                 // Won't just do cardinal directions.
-                foreach (var dir in ThrusterSystem.CardinalFlags) // SCM
+                foreach (DirectionFlag dir in Enum.GetValues(typeof(DirectionFlag)))
                 {
                     // Brain no worky but I just want cardinals
                     switch (dir)
@@ -754,13 +741,13 @@ public sealed partial class MoverController : SharedMoverController
         _tickProfiler.WriteValue("Piloted shuttles", processed); // SCM
     }
 
-    private void HandleShuttlePilot() // SCM
+    private void HandleShuttlePilot(float frameTime)
     {
-        _shuttlePilots.Clear(); // SCM
+        var newPilots = new Dictionary<EntityUid, (ShuttleComponent Shuttle, List<(EntityUid PilotUid, PilotComponent Pilot, InputMoverComponent Mover, TransformComponent ConsoleXform)>)>();
 
         // We just mark off their movement and the shuttle itself does its own movement
         var activePilotQuery = EntityQueryEnumerator<PilotComponent, InputMoverComponent>();
-        while (activePilotQuery.MoveNext(out var uid, out var pilot, out _)) // SCM
+        while (activePilotQuery.MoveNext(out var uid, out var pilot, out var mover))
         {
             var consoleEnt = pilot.Console;
 
@@ -778,14 +765,27 @@ public sealed partial class MoverController : SharedMoverController
                 !shuttleComponent.Enabled)
                 continue;
 
-            // SCM-start: AddPilot only needs the pair. Keep the per-shuttle pilot order
-            // and finish enumerating before adding components.
-            _shuttlePilots.Add((gridId.Value, uid));
+            if (!newPilots.TryGetValue(gridId.Value, out var pilots))
+            {
+                pilots = (shuttleComponent, new List<(EntityUid, PilotComponent, InputMoverComponent, TransformComponent)>());
+                newPilots[gridId.Value] = pilots;
+            }
+
+            pilots.Item2.Add((uid, pilot, mover, xform));
         }
 
-        foreach (var (shuttleUid, pilotUid) in _shuttlePilots)
-            AddPilot(shuttleUid, pilotUid);
-        // SCM-end
+        _shuttlePilots = newPilots;
+
+
+        // Collate all of the linear / angular velocites for a shuttle
+        // then do the movement input once for it.
+        foreach (var (shuttleUid, (shuttle, pilots)) in _shuttlePilots)
+        {
+            foreach (var (pilotUid, _, _, _) in pilots)
+            {
+                AddPilot(shuttleUid, pilotUid);
+            }
+        }
     }
 
     /// <summary>

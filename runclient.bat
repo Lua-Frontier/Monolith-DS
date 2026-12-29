@@ -1,6 +1,7 @@
 @echo off
-set PDIR=%~dp0
-cd %PDIR%Bin\Content.Client
-call Content.Client.exe %*
-cd %PDIR%
-set PDIR=
+setlocal
+pushd "%~dp0RobustToolbox\bin\Client" || exit /b 1
+Robust.Client.exe %*
+set "result=%errorlevel%"
+popd
+exit /b %result%

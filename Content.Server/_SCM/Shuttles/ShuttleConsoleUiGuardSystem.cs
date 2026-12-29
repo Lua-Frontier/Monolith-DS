@@ -15,7 +15,7 @@ public sealed partial class ShuttleConsoleUiGuardSystem : EntitySystem
         SubscribeLocalEvent<ShuttleConsoleComponent, BoundUserInterfaceMessageAttempt>(OnMessageAttempt);
     }
 
-    private void OnMessageAttempt(EntityUid uid, ShuttleConsoleComponent component, BoundUserInterfaceMessageAttempt args)
+    private void OnMessageAttempt(EntityUid uid, ShuttleConsoleComponent component, ref BoundUserInterfaceMessageAttempt args) // SCM
     {
         if (!ShuttleConsoleUiKey.Key.Equals(args.UiKey))
             return;

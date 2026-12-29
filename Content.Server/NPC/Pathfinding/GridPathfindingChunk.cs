@@ -19,10 +19,7 @@ public sealed class GridPathfindingChunk
     /// <summary>
     /// Store the recalculated polygons to know what needs changing.
     /// </summary>
-    // SCM-start: built in tile index order. Keep value data until we know which tiles changed.
-    internal readonly List<(byte Tile, Box2 Box, PathfindingData Data)> BufferPolygons =
-        new(SharedPathfindingSystem.ChunkSize * SharedPathfindingSystem.ChunkSize);
-    // SCM-end
+    internal readonly List<PathPoly>[] BufferPolygons = new List<PathPoly>[SharedPathfindingSystem.ChunkSize * SharedPathfindingSystem.ChunkSize];
 
     /// <summary>
     /// The relevant polygon for this chunk's portals
@@ -41,6 +38,7 @@ public sealed class GridPathfindingChunk
         for (var x = 0; x < Polygons.Length; x++)
         {
             Polygons[x] = new List<PathPoly>();
+            BufferPolygons[x] = new List<PathPoly>();
         }
     }
 }

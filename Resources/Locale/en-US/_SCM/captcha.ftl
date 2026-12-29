@@ -7,3 +7,4 @@ scm-captcha-tries = Attempts left: { $count }
 scm-captcha-time = Time left: { $seconds } s
 scm-captcha-limit = No attempts left. Try again in 3 minutes.
 scm-captcha-busy = Too many verification requests. Please try again later.
+scm-captcha-unavailable = This server requires a captcha. Login is unavailable until the server switches back to an engine with captcha support.

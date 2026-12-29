@@ -209,23 +209,11 @@ public sealed partial class PortableGeneratorSystem : SharedPortableGeneratorSys
             args.DisableMessage = Loc.GetString("fuel-generator-verb-disable-on");
     }
 
-    // SCM-start
-    private float _uiAccumulator;
-    private const float UiInterval = 0.25f;
-    // SCM-end
-
     public override void Update(float frameTime)
     {
-        // SCM-start
-        _uiAccumulator += frameTime;
-        if (_uiAccumulator < UiInterval)
-            return;
-        _uiAccumulator = 0f;
+        var query = EntityQueryEnumerator<PortableGeneratorComponent, FuelGeneratorComponent, PowerSupplierComponent>();
 
-        var query = EntityQueryEnumerator<ActiveUserInterfaceComponent, PortableGeneratorComponent, FuelGeneratorComponent, PowerSupplierComponent>();
-
-        while (query.MoveNext(out var uid, out _, out var portGen, out var fuelGen, out var powerSupplier))
-        // SCM-end
+        while (query.MoveNext(out var uid, out var portGen, out var fuelGen, out var powerSupplier))
         {
             UpdateUI(uid, portGen, fuelGen, powerSupplier);
         }

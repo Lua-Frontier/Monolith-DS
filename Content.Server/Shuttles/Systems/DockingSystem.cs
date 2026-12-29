@@ -50,7 +50,6 @@ namespace Content.Server.Shuttles.Systems
             SubscribeLocalEvent<DockingComponent, ComponentStartup>(OnStartup);
             SubscribeLocalEvent<DockingComponent, ComponentShutdown>(OnShutdown);
             SubscribeLocalEvent<DockingComponent, AnchorStateChangedEvent>(OnAnchorChange);
-            SubscribeLocalEvent<DockingComponent, ReAnchorEvent>(OnDockingReAnchor);
 
             SubscribeLocalEvent<DockingComponent, BeforeDoorAutoCloseEvent>(OnAutoClose);
 
@@ -111,7 +110,7 @@ namespace Content.Server.Shuttles.Systems
                 args.Cancel();
         }
 
-        private void OnShutdown(EntityUid uid, DockingComponent component, ComponentShutdown args)
+        private void OnShutdown(EntityUid uid, DockingComponent component, ref ComponentShutdown args) // SCM
         {
             if (component.DockedWith == null ||
                 Comp<MetaDataComponent>(uid).EntityLifeStage > EntityLifeStage.MapInitialized)
@@ -224,14 +223,18 @@ namespace Content.Server.Shuttles.Systems
 
         private void OnAnchorChange(Entity<DockingComponent> entity, ref AnchorStateChangedEvent args)
         {
+            // SCM-start
             if (!args.Anchored)
             {
-                Undock(entity);
+                if (!args.Reanchoring)
+                    Undock(entity);
+                return;
             }
-        }
 
-        private void OnDockingReAnchor(Entity<DockingComponent> entity, ref ReAnchorEvent args)
-        {
+            // On a grid split the existing joint still connects the old grids.
+            if (entity.Comp.DockJoint == null)
+                return;
+            // SCM-end
             var uid = entity.Owner;
             var component = entity.Comp;
 

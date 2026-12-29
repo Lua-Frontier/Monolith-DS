@@ -43,7 +43,7 @@ public sealed partial class WaggingSystem : EntitySystem
     // Forge-Change-end
     }
 
-    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ComponentShutdown args)
+    private void OnWaggingShutdown(EntityUid uid, WaggingComponent component, ref ComponentShutdown args) // SCM
     {
         _actions.RemoveAction(uid, component.ActionEntity);
     }

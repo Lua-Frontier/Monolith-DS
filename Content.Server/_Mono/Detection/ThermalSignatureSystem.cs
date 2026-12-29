@@ -1,4 +1,3 @@
-using Content.Shared._SCM.Performance; // SCM
 using Content.Server.Power.Components;
 using Content.Server.Shuttles.Components;
 using Content.Shared._Mono.Detection;
@@ -36,7 +35,6 @@ public sealed partial class ThermalSignatureSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _nextUpdateTime = _timing.CurTime + TimeSpan.FromSeconds(TickSpread.GridDelay); // SCM
 
         SubscribeLocalEvent<GridInitializeEvent>(OnGridInitialized);
 

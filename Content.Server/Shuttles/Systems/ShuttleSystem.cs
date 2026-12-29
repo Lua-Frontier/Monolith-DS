@@ -236,7 +236,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
         _physics.SetFixedRotation(uid, true, manager: manager, body: component);
     }
 
-    private void OnShuttleShutdown(EntityUid uid, ShuttleComponent component, ComponentShutdown args)
+    private void OnShuttleShutdown(EntityUid uid, ShuttleComponent component, ref ComponentShutdown args) // SCM
     {
         NfOnShuttleShutdown(uid); // SCM
 

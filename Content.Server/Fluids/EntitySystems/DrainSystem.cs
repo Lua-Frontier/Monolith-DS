@@ -16,9 +16,7 @@ using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Timing; // SCM
 using Robust.Shared.Utility;
-using Content.Shared._SCM.Performance; // SCM
 
 namespace Content.Server.Fluids.EntitySystems;
 
@@ -40,8 +38,7 @@ public sealed partial class DrainSystem : SharedDrainSystem
 
     // Mono
     private float _updateInterval = 1f;
-    [Dependency] private IGameTiming _timing = default!; // SCM
-    private readonly Dictionary<EntityUid, TimeSpan> _idleUntil = new(); // SCM
+    private float _updateAccumulator = 0f;
 
     public override void Initialize()
     {
@@ -50,7 +47,6 @@ public sealed partial class DrainSystem : SharedDrainSystem
         SubscribeLocalEvent<DrainComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<DrainComponent, AfterInteractUsingEvent>(OnInteract);
         SubscribeLocalEvent<DrainComponent, DrainDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<DrainComponent, ComponentShutdown>((uid, _, _) => _idleUntil.Remove(uid)); // SCM
     }
 
     private void AddEmptyVerb(Entity<DrainComponent> entity, ref GetVerbsEvent<Verb> args)
@@ -126,30 +122,17 @@ public sealed partial class DrainSystem : SharedDrainSystem
     {
         base.Update(frameTime);
 
-        // SCM-start
-        var period = TickSpread.Period(_timing, _updateInterval);
-        var tick = _timing.CurTick;
-        var now = _timing.CurTime;
-        // SCM-end
+        // Mono
+        _updateAccumulator += frameTime;
+        if (_updateAccumulator < _updateInterval)
+            return;
+        _updateAccumulator -= _updateInterval;
 
         var managerQuery = GetEntityQuery<SolutionContainerManagerComponent>();
 
         var query = EntityQueryEnumerator<DrainComponent>();
         while (query.MoveNext(out var uid, out var drain))
         {
-            // SCM-start
-            if (!TickSpread.Due(uid, tick, period))
-                continue;
-
-            if (_idleUntil.TryGetValue(uid, out var idle))
-            {
-                if (now < idle)
-                    continue;
-
-                _idleUntil.Remove(uid);
-            }
-            // SCM-end
-
             if (!managerQuery.TryGetComponent(uid, out var manager))
                 continue;
 
@@ -191,7 +174,6 @@ public sealed partial class DrainSystem : SharedDrainSystem
 
                 if (_puddles.Count == 0 && drainSolution.Volume <= 0)
                 {
-                    _idleUntil[uid] = now + TimeSpan.FromSeconds(5); // SCM
                     _ambientSoundSystem.SetAmbience(uid, false);
                     continue;
                 }

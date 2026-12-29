@@ -297,10 +297,12 @@ public sealed partial class MapScreen : BoxContainer
 
         RebuildMapObjects();
 
-        // SCM-start
-        if (_mapCategory >= 0 || _mapSearch.Length > 0)
-            ApplyMapSearch();
-        // SCM-end
+        // Immediately add all objects to the map instead of queueing them
+        foreach (var mapObj in _pendingMapObjects)
+        {
+            AddMapObject(mapObj.mapId, mapObj.mapobj);
+        }
+        _pendingMapObjects.Clear();
 
         _nextPing = _timing.CurTime + _pingCooldown;
 //        MapRebuildButton.Disabled = true; // Commented by SCM
@@ -508,13 +510,6 @@ public sealed partial class MapScreen : BoxContainer
 
             return (yMapPos.Position - shuttlePos).Length().CompareTo((xMapPos.Position - shuttlePos).Length());
         });
-
-        // SCM-start: both manual and automatic refreshes build complete sections.
-        foreach (var (mapId, mapObj) in _pendingMapObjects)
-            AddMapObject(mapId, mapObj);
-        _pendingMapObjects.Clear();
-        SortMapSections();
-        // SCM-end
     }
 
     /// <summary>
@@ -657,17 +652,13 @@ public sealed partial class MapScreen : BoxContainer
         var gridContainer = CreateMapObjectRow(mapObj);
         _mapObjectControls.Add(gridContainer, GetMapObjectSortKey(mapObj));
         gridContents.AddChild(gridContainer);
+        if (_mapCategory >= 0 || _mapSearch.Length > 0) // SCM
+            ApplyMapSearch();
 // Lua-end
-    }
 
-    // SCM-start
-    private void SortMapSections()
-    {
-        foreach (var gridContents in _mapHeadings.Values)
+        if (gridContents.ChildCount > 1)
         {
-            if (gridContents.ChildCount < 2)
-                continue;
-
+            // Re-sort the children
             _sortChildren.Clear();
 
             foreach (var child in gridContents.Children)
@@ -676,17 +667,26 @@ public sealed partial class MapScreen : BoxContainer
                 _sortChildren.Add(child);
             }
 
-            _sortChildren.Sort((x, y) => CompareMapObjectSortKeys(_mapObjectControls[x], _mapObjectControls[y]));
-            for (var i = 0; i < _sortChildren.Count; i++)
+            foreach (var child in _sortChildren)
             {
-                var row = _sortChildren[i];
-                if (row.GetPositionInParent() != i)
-                    row.SetPositionInParent(i);
+                child.Orphan();
+            }
+
+            _sortChildren.Sort((x, y) =>
+            {
+//                var xText = _mapObjectControls[x];
+//                var yText = _mapObjectControls[y];
+
+//                return string.Compare(xText, yText, StringComparison.CurrentCultureIgnoreCase); // Commented by Lua
+                return CompareMapObjectSortKeys(_mapObjectControls[x], _mapObjectControls[y]); // Lua
+            });
+
+            foreach (var control in _sortChildren)
+            {
+                gridContents.AddChild(control);
             }
         }
-        _sortChildren.Clear();
     }
-    // SCM-end
 
     protected override void FrameUpdate(FrameEventArgs args)
     {

@@ -588,13 +588,17 @@ public sealed partial class NPCSteeringSystem
         EntityUid uid,
         Angle offsetRot,
         Vector2 worldPos,
-        float detectionRadius, // SCM
+        float agentRadius,
         int layer,
         int mask,
         TransformComponent xform,
-        HashSet<EntityUid> ents, // SCM
         Span<float> danger)
     {
+        var objectRadius = 0.25f;
+        var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
+        var ents = _entSetPool.Get();
+        _lookup.GetEntitiesInRange(uid, detectionRadius, ents, LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Approximate);
+
         foreach (var ent in ents)
         {
             // TODO: If we can access the door or smth.
@@ -645,6 +649,8 @@ public sealed partial class NPCSteeringSystem
                 danger[i] = MathF.Max(dot * weight, danger[i]);
             }
         }
+
+        _entSetPool.Return(ents);
     }
 
     #endregion
@@ -658,25 +664,24 @@ public sealed partial class NPCSteeringSystem
         EntityUid uid,
         Angle offsetRot,
         Vector2 worldPos,
-        float detectionRadius, // SCM
+        float agentRadius,
         int layer,
         int mask,
         PhysicsComponent body,
         TransformComponent xform,
-        HashSet<EntityUid> ents, // SCM
         Span<float> danger)
     {
-        // SCM-start
+        var objectRadius = 0.25f;
+        var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
         var ourVelocity = body.LinearVelocity;
-        if (ourVelocity == Vector2.Zero || !_factionQuery.TryGetComponent(uid, out var ourFaction))
-            return;
-        // SCM-end
+        _factionQuery.TryGetComponent(uid, out var ourFaction);
+        var ents = _entSetPool.Get();
+        _lookup.GetEntitiesInRange(uid, detectionRadius, ents, LookupFlags.Dynamic | LookupFlags.Approximate);
 
         foreach (var ent in ents)
         {
             // TODO: If we can access the door or smth.
             if (!_physicsQuery.TryGetComponent(ent, out var otherBody) ||
-                otherBody.BodyType == BodyType.Static || // SCM: this pass used to query only the dynamic tree.
                 !otherBody.Hard ||
                 !otherBody.CanCollide ||
                 (mask & otherBody.CollisionLayer) == 0x0 &&
@@ -728,6 +733,8 @@ public sealed partial class NPCSteeringSystem
                 danger[i] = MathF.Max(dot * weight, danger[i]);
             }
         }
+
+        _entSetPool.Return(ents);
     }
 
     #endregion

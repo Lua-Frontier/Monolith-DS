@@ -83,7 +83,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             EndRenderer(uid, true, component);
     }
 
-    private void OnShutdown(EntityUid uid, InstrumentComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, InstrumentComponent component, ref ComponentShutdown args) // SCM
     {
         EndRenderer(uid, false, component);
     }
@@ -140,9 +140,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         instrument.SequenceDelay = 0;
         instrument.SequenceStartTick = 0;
         // SCM-start
-        var start = _gameTiming.RealTime;
         instrument.Renderer = _midiManager.GetNewRenderer();
-        ReportSlowMidi("synth setup", start);
         if (instrument.Renderer is not { } current)
             return;
         // SCM-end
@@ -310,10 +308,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (instrument.Renderer is not { } renderer)
             return false;
 
-        var start = _gameTiming.RealTime;
-        var opened = renderer.OpenMidi(data);
-        ReportSlowMidi("open file in synthesizer", start);
-        if (!opened)
+        if (!renderer.OpenMidi(data))
         {
             EndRenderer(uid, false, instrument);
             return false;
@@ -327,13 +322,6 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add;
         renderer.OnMidiEvent += instrument.MidiEventBuffer.Add;
         return true;
-    }
-
-    internal void ReportSlowMidi(string stage, TimeSpan start)
-    {
-        var elapsed = _gameTiming.RealTime - start;
-        if (elapsed.TotalMilliseconds >= 100)
-            Log.Warning($"Slow MIDI {stage} ({elapsed.TotalMilliseconds:F0} ms)");
     }
     // SCM-end
 
@@ -511,19 +499,15 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 ? instrument.Renderer!.SequencerTick - bufferTicks
                 : int.MaxValue;
 
-            // SCM-start
-            var buffer = instrument.MidiEventBuffer;
-            var count = Math.Min(max, buffer.Count);
-            var eventCount = 0;
-            while (eventCount < count && buffer[eventCount].Tick < bufferedTick)
-                eventCount++;
+            var events = instrument.MidiEventBuffer
+                .TakeWhile(x => x.Tick < bufferedTick)
+                .Take(max)
+                .ToArray();
+
+            var eventCount = events.Length;
 
             if (eventCount == 0)
                 continue;
-
-            var events = new RobustMidiEvent[eventCount];
-            buffer.CopyTo(0, events, 0, eventCount);
-            // SCM-end
 
             RaiseNetworkEvent(new InstrumentMidiEventEvent(GetNetEntity(uid), events));
 

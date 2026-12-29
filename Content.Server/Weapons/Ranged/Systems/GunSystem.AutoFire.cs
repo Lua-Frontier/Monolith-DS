@@ -187,7 +187,7 @@ public sealed partial class GunSystem
             EnableGun(uid, component);
     }
 
-    private void OnGunShutdown(EntityUid uid, AutoShootGunComponent component, ComponentShutdown args)
+    private void OnGunShutdown(EntityUid uid, AutoShootGunComponent component, ref ComponentShutdown args) // SCM
     {
         DisableGun(uid, component);
     }

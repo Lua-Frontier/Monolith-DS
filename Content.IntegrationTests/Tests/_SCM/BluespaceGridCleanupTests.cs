@@ -16,7 +16,6 @@ using Content.Server.Worldgen.Components.Debris;
 using Content.Server.Worldgen.Systems;
 using Content.Server.Worldgen.Systems.Debris;
 using Content.Server.Worldgen.Systems.GC;
-using Content.Shared._SCM.Performance;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
 // SCM-end
@@ -56,7 +55,7 @@ public sealed class BluespaceGridCleanupTests
         """;
 
     [Test]
-    public async Task BudgetedChunksDropStaleLoadersAndKeepTowedClaims()
+    public async Task TowedClaimsSurviveChunkChanges()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
@@ -68,18 +67,7 @@ public sealed class BluespaceGridCleanupTests
             var claims = server.System<GridClaimerSystem>();
             var transform = server.System<SharedTransformSystem>();
             var controller = em.EnsureComponent<WorldControllerComponent>(map.MapUid);
-            var loader = em.SpawnEntity(null, new EntityCoordinates(map.MapUid, 10, 10));
-            em.EnsureComponent<WorldLoaderComponent>(loader);
-            server.CfgMan.SetCVar(PerformanceCVars.ChunkLoadBudgetMs, 0.000001f);
-            world.Update(1f);
-            Assert.That(controller.Chunks, Has.Count.EqualTo(1));
-            var origin = controller.Chunks[Vector2i.Zero];
-            Assert.That(em.GetComponent<LoadedChunkComponent>(origin).Loaders, Does.Contain(loader));
-            world.Update(0f);
-            Assert.That(controller.Chunks, Has.Count.EqualTo(2));
-            em.DeleteEntity(loader);
-            world.Update(0f);
-            Assert.That(controller.Chunks, Has.Count.EqualTo(2));
+            var origin = world.GetOrCreateChunk(Vector2i.Zero, map.MapUid)!.Value;
 
             var nextCoords = new Vector2i(3, 0);
 #pragma warning disable RA0002
@@ -123,10 +111,9 @@ public sealed class BluespaceGridCleanupTests
             }
             Assert.That(keep, Is.Not.Empty);
             var placer = server.System<DebrisFeaturePlacerSystem>();
-            Assert.That(placer.TryRespawnDebris((next, newPlacer, em.GetComponent<WorldChunkComponent>(next)),
-                keep, 0.000001f), Is.False);
+            placer.RespawnDebris((next, newPlacer, em.GetComponent<WorldChunkComponent>(next)), keep);
             Assert.That(em.EntityExists(wreck), Is.False);
-            Assert.That(newPlacer.OwnedDebris.Values, Is.EquivalentTo(keep));
+            Assert.That(keep, Is.SubsetOf(newPlacer.OwnedDebris.Values));
         });
         await pair.CleanReturnAsync();
     }
@@ -169,13 +156,12 @@ public sealed class BluespaceGridCleanupTests
 
     [TestCase(true)]
     [TestCase(false)]
-    public async Task GridPreparationCanBeCancelledBeforeSpawn(bool cancel)
+    public async Task PendingGridCanBeCancelledBeforeSpawn(bool cancel)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
         var ticker = server.System<GameTicker>();
         var maps = server.System<SharedMapSystem>();
-        var loader = server.System<Robust.Shared.EntitySerialization.Systems.MapLoaderSystem>();
         var path = new Robust.Shared.Utility.ResPath("/SharedMaps/_Mono/Shuttles/CivilianExp/pelican.yml");
         var pending = new PendingBluespaceSpawn(new BluespaceGridSpawnGroup { NameWarp = false }, 0) { Path = path };
         EntityUid rule = default;
@@ -187,17 +173,10 @@ public sealed class BluespaceGridCleanupTests
             ticker.StartGameRule(rule);
             component = server.EntMan.GetComponent<BluespaceErrorRuleComponent>(rule);
             maps.CreateMap(out var mapId);
-            Assert.That(loader.TryReadFile(path, out pending.Parsed), Is.True);
 #pragma warning disable RA0002
             component.SpawnMap = mapId;
             component.PendingSpawns.Enqueue(pending);
 #pragma warning restore RA0002
-        });
-
-        await server.WaitRunTicks(1);
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(pending.Prepared, Is.Not.Null);
             Assert.That(pending.Spawned, Is.Null);
             Assert.That(pending.PreInitMap, Is.Null);
             if (cancel)
@@ -206,9 +185,13 @@ public sealed class BluespaceGridCleanupTests
         await server.WaitRunTicks(1);
         await server.WaitAssertion(() =>
         {
-            if (!cancel)
+            if (cancel)
             {
-                Assert.That(pending.Prepared, Is.Null);
+                Assert.That(pending.Spawned, Is.Null);
+                Assert.That(pending.PreInitMap, Is.Null);
+            }
+            else
+            {
                 Assert.That(pending.Spawned, Is.Not.Null);
                 Assert.That(pending.PreInitMap, Is.Not.Null);
                 Assert.That(ticker.EndGameRule(rule), Is.True);

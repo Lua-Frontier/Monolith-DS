@@ -1,6 +1,7 @@
 ﻿using Content.Server.Administration.Logs;
 using Content.Shared.Database;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Placement;
 using Robust.Shared.Player;
 
@@ -10,6 +11,7 @@ public sealed partial class PlacementLoggerSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] private SharedMapSystem _maps = default!; // SCM
     [Dependency] private ISharedPlayerManager _player = default!;
 
     public override void Initialize()
@@ -31,15 +33,21 @@ public sealed partial class PlacementLoggerSystem : EntitySystem
             _ => LogType.Action
         };
 
-        if (actorEntity != null)
-            _adminLogger.Add(logType, LogImpact.High,
-                $"{ToPrettyString(actorEntity.Value):actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
-        else if (actor != null)
-            _adminLogger.Add(logType, LogImpact.High,
-                $"{actor:actor} used placement system to {ev.PlacementEventAction.ToString().ToLower()} {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
-        else
-            _adminLogger.Add(logType, LogImpact.High,
-                $"Placement system {ev.PlacementEventAction.ToString().ToLower()}ed {ToPrettyString(ev.EditedEntity):subject} at {ev.Coordinates}");
+        // SCM-start
+        var action = ev.PlacementEventAction.ToString().ToLowerInvariant();
+        foreach (var (entity, coordinates) in ev.Entities)
+        {
+            if (actorEntity != null)
+                _adminLogger.Add(logType, LogImpact.High,
+                    $"{ToPrettyString(actorEntity.Value):actor} used placement system to {action} {ToPrettyString(entity):subject} at {coordinates}");
+            else if (actor != null)
+                _adminLogger.Add(logType, LogImpact.High,
+                    $"{actor:actor} used placement system to {action} {ToPrettyString(entity):subject} at {coordinates}");
+            else
+                _adminLogger.Add(logType, LogImpact.High,
+                    $"Placement system {action}d {ToPrettyString(entity):subject} at {coordinates}");
+        }
+        // SCM-end
     }
 
     private void OnTilePlacement(PlacementTileEvent ev)
@@ -47,14 +55,27 @@ public sealed partial class PlacementLoggerSystem : EntitySystem
         _player.TryGetSessionById(ev.PlacerNetUserId, out var actor);
         var actorEntity = actor?.AttachedEntity;
 
-        if (actorEntity != null)
-            _adminLogger.Add(LogType.Tile, LogImpact.High,
-                $"{ToPrettyString(actorEntity.Value):actor} used placement system to set tile {_tileDefinitionManager[ev.TileType].Name} at {ev.Coordinates}");
-        else if (actor != null)
-            _adminLogger.Add(LogType.Tile, LogImpact.High,
-                $"{actor} used placement system to set tile {_tileDefinitionManager[ev.TileType].Name} at {ev.Coordinates}");
-        else
-            _adminLogger.Add(LogType.Tile, LogImpact.High,
-                $"Placement system set tile {_tileDefinitionManager[ev.TileType].Name} at {ev.Coordinates}");
+        // SCM-start
+        var tile = _tileDefinitionManager[ev.Tile.TypeId].Name;
+        foreach (var (gridId, _, indices) in ev.Grids)
+        {
+            TryComp<MapGridComponent>(gridId, out var grid);
+            foreach (var index in indices)
+            {
+                object location = grid == null
+                    ? $"grid {gridId}, tile {index}"
+                    : _maps.GridTileToLocal(gridId, grid, index);
+                if (actorEntity != null)
+                    _adminLogger.Add(LogType.Tile, LogImpact.High,
+                        $"{ToPrettyString(actorEntity.Value):actor} used placement system to set tile {tile} at {location:coordinates}");
+                else if (actor != null)
+                    _adminLogger.Add(LogType.Tile, LogImpact.High,
+                        $"{actor:actor} used placement system to set tile {tile} at {location:coordinates}");
+                else
+                    _adminLogger.Add(LogType.Tile, LogImpact.High,
+                        $"Placement system set tile {tile} at {location:coordinates}");
+            }
+        }
+        // SCM-end
     }
 }

@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using Content.Shared._Starfall.Particles;
 using Robust.Client.Graphics;
@@ -101,10 +102,5 @@ public sealed class ActiveEmitter
     /// <summary>Dead particles available for reuse.</summary>
     public readonly Queue<ParticleData> FreePool = new();
 
-    /// <summary>
-    /// SCM: number of alive particles, kept up to date on emit and death so nobody has to scan the pool.
-    /// </summary>
-    public int LiveCount;
-
-    public bool HasLiveParticles() => LiveCount > 0; // SCM: was a scan over the whole pool
+    public bool HasLiveParticles() => Particles.Any(p => p.Alive);
 }

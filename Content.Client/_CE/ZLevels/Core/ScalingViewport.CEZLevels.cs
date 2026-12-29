@@ -26,7 +26,6 @@ public sealed partial class ScalingViewport
     [Dependency] private ITileDefinitionManager _tile = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IOverlayManager _scmOverlays = default!; // SCM
-    [Dependency] private Robust.Client.Placement.IPlacementManager _scmPlacement = default!; // SCM
 
     private CEClientZLevelsSystem? _zLevels;
 
@@ -69,30 +68,18 @@ public sealed partial class ScalingViewport
 
     // SCM-start: the engine's placement grid resolves the hovered grid against the eye's map and throws every frame
     // for the passes of other levels (Robust.Client, which we can't change), so it draws only with the player's own level
-    private Overlay? _scmPlacementOverlay;
-
     private Overlay? SCMDetachPlacementOverlay()
     {
-        if (!_scmPlacement.IsActive)
+        if (!_entityManager.TrySystem<Robust.Client.Placement.PlacementSystem>(out var placement) || !placement.IsActive)
             return null;
 
-        if (_scmPlacementOverlay == null)
+        foreach (var overlay in _scmOverlays.AllOverlays)
         {
-            foreach (var overlay in _scmOverlays.AllOverlays)
-            {
-                if (overlay.GetType().FullName != "Robust.Client.Placement.PlacementManager+PlacementOverlay")
-                    continue;
-
-                _scmPlacementOverlay = overlay;
-                break;
-            }
+            if (overlay.GetType().FullName == "Robust.Client.Placement.PlacementSystem+PlacementOverlay")
+                return _scmOverlays.RemoveOverlay(overlay) ? overlay : null;
         }
 
-        if (_scmPlacementOverlay == null)
-            return null;
-
-        _scmOverlays.RemoveOverlay(_scmPlacementOverlay);
-        return _scmPlacementOverlay;
+        return null;
     }
 
     private void SCMAttachPlacementOverlay(Overlay? overlay)
@@ -423,15 +410,15 @@ public sealed partial class ScalingViewport
             if (scmPrimary)
                 SCMAttachPlacementOverlay(scmPlacement);
             viewport.Render();
-            if (scmPrimary)
-                SCMDetachPlacementOverlay();
+            if (scmPrimary && scmPlacement != null)
+                _scmOverlays.RemoveOverlay(scmPlacement);
             // SCM-end
 
             if (wispColor != null)
                 DrawCloudWisps(renderHandle, viewport, wispColor.Value);
         }
 
-        SCMAttachPlacementOverlay(scmPlacement ?? _scmPlacementOverlay); // SCM
+        SCMAttachPlacementOverlay(scmPlacement); // SCM
 
         if (aboveMap != null &&
             _entityManager.TryGetComponent(aboveMap.Value, out CEZCloudLayerComponent? cloudAbove))

@@ -103,7 +103,7 @@ namespace Content.Client.IconSmoothing
         }
         // End Frontier: set layer function to remove redundancy
 
-        private void OnShutdown(EntityUid uid, IconSmoothComponent component, ComponentShutdown args)
+        private void OnShutdown(EntityUid uid, IconSmoothComponent component, ref ComponentShutdown args) // SCM
         {
             _dirtyEntities.Enqueue(uid);
             DirtyNeighbours(uid, component);

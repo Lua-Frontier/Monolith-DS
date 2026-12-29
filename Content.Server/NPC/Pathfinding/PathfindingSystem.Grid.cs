@@ -1,7 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
-using System.Runtime.InteropServices; // SCM
-using System.Text; // SCM
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Salvage.Expeditions; // SCM
@@ -12,8 +10,6 @@ using Robust.Shared.Collections;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
-using Robust.Shared.Physics.Components; // SCM
-using Robust.Shared.Physics.Dynamics; // SCM
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -25,11 +21,7 @@ public sealed partial class PathfindingSystem
     [Dependency] private GradualMapDeletionSystem _mapDeletion = default!; // SCM
     private static readonly TimeSpan UpdateCooldown = TimeSpan.FromSeconds(0.45);
 
-    // SCM-start
-    private const int MaxChunksPerTick = 16;
-    private static readonly TimeSpan GridBuildBudget = TimeSpan.FromMilliseconds(5);
-    private static readonly TimeSpan SlowGridBuild = TimeSpan.FromMilliseconds(100);
-    // SCM-end
+    private static readonly TimeSpan SlowGridBuild = TimeSpan.FromMilliseconds(100); // SCM
 
     // What relevant collision groups we track for pathfinding.
     // Stuff like chairs have collision but aren't relevant for mobs.
@@ -73,7 +65,7 @@ public sealed partial class PathfindingSystem
     }
 
 
-    private void OnGridPathShutdown(EntityUid uid, GridPathfindingComponent component, ComponentShutdown args)
+    private void OnGridPathShutdown(EntityUid uid, GridPathfindingComponent component, ref ComponentShutdown args) // SCM
     {
         foreach (var chunk in component.Chunks)
         {
@@ -98,7 +90,6 @@ public sealed partial class PathfindingSystem
         var updateCount = 0;
 #endif
         _stopwatch.Restart();
-        var builtChunks = 0; // SCM
 
         // We defer chunk updates because rebuilding a navmesh is hella costly
         // Still run even when paused.
@@ -116,9 +107,6 @@ public sealed partial class PathfindingSystem
             }
 
             // SCM-start
-            if (builtChunks >= MaxChunksPerTick || _stopwatch.Elapsed >= GridBuildBudget)
-                break;
-
             // Both floors are paused and still changing. Keep dirty chunks until the layout is final.
             if (MetaData(uid).EntityPaused)
             {
@@ -141,24 +129,18 @@ public sealed partial class PathfindingSystem
             if (building.Count == 0)
                 continue;
 
-            var dirt = new GridPathfindingChunk[Math.Min(building.Count, MaxChunksPerTick - builtChunks)]; // SCM
+            var dirt = new GridPathfindingChunk[building.Count]; // SCM
             var idx = 0;
 
             // foreach (var origin in comp.DirtyChunks)
             foreach (var origin in building)
             // WOLFGATE END
             {
-                // SCM-start
-                if (idx >= dirt.Length)
-                    break;
-                // SCM-end
                 var chunk = GetChunk(origin, uid, pathfinding);
                 dirt[idx] = chunk;
                 idx++;
             }
 
-            builtChunks += dirt.Length; // SCM
-            CollectionsMarshal.GetValueRefOrAddDefault(_navBuilt, uid, out _) += dirt.Length; // SCM
             var gridStart = _stopwatch.Elapsed; // SCM
 
             // We force clear portals in a single-threaded context to be safe
@@ -214,7 +196,7 @@ public sealed partial class PathfindingSystem
                     if (index != it1)
                         return;
 
-                    ClearOldPolys(uid, chunk); // SCM
+                    ClearOldPolys(chunk);
                 });
             }
 
@@ -284,48 +266,7 @@ public sealed partial class PathfindingSystem
             }
             // SCM-end
         }
-
-        ReportNavBuilds(curTime); // SCM
     }
-
-    // SCM-start
-    private static readonly TimeSpan NavReportPeriod = TimeSpan.FromMinutes(10);
-    private readonly Dictionary<EntityUid, int> _navBuilt = new();
-    private readonly List<KeyValuePair<EntityUid, int>> _navSorted = new();
-    private TimeSpan _nextNavReport;
-
-    private void ReportNavBuilds(TimeSpan curTime)
-    {
-        if (curTime < _nextNavReport)
-            return;
-
-        if (_nextNavReport != TimeSpan.Zero && _navBuilt.Count > 0)
-        {
-            _navSorted.Clear();
-            _navSorted.AddRange(_navBuilt);
-            _navSorted.Sort((a, b) => b.Value.CompareTo(a.Value));
-
-            var total = 0;
-            foreach (var (_, count) in _navSorted)
-            {
-                total += count;
-            }
-
-            var sb = new StringBuilder($"Navmesh {NavReportPeriod.TotalMinutes:F0} min: {total} chunks on {_navSorted.Count} grids");
-            for (var i = 0; i < _navSorted.Count && i < 8; i++)
-            {
-                var (grid, count) = _navSorted[i];
-                sb.Append(i == 0 ? ": " : ", ");
-                sb.Append($"{count} {(Exists(grid) ? ToPrettyString(grid) : grid.ToString())}");
-            }
-
-            Log.Info(sb.ToString());
-        }
-
-        _navBuilt.Clear();
-        _nextNavReport = curTime + NavReportPeriod;
-    }
-    // SCM-end
 
     private bool IsBodyRelevant(FixturesComponent fixtures)
     {
@@ -377,20 +318,8 @@ public sealed partial class PathfindingSystem
         }
     }
 
-    [Dependency] private EntityQuery<PhysicsComponent> _moveBodyQuery = default!; // SCM
-
     private void OnMoveEvent(ref MoveEvent ev)
     {
-        // SCM-start
-        if (_moveBodyQuery.TryGetComponent(ev.Sender, out var moveBody) &&
-            (!moveBody.Hard ||
-             ((moveBody.CollisionMask & PathfindingCollisionLayer) == 0x0 &&
-              (moveBody.CollisionLayer & PathfindingCollisionMask) == 0x0)))
-        {
-            return;
-        }
-        // SCM-end
-
         if (!_fixturesQuery.TryGetComponent(ev.Sender, out var fixtures) ||
             !IsBodyRelevant(fixtures) ||
             _gridQuery.HasComponent(ev.Sender))
@@ -468,16 +397,15 @@ public sealed partial class PathfindingSystem
         var chunks = comp.DirtyChunks;
 
         // This assumes you never have bounds equal to or larger than 2 * ChunkSize.
-        // SCM-start
-        var left = (int) Math.Floor(aabb.Left / ChunkSize);
-        var right = (int) Math.Floor(aabb.Right / ChunkSize);
-        var bottom = (int) Math.Floor(aabb.Bottom / ChunkSize);
-        var top = (int) Math.Floor(aabb.Top / ChunkSize);
-        chunks.Add(new Vector2i(left, bottom));
-        chunks.Add(new Vector2i(right, top));
-        chunks.Add(new Vector2i(right, bottom));
-        chunks.Add(new Vector2i(left, top));
-        // SCM-end
+        var corners = new Vector2[] { aabb.BottomLeft, aabb.TopRight, aabb.BottomRight, aabb.TopLeft };
+        foreach (var corner in corners)
+        {
+            var sampledPoint = new Vector2i(
+                (int) Math.Floor((corner.X) / ChunkSize),
+                (int) Math.Floor((corner.Y) / ChunkSize));
+
+            chunks.Add(sampledPoint);
+        }
     }
 
     private GridPathfindingChunk GetChunk(Vector2i origin, EntityUid uid, GridPathfindingComponent? component = null)
@@ -526,14 +454,13 @@ public sealed partial class PathfindingSystem
         // sw.Start();
         var points = chunk.Points;
         var gridOrigin = chunk.Origin * ChunkSize;
-        // SCM-start: wizden#44340
-        var tileEntities = new ValueList<Entity<FixturesComponent>>();
-        var fixtureList = new ValueList<(EntityUid, TransformComponent, ValueList<Fixture>)>();
-        // SCM-end
-        var available = new HashSet<EntityUid>(); // SCM
+        var tileEntities = new ValueList<EntityUid>();
         var chunkPolys = chunk.BufferPolygons;
 
-        chunkPolys.Clear(); // SCM
+        for (var i = 0; i < chunkPolys.Length; i++)
+        {
+            chunkPolys[i].Clear();
+        }
 
         var tilePolys = new ValueList<Box2i>(SubStep);
 
@@ -553,10 +480,7 @@ public sealed partial class PathfindingSystem
                 // var isBorder = x < 0 || y < 0 || x == ChunkSize - 1 || y == ChunkSize - 1;
 
                 tileEntities.Clear();
-                // SCM-start
-                available.Clear();
-                _lookup.GetLocalEntitiesIntersecting(grid.Owner, tilePos, available, flags: LookupFlags.Dynamic | LookupFlags.Static, gridComp: grid.Comp);
-                // SCM-end
+                var available = _lookup.GetLocalEntitiesIntersecting(tile, flags: LookupFlags.Dynamic | LookupFlags.Static);
 
                 foreach (var ent in available)
                 {
@@ -575,26 +499,8 @@ public sealed partial class PathfindingSystem
                         continue;
                     }
 
-                    tileEntities.Add((ent, fixtures)); // SCM
+                    tileEntities.Add(ent);
                 }
-
-                // SCM-start: wizden#44340
-                fixtureList.Clear();
-                foreach (var ent in tileEntities)
-                {
-                    if (!_xformQuery.TryGetComponent(ent, out var entXform))
-                        continue;
-
-                    var entFixtures = new ValueList<Fixture>();
-                    foreach (var fixture in ent.Comp.Fixtures.Values)
-                    {
-                        if (fixture.Hard)
-                            entFixtures.Add(fixture);
-                    }
-
-                    fixtureList.Add((ent.Owner, entXform, entFixtures));
-                }
-                // SCM-end
 
                 for (var subX = 0; subX < SubStep; subX++)
                 {
@@ -609,14 +515,18 @@ public sealed partial class PathfindingSystem
                         var collisionLayer = 0x0;
                         var damage = 0f;
 
-                        foreach (var (ent, xform, fixtures) in fixtureList) // SCM: wizden#44340
+                        foreach (var ent in tileEntities)
                         {
+                            if (!_fixturesQuery.TryGetComponent(ent, out var fixtures))
+                                continue;
+
                             var colliding = false;
 
-                            foreach (var fixture in fixtures) // SCM: wizden#44340
+                            foreach (var fixture in fixtures.Fixtures.Values)
                             {
                                 // Don't need to re-do it.
-                                if ((collisionMask & fixture.CollisionMask) == fixture.CollisionMask && // SCM: hard fixtures only, filtered above
+                                if (!fixture.Hard ||
+                                    (collisionMask & fixture.CollisionMask) == fixture.CollisionMask &&
                                     (collisionLayer & fixture.CollisionLayer) == fixture.CollisionLayer)
                                 {
                                     continue;
@@ -631,10 +541,10 @@ public sealed partial class PathfindingSystem
                                         continue;
 
                                     intersects = true;
-                                    break; // SCM
                                 }
 
-                                if (!intersects) // SCM
+                                if (!intersects ||
+                                    !_xformQuery.TryGetComponent(ent, out var xform))
                                 {
                                     continue;
                                 }
@@ -752,7 +662,8 @@ public sealed partial class PathfindingSystem
                     }
                 }
 
-                var tileIndex = GetIndex(x, y); // SCM
+                // TODO: Can store a hash for each tile and check if the breadcrumbs match and avoid allocating these at all.
+                var tilePoly = chunkPolys[x * ChunkSize + y];
                 var polyOffset = gridOrigin + new Vector2(x, y);
 
                 foreach (var poly in tilePolys)
@@ -761,7 +672,7 @@ public sealed partial class PathfindingSystem
                         (Vector2) (poly.TopRight + Vector2i.One) / SubStep + polyOffset);
                     var polyData = points[x * SubStep + poly.Left, y * SubStep + poly.Bottom].Data;
 
-                    chunkPolys.Add((tileIndex, box, polyData)); // SCM
+                    tilePoly.Add(new PathPoly(grid, chunk.Origin, GetIndex(x, y), box, polyData)); // Mono - neighbors optional field, don't make it unless necessary
                 }
             }
         }
@@ -798,48 +709,59 @@ public sealed partial class PathfindingSystem
         }
         // If any paths have a ref to it let them know that the class is no longer a valid node.
         poly.Data.Flags = PathfindingBreadcrumbFlag.Invalid;
-        // SCM: avoid materializing a new neighbor set for an isolated poly.
+        poly.Neighbors.Clear();
     }
 
-    // SCM-start: this phase runs after the parallel geometry pass, before rebuilding edges.
-    private void ClearOldPolys(EntityUid grid, GridPathfindingChunk chunk)
+    private void ClearOldPolys(GridPathfindingChunk chunk)
     {
-        var buffer = CollectionsMarshal.AsSpan(chunk.BufferPolygons);
-        var end = 0;
-        for (var index = 0; index < chunk.Polygons.Length; index++)
+        // Can't do this in BuildBreadcrumbs because it mutates neighbors
+        // but also we need this entirely done before BuildNavmesh
+        var chunkPolys = chunk.Polygons;
+        var bufferPolygons = chunk.BufferPolygons;
+
+        for (var x = 0; x < ChunkSize; x++)
         {
-            var start = end;
-            while (end < buffer.Length && buffer[end].Tile == index)
-                end++;
-
-            var next = buffer[start..end];
-            var existing = chunk.Polygons[index];
-            var equivalent = existing.Count == next.Length;
-            for (var i = 0; equivalent && i < next.Length; i++)
+            for (var y = 0; y < ChunkSize; y++)
             {
-                var old = existing[i];
-                equivalent = old.Box.Equals(next[i].Box) && old.Data.IsEquivalent(next[i].Data);
-            }
+                var index = x * ChunkSize + y;
+                var polys = bufferPolygons[index];
+                var existing = chunkPolys[index];
 
-            // Grid, chunk and tile are implicit in the owning list. Only damage may
-            // change without invalidating nodes held by a running path request.
-            if (equivalent)
-            {
-                for (var i = 0; i < next.Length; i++)
-                    existing[i].Data.Damage = next[i].Data.Damage;
-                continue;
-            }
+                var isEquivalent = true;
 
-            ClearTilePolys(existing);
-            foreach (ref readonly var poly in next)
-                existing.Add(new PathPoly(grid, chunk.Origin, poly.Tile, poly.Box, poly.Data));
+                if (polys.Count == existing.Count)
+                {
+                    // May want to update damage or the likes if it's different but not invalidate the ref.
+                    for (var i = 0; i < existing.Count; i++)
+                    {
+                        var ePoly = existing[i];
+                        var poly = polys[i];
+
+                        if (!ePoly.IsEquivalent(poly))
+                        {
+                            isEquivalent = false;
+                            break;
+                        }
+
+                        ePoly.Data.Damage = poly.Data.Damage;
+                    }
+
+                    if (isEquivalent)
+                        continue;
+                }
+
+                ClearTilePolys(existing);
+                existing.AddRange(polys);
+            }
         }
     }
-    // SCM-end
 
     private void BuildNavmesh(GridPathfindingChunk chunk, Entity<GridPathfindingComponent> pathfinding)
     {
-        var chunkPolys = chunk.Polygons; // SCM: timing is already collected by UpdateGrid
+        var sw = new Stopwatch();
+        sw.Start();
+
+        var chunkPolys = chunk.Polygons;
         var component = pathfinding.Comp;
         component.Chunks.TryGetValue(chunk.Origin + new Vector2i(-1, 0), out var leftChunk);
         component.Chunks.TryGetValue(chunk.Origin + new Vector2i(0, -1), out var bottomChunk);
@@ -873,17 +795,13 @@ public sealed partial class PathfindingSystem
                         AddNeighbors(poly, neighbor);
                     }
 
-                    // SCM: same-tile pairs were linked above. Internal pairs are bidirectional,
-                    // but all four chunk borders must work when only this chunk is rebuilt.
+                    // TODO: Get neighbor tile polys
                     for (var ix = -1; ix <= 1; ix++)
                     {
                         for (var iy = -1; iy <= 1; iy++)
                         {
-                            // SCM-start
-                            if ((ix == 0 && iy == 0) || (ix != 0 && iy != 0)
-                                || (ix == -1 && x != 0) || (iy == -1 && y != 0))
+                            if (ix != 0 && iy != 0)
                                 continue;
-                            // SCM-end
 
                             var neighborX = x + ix;
                             var neighborY = y + iy;
@@ -949,6 +867,7 @@ public sealed partial class PathfindingSystem
             }
         }
 
+        // Log.Debug($"Built navmesh in {sw.Elapsed.TotalMilliseconds}ms");
         SendPolys(chunk, pathfinding, chunkPolys);
     }
 

@@ -21,8 +21,6 @@ public sealed partial class TargetSeekingSystem : EntitySystem
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
 
-    private static readonly TimeSpan AcquireInterval = TimeSpan.FromSeconds(0.25); // SCM
-
     public override void Initialize()
     {
         base.Initialize();
@@ -196,9 +194,8 @@ public sealed partial class TargetSeekingSystem : EntitySystem
                     xform
                 );
             }
-            else if (_gameTiming.CurTime >= seekingComp.NextAcquire) // SCM: the search walks every shuttle console, don't run it every tick
+            else
             {
-                seekingComp.NextAcquire = _gameTiming.CurTime + AcquireInterval; // SCM
                 // Try to acquire a new target
                 AcquireTarget(uid, seekingComp, xform);
             }

@@ -268,7 +268,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) ||
            !seats.AccessDisabled && (!seats.Locked || IsAboard(vehicle, user));
 
-    private void OnSeatUiAttempt(EntityUid uid, VehicleSeatsComponent component, BoundUserInterfaceMessageAttempt args)
+    private void OnSeatUiAttempt(EntityUid uid, VehicleSeatsComponent component, ref BoundUserInterfaceMessageAttempt args) // SCM
     {
         if (args.UiKey is StorageComponent.StorageUiKey.Key && !CanAccessTrunk(uid, args.Actor))
             args.Cancel();

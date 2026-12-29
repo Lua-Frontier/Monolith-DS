@@ -98,7 +98,7 @@ internal sealed class LoginCaptcha
             _counts.Remove(key.Address);
     }
 
-    public NetDenyReason? Check(IPAddress address, ref string name, out NetManager.IdentityFilter? verify)
+    public NetDenyReason? Check(IPAddress address, ref string name, out Func<NetUserData, LoginType, NetDenyReason?>? verify) // SCM
     {
         verify = null;
         var now = _clock();

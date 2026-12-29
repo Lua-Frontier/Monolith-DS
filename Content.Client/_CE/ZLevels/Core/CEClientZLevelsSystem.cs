@@ -125,8 +125,7 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
             // WOLFGATE END
 
             var localPosition = zPhys.LocalPosition;
-            if (sprite.Offset != zPhys.SpriteOffsetDefault) // SCM: SetOffset rebuilds the sprite matrix even for the same value
-                _sprite.SetOffset((uid, sprite), zPhys.SpriteOffsetDefault);
+            _sprite.SetOffset((uid, sprite), zPhys.SpriteOffsetDefault);
 
             // WOLFGATE(Species) START: only touch the draw depth when the entity takes off or lands
             // Writing it every frame silently undid every other client-side depth change (sneaking under tables,
@@ -158,8 +157,7 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
             if (!_zPhysQuery.TryComp(parent, out var parentZPhys))
                 continue;
             var zOffset = new Vector2(0, parentZPhys.LocalPosition * CESharedZLevelsSystem.ZLevelOffset);
-            if (sprite.Offset != zOffset) // SCM
-                _sprite.SetOffset((uid, sprite), zOffset);
+            _sprite.SetOffset((uid, sprite), zOffset);
         }
     }
 }

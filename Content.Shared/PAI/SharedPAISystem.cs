@@ -29,7 +29,7 @@ namespace Content.Shared.PAI
             _actionsSystem.AddAction(uid, ref component.MapAction, component.MapActionId);
         }
 
-        private void OnShutdown(EntityUid uid, PAIComponent component, ComponentShutdown args)
+        private void OnShutdown(EntityUid uid, PAIComponent component, ref ComponentShutdown args) // SCM
         {
             _actionsSystem.RemoveAction(uid, component.MidiAction);
             _actionsSystem.RemoveAction(uid, component.MapAction);

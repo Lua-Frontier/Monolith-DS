@@ -14,6 +14,7 @@ using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -36,7 +37,6 @@ public sealed partial class FireControlSystem : EntitySystem
     [Dependency] private SharedMapSystem _mapMan = default!;
 
     private bool _completedCheck = false;
-    private readonly HashSet<EntityUid> _pendingUiConsoles = new(); // SCM
 
     private void InitializeConsole()
     {
@@ -47,7 +47,6 @@ public sealed partial class FireControlSystem : EntitySystem
         SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleRefreshServerMessage>(OnRefreshServer);
         SubscribeLocalEvent<FireControlConsoleComponent, FireControlConsoleFireMessage>(OnFire);
         SubscribeLocalEvent<FireControlConsoleComponent, BoundUIOpenedEvent>(OnUIOpened);
-        SubscribeLocalEvent<FireControlConsoleComponent, BoundUIClosedEvent>(OnUIClosed); // SCM
         SubscribeLocalEvent<FireControlConsoleComponent, ActivatableUIOpenAttemptEvent>(OnConsoleUIOpenAttempt);
     }
 
@@ -76,7 +75,7 @@ public sealed partial class FireControlSystem : EntitySystem
             UnregisterConsole(uid, component);
     }
 
-    private void OnComponentShutdown(EntityUid uid, FireControlConsoleComponent component, ComponentShutdown args)
+    private void OnComponentShutdown(EntityUid uid, FireControlConsoleComponent component, ref ComponentShutdown args) // SCM
     {
         UnregisterConsole(uid, component);
     }
@@ -164,73 +163,17 @@ public sealed partial class FireControlSystem : EntitySystem
 
             component.NextLog = _timing.CurTime + component.LogSpacing;
         }
-//        UpdateUi(uid, component); // Commented by SCM
-// SCM-start:
-        if (args.Selected.Count > 0)
-            QueueUiUpdate(uid, component);
-// SCM-end.
+        UpdateUi(uid, component);
 
         // Raise an event to track the cursor position even when not firing
         var fireEvent = new FireControlConsoleFireEvent(args.Coordinates, args.Selected);
         RaiseLocalEvent(uid, fireEvent);
     }
 
-// SCM-start:
-    public void QueueUiUpdate(EntityUid uid, FireControlConsoleComponent component) // SCM: public for the reload display
-    {
-        if (component.NextUiUpdate == null || component.NextUiUpdate <= _timing.CurTime)
-        {
-            component.NextUiUpdate = _timing.CurTime + component.UiUpdateSpacing;
-            UpdateUi(uid, component);
-            return;
-        }
-
-        _pendingUiConsoles.Add(uid);
-    }
-
-    private void UpdatePendingConsoleUi() // SCM
-    {
-        if (_pendingUiConsoles.Count == 0)
-            return;
-
-        var now = _timing.CurTime;
-        _pendingUiConsoles.RemoveWhere(uid =>
-        {
-            if (!TryComp<FireControlConsoleComponent>(uid, out var component))
-                return true;
-
-            if (component.NextUiUpdate > now)
-                return false;
-
-            component.NextUiUpdate = now + component.UiUpdateSpacing;
-            UpdateUi(uid, component);
-            return true;
-        });
-    }
-// SCM-end.
-
     public void OnUIOpened(EntityUid uid, FireControlConsoleComponent component, BoundUIOpenedEvent args)
     {
-        // SCM-start
-        if (args.UiKey is FireControlConsoleUiKey.Key)
-            UpdateUi(uid, component);
-        // SCM-end
+        UpdateUi(uid, component);
     }
-
-    // SCM-start
-    private void OnUIClosed(EntityUid uid, FireControlConsoleComponent component, BoundUIClosedEvent args)
-    {
-        if (args.UiKey is not FireControlConsoleUiKey.Key || _ui.IsUiOpen(uid, FireControlConsoleUiKey.Key))
-            return;
-
-        _ui.SetUiState(uid, FireControlConsoleUiKey.Key, null);
-        if (component.DockState == null)
-            return;
-
-        component.DockState = null;
-        Dirty(uid, component);
-    }
-    // SCM-end
 
     private void OnConsoleUIOpenAttempt(
         EntityUid uid,
@@ -326,7 +269,7 @@ public sealed partial class FireControlSystem : EntitySystem
     }
     // Forge-Change-End
 
-    private void UpdateUi(EntityUid uid, FireControlConsoleComponent? component = null)
+    internal void UpdateUi(EntityUid uid, FireControlConsoleComponent? component = null) // SCM
     {
         if (!Resolve(uid, ref component))
             return;
@@ -335,6 +278,8 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!_ui.IsUiOpen(uid, FireControlConsoleUiKey.Key))
             return;
 // SCM-end.
+
+        NavInterfaceState navState = _shuttleConsoleSystem.GetNavState(uid, _shuttleConsoleSystem.GetAllDocks());
 
         var array = Array.Empty<FireControllableEntry>(); // Lua: entries are built in BuildControllableEntries
         if (component.ConnectedServer != null && TryComp<FireControlServerComponent>(component.ConnectedServer, out var server))
@@ -345,16 +290,6 @@ public sealed partial class FireControlSystem : EntitySystem
             array = BuildControllableEntries(server); // Lua
         }
 
-        // SCM-start
-        var docks = _shuttleConsoleSystem.GetAllDocks();
-        if (!ReferenceEquals(component.DockState?.Docks, docks))
-        {
-            component.DockState = new DockingInterfaceState(docks);
-            Dirty(uid, component);
-        }
-
-        var navState = _shuttleConsoleSystem.GetNavState(uid, []);
-        // SCM-end
         var state = new FireControlConsoleBoundInterfaceState(component.ConnectedServer != null, array, navState);
         _ui.SetUiState(uid, FireControlConsoleUiKey.Key, state);
     }
@@ -365,13 +300,10 @@ public sealed partial class FireControlSystem : EntitySystem
     /// </summary>
     public FireControllableEntry[] BuildControllableEntries(FireControlServerComponent server)
     {
-        // SCM-start
-        var controllables = new FireControllableEntry[server.Controlled.Count];
-        var index = 0;
+        var controllables = new List<FireControllableEntry>();
         foreach (var controllable in server.Controlled)
         {
-            ref var controlled = ref controllables[index++];
-            // SCM-end
+            var controlled = new FireControllableEntry();
             controlled.NetEntity = GetNetEntity(controllable);
             controlled.Coordinates = GetNetCoordinates(Transform(controllable).Coordinates);
             controlled.Name = MetaData(controllable).EntityName;
@@ -394,9 +326,11 @@ public sealed partial class FireControlSystem : EntitySystem
                 controlled.ReloadEnd = reloadEnd;
             }
             // End SCM
+
+            controllables.Add(controlled);
         }
 
-        return controllables; // SCM
+        return controllables.ToArray();
     }
     // Lua-end
 
@@ -447,7 +381,16 @@ public sealed partial class FireControlSystem : EntitySystem
             }
         }
 
-        return (null, false); // SCM: both battery providers already returned above.
+        if (TryComp<ProjectileBatteryAmmoProviderComponent>(weaponEntity, out _)
+            || TryComp<HitscanBatteryAmmoProviderComponent>(weaponEntity, out _)
+            )
+        {
+            var amm = new GetAmmoCountEvent();
+            RaiseLocalEvent(weaponEntity, ref amm, false);
+            return (amm.Count, true);
+        }
+
+        return (null, false);
     }
 
     /// <summary>

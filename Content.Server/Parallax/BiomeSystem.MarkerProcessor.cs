@@ -72,7 +72,7 @@ public sealed partial class BiomeSystem
                 count = Math.Min(count, layerProto.MaxCount);
 
                 GetMarkerNodes(gridUid, component, grid, layerProto, forced, bounds, count, rand,
-                    out var spawnSet, out var existing, collectMasks: false); // SCM: only keys are used here
+                    out var spawnSet, out var existing);
 
                 // Forcing markers to spawn so delete any that were found to be in the way.
                 if (forced && existing.Count > 0)
@@ -158,15 +158,12 @@ public sealed partial class BiomeSystem
         Random rand,
         out Dictionary<Vector2i, string?> spawnSet,
         out HashSet<EntityUid> existingEnts,
-        bool emptyTiles = true,
-        bool collectMasks = true) // SCM: dungeon generation also consumes the masks
+        bool emptyTiles = true)
     {
         DebugTools.Assert(count > 0);
         var remainingTiles = _tilePool.Get();
-        // SCM-start: only forced layers can replace existing entities.
-        Dictionary<Vector2i, EntityUid>? nodeEntities = null;
-        Dictionary<Vector2i, string>? nodeMask = null;
-        // SCM-end
+        var nodeEntities = new Dictionary<Vector2i, EntityUid?>();
+        var nodeMask = new Dictionary<Vector2i, string?>();
 
         // Okay so originally we picked a random tile and BFS outwards
         // the problem is if you somehow get a cooked frontier then it might drop entire veins
@@ -208,12 +205,8 @@ public sealed partial class BiomeSystem
 
                 DebugTools.Assert(layerProto.EntityMask.Count == 0 || !string.IsNullOrEmpty(proto));
                 remainingTiles.Add(node);
-                // SCM-start
-                if (existing is { } uid)
-                    (nodeEntities ??= new()).Add(node, uid);
-                if (collectMasks && proto != null)
-                    (nodeMask ??= new()).Add(node, proto);
-                // SCM-end
+                nodeEntities.Add(node, existing);
+                nodeMask.Add(node, proto);
             }
         }
 
@@ -261,12 +254,14 @@ public sealed partial class BiomeSystem
                     }
 
                     // Tile valid salad so add it.
-                    // SCM-start
-                    spawnSet.Add(node, nodeMask?.GetValueOrDefault(node));
+                    var mask = nodeMask[node];
+                    spawnSet.Add(node, mask);
                     groupSize--;
-                    if (nodeEntities != null && nodeEntities.TryGetValue(node, out var existing))
-                        existingEnts.Add(existing);
-                    // SCM-end
+
+                    if (nodeEntities.TryGetValue(node, out var existing) && existing != null) // SCM
+                    {
+                        existingEnts.Add(existing.Value); // SCM
+                    }
                 }
             }
 

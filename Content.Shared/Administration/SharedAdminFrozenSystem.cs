@@ -65,7 +65,7 @@ public abstract partial class SharedAdminFrozenSystem : EntitySystem
             _pulling.TryStopPull(uid, pullable);
         }
 
-        UpdateCanMove(uid, component, args);
+        _blocker.UpdateCanMove(uid); // SCM
     }
 
     private void OnUpdateCanMove(EntityUid uid, AdminFrozenComponent component, UpdateCanMoveEvent args)
@@ -76,7 +76,7 @@ public abstract partial class SharedAdminFrozenSystem : EntitySystem
         args.Cancel();
     }
 
-    private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, EntityEventArgs args)
+    private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, ref ComponentShutdown args) // SCM
     {
         _blocker.UpdateCanMove(uid);
     }

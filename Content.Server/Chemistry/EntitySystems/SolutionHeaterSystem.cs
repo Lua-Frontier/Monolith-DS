@@ -147,23 +147,9 @@ public sealed partial class SolutionHeaterSystem : EntitySystem
             TurnOff(entity);
     }
 
-    // SCM-start
-    private const float HeatStep = 0.5f;
-    private float _heatTime;
-    // SCM-end
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-
-        // SCM-start
-        _heatTime += frameTime;
-        if (_heatTime < HeatStep)
-            return;
-
-        frameTime = _heatTime;
-        _heatTime = 0f;
-        // SCM-end
 
         var query = EntityQueryEnumerator<ActiveSolutionHeaterComponent, SolutionHeaterComponent, ItemPlacerComponent>();
         while (query.MoveNext(out _, out _, out var heater, out var placer))

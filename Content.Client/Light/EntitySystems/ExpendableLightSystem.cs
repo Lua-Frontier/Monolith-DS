@@ -20,7 +20,7 @@ public sealed partial class ExpendableLightSystem : VisualizerSystem<ExpendableL
         SubscribeLocalEvent<ExpendableLightComponent, ComponentShutdown>(OnLightShutdown);
     }
 
-    private void OnLightShutdown(EntityUid uid, ExpendableLightComponent component, ComponentShutdown args)
+    private void OnLightShutdown(EntityUid uid, ExpendableLightComponent component, ref ComponentShutdown args) // SCM
     {
         component.PlayingStream = _audioSystem.Stop(component.PlayingStream);
     }

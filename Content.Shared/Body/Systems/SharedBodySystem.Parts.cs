@@ -30,9 +30,6 @@ public partial class SharedBodySystem
 
     [Dependency] private RandomHelperSystem _randomHelper = default!; // Shitmed Change
 
-    // SCM: invalidate in-flight damage lookups even when a nested callback changes the body.
-    private uint _partTreeRevision;
-
     private void InitializeParts()
     {
         // TODO: This doesn't handle comp removal on child ents.
@@ -75,7 +72,6 @@ public partial class SharedBodySystem
 
     private void OnBodyPartRemove(Entity<BodyPartComponent> ent, ref ComponentRemove args)
     {
-        _partTreeRevision++; // SCM
         if (ent.Comp.PartType == BodyPartType.Torso)
             _slots.RemoveItemSlot(ent, ent.Comp.ItemInsertionSlot);
     }
@@ -339,7 +335,6 @@ public partial class SharedBodySystem
         Entity<BodyPartComponent> partEnt,
         string slotId)
     {
-        _partTreeRevision++; // SCM
         Dirty(partEnt, partEnt.Comp);
         partEnt.Comp.Body = bodyEnt;
 
@@ -357,7 +352,6 @@ public partial class SharedBodySystem
         Entity<BodyPartComponent> partEnt,
         string slotId)
     {
-        _partTreeRevision++; // SCM
         Resolve(bodyEnt, ref bodyEnt.Comp, logMissing: false);
         Dirty(partEnt, partEnt.Comp);
 

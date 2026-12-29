@@ -29,13 +29,6 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
-    // SCM-start
-    private readonly List<Entity<OccluderComponent, TransformComponent>> _occluders = new();
-    private List<Entity<MapGridComponent>> _grids = new();
-    private Vector2[] _polygonVertices = Array.Empty<Vector2>();
-    [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!;
-    // SCM-end
-
     private IRenderTexture? _aoTarget;
 
     // Couldn't figure out a way to avoid this so if you can then please do.
@@ -50,11 +43,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
     // SCM-start
     protected override void Draw(in OverlayDrawArgs args)
     {
-        _occluders.Clear();
-        _grids.Clear();
-        _entManager.System<OccluderSystem>().QueryAabb(_occluders, args.MapId, args.WorldBounds);
-        if (_occluders.Count != 0)
-            DrawOcclusion(args);
+        DrawOcclusion(args);
 
         // The stencil must be cleared even when the occlusion mask would be empty.
         var worldHandle = args.WorldHandle;
@@ -88,6 +77,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
         var target = viewport.RenderTarget;
         var lightScale = target.Size / (Vector2) viewport.Size;
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
+        var lookups = _entManager.System<EntityLookupSystem>();
         var maps = _entManager.System<SharedMapSystem>();
         var xformSystem = _entManager.System<SharedTransformSystem>();
         var turfSystem = _entManager.System<TurfSystem>();
@@ -112,7 +102,8 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 worldHandle.UseShader(_proto.Index<ShaderPrototype>(UnshadedShader).Instance());
                 var invMatrix = _aoTarget.GetWorldToLocalMatrix(viewport.Eye!, scale);
 
-                foreach (var (_, occluder, transform) in _occluders) // SCM
+                var query = _entManager.System<OccluderSystem>();
+                foreach (var (occluder, transform) in query.QueryAabb(mapId, worldBounds)) // SCM
                 {
                     // SCM-start
                     DebugTools.Assert(occluder.Enabled);
@@ -137,11 +128,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                     }
                     center /= polygon.Length;
 
-                    // SCM-start
-                    if (_polygonVertices.Length < polygon.Length)
-                        _polygonVertices = new Vector2[polygon.Length];
-                    var vertices = _polygonVertices.AsSpan(0, polygon.Length);
-                    // SCM-end
+                    var vertices = new Vector2[polygon.Length];
                     for (var i = 0; i < polygon.Length; i++)
                     {
                         vertices[i] = polygon[i] + Vector2.Normalize(polygon[i] - center) * MathF.Sqrt(2f) * distance / EyeManager.PixelsPerMeter;
@@ -154,8 +141,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
 
         // SCM-start
         // The floor mask is cleared below. Reuse its target to avoid sampling the active colour attachment.
-        using (_prof.Group("AO blur submission"))
-            _clyde.BlurRenderTarget(viewport, _aoTarget, _aoStencilTarget, viewport.Eye!, 14f);
+        _clyde.BlurRenderTarget(viewport, _aoTarget, _aoStencilTarget, viewport.Eye!, 14f);
         // SCM-end
 
         // Need to do stencilling after blur as it will nuke it.
@@ -166,38 +152,24 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 // Don't want lighting affecting it.
                 worldHandle.UseShader(_proto.Index<ShaderPrototype>(UnshadedShader).Instance());
 
-                // SCM-start: TilesEnumerator advances Y first and skips empty tiles.
-                using var mask = _prof.Group("AO floor mask");
-                _mapManager.FindGridsIntersecting(mapId, worldBounds, ref _grids);
-                foreach (var grid in _grids)
+                var grids = new List<Entity<MapGridComponent>>();
+                _mapManager.FindGridsIntersecting(mapId, worldBounds, ref grids);
+                foreach (var grid in grids)
                 {
                     var transform = xformSystem.GetWorldMatrix(grid.Owner);
                     var worldToTextureMatrix = Matrix3x2.Multiply(transform, invMatrix);
                     var tiles = maps.GetTilesIntersecting(grid.Owner, grid, worldBounds);
                     worldHandle.SetTransform(worldToTextureMatrix);
-                    var tileSize = grid.Comp.TileSize;
-                    Vector2i? first = null;
-                    var last = Vector2i.Zero;
                     while (tiles.MoveNext(out var tileRef))
                     {
                         if (turfSystem.IsSpace(tileRef))
                             continue;
 
-                        var cell = tileRef.GridIndices;
-                        if (first is { } start && (cell.X != last.X || cell.Y != last.Y + 1))
-                        {
-                            worldHandle.DrawRect(new Box2(start * tileSize, (last + 1) * tileSize), Color.White);
-                            first = null;
-                        }
-
-                        first ??= cell;
-                        last = cell;
+                        var bounds = lookups.GetLocalBounds(tileRef, grid.Comp.TileSize);
+                        worldHandle.DrawRect(bounds, Color.White);
                     }
-
-                    if (first is { } tail)
-                        worldHandle.DrawRect(new Box2(tail * tileSize, (last + 1) * tileSize), Color.White);
                 }
-                // SCM-end
+
             }, Color.Transparent);
 
         // Draw the stencil texture to depth buffer.

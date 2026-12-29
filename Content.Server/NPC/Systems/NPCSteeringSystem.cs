@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Threading;
+using System.Threading.Tasks;
 using Content.Server.Administration.Managers;
 using Content.Server.DoAfter;
 using Content.Server.Gravity;
@@ -99,7 +100,6 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
     private object _obstacles = new();
 
     private int _activeSteeringCount;
-    private readonly List<(EntityUid, NPCSteeringComponent, InputMoverComponent, TransformComponent)> _steeringBatch = new(); // SCM
 
     public override void Initialize()
     {
@@ -165,7 +165,7 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
             _subscribedSessions.Remove(args.SenderSession);
     }
 
-    private void OnSteeringShutdown(EntityUid uid, NPCSteeringComponent component, ComponentShutdown args)
+    private void OnSteeringShutdown(EntityUid uid, NPCSteeringComponent component, ref ComponentShutdown args) // SCM
     {
         // Cancel any active pathfinding jobs as they're irrelevant.
         component.PathfindToken?.Cancel();
@@ -274,19 +274,32 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         if (!_enabled)
             return;
 
-        // SCM-start: Steer can change the query. Keep a snapshot, but the loop is single-threaded.
-        var npcs = _steeringBatch;
-        npcs.Clear();
-        var query = EntityQueryEnumerator<ActiveNPCComponent, NPCSteeringComponent, InputMoverComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var steering, out var mover, out var xform))
-            npcs.Add((uid, steering, mover, xform));
+        // Not every mob has the modifier component so do it as a separate query.
+        var npcs = new (EntityUid, NPCSteeringComponent, InputMoverComponent, TransformComponent)[Count<ActiveNPCComponent>()];
 
+        var query = EntityQueryEnumerator<ActiveNPCComponent, NPCSteeringComponent, InputMoverComponent, TransformComponent>();
+        var index = 0;
+
+        while (query.MoveNext(out var uid, out _, out var steering, out var mover, out var xform))
+        {
+            npcs[index] = (uid, steering, mover, xform);
+            index++;
+        }
+
+        // Dependency issues across threads.
+        var options = new ParallelOptions
+        {
+            MaxDegreeOfParallelism = 1,
+        };
         var curTime = _timing.CurTime;
+
         _activeSteeringCount = 0;
-        foreach (var (uid, steering, mover, xform) in npcs)
+
+        Parallel.For(0, index, options, i =>
+        {
+            var (uid, steering, mover, xform) = npcs[i];
             Steer(uid, steering, mover, xform, frameTime, curTime);
-        var index = npcs.Count;
-        // SCM-end
+        });
 
         ActiveSteeringGauge.Set(_activeSteeringCount);
 
@@ -413,25 +426,11 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
             return;
         }
 
-        // SCM-start: both passes use the same radius. Keep the original order of the dynamic bodies.
-        var detectionRadius = MathF.Max(0.35f, agentRadius + 0.25f);
-        var nearby = _entSetPool.Get();
-        try
-        {
-            _lookup.GetEntitiesInRange(uid, detectionRadius, nearby,
-                LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Approximate);
-            if (nearby.Count > 0)
-            {
-                CollisionAvoidance(uid, offsetRot, worldPos, detectionRadius, layer, mask, xform, nearby, danger);
-                DebugTools.Assert(!float.IsNaN(danger[0]));
-                Separation(uid, offsetRot, worldPos, detectionRadius, layer, mask, body, xform, nearby, danger);
-            }
-        }
-        finally
-        {
-            _entSetPool.Return(nearby);
-        }
-        // SCM-end
+        // Avoid static objects like walls
+        CollisionAvoidance(uid, offsetRot, worldPos, agentRadius, layer, mask, xform, danger);
+        DebugTools.Assert(!float.IsNaN(danger[0]));
+
+        Separation(uid, offsetRot, worldPos, agentRadius, layer, mask, body, xform, danger);
 
         // Blend last and current tick
         Blend(steering, frameTime, interest, danger);

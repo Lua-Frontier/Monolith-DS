@@ -80,10 +80,6 @@ namespace Content.Server.Chemistry.EntitySystems
             ForgetUsedUpFavorites(chemMaster, bufferSolution); // SCM: before the closed UI check, the buffer can run out with it closed
             var inputContainer = _itemSlotsSystem.GetItemOrNull(owner, SharedChemMaster.InputSlotName);
             _appearanceSystem.SetData(owner, ChemMasterVisualState.BeakerInserted, inputContainer.HasValue); // Frontier
-            // SCM-start
-            if (!_userInterfaceSystem.IsUiOpen(owner, ChemMasterUiKey.Key))
-                return;
-            // SCM-end
             var outputContainer = _itemSlotsSystem.GetItemOrNull(owner, SharedChemMaster.OutputSlotName);
 
             var bufferReagents = bufferSolution.Contents;

@@ -82,7 +82,7 @@ namespace Content.Server.NPC.Systems
             WakeNPC(uid, component);
         }
 
-        public void OnNPCShutdown(EntityUid uid, HTNComponent component, ComponentShutdown args)
+        public void OnNPCShutdown(EntityUid uid, HTNComponent component, ref ComponentShutdown args) // SCM
         {
             SleepNPC(uid, component);
         }
@@ -161,11 +161,10 @@ namespace Content.Server.NPC.Systems
                 if (_playerDistanceCheckTimer >= PlayerDistanceCheckInterval)
                 {
                     _playerDistanceCheckTimer = 0f;
-                    StartSleepPass(); // SCM
+                    CheckPlayerDistancesAndPauseNPCs();
                 }
             }
 
-            StepSleepPass(); // SCM
             // Add your system here.
             _htn.UpdateNPC(ref _count, _maxUpdates, frameTime);
 

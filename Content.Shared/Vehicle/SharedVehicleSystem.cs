@@ -379,7 +379,7 @@ public abstract partial class SharedVehicleSystem : EntitySystem
     }
 
     /// Horn-only functions
-    private void OnVehicleHornShutdown(EntityUid uid, VehicleHornComponent component, ComponentShutdown args)
+    private void OnVehicleHornShutdown(EntityUid uid, VehicleHornComponent component, ref ComponentShutdown args) // SCM
     {
         // Perf: If the entity is deleting itself, no reason to change these back.
         if (Terminating(uid))

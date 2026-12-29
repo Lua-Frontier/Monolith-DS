@@ -71,7 +71,7 @@ public sealed partial class HardpointSystem : EntitySystem
     /// <summary>
     /// A destroyed or deleted hardpoint frees its gun, so the gun no longer counts as mounted.
     /// </summary>
-    private void OnHardpointShutdown(EntityUid uid, HardpointComponent comp, ComponentShutdown args)
+    private void OnHardpointShutdown(EntityUid uid, HardpointComponent comp, ref ComponentShutdown args) // SCM
     {
         if (comp.anchoring is not { } gun || TerminatingOrDeleted(gun))
             return;

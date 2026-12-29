@@ -230,7 +230,8 @@ public sealed class AnnouncementPortraitViewTests
             ReadOnlySpan<DrawVertexUV2DColor> vertices) { }
         public override void DrawEntity(EntityUid entity, Vector2 position, Vector2 scale, Angle? worldRot,
             Angle eyeRotation = default, Direction? overrideDirection = null, SpriteComponent? sprite = null,
-            TransformComponent? xform = null, SharedTransformSystem? xformSystem = null)
+            TransformComponent? xform = null, SharedTransformSystem? xformSystem = null,
+            IReadOnlyList<SpriteComponent.PostShaderEntry>? postShaders = null) // SCM
         {
             EntityDraws++;
             LastScale = scale;

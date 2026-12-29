@@ -209,17 +209,6 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
             return;
 
         var work = new List<Task>();
-        // SCM-start
-        var sites = new WGPlanetPreloadSitesEvent(preload.Network, ground, work);
-        RaiseLocalEvent(ref sites);
-        if (work.Count > 0)
-        {
-            await Task.WhenAll(work);
-            if (TerminatingOrDeleted(ground) || EntityManager.IsQueuedForDeletion(preload.Network))
-                return;
-            work.Clear();
-        }
-        // SCM-end
         var ev = new WGPlanetPreloadedEvent(ground, work);
         RaiseLocalEvent(ref ev);
         preload.Work = work.Count;

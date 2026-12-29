@@ -258,7 +258,7 @@ public abstract partial class CESharedZLevelsSystem
 
         // Transform and Z states may arrive in either order. Read the final transform in Update.
         entity.Comp.CachedTile = null;
-        SCMQueueMovement(entity, applyingState: true);
+        SCMQueueMovement(entity);
     }
 
     private void OnMoveEvent(Entity<CEZPhysicsComponent> entity, ref MoveEvent args)
@@ -266,14 +266,12 @@ public abstract partial class CESharedZLevelsSystem
         SCMQueueMovement(entity);
     }
 
-    private void SCMQueueMovement(Entity<CEZPhysicsComponent> entity, bool applyingState = false)
+    private void SCMQueueMovement(Entity<CEZPhysicsComponent> entity)
     {
         // Without client simulation nothing ever clears the list on the client.
         if (_net.IsClient && !_clientSimulation)
             return;
 
-        if (!applyingState && !_zMapQuery.HasComp(Transform(entity).MapUid))
-            return;
         // SCM-end
 
         if (!_wgDirtyMovementSet.Add(entity)) // WOLFGATE(Performance): set lookup instead of List.Contains

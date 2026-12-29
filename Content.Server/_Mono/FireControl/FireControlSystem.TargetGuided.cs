@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server._Mono.Projectiles.TargetGuided;
 using Content.Shared._Mono.FireControl;
 using Content.Shared.Projectiles;
@@ -16,7 +17,6 @@ public sealed partial class FireControlSystem
     /// List of active guided missiles that need cursor position updates
     /// </summary>
     private readonly HashSet<EntityUid> _activeMissiles = new();
-    private readonly HashSet<EntityUid> _activeConsoles = new(); // SCM
 
     /// <summary>
     /// Map of console entities to their current mouse positions
@@ -126,7 +126,7 @@ public sealed partial class FireControlSystem
     /// <summary>
     /// Cleanup guided missiles when they're destroyed
     /// </summary>
-    private void OnGuidedMissileShutdown(EntityUid uid, TargetGuidedComponent component, ComponentShutdown args)
+    private void OnGuidedMissileShutdown(EntityUid uid, TargetGuidedComponent component, ref ComponentShutdown args) // SCM
     {
         _activeMissiles.Remove(uid);
     }
@@ -174,23 +174,8 @@ public sealed partial class FireControlSystem
     {
         base.Update(frameTime);
 
-        UpdatePendingConsoleUi(); // SCM
-        UpdatePendingShuttleConsoles(); // Lua
-
-// SCM-start:
-        if (_activeMissiles.Count == 0 && _consoleMousePositions.Count == 0)
-            return;
-
-        if (_activeMissiles.Count == 0)
-        {
-            _consoleMousePositions.Clear();
-            return;
-        }
-// SCM-end.
-
-        // SCM-start
-        _activeConsoles.Clear();
-        foreach (var missileUid in _activeMissiles)
+        // Update target positions for active missiles based on the current cursor position
+        foreach (var missileUid in _activeMissiles.ToArray())
         {
             if (!TryComp<TargetGuidedComponent>(missileUid, out var guidedComp) ||
                 !guidedComp.ControllingConsole.HasValue)
@@ -198,8 +183,6 @@ public sealed partial class FireControlSystem
 
             // Get the controlling console
             var consoleUid = guidedComp.ControllingConsole.Value;
-            _activeConsoles.Add(consoleUid);
-            // SCM-end
             if (!_consoleMousePositions.TryGetValue(consoleUid, out var mousePosition))
                 continue;
 
@@ -211,7 +194,7 @@ public sealed partial class FireControlSystem
             }
 
             // Update the missile's target to the console's current mouse position
-            _targetGuided.SetTargetPosition(missileUid, mousePosition, guidedComp); // SCM
+            _targetGuided.SetTargetPosition(missileUid, mousePosition);
         }
 
         // Clean up any console positions for consoles that no longer exist or have no active missiles
@@ -223,14 +206,24 @@ public sealed partial class FireControlSystem
     /// </summary>
     private void CleanupConsolePositions()
     {
-        // SCM-start
-        foreach (var consoleUid in _consoleMousePositions.Keys)
+        // Get all consoles that are actually controlling missiles
+        var activeConsoles = new HashSet<EntityUid>();
+        foreach (var missileUid in _activeMissiles)
         {
-            if (!_activeConsoles.Contains(consoleUid) || !Exists(consoleUid))
+            if (TryComp<TargetGuidedComponent>(missileUid, out var guidedComp) &&
+                guidedComp.ControllingConsole.HasValue)
+            {
+                activeConsoles.Add(guidedComp.ControllingConsole.Value);
+            }
+        }
+
+        // Remove positions for consoles without any missiles
+        foreach (var consoleUid in _consoleMousePositions.Keys.ToList())
+        {
+            if (!activeConsoles.Contains(consoleUid) || !Exists(consoleUid))
             {
                 _consoleMousePositions.Remove(consoleUid);
             }
         }
-        // SCM-end
     }
 }

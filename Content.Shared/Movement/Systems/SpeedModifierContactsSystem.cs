@@ -65,7 +65,7 @@ public sealed partial class SpeedModifierContactsSystem : EntitySystem
         _toUpdate.UnionWith(_physics.GetContactingEntities(uid));
     }
 
-    private void OnShutdown(EntityUid uid, SpeedModifierContactsComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, SpeedModifierContactsComponent component, ref ComponentShutdown args) // SCM
     {
         if (!TryComp(uid, out PhysicsComponent? phys))
             return;

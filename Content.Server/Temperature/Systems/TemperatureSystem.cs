@@ -1,4 +1,3 @@
-using Content.Shared._SCM.Performance; // SCM
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
@@ -35,7 +34,7 @@ public sealed partial class TemperatureSystem : EntitySystem
 
     public float UpdateInterval = 1.0f;
 
-    private float _accumulatedFrametime = 1f - TickSpread.ExposureDelay; // SCM
+    private float _accumulatedFrametime;
 
     public static readonly ProtoId<AlertCategoryPrototype> TemperatureAlertCategory = "Temperature";
 
@@ -344,7 +343,7 @@ public sealed partial class TemperatureSystem : EntitySystem
     }
 
     private void OnParentThresholdShutdown(EntityUid uid, ContainerTemperatureDamageThresholdsComponent component,
-        ComponentShutdown args)
+        ref ComponentShutdown args) // SCM
     {
         RecursiveThresholdUpdate(uid, GetEntityQuery<TemperatureComponent>(), GetEntityQuery<TransformComponent>(),
             GetEntityQuery<ContainerTemperatureDamageThresholdsComponent>());
