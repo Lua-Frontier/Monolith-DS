@@ -133,15 +133,6 @@ namespace Content.Server.Connection
 
         private async Task NetMgrOnConnecting(NetConnectingArgs e)
         {
-            // SCM-start
-            // Stock Robust only exposes the resolved identity here, without the pre-auth captcha response.
-            if (_cfg.GetCVar(_SCM.Captcha.CaptchaCVars.Enabled))
-            {
-                e.Deny(_loc.GetString("scm-captcha-unavailable"));
-                return;
-            }
-            // SCM-end
-
             var deny = await ShouldDeny(e);
 
             var addr = e.IP.Address;

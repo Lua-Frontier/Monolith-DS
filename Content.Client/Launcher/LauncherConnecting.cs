@@ -21,7 +21,6 @@ namespace Content.Client.Launcher
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private IClipboardManager _clipboard = default!;
 
-        private _SCM.Captcha.CaptchaWindow? _captcha; // SCM
         private LauncherConnectingGui? _control;
 
         private Page _currentPage;
@@ -72,7 +71,6 @@ namespace Content.Client.Launcher
 
         protected override void Shutdown()
         {
-            _captcha?.Close(); // SCM
             _control?.Orphan();
 
             _clientNetManager.ConnectFailed -= OnConnectFailed;
@@ -81,19 +79,6 @@ namespace Content.Client.Launcher
 
         private void OnConnectFailed(object? _, NetConnectFailArgs args)
         {
-            // SCM-start
-            _captcha?.Close();
-            _captcha = _SCM.Captcha.CaptchaWindow.ShowChallenge(args, _baseClient, RetryConnect);
-            if (_captcha != null)
-            {
-                _captcha.OnClose += () =>
-                {
-                    ConnectFailReason = Loc.GetString("scm-captcha-title");
-                    CurrentPage = Page.ConnectFailed;
-                };
-                return;
-            }
-            // SCM-end
             if (args.RedialFlag)
             {
                 // We've just *attempted* to connect and we've been told we need to redial, so do it.
