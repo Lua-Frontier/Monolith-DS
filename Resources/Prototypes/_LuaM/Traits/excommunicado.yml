@@ -1,0 +1,20 @@
+- type: trait
+  id: Excommunicado
+  name: trait-excommunicado-name
+  description: trait-excommunicado-desc
+  category: Physical
+  cost: -10
+  mutuallyExclusiveTraits:
+  - Heretic
+  - FederationWanted
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: AddComponentsAfterTime
+    selectionProbability: 0.5
+    excludedCompanies:
+    - TSF
+    - PDV
+    addComponentsOnSelection:
+    - type: ExcommunicadoContract

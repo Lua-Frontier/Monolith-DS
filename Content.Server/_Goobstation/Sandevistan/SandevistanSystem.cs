@@ -7,6 +7,7 @@ using Content.Shared.Standing; // LuaM
 using Content.Shared.Stunnable; // LuaM
 using Robust.Shared.Random; // LuaM
 using Content.Shared.Actions;
+using Content.Shared.Actions.Events; // LuaM
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
@@ -40,6 +41,7 @@ public sealed partial class SandevistanSystem : EntitySystem
         SubscribeLocalEvent<SandevistanUserComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<SandevistanUserComponent, CyberpsychosisUseImplantsEvent>(OnPsychosisUse); // LuaM
         SubscribeLocalEvent<SandevistanUserComponent, ProjectileReflectAttemptEvent>(OnProjectileDodge); // LuaM
+        SubscribeLocalEvent<InstantActionComponent, ActionPerformedEvent>(OnActionPerformed); // LuaM
     }
 
     // LuaM-start: a running Sandevistan dodges some of the projectiles, they fly on through the user
@@ -192,6 +194,20 @@ public sealed partial class SandevistanSystem : EntitySystem
         Activate(ent);
     }
 
+    private void OnActionPerformed(Entity<InstantActionComponent> action, ref ActionPerformedEvent args)
+    {
+        if (!TryComp<SandevistanUserComponent>(args.Performer, out var sandevistan)
+            || sandevistan.ActionUid != action.Owner
+            || sandevistan.RechargeAt is not { } rechargeAt)
+        {
+            return;
+        }
+
+        // SharedActionsSystem applies the action's 8 second UseDelay after the toggle event.
+        // Restore the implant's actual recharge cooldown after that default cooldown is applied.
+        _actions.SetCooldown(action.Owner, rechargeAt - sandevistan.RechargeDuration, rechargeAt);
+    }
+
     private void Activate(Entity<SandevistanUserComponent> ent)
     {
         ent.Comp.Active =
@@ -281,6 +297,7 @@ public sealed partial class SandevistanSystem : EntitySystem
         _speed.RefreshMovementSpeedModifiers(uid);
         // Start recharge when the Sandevistan shuts down.
         comp.RechargeAt = _timing.CurTime + comp.RechargeDuration;
+        _actions.SetCooldown(comp.ActionUid, _timing.CurTime, comp.RechargeAt.Value); // LuaM: show the real recharge duration on the action
     }
 
     // LuaM start

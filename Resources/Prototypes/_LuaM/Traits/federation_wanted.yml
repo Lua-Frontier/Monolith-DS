@@ -7,6 +7,7 @@
   cost: -10 # same as Heretic. Nordfall, TSF, medical, USSP and MMC jobs can't take it.
   mutuallyExclusiveTraits:
   - Heretic
+  - Excommunicado # LuaM
   blacklist:
     components:
     - BorgChassis
