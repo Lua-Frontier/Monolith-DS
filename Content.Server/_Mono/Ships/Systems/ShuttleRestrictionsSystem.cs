@@ -1,4 +1,6 @@
 using Content.Server._Mono.GameRule.Systems;
+using Content.Server._Mono.AlertLevel; // SCM
+using Content.Server.GameTicking; // SCM
 using Content.Server.Power.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server._NF.Shipyard;
@@ -23,6 +25,8 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
     [Dependency] private HyperwarRuleSystem _hyperwar = default!;
     [Dependency] private IPrototypeManager _proto = default!; // Lua
     [Dependency] private VesselTierSystem _vesselTier = default!; // SCM
+    [Dependency] private GameTicker _ticker = default!; // SCM
+    [Dependency] private WarLevelSystem _war = default!; // SCM
 
     private TimeSpan _lastUpdate = TimeSpan.Zero;
     private readonly TimeSpan _interval = TimeSpan.FromMinutes(1);
@@ -91,6 +95,22 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
         // SCM-start: tiered vessels share one limit per tier and faction instead of a limit each
         if (!_hyperwar.HyperwarActive && _vesselTier.TryGetTierLimit(ev.Vessel.ID, out var tier))
         {
+            var elapsed = _ticker.RoundDuration();
+            if (tier.RequiresWar && !_war.IsPendingOrHot())
+            {
+                ev.CancelReason = "shipyard-console-war-required";
+                ev.Cancel();
+                return;
+            }
+
+            if (tier.TimeLocked(elapsed))
+            {
+                ev.CancelReason = "shipyard-console-tier-locked";
+                ev.UnlockIn = tier.UnlockAt - elapsed;
+                ev.Cancel();
+                return;
+            }
+
             var tierCount = 0;
             var tierQuery = EntityQueryEnumerator<VesselComponent>();
             while (tierQuery.MoveNext(out var uid, out var targetVessel))
@@ -104,9 +124,14 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
                 tierCount++;
             }
 
-            if (tierCount >= tier.Limit)
+            if (tierCount >= tier.ActiveLimit(elapsed))
             {
                 ev.CancelReason = "shipyard-console-tier-limited";
+                if (tierCount < tier.Limit)
+                {
+                    ev.CancelReason = "shipyard-console-tier-expansion";
+                    ev.UnlockIn = tier.UnlockAt - elapsed;
+                }
                 ev.Cancel();
             }
 

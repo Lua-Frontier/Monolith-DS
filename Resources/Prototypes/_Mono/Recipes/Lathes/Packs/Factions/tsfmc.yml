@@ -64,7 +64,7 @@
   - ShipVoucherTsfT0Recipe
   - ShipVoucherTsfT1Recipe
   - ShipVoucherTsfT2Recipe
-  - ShipVoucherPolarisRecipe
+  - ShipVoucherTsfT3Recipe # SCM
   - ShipVoucherLudaRecipe
 
 - type: latheRecipePack

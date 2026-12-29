@@ -258,7 +258,7 @@
   description: uplink-security-t0-voucher-desc
   productEntity: ShipVoucherTsfT0
   cost:
-    FederationMilitaryCredit: 25
+    FederationMilitaryCredit: 20 # SCM: 25 > 20
   categories:
   - UplinkSecurityVouchers
   conditions:

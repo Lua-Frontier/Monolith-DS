@@ -256,8 +256,8 @@ uplink-pirate-syndisupersurplus-desc = Содержит огромное кол�
 
 
 # Ваучеры
-uplink-pdv-t0-voucher-name = Ваучер на небольшой шаттл
-uplink-pdv-t0-voucher-desc = Одноразовый ваучер на любой малый корабль.
+uplink-pdv-t0-voucher-name = { ent-ShipVoucherPdvT0 }
+uplink-pdv-t0-voucher-desc = { ent-ShipVoucherPdvT0.desc }
 
 uplink-pdv-t1-garm-voucher-name = Ваучер на «Гарм»
 uplink-pdv-t1-garm-voucher-desc = Небольшая карта, содержащая данные для получения корабля поддержки класса «Гарм» из резервов флагмана.
@@ -286,8 +286,8 @@ uplink-pdv-t2-motleyanne-voucher-desc = Небольшая карта, соде�
 uplink-pdv-t3-saintie-voucher-name = Ваучер на «Сенти»
 uplink-pdv-t3-saintie-voucher-desc = Небольшая карта, содержащая данные для получения крейсера класса «Сенти» из резервов флагмана.
 
-uplink-pdv-t4-saturn-voucher-name = Ваучер на «Сатурн»
-uplink-pdv-t4-saturn-voucher-desc = Небольшая карта, авторизующая получение эсминца «Сатурн».
+uplink-pdv-t4-saturn-voucher-name = { ent-ShipVoucherSaturn }
+uplink-pdv-t4-saturn-voucher-desc = { ent-ShipVoucherSaturn.desc }
 
 
 uplink-pirate-vestine-vial-name = Пробирка вестина
@@ -390,14 +390,14 @@ uplink-pirate-shrapnelgrenade-desc = Граната, выпускающая бо
 uplink-pirate-explosivegrenade-name = Взрывная граната
 uplink-pirate-explosivegrenade-desc = Граната, вызывающая крупный взрыв, повреждающий инфраструктуру и персонал поблизости.
 
-uplink-pdv-t1-voucher-name = Ваучер на простой шаттл
-uplink-pdv-t1-voucher-desc = Небольшая карта, позволяющая получить любой корабль простой шаттл Авангарда из резервов империи.
+uplink-pdv-t1-voucher-name = { ent-ShipVoucherPdvT1 }
+uplink-pdv-t1-voucher-desc = { ent-ShipVoucherPdvT1.desc }
 
-uplink-pdv-t2-voucher-name = Ваучер на продвинутый шаттл
-uplink-pdv-t2-voucher-desc = Небольшая карта, позволяющая получить любой корабль продвинутый шаттл Авангарда из резервов империи.
+uplink-pdv-t2-voucher-name = { ent-ShipVoucherPdvT2 }
+uplink-pdv-t2-voucher-desc = { ent-ShipVoucherPdvT2.desc }
 
-uplink-pdv-t3-voucher-name = Ваучер на элитный шаттл
-uplink-pdv-t3-voucher-desc = Небольшая карта, позволяющая получить любой корабль элитный шаттл Авангарда из резервов империи.
+uplink-pdv-t3-voucher-name = { ent-ShipVoucherPdvT3 }
+uplink-pdv-t3-voucher-desc = { ent-ShipVoucherPdvT3.desc }
 
 uplink-HardBomb-PDV-name = Бомба «Адам»
 uplink-HardBomb-PDV-desc = Ответ Авангарда на недостаток взрывов.

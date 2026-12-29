@@ -57,6 +57,7 @@
   cost: 60000
   recipeUnlocks:
   - ShipVoucherTsfT2Recipe
+  - ShipVoucherTsfT3Recipe # SCM
   technologyPrerequisites:
   - TsfTierOneVouchers
   # - UniversalMaterialResearchT2 # Commented by SCM
@@ -71,7 +72,6 @@
   cost: 150000
   recipeUnlocks:
   - ShipVoucherLudaRecipe
-  - ShipVoucherPolarisRecipe
   technologyPrerequisites:
   - TsfTierTwoVouchers
   # - UniversalMaterialResearchT3 # Commented by SCM

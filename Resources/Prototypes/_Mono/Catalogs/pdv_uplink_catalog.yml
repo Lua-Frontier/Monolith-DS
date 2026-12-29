@@ -1482,7 +1482,7 @@
   description: uplink-pdv-t0-voucher-desc
   productEntity: ShipVoucherPdvT0
   cost:
-    Doubloon: 15 # SCM: 25 > 15
+    Doubloon: 20 # SCM: 15 > 20
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1497,7 +1497,7 @@
   description: uplink-pdv-t1-voucher-desc
   productEntity: ShipVoucherPdvT1
   cost:
-    Doubloon: 36 # +10 tax from mat cost since no research cost # SCM: 60 > 36
+    Doubloon: 40 # SCM: 36 > 40
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1512,7 +1512,7 @@
   description: uplink-pdv-t2-voucher-desc
   productEntity: ShipVoucherPdvT2
   cost:
-    Doubloon: 105 # +25 tax from mat cost since no research cost # SCM: 175 > 105
+    Doubloon: 100 # SCM: 105 > 100
   categories:
   - UplinkPdvVouchers
   conditions:
@@ -1541,7 +1541,7 @@
   description: uplink-pdv-t3-voucher-desc
   productEntity: ShipVoucherPdvT3
   cost:
-    Doubloon: 390 # +50 tax from mat cost since no research cost # SCM: 650 > 390
+    Doubloon: 350 # SCM: 390 > 350
   categories:
   - UplinkPdvVouchers
   conditions:

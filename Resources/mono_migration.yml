@@ -92,7 +92,13 @@ AirlockSalvageGlass: AirlockMiningGlass
 LedokolAttatchmentComputer: null
 SpawnPointUSSPCorporal: SpawnPointUSSPRifleman
 SpawnPointUSSPMedic: SpawnPointUSSPRifleman
-ShipVoucherEuropa: ShipVoucherEuropaT3
+# SCM-start
+ShipVoucherEuropa: ShipVoucherPdvT3
+ShipVoucherEuropaT3: ShipVoucherPdvT3
+ShipVoucherKortikT3: ShipVoucherPdvT3
+ShipVoucherPolaris: ShipVoucherTsfT3
+ShipVoucherRising: ShipVoucherTsfT3
+# SCM-end
 ShipVoucherMercury: ShipVoucherTsfT1
 ShipVoucherTarantula: ShipVoucherTsfT1
 ShipVoucherNeptune: ShipVoucherPdvT1

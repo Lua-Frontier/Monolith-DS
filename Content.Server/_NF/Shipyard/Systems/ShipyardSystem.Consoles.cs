@@ -205,7 +205,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (ev.Cancelled)
         {
             PlayDenySound(player, shipyardConsoleUid, component);
-            ConsolePopup(player, Loc.GetString(ev.CancelReason));
+            ConsolePopup(player, ev.UnlockIn is { } remaining
+                ? Loc.GetString(ev.CancelReason, ("time", TimeSpan.FromSeconds(Math.Ceiling(remaining.TotalSeconds)).ToString(@"hh\:mm\:ss")))
+                : Loc.GetString(ev.CancelReason));
             return;
         }
         // SCM-end

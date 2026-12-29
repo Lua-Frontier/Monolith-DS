@@ -16,6 +16,23 @@ public readonly record struct VesselTier(string Faction, int Tier, int Limit, st
     /// What the shipyard badge shows: T2, or the name of a separate tier.
     /// </summary>
     public string Label => Name != null ? Loc.GetString($"vessel-tier-{Name}") : $"T{Tier}";
+
+    // SCM-start
+    private bool HasProgression => Name == null && Faction is "TSF" or "PDV";
+    public bool RequiresWar => HasProgression && Tier == 4;
+
+    public int ActiveLimit(TimeSpan elapsed) =>
+        HasProgression && Tier == 1 && elapsed < UnlockAt ? Math.Min(3, Limit) : Limit;
+
+    public bool TimeLocked(TimeSpan elapsed) => Tier is 2 or 3 && HasProgression && elapsed < UnlockAt;
+
+    public TimeSpan UnlockAt => !HasProgression ? TimeSpan.Zero : Tier switch
+    {
+        1 or 2 => TimeSpan.FromHours(1),
+        3 => TimeSpan.FromMinutes(150),
+        _ => TimeSpan.Zero,
+    };
+    // SCM-end
 }
 
 /// <summary>

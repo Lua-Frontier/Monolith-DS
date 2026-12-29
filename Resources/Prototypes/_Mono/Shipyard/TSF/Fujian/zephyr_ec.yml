@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: TSF-SKR Zephyr-EC
   description: An old fighter with an TSFN-EC overhaul package, converting it into a light unmanned drone.
-  locName: vessel-shiv-name # SCM
+  locName: vessel-zephyrec-name # SCM
   locDescription: vessel-zephyrec-desc # SCM
   limit: 8
   hyperwarLimit: 0

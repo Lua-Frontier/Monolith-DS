@@ -74,8 +74,8 @@ uplink-security-medical-assembler-name = Упакованный Мед-О-Мат
 uplink-security-medical-assembler-desc = Специальный станок, который можно использовать для производства медицинских расходников.
 
 
-uplink-security-t0-voucher-name = Ваучер на небольшой шаттл
-uplink-security-t0-voucher-desc = Одноразовый ваучер на любой малый шаттл.
+uplink-security-t0-voucher-name = { ent-ShipVoucherTsfT0 }
+uplink-security-t0-voucher-desc = { ent-ShipVoucherTsfT0.desc }
 
 uplink-security-t1-spica-voucher-name = Ваучер на «Шпика»
 uplink-security-t1-spica-voucher-desc = Небольшая карта, содержащая данные для получения эскорта класса «Шпика» из резервов флагмана.

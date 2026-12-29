@@ -22,6 +22,7 @@
   cost: 60000
   recipeUnlocks:
   - ShipVoucherPdvT2Recipe
+  - ShipVoucherPdvT3Recipe # SCM
   - InertiaVoucherRogue
   - MockVoucherRogue
   - SnakeletVoucherRogue
@@ -38,8 +39,6 @@
   tier: 3
   cost: 150000
   recipeUnlocks:
-  - ShipVoucherKortikT3Recipe
-  - ShipVoucherEuropaT3Recipe
   - ShipVoucherSaturnRecipe
   technologyPrerequisites:
   - PdvTierTwoVouchers

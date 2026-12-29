@@ -68,8 +68,7 @@
   - ShipVoucherPdvT0Recipe
   - ShipVoucherPdvT1Recipe
   - ShipVoucherPdvT2Recipe
-  - ShipVoucherKortikT3Recipe
-  - ShipVoucherEuropaT3Recipe
+  - ShipVoucherPdvT3Recipe # SCM
   - ShipVoucherSaturnRecipe
   - SnakeletVoucherRogue
   - InertiaVoucherRogue

@@ -8,4 +8,5 @@ public sealed class AttemptShipyardShuttlePurchaseEvent(EntityUid purchaser, Ves
     public EntityUid Purchaser { get; } = purchaser;
     public VesselPrototype Vessel { get; } = vessel;
     public LocId CancelReason { get; set;  } = cancelReason ?? "shipyard-console-denied";
+    public TimeSpan? UnlockIn { get; set; } // SCM
 }

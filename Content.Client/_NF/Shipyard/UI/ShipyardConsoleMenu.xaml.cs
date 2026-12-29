@@ -1,6 +1,8 @@
 using System.Linq;
 using System.Numerics; // SCM
 using Content.Client.UserInterface.Controls;
+using Content.Client.GameTicking.Managers; // SCM
+using Robust.Shared.Timing; // SCM
 using Content.Client._NF.Shipyard.BUI;
 using Content.Shared._Mono.Company; // SCM
 using Content.Shared._NF.Bank;
@@ -57,6 +59,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     private NetEntity? _selectedDockPort;
     private Dictionary<ProtoId<VesselPrototype>, int> _limitedCounts = new();
     private bool _hyperwarLimits;
+    private TimeSpan? _nextLimitChange; // SCM
     // private ConfirmButton? _currentlyConfirmingButton; // SCM: one purchase button in the bottom bar
     // Lua end
     // SCM start
@@ -257,11 +260,8 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
 
         var search = SearchBar.Text.Trim().ToLowerInvariant();
 
-        var newVessels = GetVesselPrototypesFromIds(availablePrototypes);
-        AddVesselsToControls(newVessels, search, free, canPurchase);
-
-        var newUnavailableVessels = GetVesselPrototypesFromIds(unavailablePrototypes);
-        AddVesselsToControls(newUnavailableVessels, search, free, false);
+        // SCM: availability controls purchase, not the order of the catalog.
+        AddVesselsToControls(availablePrototypes.Concat(unavailablePrototypes), search);
 
         _lastAvailableProtos = availablePrototypes;
         _lastUnavailableProtos = unavailablePrototypes;
@@ -277,26 +277,21 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         // SCM end
     }
 
-    /// <summary>
-    /// Given a set of prototype IDs, returns a corresponding set of prototypes, ordered by name.
-    /// </summary>
-    private List<VesselPrototype> GetVesselPrototypesFromIds(IEnumerable<string> protoIds) // Lua: VesselPrototype? > VesselPrototype
+    // SCM-start
+    private void AddVesselsToControls(IEnumerable<string> protoIds, string search)
     {
-        var vesselList = protoIds.Select(it => _protoManager.TryIndex<VesselPrototype>(it, out var proto) ? proto : null)
-            .OfType<VesselPrototype>() // Lua: Where(it => it != null) > OfType
-            .ToList();
+        var vessels = protoIds.Select(id => _protoManager.TryIndex<VesselPrototype>(id, out var proto) ? proto : null)
+            .OfType<VesselPrototype>()
+            .Select(v => (Vessel: v, Tier: GetVoucherTier(v), Name: GetLocalizedVesselName(v)))
+            .OrderBy(row => row.Tier switch
+            {
+                null => -1,
+                { Name: null } tier => tier.Tier,
+                _ => int.MaxValue,
+            })
+            .ThenBy(row => row.Name, StringComparer.CurrentCultureIgnoreCase);
 
-        vesselList.Sort((x, y) =>
-            string.Compare(GetLocalizedVesselName(x), GetLocalizedVesselName(y), StringComparison.CurrentCultureIgnoreCase)); // Lua: Name > GetLocalizedVesselName
-        return vesselList;
-    }
-
-    /// <summary>
-    /// Adds all vessels in a given list of prototypes as VesselRows in the UI.
-    /// </summary>
-    private void AddVesselsToControls(IEnumerable<VesselPrototype> vessels, string search, bool free, bool canPurchase)
-    {
-        foreach (var prototype in vessels)
+        foreach (var (prototype, voucherTier, name) in vessels)
         {
             // Filter any ships
             if (_category != null && !prototype.Category.Equals(_category))
@@ -305,36 +300,36 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 continue;
             if (_engine != null && !prototype.Engines.Contains(_engine.Value))
                 continue;
-// SCM-start:
-            if (search.Length > 0)
-            {
-                var localizedName = GetLocalizedVesselName(prototype).ToLowerInvariant();
-                var protoId = prototype.ID.ToLowerInvariant();
+            if (search.Length > 0 && !name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                && !prototype.ID.Contains(search, StringComparison.OrdinalIgnoreCase))
+                continue;
 
-                if (!localizedName.Contains(search) && !protoId.Contains(search))
-                    continue;
-            }
-// SCM-end.
-            // SCM start: the row only selects a vessel; price, limits and purchase are shown for the selection
             var (limit, limitRemain) = GetLimit(prototype);
             var vesselEntry = new VesselRow
             {
                 Vessel = prototype,
-                VesselName = { Text = GetLocalizedVesselName(prototype) },
-                CategoryLabel = { Text = Loc.GetString($"shipyard-console-category-{prototype.Category}") },
+                VesselName = { Text = name },
+                CategoryLabel = { Text = prototype.Category switch
+                {
+                    VesselSize.Micro => "XS",
+                    VesselSize.Small => "S",
+                    VesselSize.Medium => "M",
+                    VesselSize.Large => "L",
+                    _ => Loc.GetString($"shipyard-console-category-{prototype.Category}"),
+                } },
                 LimitedCount = { Visible = limit >= 0, Text = $"{Math.Max(limitRemain, 0)}/{limit}" },
                 Pressed = prototype.ID == _selected?.ID,
             };
-            if (GetVoucherTier(prototype) is { } tier) // voucher tier badge
+            if (voucherTier is { } tier)
             {
                 vesselEntry.TierBadge.Visible = true;
                 vesselEntry.TierLabel.Text = $"[{tier.Label}]";
             }
             vesselEntry.OnPressed += _ => Select(prototype);
             Vessels.AddChild(vesselEntry);
-            // SCM end
         }
     }
+    // SCM-end
 
     // SCM start
     /// <summary>
@@ -366,11 +361,25 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                     used += count;
             }
 
-            return (tier.Limit, tier.Limit - used);
+            var elapsed = _entManager.System<ClientGameTicker>().RoundDuration();
+            var tierLimit = _guidebookReadOnly ? tier.Limit : tier.ActiveLimit(elapsed);
+            if (tierLimit < tier.Limit)
+                _nextLimitChange = tier.UnlockAt;
+            return (tierLimit, tierLimit - used);
         }
 
         var limit = _hyperwarLimits ? prototype.HyperwarLimitActive : prototype.LimitActive;
         return (limit, limit - _limitedCounts.GetValueOrDefault((ProtoId<VesselPrototype>) prototype.ID));
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+        if (_nextLimitChange is not { } next || _entManager.System<ClientGameTicker>().RoundDuration() < next)
+            return;
+
+        _nextLimitChange = null;
+        PopulateProducts(_lastAvailableProtos, _lastUnavailableProtos, _freeListings, _validId);
     }
 
     private string GetPriceText(VesselPrototype prototype)
@@ -470,7 +479,9 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
 
         var (limit, remain) = GetLimit(vessel);
         var available = _lastAvailableProtos.Contains(vessel.ID);
-        PurchaseButton.Disabled = _guidebookReadOnly || !available || !_validId || limit >= 0 && remain <= 0;
+        // SCM: let the server show the countdown when only the initial T1 slots are full.
+        var temporaryCap = limit >= 0 && remain <= 0 && TryGetTierLimit(vessel, out var tier) && limit < tier.Limit;
+        PurchaseButton.Disabled = _guidebookReadOnly || !available || !_validId || limit >= 0 && remain <= 0 && !temporaryCap;
         SelectedPriceLabel.Text = price;
     }
 

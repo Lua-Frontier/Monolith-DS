@@ -1,13 +1,11 @@
-uplink-security-t3-rising-voucher-name = Ваучер на «Восход»
-uplink-security-t3-rising-voucher-desc = Небольшая карта, содержащая данные для получения фрегата класса «Восход» из резервов флагмана.
-uplink-security-t1-voucher-name = Ваучер на простой шаттл
-uplink-security-t1-voucher-desc = Небольшая карта, позволяющая получить любой простой шаттл ТСФ из резервов флагмана. Многоразовая, перезаряжается 30 минут.
-uplink-security-t2-voucher-name = Ваучер на продвинутый шаттл
-uplink-security-t2-voucher-desc = Небольшая карта, позволяющая получить любой продвинутый шаттл ТСФ из резервов флагмана. Многоразовая, перезаряжается 1 час.
-uplink-security-t3-polaris-voucher-name = Ваучер на «Полярис»
-uplink-security-t3-polaris-voucher-desc = Небольшая карта, содержащая данные для получения фрегата класса «Полярис» Type-56K из резервов флагмана. Многоразовая, перезаряжается 1 час 25 минут.
-uplink-security-t4-luda-voucher-name = Ваучер на «Луду»
-uplink-security-t4-luda-voucher-desc = Небольшая карта, авторизующая получение стратегического ракетного эсминца класса «Луда». Многоразовая, перезаряжается 4 часа.
+uplink-security-t1-voucher-name = { ent-ShipVoucherTsfT1 }
+uplink-security-t1-voucher-desc = { ent-ShipVoucherTsfT1.desc }
+uplink-security-t2-voucher-name = { ent-ShipVoucherTsfT2 }
+uplink-security-t2-voucher-desc = { ent-ShipVoucherTsfT2.desc }
+uplink-security-t3-voucher-name = { ent-ShipVoucherTsfT3 }
+uplink-security-t3-voucher-desc = { ent-ShipVoucherTsfT3.desc }
+uplink-security-t4-luda-voucher-name = { ent-ShipVoucherLuda }
+uplink-security-t4-luda-voucher-desc = { ent-ShipVoucherLuda.desc }
 
 uplink-tsf-jumppack-name = Прыжковый Ранец ТСФ TJP-01
 uplink-tsf-jumppack-desc = Джетпак, оснащенный передовым устройством. дает возможность совершать "прыжки" для неожиданной атаки, либо быстрого отступления.

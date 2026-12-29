@@ -9,6 +9,11 @@ public sealed partial class WarLevelSystem : EntitySystem
     [Dependency] private SectorServiceSystem _sectorService = default!;
     [Dependency] private ChatSystem _chatSystem = default!;
 
+    // SCM-start
+    public bool IsPendingOrHot() =>
+        TryComp<WarLevelComponent>(_sectorService.GetServiceEntity(), out var war) && (war.Pending || war.PostWar);
+    // SCM-end
+
     public bool GetWarLevel(EntityUid station, WarLevelComponent? alert = null)
     {
         if (!TryComp(_sectorService.GetServiceEntity(), out alert))

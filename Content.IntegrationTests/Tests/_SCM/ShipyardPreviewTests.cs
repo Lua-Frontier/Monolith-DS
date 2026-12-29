@@ -91,6 +91,27 @@ public sealed class ShipyardPreviewTests
         await pair.CleanReturnAsync();
     }
 
+    // SCM-start
+    [Test]
+    public async Task CatalogOrdersBothAvailabilityGroupsByTier()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        await pair.Client.WaitAssertion(() =>
+        {
+            using var menu = new ShipyardConsoleMenu();
+            menu.PopulateProducts(new() { "Centipede", "Europa", "Layak" },
+                new() { "Saturn", "MotleyAnne", "Bazalt", "Balor" }, false, true);
+
+            var rows = menu.FindControl<Robust.Client.UserInterface.Controls.BoxContainer>("Vessels")
+                .Children.OfType<VesselRow>().ToArray();
+            Assert.That(rows.Select(r => r.Vessel?.ID), Is.EqualTo(new[]
+                { "Balor", "Bazalt", "Layak", "MotleyAnne", "Europa", "Saturn", "Centipede" }));
+            Assert.That(rows.Select(r => r.CategoryLabel.Text), Is.EqualTo(new[] { "L", "S", "L", "M", "L", "L", "M" }));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task ClosingTheConsoleLeavesNoPreviewMap()
     {

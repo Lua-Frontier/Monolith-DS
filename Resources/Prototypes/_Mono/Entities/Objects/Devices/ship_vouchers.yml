@@ -58,7 +58,7 @@
   parent: BaseShipLPCOneUse
   id: ShipVoucherTsfT0
   name: TSFMC T0 ship voucher
-  description: Allows for one free small to medium TSFMC ship purchase. Destroyed on sale.
+  description: Allows for one free small to medium TSFMC ship purchase. Keep the card as the helm key. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
@@ -73,7 +73,7 @@
     heldPrefix: tsf
   - type: ShipyardVoucher
     tier: 0 # SCM
-    destroyOnEmpty: true
+    destroyOnEmpty: false # SCM: keep the helm key
     consoleType: Security
     companyName: TSF
     vessels:
@@ -101,7 +101,6 @@
   - type: ShipyardVoucher
     tier: 1 # SCM
     destroyOnEmpty: false
-    cooldown: 0 # SCM: 1800 > 0, one-use voucher, nothing to wait for
     consoleType: Security
     companyName: TSF
     vessels:
@@ -132,7 +131,6 @@
   - type: ShipyardVoucher
     tier: 2 # SCM
     destroyOnEmpty: false
-    cooldown: 0 # SCM: 3600 > 0, one-use voucher, nothing to wait for
     consoleType: Security
     companyName: TSF
     vessels:
@@ -145,11 +143,12 @@
     - TSFMCArrow
         # SCM End
 
+# SCM-start: single-use T3 for both frigates
 - type: entity
-  parent: BaseShipLPCRenewable
-  id: ShipVoucherPolaris
-  name: TSFN Polaris LPC [T3]
-  description: A small card that contains the data for the procurement of an Type-56K Polaris-class frigate.
+  parent: BaseShipLPCOneUse
+  id: ShipVoucherTsfT3
+  name: TSF T3 ship voucher
+  description: Redeem for a Polaris or Rising at the TSF shipyard.
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
@@ -165,14 +164,15 @@
   - type: ShipyardVoucher
     tier: 3 # SCM
     destroyOnEmpty: false
-    cooldown: 5100 # hour and 25 minutes
     consoleType: Security
     companyName: TSF
     vessels:
     - TSFNPolaris
+    - TSFMCRising
+# SCM-end
 
 - type: entity
-  parent: BaseShipLPCRenewable
+  parent: BaseShipLPCOneUse # SCM
   id: ShipVoucherLuda
   name: TSFN Luda LPC [T4]
   description: A small card that authorizes the procurement of a TSFN Luda-class strategic missile destroyer.
@@ -193,14 +193,13 @@
     destroyOnEmpty: false
     consoleType: Security
     companyName: TSF
-    cooldown: 14400 # two hour
     vessels:
     - Luda
 
 # TSF Fujian Fighters
 
 - type: entity
-  parent: BaseShipLPCRenewable
+  parent: BaseShipLPCOneUse # SCM
   id: ShipVoucherZephyr
   name: TSF Zephyr LPC
   description: A small card that authorizes the procurement of a Zephyr aboard the Fujian.
@@ -217,7 +216,8 @@
   - type: Item
     heldPrefix: tsf
   - type: ShipyardVoucher
-    destroyOnEmpty: true
+    tierName: Drone # SCM
+    destroyOnEmpty: false # SCM: keep the helm key
     consoleType: Custom
     companyName: TSF
     vessels:
@@ -231,7 +231,7 @@
   parent: BaseShipLPCOneUse
   id: ShipVoucherPdvT0
   name: PDV T0 ship voucher
-  description: Allows for one free small to medium PDV ship purchase. Destroyed on sale.
+  description: Allows for one free small to medium PDV ship purchase. Keep the card as the helm key. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
@@ -246,7 +246,7 @@
     heldPrefix: pdv
   - type: ShipyardVoucher
     tier: 0 # SCM
-    destroyOnEmpty: true
+    destroyOnEmpty: false # SCM: keep the helm key
     consoleType: BlackMarket
     companyName: PDV
     vessels:
@@ -261,7 +261,7 @@
   parent: ShipVoucherPdvT0
   id: ShipVoucherPdvT1
   name: PDV T1 ship voucher
-  description: Allows for one medium PDV ship purchase. Destroyed on sale.
+  description: Allows for one medium PDV ship purchase. Keep the card as the helm key. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
@@ -275,7 +275,6 @@
   - type: ShipyardVoucher
     tier: 1 # SCM
     destroyOnEmpty: false
-    cooldown: 0 # SCM: 1800 > 0, one-use voucher, nothing to wait for
     consoleType: BlackMarket
     companyName: PDV
     vessels:
@@ -288,7 +287,7 @@
   parent: ShipVoucherPdvT0
   id: ShipVoucherPdvT2
   name: PDV T2 ship voucher
-  description: Allows for one medium to large PDV ship purchase. Destroyed on sale.
+  description: Allows for one medium to large PDV ship purchase. Keep the card as the helm key. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
@@ -302,7 +301,6 @@
   - type: ShipyardVoucher
     tier: 2 # SCM
     destroyOnEmpty: false
-    cooldown: 0 # SCM: 3600 > 0, one-use voucher, nothing to wait for
     consoleType: BlackMarket
     companyName: PDV
     vessels:
@@ -315,7 +313,7 @@
   parent: ShipVoucherPdvT0
   id: ShipVoucherPdvT3
   name: PDV T3 ship voucher
-  description: The voucher provides an opportunity to sit at the "Scorpion" consoles, one of the fastest fighters in the flagship's reserves. # SCM An unusual variant from the same shipyards manufacturing Anacondas, using a mix of missile pods and 2 large-caliber cannons > The voucher provides an opportunity to sit at the "Scorpion" consoles, one of the fastest fighters in the flagship's reserves.
+  description: Redeem for a Kortik-R or Europa at the Vanguard shipyard. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
@@ -329,7 +327,6 @@
   - type: ShipyardVoucher
     tier: 3 # SCM
     destroyOnEmpty: false
-    cooldown: 0 # SCM: 5400 > 0, one-use voucher, nothing to wait for
     consoleType: BlackMarket
     companyName: PDV
     vessels:
@@ -337,63 +334,7 @@
     - Europa
 
 - type: entity
-  parent: BaseShipLPCRenewable
-  id: ShipVoucherKortikT3
-  name: PDV Kortik-R LPC [T3]
-  description: A small card that contains the data for the procurement of a Kortik-R-class heavy corvette from the shipyard's reserves.
-  components:
-  - type: Sprite
-    sprite: _Mono/Objects/Misc/lpcnew.rsi
-    layers:
-    - state: icon_capital
-    - state: screen
-      color: "#1eff00"
-    - state: screen4
-      color: "#1eff00"
-      shader: unshaded
-  - type: Item
-    heldPrefix: pdv
-  - type: ShipyardVoucher
-    tier: 3 # SCM
-    destroyOnEmpty: false
-    cooldown: 5400 # 1 & 1/2 hours
-    consoleType: BlackMarket
-    companyName: PDV
-    vessels:
-    - KortikR
-  - type: StaticPrice
-    vendPrice: 20000
-
-- type: entity
-  parent: BaseShipLPCRenewable
-  id: ShipVoucherEuropaT3
-  name: PDV Europa LPC [T3]
-  description: A small card that contains the data for the procurement of a Europa-class heavy corvette from the shipyard's reserves.
-  components:
-  - type: Sprite
-    sprite: _Mono/Objects/Misc/lpcnew.rsi
-    layers:
-    - state: icon_capital
-    - state: screen
-      color: "#1eff00"
-    - state: screen4
-      color: "#1eff00"
-      shader: unshaded
-  - type: Item
-    heldPrefix: pdv
-  - type: ShipyardVoucher
-    tier: 3 # SCM
-    destroyOnEmpty: false
-    cooldown: 5400 # 1 & 1/2 hours
-    consoleType: BlackMarket
-    companyName: PDV
-    vessels:
-    - Europa
-  - type: StaticPrice
-    vendPrice: 20000
-
-- type: entity
-  parent: BaseShipLPCRenewable
+  parent: BaseShipLPCOneUse # SCM
   id: ShipVoucherSaturn
   name: PDV Saturn LPC [T4]
   description: A small card that authorizes the procurement of a PDV Saturn-class destroyer.
@@ -414,12 +355,11 @@
     destroyOnEmpty: false
     consoleType: BlackMarket
     companyName: PDV
-    cooldown: 14400 # two hour
     vessels:
     - Saturn
 
 - type: entity
-  parent: BaseShipLPCRenewable
+  parent: BaseShipLPCOneUse # SCM
   id: ShipVoucherMock
   name: PDV mock LPC
   description: A small card that authorizes the procurement of a Mock aboard the Motley Anne.
@@ -434,8 +374,8 @@
       color: "#1eff00"
       shader: unshaded
   - type: ShipyardVoucher
+    tierName: Drone # SCM
     destroyOnEmpty: false
-    cooldown: 1800 # 30 minutes
     consoleType: Custom
     companyName: PDV
     vessels:
@@ -444,7 +384,7 @@
     vendPrice: 30000
 
 - type: entity
-  parent: BaseShipLPCRenewable
+  parent: BaseShipLPCOneUse # SCM
   id: ShipVoucherInertia
   name: PDV inertia LPC
   description: A small card that authorizes the procurement of an Inertia aboard the Motley Anne.
@@ -459,8 +399,8 @@
       color: "#1eff00"
       shader: unshaded
   - type: ShipyardVoucher
+    tierName: Drone # SCM
     destroyOnEmpty: false
-    cooldown: 1800 # 30 minutes
     consoleType: Custom
     companyName: PDV
     vessels:
@@ -469,7 +409,7 @@
     vendPrice: 30000
 
 - type: entity
-  parent: BaseShipLPCRenewable
+  parent: BaseShipLPCOneUse # SCM
   id: ShipVoucherSnakelet
   name: PDV snakelet LPC
   description: A small card that authorizes the procurement of a Snakelet aboard the Motley Anne.
@@ -484,8 +424,8 @@
       color: "#1eff00"
       shader: unshaded
   - type: ShipyardVoucher
+    tierName: Drone # SCM
     destroyOnEmpty: false
-    cooldown: 1800 # 30 minutes
     consoleType: Custom
     companyName: PDV
     vessels:

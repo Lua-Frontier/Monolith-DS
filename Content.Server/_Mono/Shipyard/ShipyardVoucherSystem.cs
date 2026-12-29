@@ -20,6 +20,16 @@ public sealed partial class ShipyardVoucherSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
+        // SCM-start
+        if (ent.Comp.CompanyName is "TSF" or "PDV")
+        {
+            args.PushMarkup(Loc.GetString(ent.Comp.RedemptionsLeft == 0
+                ? "shipyard-voucher-helm-key"
+                : "shipyard-voucher-keep-key"));
+            return;
+        }
+        // SCM-end
+
         var remainingTime = ent.Comp.NextBuyAt - _timing.CurTime;
 
         if (ent.Comp.DestroyOnEmpty == true || ent.Comp.RedemptionsLeft <= 1) // SCM: one-use vouchers kept after use show their real count too
