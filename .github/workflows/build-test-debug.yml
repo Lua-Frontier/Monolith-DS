@@ -10,7 +10,7 @@ on:
   merge_group:
   pull_request:
     types: [ opened, reopened, synchronize, ready_for_review ]
-    branches: [ main, staging, stable ]
+    branches: [ master, main, staging, stable ] # LuaM: added master
 
 jobs:
   build:
@@ -54,11 +54,20 @@ jobs:
       shell: pwsh
       run: dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
 
+    # LuaM-start: server GC is off to save runner memory, and memory use is logged because the runner died mid-run without an error
     - name: Run Content.IntegrationTests
-      shell: pwsh
+      shell: bash
       run: |
-        $env:DOTNET_gcServer=1
+        log_memory() {
+          while true; do
+            echo "[memory] $(date +%T) $(free -m | awk '/^Mem:/ {m="used " $3 " of " $2 " MB, available " $7 " MB"} /^Swap:/ {s=", swap used " $3 " MB"} END {print m s}'), top process: $(ps -e -o rss= -o comm= --sort=-rss | awk 'NR==1 {print $2, int($1/1024) " MB"}')"
+            sleep 15
+          done
+        }
+        log_memory &
+        trap "kill $! || true" EXIT
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --filter "FullyQualifiedName!~ShipyardTest" -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+    # LuaM-end
 
     - name: Archive NUnit3 test results.
       if: always()
